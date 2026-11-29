@@ -25,7 +25,8 @@ def load_custom(custom_dir: Path) -> Custom:
 
     A missing directory is an empty Custom. Any other file than those and
     custom/README.md is a ValueError('custom/<path>: ...'); a bad line is a
-    ParseError located at 'custom/<path>'.
+    ParseError located at 'custom/<path>'. Files whose name starts with a dot
+    are ignored.
     """
     found: dict[str, dict[str, tuple[Rule, ...]]] = {"add": {}, "exclude": {}}
     if not custom_dir.is_dir():
@@ -33,8 +34,8 @@ def load_custom(custom_dir: Path) -> Custom:
     files = sorted((Path(dirpath) / filename).relative_to(custom_dir).as_posix()
                    for dirpath, _dirnames, filenames in os.walk(custom_dir) for filename in filenames)
     for rel in files:
-        if rel == "README.md":
-            continue
+        if rel == "README.md" or rel.rsplit("/", 1)[-1].startswith("."):
+            continue  # hidden files (.DS_Store, .gitkeep, an editor's swap file) are nobody's rules
         kind, slash, rest = rel.partition("/")
         if kind not in found or not slash or not rest.endswith(_SUFFIX) or rest == _SUFFIX:
             raise ValueError(f"custom/{rel}: does not belong here; only README.md, "

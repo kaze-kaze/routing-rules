@@ -241,6 +241,26 @@ class DraftTest(unittest.TestCase):
         self.assertIn('\n[service.tie]\nregion = "cn"\nsources = ["upstream/v/tie"]\n', result.appends["misc.toml"])
 
 
+    def test_leftovers_of_a_killed_run_do_not_stop_the_next_one_and_are_cleaned_up(self):
+        (self.rules / ".games.toml.tmp").write_text("[folder\n", encoding="utf-8")     # half a file
+        (self.rules / ".upstream.toml.tmp").write_text("", encoding="utf-8")
+        (self.rules / ".DS_Store").write_bytes(b"\x00")
+        result = self.run_draft()                                      # loading the recipes is not disturbed
+        self.assertIn("new service games/steam <- upstream/v/steam", result.actions)
+        write_draft(self.rules, result)
+        self.assertEqual(sorted(path.name for path in self.rules.iterdir() if path.name.startswith(".")),
+                         [".DS_Store"])                                # its own leftovers are gone, nothing else
+        load_recipes(self.rules)
+
+    def test_leftovers_are_cleaned_up_even_when_there_is_nothing_to_append(self):
+        write_draft(self.rules, self.run_draft())
+        (self.rules / ".misc.toml.tmp").write_text("x", encoding="utf-8")
+        again = self.run_draft()
+        self.assertEqual(dict(again.appends), {})
+        write_draft(self.rules, again)
+        self.assertFalse((self.rules / ".misc.toml.tmp").exists())
+
+
 class DraftCommandTest(unittest.TestCase):
     SOURCES_TOML = '''
 [sources.d]

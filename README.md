@@ -177,6 +177,8 @@ RULE-SET,https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge
 - `rules/<大类>.toml`：每个大类一个文件，里面是这个大类的全集（`[bundle.…]`）和服务（`[service.…]`）。可以手改：给服务换个大类，就把它那一段剪到另一个文件里；想改某个服务算国内还是国外，改它的 `region`。
 - `rules/upstream.toml`：别名表（`[aliases]`）、故意只留在原料层的清单（`[[keep]]`）、等人处理的清单（`[[pending]]`）。
 
+`rules/` 下只认这 19 个文件，写法从严：多出别的文件、不认识的键，构建都会报错。名字以 `.` 开头的文件除外（比如 Mac 上的 `.DS_Store`、编辑器的临时文件），它们会被忽略。
+
 上游多了新清单时，跑 `python3 -m rr draft`。它按名字把新清单并进已有的服务，或者起草成一个新服务，**只往这些文件的末尾追加**，不改动已经写在里面的内容。有清单没有归位时，构建会失败并提示跑这条命令。
 
 ## 几件要留意的事

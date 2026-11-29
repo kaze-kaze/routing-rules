@@ -51,3 +51,10 @@ class CustomTest(unittest.TestCase):
         (self.dir / "add" / "x.list").write_bytes(b"DOMAIN,\xff.com\n")
         with self.assertRaisesRegex(ValueError, "custom/add/x.list"):
             load_custom(self.dir)
+
+    def test_files_whose_name_starts_with_a_dot_are_ignored(self):
+        self.write("add/ai/openai.list", "DOMAIN,a.com\n")
+        for rel in [".DS_Store", "add/.DS_Store", "add/ai/.DS_Store", "exclude/.gitkeep", "add/ai/.openai.list.swp"]:
+            self.write(rel, "\x00")
+        custom = load_custom(self.dir)
+        self.assertEqual((dict(custom.add), dict(custom.exclude)), ({"ai/openai": (Rule(Kind.DOMAIN, "a.com"),)}, {}))

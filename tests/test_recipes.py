@@ -235,3 +235,12 @@ class RecipesTest(unittest.TestCase):
                     self.load()
                 self.assertIn(f"rules/{file}: ", str(cm.exception))
                 self.assertIn(fragment, str(cm.exception))
+
+    def test_files_whose_name_starts_with_a_dot_are_ignored(self):
+        # What a Mac leaves behind, and what write_draft leaves when it is killed half-way.
+        for name in [".DS_Store", ".misc.toml.tmp", ".streaming.toml.swp"]:
+            (self.rules / name).write_bytes(b"\x00not a recipe\xff")
+        self.assertEqual([folder.id for folder in self.load().folders], ["geoip", "streaming"])
+        (self.rules / ".hidden").mkdir()                      # a directory is still not a file
+        with self.assertRaisesRegex(ValueError, r"rules/\.hidden: does not belong here"):
+            self.load()

@@ -16,7 +16,7 @@ from pathlib import Path
 from rr.names import match_key
 from rr.parsers.v2fly import Include, include_graph
 from rr.rawlayer import BuildError, RawLayer
-from rr.recipes import UPSTREAM_FILE, Recipes, is_key, load_recipes
+from rr.recipes import FOLDERS, UPSTREAM_FILE, Recipes, is_key, load_recipes
 from rr.sources import Source, list_files
 
 WHY_GROUP = "v2fly group list; add it to a bundle or to [[keep]]"
@@ -208,12 +208,20 @@ def draft(recipes: Recipes, raw: RawLayer, graphs: Mapping[str, Graph]) -> Draft
                        actions=tuple(sorted(actions)))
 
 
+def _scratch(target: Path) -> Path:
+    """Where the new text of a recipe file is written before it replaces the file.
+    The name starts with a dot, so load_recipes does not take it for a recipe."""
+    return target.with_name(f".{target.name}.tmp")
+
+
 def write_draft(rules_dir: Path, result: DraftResult) -> None:
     """Append the drafted text to the recipe files; nothing already there is rewritten.
 
     The result is first read back from a copy. When a file would no longer
-    load, ValueError is raised and no file is touched.
+    load, ValueError is raised and no recipe file is touched.
     """
+    for file in (UPSTREAM_FILE, *(f"{folder}.toml" for folder in FOLDERS)):
+        _scratch(rules_dir / file).unlink(missing_ok=True)  # left by a run that was killed half-way
     texts = {file: (rules_dir / file).read_bytes() + text.encode() for file, text in result.appends.items()}
     with tempfile.TemporaryDirectory() as tmp:
         trial = Path(tmp) / "rules"
@@ -228,7 +236,7 @@ def write_draft(rules_dir: Path, result: DraftResult) -> None:
             raise ValueError(f"{where} cannot be appended to as it is written: {reason}") from None
     for file, data in texts.items():
         target = rules_dir / file
-        scratch = target.with_name(f".{file}.tmp")
+        scratch = _scratch(target)
         scratch.write_bytes(data)
         shutil.copymode(target, scratch)
         os.replace(scratch, target)

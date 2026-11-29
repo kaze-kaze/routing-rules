@@ -81,3 +81,6 @@ class RealRecipesTest(unittest.TestCase):
                       "核对不了", "IP-ASN", "DOMAIN-REGEX"]:
             with self.subTest(words=words):
                 self.assertIn(words, readme)
+
+    def test_what_a_mac_leaves_behind_is_not_committed_by_accident(self):
+        self.assertIn(".DS_Store", (ROOT / ".gitignore").read_text(encoding="utf-8").split())

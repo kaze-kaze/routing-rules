@@ -323,6 +323,7 @@ def load_recipes(rules_dir: Path, *, check_aliases: bool = True) -> Recipes:
     """Read rules/upstream.toml and rules/<folder>.toml.
 
     Raises ValueError('rules/<file>: <reason>') on anything that is not valid.
+    Files whose name starts with a dot are ignored.
     Whether the lists the recipes name exist is not checked here: that needs
     the raw layer. check_aliases=False lets an alias point at a service that
     is not there yet, for the drafting tool.
@@ -331,6 +332,8 @@ def load_recipes(rules_dir: Path, *, check_aliases: bool = True) -> Recipes:
         raise ValueError(f"rules/{UPSTREAM_FILE}: the file is missing")
     allowed = {UPSTREAM_FILE, *(f"{folder}.toml" for folder in FOLDERS)}
     for path in sorted(rules_dir.iterdir()):
+        if path.name.startswith(".") and path.is_file():
+            continue  # not a recipe: .DS_Store, an editor's swap file, what a killed write_draft left behind
         if path.name not in allowed or not path.is_file():
             raise ValueError(f"rules/{path.name}: does not belong here; "
                              f"only {UPSTREAM_FILE} and one <folder>.toml per folder do")
