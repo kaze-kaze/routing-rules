@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 import re
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from rr.catalog import LAYER_LABELS, NOTHING
@@ -77,6 +77,9 @@ class Snapshot:
     sources: Mapping[str, str]              # rule set of the raw layer -> id of its source
     empty: frozenset[str]                   # lists without rules; no rule set is made for them
     commits: Mapping[str, tuple[str, str]]  # source id -> (repository, commit)
+    # rule set -> every address the catalog gives out for it: its files, and its categories in the
+    # Xray files as 'xray/<file>:<category>'
+    artifacts: Mapping[str, frozenset[str]] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
@@ -108,10 +111,39 @@ class Comparison:
     changed: tuple[Change, ...]              # the largest change first
     pending: tuple[tuple[str, str], ...]     # (list, why) of the lists that are waiting for a place since this build
     problems: tuple[str, ...]                # what a person has to look at, one sentence each
+    # (rule set both builds have, its addresses only the published build has), sorted
+    lost: tuple[tuple[str, tuple[str, ...]], ...] = ()
 
     @property
     def passes(self) -> bool:
         return not self.problems
+
+
+def _artifacts(name: str, formats: object) -> frozenset[str]:
+    """Every address the catalog gives out for one rule set.
+
+    A program that cannot express any rule of a rule set is given no file for
+    it, so a rule set can keep its name and still lose an address.
+    """
+    if formats is None:
+        return frozenset()
+    if not isinstance(formats, dict) or not all(isinstance(entry, dict) for entry in formats.values()):
+        raise SyncError(f"catalog.json: {name} does not say properly which files it has")
+    found = set()
+    for entry in formats.values():
+        for key in ("path", "binary"):
+            if key in entry:
+                if not isinstance(entry[key], str):
+                    raise SyncError(f"catalog.json: {name} names a file that is not a path")
+                found.add(entry[key])
+        for key in ("site", "ip"):  # a category inside one of the two Xray files
+            if key in entry:
+                part = entry[key]
+                if not isinstance(part, dict) or not isinstance(part.get("file"), str) \
+                        or not isinstance(part.get("tag"), str):
+                    raise SyncError(f"catalog.json: {name} names an Xray category without file or tag")
+                found.add(f"xray/{part['file']}:{part['tag']}")
+    return frozenset(found)
 
 
 def read_snapshot(catalog: object, manifest: object) -> Snapshot:
@@ -129,6 +161,7 @@ def read_snapshot(catalog: object, manifest: object) -> Snapshot:
     totals: dict[str, int] = {}
     layers: dict[str, str] = {}
     sources: dict[str, str] = {}
+    artifacts: dict[str, frozenset[str]] = {}
     for entry in entries:
         if not isinstance(entry, dict) or not isinstance(entry.get("name"), str):
             raise SyncError("catalog.json: a rule set has no name")
@@ -141,6 +174,7 @@ def read_snapshot(catalog: object, manifest: object) -> Snapshot:
         if name in totals:
             raise SyncError(f"catalog.json: {name} is listed twice")
         totals[name], layers[name] = total, layer
+        artifacts[name] = _artifacts(name, entry.get("formats"))
         if layer == "upstream":
             parts = name.split("/")
             source = entry.get("source", parts[1] if len(parts) > 2 else None)
@@ -157,7 +191,8 @@ def read_snapshot(catalog: object, manifest: object) -> Snapshot:
         commits[source] = (entry["repo"], entry["commit"])
     main_commit = manifest.get("main_commit")
     return Snapshot(schema=schema, main_commit=main_commit if isinstance(main_commit, str) else None,
-                    totals=totals, layers=layers, sources=sources, empty=frozenset(empty), commits=commits)
+                    totals=totals, layers=layers, sources=sources, empty=frozenset(empty), commits=commits,
+                    artifacts=artifacts)
 
 
 def load_snapshot(directory: Path) -> Snapshot | None:
@@ -228,8 +263,9 @@ def compare(baseline: Snapshot | None, current: Snapshot, *, pending: Sequence[t
 
     A person has to look when the raw rules of one source, or the rules of one
     bundle, moved beyond the limits, and when a published rule set of any
-    layer is not there any more: its address would stop working for whoever
-    uses it. pending is what the recipes list as waiting for a place.
+    layer, or one of the files of a rule set that stays, is not there any
+    more: its address would stop working for whoever uses it. pending is what
+    the recipes list as waiting for a place.
     """
     new_totals = _source_totals(current)
     if baseline is None:
@@ -256,6 +292,10 @@ def compare(baseline: Snapshot | None, current: Snapshot, *, pending: Sequence[t
                 problems.append(f"全集 {name} 的规则数{_moved(old, new)}，超过 {_percent(limit)} 的上限")
     removed = tuple(sorted(set(baseline.totals) - set(current.totals)))
     problems.extend(f"规则集 {name} 不见了（{_gone(name, baseline, current)}）" for name in removed)
+    nothing: frozenset[str] = frozenset()
+    lost = tuple((name, tuple(sorted(gone))) for name in both
+                 if (gone := baseline.artifacts.get(name, nothing) - current.artifacts.get(name, nothing)))
+    problems.extend(f"规则集 {name} 还在，但不再生成这些文件：{'、'.join(addresses)}" for name, addresses in lost)
 
     changed = [Change(name, baseline.totals[name], current.totals[name]) for name in both
                if baseline.totals[name] != current.totals[name]]
@@ -264,7 +304,7 @@ def compare(baseline: Snapshot | None, current: Snapshot, *, pending: Sequence[t
     return Comparison(baseline=baseline, current=current, limits=limits, sources=tuple(sources),
                       added=tuple(sorted(set(current.totals) - set(baseline.totals))), removed=removed,
                       changed=tuple(changed), pending=tuple(item for item in pending if item[0] not in known),
-                      problems=tuple(problems))
+                      problems=tuple(problems), lost=lost)
 
 
 def _code(text: str) -> str:
@@ -354,6 +394,17 @@ def render_report(result: Comparison) -> str:
                       + "线上有、这一版没有；引用了这些地址的配置会取不到文件。", ""]
         lines += _names(result.removed, lambda name: _gone(name, baseline, current))
 
+        lines += ["", "### 规则集还在、但不再生成的文件", ""]
+        if result.lost:
+            lines += ["某个软件表达不了一份规则集里剩下的任何一条规则时，就不给它生成文件。下面这些地址线上有、这一版没有，"
+                      "引用了它们的配置会取不到；`xray/<文件>:<分类>` 指 Xray 那个文件里的一个分类。", ""]
+            lines.extend(f"- {_code(name)}：{'、'.join(_code(address) for address in addresses)}"
+                         for name, addresses in result.lost[:SHOWN_NAMES])
+            if len(result.lost) > SHOWN_NAMES:
+                lines.append(f"- ……另有 {len(result.lost) - SHOWN_NAMES} 份没有列出")
+        else:
+            lines.append(NOTHING)
+
         lines += ["", "### 规则数变化最大的", ""]
         if result.changed:
             shown = result.changed[:SHOWN_CHANGES]
@@ -384,7 +435,7 @@ def render_report(result: Comparison) -> str:
     lines += ["", f"判断标准：某个来源的原料规则总数、或者某个全集的规则数，比线上少了 {_percent(limits.max_drop)} 以上"
                   f"或多了 {_percent(limits.max_growth)} 以上，并且变化不少于 {limits.min_change} 条"
                   "（小的清单加减几条就会超过比例，所以条数太少的变化不算）；"
-                  "或者线上有的规则集在这一版里不见了，不论哪一层。"]
+                  "或者线上有的规则集、或者其中给某个软件的文件，在这一版里不见了，不论哪一层。"]
     return "\n".join(lines) + "\n"
 
 

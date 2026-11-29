@@ -23,8 +23,9 @@ region_global = "upstream/v/none-global"
 '''
 
 
-def catalog(rulesets, *, schema=2, empty=()):
-    """rulesets: name -> number of rules. The layer is read off the name, as the build names them."""
+def catalog(rulesets, *, schema=2, empty=(), formats=None):
+    """rulesets: name -> number of rules. The layer is read off the name, as the build names them.
+    formats: name -> what the catalog says each program is given for that rule set."""
     entries = []
     for name, total in sorted(rulesets.items()):
         if name.startswith("upstream/"):
@@ -34,6 +35,8 @@ def catalog(rulesets, *, schema=2, empty=()):
             entry = {"name": name, "layer": layer, "total": total}
         if schema == 1:
             del entry["layer"]
+        if formats and name in formats:
+            entry["formats"] = formats[name]
         entries.append(entry)
     result = {"schema": schema, "rulesets": entries, "empty": list(empty)}
     if schema == 2:
@@ -52,7 +55,20 @@ def snapshot(rulesets, commits=None, **kwargs):
     commits = commits or {name.split("/")[1]: C1 for name in rulesets if name.startswith("upstream/")}
     schema = kwargs.pop("schema", 2)
     empty = kwargs.pop("empty", ())
-    return read_snapshot(catalog(rulesets, schema=schema, empty=empty), manifest(commits, **kwargs))
+    formats = kwargs.pop("formats", None)
+    return read_snapshot(catalog(rulesets, schema=schema, empty=empty, formats=formats), manifest(commits, **kwargs))
+
+
+# What the build writes into the catalog for a rule set every program can be given, and for the
+# same rule set once its last network and its last rule sing-box can express are gone.
+EVERY_PROGRAM = {"standard": {"path": "standard/ai/openai.list"}, "surge": {"path": "surge/ai/openai.list"},
+                 "sing-box": {"path": "sing-box/ai/openai.json", "binary": "sing-box/ai/openai.srs"},
+                 "xray": {"site": {"file": "rr-site.dat", "tag": "ai/openai"},
+                          "ip": {"file": "rr-ip.dat", "tag": "ai/openai"}}}
+FEWER_PROGRAMS = {"standard": {"path": "standard/ai/openai.list"}, "surge": {"path": "surge/ai/openai.list"},
+                  "sing-box": {"omitted": {"IP-ASN": 1}},
+                  "xray": {"site": {"file": "rr-site.dat", "tag": "ai/openai"}, "omitted": {"IP-ASN": 1}}}
+LOST = ("sing-box/ai/openai.json", "sing-box/ai/openai.srs", "xray/rr-ip.dat:ai/openai")
 
 
 BASE = {"upstream/a/big": 1000, "upstream/a/small": 40, "upstream/b/only": 500,
@@ -225,6 +241,36 @@ class CompareTest(unittest.TestCase):
                 self.assertIn(name, problem)
                 self.assertFalse(result.passes)
 
+    def test_a_file_that_is_gone_while_its_rule_set_stays_is_a_problem(self):
+        # One rule fewer is far inside the limits and the rule set keeps its name, but two files and
+        # a category of an Xray file are no longer made: whoever references them gets nothing.
+        result = compare(snapshot(BASE, formats={"ai/openai": EVERY_PROGRAM}),
+                         snapshot(changed(openai=29), formats={"ai/openai": FEWER_PROGRAMS}))
+        self.assertEqual(result.removed, ())
+        self.assertEqual(result.lost, (("ai/openai", LOST),))
+        (problem,) = result.problems
+        for words in ("ai/openai", *LOST):
+            self.assertIn(words, problem)
+        self.assertFalse(result.passes)
+
+    def test_a_file_more_is_not_a_problem(self):
+        result = compare(snapshot(BASE, formats={"ai/openai": FEWER_PROGRAMS}),
+                         snapshot(BASE, formats={"ai/openai": EVERY_PROGRAM}))
+        self.assertEqual((result.lost, result.problems), ((), ()))
+
+    def test_the_files_of_a_rule_set_that_is_gone_are_not_counted_again(self):
+        new = {key: total for key, total in BASE.items() if key != "ai/openai"}
+        result = compare(snapshot(BASE, formats={"ai/openai": EVERY_PROGRAM}), snapshot(new))
+        self.assertEqual((result.removed, result.lost), (("ai/openai",), ()))
+        self.assertEqual(len(result.problems), 1)
+
+    def test_what_the_catalog_says_about_files_must_be_readable(self):
+        for formats in ("sing-box/ai/openai.srs", {"sing-box": "sing-box/ai/openai.srs"},
+                        {"sing-box": {"binary": 7}}, {"xray": {"ip": "rr-ip.dat"}},
+                        {"xray": {"ip": {"file": "rr-ip.dat"}}}):
+            with self.subTest(formats=formats), self.assertRaises(SyncError):
+                snapshot(BASE, formats={"ai/openai": formats})
+
     def test_a_list_that_lost_all_its_rules_is_gone_too_and_said_to_be_empty(self):
         new = {key: total for key, total in BASE.items() if key != "upstream/a/small"}
         result = compare(snapshot(BASE), snapshot(new, {"a": C1, "b": C1}, empty=["upstream/a/small"]))
@@ -307,10 +353,21 @@ class ReportTest(unittest.TestCase):
         self.assertIn("`ai/openai`（合成，线上 30 条）", removed)
         self.assertNotIn("ai/openai", added)
 
+    def test_files_that_are_gone_are_named_under_their_rule_set(self):
+        text = render_report(compare(snapshot(BASE, formats={"ai/openai": EVERY_PROGRAM}),
+                                     snapshot(changed(openai=29), formats={"ai/openai": FEWER_PROGRAMS})))
+        section = text[text.index("### 规则集还在、但不再生成的文件"):text.index("### 规则数变化最大的")]
+        self.assertIn("- `ai/openai`：`sing-box/ai/openai.json`、`sing-box/ai/openai.srs`、`xray/rr-ip.dat:ai/openai`",
+                      section)
+        conclusion = text[text.index("### 结论"):]
+        self.assertIn("1. 规则集 ai/openai 还在", conclusion)
+        self.assertIn("给某个软件的文件", conclusion)      # the explanation of what counts names this case too
+
     def test_nothing_added_or_removed_is_said_plainly(self):
         text = self.report(BASE)
         self.assertIn("### 新增的规则集\n\n（无）\n", text)
         self.assertIn("### 消失的规则集\n\n（无）\n", text)
+        self.assertIn("### 规则集还在、但不再生成的文件\n\n（无）\n", text)
         self.assertIn("### 规则数变化最大的\n\n（无）\n", text)
         self.assertIn("### 新进“待归位”的清单\n\n（无）\n", text)
 
