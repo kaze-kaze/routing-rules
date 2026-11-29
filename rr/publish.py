@@ -17,9 +17,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from rr.build import COMPLETE
-
-BINARY_SUFFIXES = (".srs", ".dat")
+from rr.build import BINARY_SUFFIXES, COMPLETE
 
 _GIT = ("git",
         "-c", "user.name=github-actions[bot]",
@@ -124,14 +122,15 @@ def publish(dist: Path, remote: str, *, main_commit: str) -> bool:
             return False  # manifest.json alone only says which commit was built
         _git(work, remote, "commit", "-q", "-m", f"release: {main_commit}")
 
-        # Binaries go first. "Did anything change" is decided by the release
-        # branch alone, so release must only move once the binaries are out:
-        # if either push fails, the next run still sees a change and redoes both.
         bin_work = Path(tmp) / "release-bin"
         _stage(bin_work, remote, dist, binary, "release-bin")
         _git(bin_work, remote, "add", "-A")
         _git(bin_work, remote, "commit", "-q", "--allow-empty", "-m", f"release-bin: {main_commit}")
-        _git(bin_work, remote, "push", "-q", "--force", remote, "HEAD:refs/heads/release-bin")
 
-        _git(work, remote, "push", "-q", remote, "HEAD:refs/heads/release")
+        # "Did anything change" is decided by the release branch alone, so the two
+        # branches must never get out of step: both go out in one atomic push,
+        # and either both move or neither does.
+        _git(work, remote, "fetch", "-q", str(bin_work), "refs/heads/release-bin:refs/heads/release-bin")
+        _git(work, remote, "push", "-q", "--atomic", remote,
+             "HEAD:refs/heads/release", "+refs/heads/release-bin:refs/heads/release-bin")
     return True

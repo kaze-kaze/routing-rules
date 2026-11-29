@@ -1,3 +1,4 @@
+import hashlib
 import json
 import pathlib
 import tempfile
@@ -43,7 +44,7 @@ class BuildTest(unittest.TestCase):
         out = self.repo / "dist"
         catalog = build(self.repo, out, main_commit="abc")
         self.assertEqual(sorted(tree(out)), sorted([
-            MARKER, COMPLETE, "SOURCES.md", "catalog.json", "manifest.json", "overview.md",
+            MARKER, COMPLETE, "SOURCES.md", "binaries.sha256", "catalog.json", "manifest.json", "overview.md",
             "standard/upstream/t/asn.list", "standard/upstream/t/mix.list",
             "surge/upstream/t/asn.list", "surge/upstream/t/mix.list",
             "mihomo/upstream/t/asn.list", "mihomo/upstream/t/mix.list",
@@ -128,3 +129,11 @@ class BuildTest(unittest.TestCase):
             build(self.repo, out, compile_srs=crash)
         self.assertTrue((out / MARKER).is_file())       # still ours, the next build may empty it
         self.assertFalse((out / COMPLETE).exists())     # but nothing may publish it
+
+    def test_binaries_sha256_lists_every_binary_file_sorted_by_path(self):
+        out = self.repo / "dist"
+        build(self.repo, out, compile_srs=lambda json_path, srs_path: srs_path.write_bytes(b"SRS1"))
+        files = tree(out)
+        binaries = ["sing-box/upstream/t/mix.srs", "xray/rr-ip.dat", "xray/rr-site.dat"]
+        self.assertEqual(files["binaries.sha256"].decode(), "".join(
+            f"{hashlib.sha256(files[rel]).hexdigest()}  {rel}\n" for rel in binaries))

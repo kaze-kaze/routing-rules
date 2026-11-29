@@ -4,6 +4,7 @@ import re
 import subprocess
 import tempfile
 import unittest
+from rr.build import build
 from rr.publish import PublishError, publish
 
 
@@ -148,3 +149,65 @@ class PublishTest(unittest.TestCase):
     def test_a_build_of_another_commit_is_never_published(self):
         publish(self.dist, str(self.remote), main_commit="c1")
         self.assert_refused("built from c1, not c2")
+
+
+SOURCES_TOML = '''
+[sources.t]
+repo = "o/r"
+branch = "main"
+license = "MIT"
+license_files = []
+[[sources.t.lists]]
+root = ""
+include = ["*.list"]
+exclude = []
+parser = "surge"
+strip_suffix = ".list"
+'''
+LOCK = {"t": {"repo": "o/r", "branch": "main", "commit": "1" * 40,
+              "committed_at": "2026-11-24T14:55:41Z", "files": 1}}
+
+
+class PublishRealBuildTest(unittest.TestCase):
+    """publish() fed by build() itself, not by a hand-made directory."""
+
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        tmp = pathlib.Path(self._tmp.name)
+        self.addCleanup(self._tmp.cleanup)
+        self.remote = tmp / "remote.git"
+        git("init", "--bare", str(self.remote))
+        self.repo, self.dist = tmp / "repo", tmp / "dist"
+        (self.repo / "upstream/t").mkdir(parents=True)
+        (self.repo / "sources.toml").write_text(SOURCES_TOML)
+        (self.repo / "sources.lock.json").write_text(json.dumps(LOCK))
+        (self.repo / "upstream/t/A.list").write_text("DOMAIN-SUFFIX,example.com\n")
+
+    def build(self, commit, srs):
+        build(self.repo, self.dist, main_commit=commit,
+              compile_srs=lambda json_path, srs_path: srs_path.write_bytes(srs))
+
+    def test_a_change_in_binaries_alone_is_published(self):
+        self.build("c1", b"compiled by sing-box 1.14.2")
+        self.assertTrue(publish(self.dist, str(self.remote), main_commit="c1"))
+        text_before = git("ls-tree", "-r", "release", cwd=self.remote)
+        self.build("c2", b"compiled by a newer sing-box")    # same rules, different .srs bytes
+        self.assertTrue(publish(self.dist, str(self.remote), main_commit="c2"))
+        self.assertEqual(git("show", "release-bin:sing-box/upstream/t/a.srs", cwd=self.remote),
+                         "compiled by a newer sing-box")
+        changed = git("diff", "--name-only", "release~1", "release", cwd=self.remote).splitlines()
+        self.assertEqual(changed, ["binaries.sha256", "manifest.json"])
+        self.assertNotEqual(git("ls-tree", "-r", "release", cwd=self.remote), text_before)
+
+    def test_both_branches_arrive_in_one_push(self):
+        log = self.remote / "pushes.log"
+        hook = self.remote / "hooks" / "pre-receive"
+        hook.parent.mkdir(exist_ok=True)
+        hook.write_text(f'#!/bin/sh\necho push >> "{log}"\ncat >> "{log}"\n')
+        hook.chmod(0o755)
+        self.build("c1", b"SRS")
+        self.assertTrue(publish(self.dist, str(self.remote), main_commit="c1"))
+        lines = log.read_text().splitlines()
+        self.assertEqual(lines.count("push"), 1)
+        self.assertEqual(sorted(line.split()[2] for line in lines if line != "push"),
+                         ["refs/heads/release", "refs/heads/release-bin"])

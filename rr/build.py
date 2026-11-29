@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
+import os
 import shutil
 from collections.abc import Callable, Mapping
 from pathlib import Path
@@ -16,6 +18,7 @@ from rr.standard import dump_standard
 ADAPTERS = (surge, mihomo, singbox, xray)  # fixed order
 MARKER = ".rr-dist"  # empty file that marks a directory as owned by the build
 COMPLETE = ".rr-complete"  # written last: the build finished; says "binaries" or "text-only"
+BINARY_SUFFIXES = (".srs", ".dat")  # published on the release-bin branch; everything else is text
 
 
 def _claim_out_dir(out_dir: Path) -> None:
@@ -34,6 +37,19 @@ def _write(out_dir: Path, rel: str, data: bytes) -> None:
     path = out_dir / rel
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(data)
+
+
+def _binary_checksums(out_dir: Path) -> bytes:
+    """One '<sha256>  <path>' line per binary file, sorted by path.
+
+    This file is text and is published with the text files, so a change in
+    the binaries alone still shows up as a change of the release branch.
+    """
+    paths = sorted((Path(dirpath) / filename).relative_to(out_dir).as_posix()
+                   for dirpath, _dirnames, filenames in os.walk(out_dir)
+                   for filename in filenames if filename.endswith(BINARY_SUFFIXES))
+    return "".join(f"{hashlib.sha256((out_dir / rel).read_bytes()).hexdigest()}  {rel}\n"
+                   for rel in paths).encode()
 
 
 def _json(obj: object) -> bytes:
@@ -77,6 +93,7 @@ def build(repo_root: Path, out_dir: Path, *, main_commit: str | None = None,
     _write(out_dir, "manifest.json", _json(manifest))
     _write(out_dir, "SOURCES.md", render_sources_md(sources, lock).encode())
     _write(out_dir, "overview.md", render_overview(catalog, sources).encode())
+    _write(out_dir, "binaries.sha256", _binary_checksums(out_dir))
     # Last of all: a directory without this file is a build that did not finish.
     _write(out_dir, COMPLETE, b"binaries\n" if compile_srs is not None else b"text-only\n")
     return catalog
