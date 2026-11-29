@@ -26,6 +26,11 @@ _MATCH_KEY = re.compile(r"[a-z0-9]+")
 _KINDS = {kind.value: kind for kind in Kind}
 
 
+def is_key(text: str) -> bool:
+    """True when text can be the key of a service or bundle (without a geoip subfolder)."""
+    return _KEY.fullmatch(text) is not None
+
+
 @dataclass(frozen=True)
 class Service:
     folder: str

@@ -158,3 +158,20 @@ def parse_dir(files: Mapping[str, str], where: str) -> dict[str, ParseResult]:
         for attr in sorted({attr for entry in entries for attr in entry.attrs}):
             emit(f"{name}@{attr}", (entry.rule for entry in entries if attr in entry.attrs))
     return out
+
+
+class Include(NamedTuple):
+    target: str
+    filtered: bool  # the include line carries @attr or @-attr
+
+
+def include_graph(files: Mapping[str, str], where: str) -> dict[str, tuple[Include, ...]]:
+    """List name -> its include lines, in file order.
+
+    Takes the same input as parse_dir and fails with the same errors.
+    """
+    parse_dir(files, where)  # the checks of the whole directory: unknown targets, cycles
+    lists = _parse_files(files, where)
+    return {name: tuple(Include(include.target, bool(include.must or include.ban))
+                        for include in lists[name].includes)
+            for name in sorted(lists)}

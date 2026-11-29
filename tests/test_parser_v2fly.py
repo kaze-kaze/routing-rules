@@ -67,3 +67,11 @@ class V2flyTest(unittest.TestCase):
 
     def test_registered(self):
         self.assertIs(DIR_PARSERS["v2fly"], v2fly.parse_dir)
+
+    def test_include_graph(self):
+        from rr.parsers.v2fly import Include, include_graph
+        files = {"a": "include:b\ninclude:c @ads\ninclude:d @-cn\nexample.com\n", "b": "b.example\n",
+                 "c": "c.example @ads\n", "d": "d.example\n"}
+        graph = include_graph(files, "v:data")
+        self.assertEqual(graph["a"], (Include("b", False), Include("c", True), Include("d", True)))
+        self.assertEqual(graph["b"], ())
