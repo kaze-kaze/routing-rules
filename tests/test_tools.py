@@ -48,8 +48,9 @@ class EnsureToolsTest(unittest.TestCase):
     def test_downloads_verifies_extracts_and_caches(self):
         self.write_config()
         tools = ensure_tools(self.root, opener=self.opener)
-        self.assertEqual(tools.sing_box, self.root / ".cache/tools/sing-box-1.14.2/sing-box")
-        self.assertEqual(tools.xray, self.root / ".cache/tools/xray-26.11.9/xray")
+        sha = {url: hashlib.sha256(data).hexdigest()[:12] for url, data in self.archives.items()}
+        self.assertEqual(tools.sing_box, self.root / f".cache/tools/sing-box-1.14.2-{sha['https://x.test/sb.tar.gz']}/sing-box")
+        self.assertEqual(tools.xray, self.root / f".cache/tools/xray-26.11.9-{sha['https://x.test/xray.zip']}/xray")
         self.assertEqual(tools.versions, {"sing-box": "1.14.2", "xray": "26.11.9"})
         self.assertTrue(tools.sing_box.stat().st_mode & 0o100)
         ensure_tools(self.root, opener=self.opener)
@@ -59,4 +60,13 @@ class EnsureToolsTest(unittest.TestCase):
         self.write_config(sb_sha="0" * 64)
         with self.assertRaisesRegex(ToolError, "sha256"):
             ensure_tools(self.root, opener=self.opener)
-        self.assertFalse((self.root / ".cache/tools/sing-box-1.14.2/sing-box").exists())
+        self.assertEqual(list((self.root / ".cache").rglob("sing-box")), [])
+
+    def test_a_changed_checksum_never_reuses_the_old_binary(self):
+        self.write_config()
+        first = ensure_tools(self.root, opener=self.opener).sing_box
+        self.archives["https://x.test/sb.tar.gz"] = tar_with("sb/sing-box", b"#!/bin/sh\necho rebuilt\n")
+        self.write_config()                     # same version, new pinned checksum
+        second = ensure_tools(self.root, opener=self.opener).sing_box
+        self.assertNotEqual(first, second)
+        self.assertEqual(second.read_bytes(), b"#!/bin/sh\necho rebuilt\n")

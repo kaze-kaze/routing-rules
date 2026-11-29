@@ -37,6 +37,7 @@ class ToolPaths:
 _TOOLS = ("sing-box", "xray")
 _KEYS = ("version", "url", "sha256", "member")
 _VERSION = re.compile(r"[0-9A-Za-z][0-9A-Za-z._-]*")
+_SHA256 = re.compile(r"[0-9a-f]{64}")
 _TIMEOUT = 300
 
 
@@ -66,7 +67,7 @@ def _install(name: str, spec: Mapping[str, str], executable: Path, opener: Opene
     except (OSError, http.client.HTTPException) as exc:
         raise ToolError(f"{name}: cannot download {spec['url']}: {exc}") from None
     actual = hashlib.sha256(archive).hexdigest()
-    if actual != spec["sha256"].lower():
+    if actual != spec["sha256"]:
         # Nothing is written: a binary that is not the pinned one must never be run.
         raise ToolError(f"{name}: sha256 mismatch for {spec['url']}: "
                         f"expected {spec['sha256']}, got {actual}")
@@ -92,7 +93,11 @@ def ensure_tools(repo_root: Path, *, opener: Opener = urllib.request.urlopen) ->
             raise ToolError(f"tools.toml: [{name}] needs the string keys {', '.join(_KEYS)}")
         if not _VERSION.fullmatch(spec["version"]):
             raise ToolError(f"tools.toml: [{name}] version {spec['version']!r} is not a plain version")
-        executable = (repo_root / ".cache" / "tools" / f"{name}-{spec['version']}"
+        if not _SHA256.fullmatch(spec["sha256"]):
+            raise ToolError(f"tools.toml: [{name}] sha256 must be 64 lower-case hex digits")
+        # The checksum is part of the directory name: a cached binary is only
+        # ever reused for the exact archive that tools.toml pins.
+        executable = (repo_root / ".cache" / "tools" / f"{name}-{spec['version']}-{spec['sha256'][:12]}"
                       / posixpath.basename(spec["member"]))
         if not executable.is_file():
             _install(name, spec, executable, opener)
