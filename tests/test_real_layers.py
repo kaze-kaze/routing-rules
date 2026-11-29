@@ -16,6 +16,14 @@ U = "upstream/"
 
 
 class RealLayersTest(unittest.TestCase):
+    """The recipes against today's snapshot.
+
+    These tests must fail when a rule of ours is wrong, and only then: not
+    because upstream added or dropped a few lines, or grew another list with
+    the name of a service. So they ask for "at least these" and for orders
+    of magnitude, never for an exact count taken from one day's snapshot.
+    """
+
     @classmethod
     def setUpClass(cls):
         cls.sources = load_sources(ROOT / "sources.toml")
@@ -27,8 +35,8 @@ class RealLayersTest(unittest.TestCase):
 
     def test_scale(self):
         layers = [built.ruleset.layer for built in self.layers.built]
-        self.assertEqual(layers.count("bundle"), 40)
-        self.assertGreater(layers.count("merged"), 1400)
+        self.assertGreaterEqual(layers.count("bundle"), 40)
+        self.assertGreater(layers.count("merged"), 1000)
 
     def test_nothing_is_left_for_the_draft_tool(self):
         graphs = {}
@@ -42,13 +50,13 @@ class RealLayersTest(unittest.TestCase):
         self.assertEqual(dict(draft(self.recipes, self.raw, graphs).appends), {})
 
     def test_lists_with_the_same_name_are_one_service(self):
-        self.assertEqual(self.by["streaming/netflix"].members,
-                         (U + "dler/media/netflix", U + "v2fly/netflix"))
-        self.assertEqual(self.by["social/telegram"].members, (
-            U + "dler/telegram", U + "sukka/ip/telegram", U + "sukka/ip/telegram_asn",
-            U + "sukka/ip/teleproto", U + "sukka/non_ip/telegram", U + "v2fly/telegram"))
-        self.assertEqual(self.by["social/telegram"].ruleset.credits,
-                         (("dler", "NONE"), ("sukka", "AGPL-3.0"), ("v2fly", "MIT")))
+        self.assertLessEqual({U + "dler/media/netflix", U + "v2fly/netflix"},
+                             set(self.by["streaming/netflix"].members))
+        self.assertLessEqual({U + "dler/telegram", U + "sukka/ip/telegram", U + "sukka/ip/telegram_asn",
+                              U + "sukka/ip/teleproto", U + "sukka/non_ip/telegram", U + "v2fly/telegram"},
+                             set(self.by["social/telegram"].members))
+        self.assertLessEqual({("dler", "NONE"), ("sukka", "AGPL-3.0"), ("v2fly", "MIT")},
+                             set(self.by["social/telegram"].ruleset.credits))
 
     def test_aliases_bring_differently_spelled_lists_home(self):
         for service, member in [("streaming/disney", "dler/media/disney-plus"),
@@ -82,11 +90,15 @@ class RealLayersTest(unittest.TestCase):
         self.assertIn("ai/deepseek", self.by["ai/ai-cn"].members)
         self.assertNotIn(Rule(S, "steampowered.com"), self.by["streaming/streaming"].ruleset.rules)
         self.assertIn(Rule(S, "netflix.com"), self.by["streaming/streaming"].ruleset.rules)
-        cn_ip = self.by["geoip/cn"].ruleset.counts()
-        self.assertGreater(cn_ip["IP-CIDR"], 5000)
-        self.assertLess(cn_ip["IP-CIDR"], 9124)                 # 9124 networks went in; collapsing must shrink them
-        self.assertGreater(self.by["cn/cn"].ruleset.counts()["DOMAIN-SUFFIX"], 110000)
-        self.assertEqual(len([name for name in self.by if name.startswith("geoip/isp/")]), 7)
+        cn_ip = self.by["geoip/cn"]
+        raw = {rs.name: rs.rules for rs in self.raw.rulesets}
+        went_in = {rule for member in cn_ip.members for rule in raw.get(member, ()) if rule.kind is Kind.IP_CIDR}
+        collapsed = cn_ip.ruleset.counts()["IP-CIDR"]
+        self.assertGreater(collapsed, 3000)
+        self.assertLess(collapsed, len(went_in))            # adjacent and overlapping networks must have been merged
+        self.assertGreater(self.by["cn/cn"].ruleset.counts()["DOMAIN-SUFFIX"], 50000)
+        self.assertLessEqual({f"geoip/isp/{name}" for name in ("cernet", "chinanet", "cmcc", "cstnet", "drpeng",
+                                                               "googlecn", "unicom")}, set(self.by))
 
     def test_no_marker_of_an_upstream_author_is_left_above_the_raw_layer(self):
         # Markers are dropped by exact value. This looks for their shape instead, so that
