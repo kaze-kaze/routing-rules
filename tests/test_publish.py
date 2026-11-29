@@ -1,4 +1,6 @@
+import json
 import pathlib
+import re
 import subprocess
 import tempfile
 import unittest
@@ -9,6 +11,12 @@ def git(*args, cwd=None):
     return subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True).stdout.strip()
 
 
+CATALOG = {"schema": 1, "empty": [], "rulesets": [{"name": "upstream/t/a", "formats": {
+    "standard": {"path": "standard/upstream/t/a.list"}, "surge": {}, "mihomo": {},
+    "sing-box": {"path": "sing-box/upstream/t/a.json", "binary": "sing-box/upstream/t/a.srs"},
+    "xray": {"site": {"file": "rr-site.dat", "tag": "upstream/t/a"}}}}]}
+
+
 class PublishTest(unittest.TestCase):
     def setUp(self):
         self._tmp = tempfile.TemporaryDirectory()
@@ -17,9 +25,10 @@ class PublishTest(unittest.TestCase):
         self.remote = tmp / "remote.git"
         git("init", "--bare", str(self.remote))
         self.dist = tmp / "dist"
-        for rel, data in {".rr-dist": "", "standard/upstream/t/a.list": "DOMAIN,a.com\n",
+        for rel, data in {".rr-dist": "", ".rr-complete": "binaries\n",
+                          "standard/upstream/t/a.list": "DOMAIN,a.com\n",
                           "sing-box/upstream/t/a.json": "{}\n", "sing-box/upstream/t/a.srs": "SRS1",
-                          "xray/rr-site.dat": "DAT1", "catalog.json": "{}\n",
+                          "xray/rr-site.dat": "DAT1", "catalog.json": json.dumps(CATALOG) + "\n",
                           "manifest.json": '{"main_commit": "c1"}\n'}.items():
             path = self.dist / rel
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -30,6 +39,20 @@ class PublishTest(unittest.TestCase):
 
     def count(self, branch):
         return int(git("rev-list", "--count", branch, cwd=self.remote))
+
+    def stamp(self, commit):
+        """Say in manifest.json that dist was built from this commit."""
+        (self.dist / "manifest.json").write_text(json.dumps({"main_commit": commit}) + "\n")
+
+    def refs(self):
+        return git("for-each-ref", "--format=%(refname) %(objectname)", cwd=self.remote)
+
+    def assert_refused(self, pattern, commit="c2"):
+        before = self.refs()
+        self.assertIn("refs/heads/release-bin", before)
+        with self.assertRaisesRegex(PublishError, pattern):
+            publish(self.dist, str(self.remote), main_commit=commit)
+        self.assertEqual(self.refs(), before)
 
     def test_first_publish_splits_text_and_binaries(self):
         self.assertTrue(publish(self.dist, str(self.remote), main_commit="c1"))
@@ -50,8 +73,10 @@ class PublishTest(unittest.TestCase):
         (self.dist / "standard/upstream/t/a.list").write_text("DOMAIN,b.com\n")
         (self.dist / "sing-box/upstream/t/a.srs").write_text("SRS2")
         (self.dist / "standard/upstream/t/gone.list").write_text("DOMAIN,c.com\n")
+        self.stamp("c2")
         self.assertTrue(publish(self.dist, str(self.remote), main_commit="c2"))
         (self.dist / "standard/upstream/t/gone.list").unlink()
+        self.stamp("c3")
         self.assertTrue(publish(self.dist, str(self.remote), main_commit="c3"))
         self.assertEqual(self.count("release"), 3)
         self.assertEqual(self.count("release-bin"), 1)
@@ -68,7 +93,8 @@ class PublishTest(unittest.TestCase):
         hook.chmod(0o755)
         (self.dist / "standard/upstream/t/a.list").write_text("DOMAIN,b.com\n")
         (self.dist / "sing-box/upstream/t/a.srs").write_text("SRS2")
-        with self.assertRaises(PublishError):
+        self.stamp("c2")
+        with self.assertRaisesRegex(PublishError, "git push failed"):
             publish(self.dist, str(self.remote), main_commit="c2")
         # The text branch must not get ahead of the binaries: otherwise the next
         # run would see "nothing changed" and the binaries would stay stale.
@@ -95,3 +121,30 @@ class PublishTest(unittest.TestCase):
             publish(stray, str(self.remote), main_commit="c2")
         self.assertEqual(git("rev-parse", "release", cwd=self.remote), head)
         self.assertEqual(self.files("release-bin"), ["sing-box/upstream/t/a.srs", "xray/rr-site.dat"])
+
+    def test_a_build_that_did_not_finish_is_never_published(self):
+        publish(self.dist, str(self.remote), main_commit="c1")
+        self.stamp("c2")
+        (self.dist / ".rr-complete").unlink()       # what an interrupted build leaves behind
+        self.assert_refused("not a complete build")
+
+    def test_a_build_without_binaries_is_never_published(self):
+        publish(self.dist, str(self.remote), main_commit="c1")
+        self.stamp("c2")
+        (self.dist / ".rr-complete").write_text("text-only\n")
+        self.assert_refused("without binaries")
+
+    def test_a_catalog_that_names_a_missing_file_is_never_published(self):
+        publish(self.dist, str(self.remote), main_commit="c1")
+        self.stamp("c2")
+        for rel in ["standard/upstream/t/a.list", "sing-box/upstream/t/a.json",
+                    "sing-box/upstream/t/a.srs", "xray/rr-site.dat"]:
+            with self.subTest(rel=rel):
+                saved = (self.dist / rel).read_bytes()
+                (self.dist / rel).unlink()
+                self.assert_refused(re.escape(rel))
+                (self.dist / rel).write_bytes(saved)
+
+    def test_a_build_of_another_commit_is_never_published(self):
+        publish(self.dist, str(self.remote), main_commit="c1")
+        self.assert_refused("built from c1, not c2")

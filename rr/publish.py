@@ -9,6 +9,7 @@ in a temporary directory; the working tree of this repository is not touched.
 
 from __future__ import annotations
 
+import json
 import os
 import re
 import shutil
@@ -16,7 +17,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from rr.build import MARKER
+from rr.build import COMPLETE
 
 BINARY_SUFFIXES = (".srs", ".dat")
 
@@ -64,12 +65,48 @@ def _stage(work: Path, remote: str, dist: Path, files: list[str], branch: str) -
         shutil.copyfile(dist / rel, target)
 
 
+def _referenced(catalog: dict) -> list[str]:
+    """Every file the catalog tells users to fetch, relative to dist."""
+    files = set()
+    for entry in catalog["rulesets"]:
+        for fmt in entry["formats"].values():
+            files.update(fmt[key] for key in ("path", "binary") if key in fmt)
+            files.update(f"xray/{fmt[key]['file']}" for key in ("site", "ip") if key in fmt)
+    return sorted(files)
+
+
+def _check_dist(dist: Path, main_commit: str) -> None:
+    """Refuse anything that is not a finished build, with binaries, of exactly this commit.
+
+    Publishing replaces both branches with what is in dist, so a wrong or
+    half-built directory would wipe them or leave the catalog pointing at
+    files that are not there.
+    """
+    marker = dist / COMPLETE
+    if not marker.is_file():
+        raise PublishError(f"{dist} is not a complete build output (no {COMPLETE} file); "
+                           "run `python3 -m rr build --with-binaries` first")
+    kind = marker.read_text(encoding="utf-8").strip()
+    if kind != "binaries":
+        raise PublishError(f"{dist} was built without binaries ({COMPLETE} says {kind!r}); "
+                           "run `python3 -m rr build --with-binaries` first")
+    try:
+        referenced = _referenced(json.loads((dist / "catalog.json").read_text(encoding="utf-8")))
+        built_from = json.loads((dist / "manifest.json").read_text(encoding="utf-8"))["main_commit"]
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+        raise PublishError(f"{dist}: catalog.json or manifest.json cannot be used: {exc!r}") from None
+    missing = [rel for rel in referenced if not (dist / rel).is_file()]
+    if missing:
+        raise PublishError(f"{dist}: catalog.json names {len(missing)} file(s) that do not exist, "
+                           f"first: {missing[0]}")
+    if built_from != main_commit:
+        raise PublishError(f"{dist} was built from {built_from}, not {main_commit}")
+
+
 def publish(dist: Path, remote: str, *, main_commit: str) -> bool:
     """Publish dist. True: a new release commit was pushed and release-bin replaced.
     False: nothing but manifest.json changed, so nothing was pushed."""
-    if not (dist / MARKER).is_file():
-        # Publishing replaces both branches with what is in dist; anything else would wipe them.
-        raise PublishError(f"{dist} is not a build output (no {MARKER} file); run `python3 -m rr build` first")
+    _check_dist(dist, main_commit)
     text, binary = _split(dist)
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp) / "release"

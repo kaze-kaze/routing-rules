@@ -2,7 +2,7 @@ import json
 import pathlib
 import tempfile
 import unittest
-from rr.build import MARKER, build
+from rr.build import COMPLETE, MARKER, build
 from rr.rawlayer import BuildError
 
 SOURCES_TOML = '''
@@ -43,7 +43,7 @@ class BuildTest(unittest.TestCase):
         out = self.repo / "dist"
         catalog = build(self.repo, out, main_commit="abc")
         self.assertEqual(sorted(tree(out)), sorted([
-            MARKER, "SOURCES.md", "catalog.json", "manifest.json", "overview.md",
+            MARKER, COMPLETE, "SOURCES.md", "catalog.json", "manifest.json", "overview.md",
             "standard/upstream/t/asn.list", "standard/upstream/t/mix.list",
             "surge/upstream/t/asn.list", "surge/upstream/t/mix.list",
             "mihomo/upstream/t/asn.list", "mihomo/upstream/t/mix.list",
@@ -109,3 +109,22 @@ class BuildTest(unittest.TestCase):
         calls = []
         build(self.repo, self.repo / "dist", compile_srs=lambda j, s: calls.append((j.name, s.name)))
         self.assertEqual(calls, [("mix.json", "mix.srs")])
+
+    def test_completion_marker_is_written_and_says_what_was_built(self):
+        out = self.repo / "dist"
+        build(self.repo, out)
+        self.assertEqual((out / COMPLETE).read_text(), "text-only\n")
+        build(self.repo, out, compile_srs=lambda json_path, srs_path: srs_path.write_bytes(b"SRS"))
+        self.assertEqual((out / COMPLETE).read_text(), "binaries\n")
+
+    def test_a_build_that_fails_part_way_is_not_marked_complete(self):
+        out = self.repo / "dist"
+        build(self.repo, out, compile_srs=lambda json_path, srs_path: srs_path.write_bytes(b"SRS"))
+
+        def crash(json_path, srs_path):
+            raise RuntimeError("compiler crashed")
+
+        with self.assertRaises(RuntimeError):
+            build(self.repo, out, compile_srs=crash)
+        self.assertTrue((out / MARKER).is_file())       # still ours, the next build may empty it
+        self.assertFalse((out / COMPLETE).exists())     # but nothing may publish it

@@ -15,6 +15,7 @@ from rr.standard import dump_standard
 
 ADAPTERS = (surge, mihomo, singbox, xray)  # fixed order
 MARKER = ".rr-dist"  # empty file that marks a directory as owned by the build
+COMPLETE = ".rr-complete"  # written last: the build finished; says "binaries" or "text-only"
 
 
 def _claim_out_dir(out_dir: Path) -> None:
@@ -76,4 +77,6 @@ def build(repo_root: Path, out_dir: Path, *, main_commit: str | None = None,
     _write(out_dir, "manifest.json", _json(manifest))
     _write(out_dir, "SOURCES.md", render_sources_md(sources, lock).encode())
     _write(out_dir, "overview.md", render_overview(catalog, sources).encode())
+    # Last of all: a directory without this file is a build that did not finish.
+    _write(out_dir, COMPLETE, b"binaries\n" if compile_srs is not None else b"text-only\n")
     return catalog
