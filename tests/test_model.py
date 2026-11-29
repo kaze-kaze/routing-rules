@@ -1,0 +1,75 @@
+import unittest
+from rr.model import Kind, ParseError, Rule, RuleError, RuleSet, make_rule, sort_rules
+
+D, S, K, W, R = Kind.DOMAIN, Kind.DOMAIN_SUFFIX, Kind.DOMAIN_KEYWORD, Kind.DOMAIN_WILDCARD, Kind.DOMAIN_REGEX
+
+
+class MakeRuleTest(unittest.TestCase):
+    def test_kind_order_is_the_standard_order(self):
+        self.assertEqual([k.value for k in Kind], [
+            "DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "DOMAIN-REGEX",
+            "IP-CIDR", "IP-CIDR6", "IP-ASN", "PROCESS-NAME", "USER-AGENT", "URL-REGEX",
+            "DEST-PORT", "AND"])
+
+    def test_domain_is_lowercased_and_trailing_dot_removed(self):
+        self.assertEqual(make_rule(S, " XiaoQiang ").value, "xiaoqiang")
+        self.assertEqual(make_rule(D, "Api.Example.COM.").value, "api.example.com")
+
+    def test_domain_accepts_underscore_ip_literal_and_idn(self):
+        self.assertEqual(make_rule(D, "_dmarc.example.com").value, "_dmarc.example.com")
+        self.assertEqual(make_rule(D, "118.89.204.198").value, "118.89.204.198")
+        self.assertEqual(make_rule(S, "例子.中国").value, "xn--fsqu00a.xn--fiqs8s")
+
+    def test_domain_rejects_bad_syntax(self):
+        for bad in ["", ".example.com", "a..b", "exa mple.com", "example.com/path",
+                    "*.example.com", "-a.example.com", "a" * 64 + ".com"]:
+            with self.subTest(bad=bad), self.assertRaises(RuleError):
+                make_rule(S, bad)
+
+    def test_keyword_and_wildcard(self):
+        self.assertEqual(make_rule(K, "OpenAI").value, "openai")
+        self.assertEqual(make_rule(W, "CDN-msp?.18comic.VIP").value, "cdn-msp?.18comic.vip")
+        with self.assertRaises(RuleError):
+            make_rule(W, "no-wildcard.example.com")
+        with self.assertRaises(RuleError):
+            make_rule(K, "has space")
+
+    def test_cidr_is_canonical_and_family_checked(self):
+        self.assertEqual(make_rule(Kind.IP_CIDR, "1.2.3.4").value, "1.2.3.4/32")
+        self.assertEqual(make_rule(Kind.IP_CIDR6, "2001:0DB8::/32").value, "2001:db8::/32")
+        for kind, bad in [(Kind.IP_CIDR, "1.2.3.4/24"), (Kind.IP_CIDR, "2001:db8::/32"),
+                          (Kind.IP_CIDR6, "1.2.3.0/24"), (Kind.IP_CIDR, "nope")]:
+            with self.subTest(bad=bad), self.assertRaises(RuleError):
+                make_rule(kind, bad)
+
+    def test_asn_port_and_verbatim_kinds(self):
+        self.assertEqual(make_rule(Kind.IP_ASN, "AS13335").value, "13335")
+        self.assertEqual(make_rule(Kind.DEST_PORT, "7680").value, "7680")
+        self.assertEqual(make_rule(Kind.DEST_PORT, "1000-2000").value, "1000-2000")
+        self.assertEqual(make_rule(Kind.USER_AGENT, " Naver TV* ").value, "Naver TV*")
+        self.assertEqual(make_rule(R, r"^re[0-9]+\.example\.net$").value, r"^re[0-9]+\.example\.net$")
+        logical = "((DOMAIN-SUFFIX,sharepoint.com),(SRC-IP,10.0.0.0/8))"
+        self.assertEqual(make_rule(Kind.AND, logical).value, logical)
+        for kind, bad in [(Kind.IP_ASN, "0"), (Kind.IP_ASN, "x1"), (Kind.DEST_PORT, "70000"),
+                          (Kind.DEST_PORT, "2000-1000"), (Kind.PROCESS_NAME, " "),
+                          (Kind.AND, "((DOMAIN,a.com)"), (R, "")]:
+            with self.subTest(kind=kind, bad=bad), self.assertRaises(RuleError):
+                make_rule(kind, bad)
+
+
+class SortAndSetTest(unittest.TestCase):
+    RULES = [Rule(Kind.IP_CIDR, "1.0.0.0/8"), Rule(S, "b.com"), Rule(D, "z.com"),
+             Rule(S, "a.com"), Rule(S, "b.com")]
+
+    def test_sort_rules_dedupes_and_orders_by_kind_then_value(self):
+        self.assertEqual(sort_rules(self.RULES), (
+            Rule(D, "z.com"), Rule(S, "a.com"), Rule(S, "b.com"), Rule(Kind.IP_CIDR, "1.0.0.0/8")))
+
+    def test_ruleset_counts(self):
+        rs = RuleSet(name="upstream/x/y", source="x", origin="y.list", rules=sort_rules(self.RULES))
+        self.assertEqual(rs.counts(), {"DOMAIN": 1, "DOMAIN-SUFFIX": 2, "IP-CIDR": 1})
+        self.assertEqual(list(rs.counts()), ["DOMAIN", "DOMAIN-SUFFIX", "IP-CIDR"])
+
+    def test_parse_error_message(self):
+        self.assertEqual(str(ParseError("dler:x.list", 2, "unknown rule type 'GEOIP'")),
+                         "dler:x.list:2: unknown rule type 'GEOIP'")
