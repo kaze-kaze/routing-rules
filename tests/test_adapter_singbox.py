@@ -36,3 +36,21 @@ class SingboxTest(unittest.TestCase):
         out = singbox.emit_all([ASN_ONLY], {"t": "MIT"})
         self.assertEqual((out.files, out.refs), ({}, {}))
         self.assertEqual(out.omitted, {"upstream/t/asn": {"IP-ASN": 1}})
+
+    def test_process_names_with_wildcards_are_left_out_and_counted(self):
+        # sing-box matches process_name exactly, so a pattern would be a rule that never fires.
+        procs = RuleSet(name="upstream/t/procs", source="t", origin="procs.list", rules=sort_rules([
+            Rule(Kind.PROCESS_NAME, "Telegram"), Rule(Kind.PROCESS_NAME, "qbittorrent*"),
+            Rule(Kind.PROCESS_NAME, "foo?bar"), Rule(Kind.IP_ASN, "13335"), Rule(Kind.USER_AGENT, "x")]))
+        out = singbox.emit_all([procs], {"t": "MIT"})
+        doc = json.loads(out.files["sing-box/upstream/t/procs.json"])
+        self.assertEqual(doc["rules"], [{"process_name": ["Telegram"]}])
+        self.assertEqual(out.omitted["upstream/t/procs"], {"IP-ASN": 1, "PROCESS-NAME": 2, "USER-AGENT": 1})
+        self.assertEqual(list(out.omitted["upstream/t/procs"]), ["IP-ASN", "PROCESS-NAME", "USER-AGENT"])
+
+    def test_only_wildcard_process_names_means_no_file(self):
+        only = RuleSet(name="upstream/t/only", source="t", origin="only.list",
+                       rules=(Rule(Kind.PROCESS_NAME, "qbittorrent*"),))
+        out = singbox.emit_all([only], {"t": "MIT"})
+        self.assertEqual((out.files, out.refs), ({}, {}))
+        self.assertEqual(out.omitted, {"upstream/t/only": {"PROCESS-NAME": 1}})

@@ -66,3 +66,16 @@ class TextAdaptersTest(unittest.TestCase):
                 text = adapter.emit_all([own], {"t": "MIT"}).files[f"{adapter.NAME}/upstream/t/own.list"].decode()
                 self.assertIn("# license: CC-BY-SA-2.0\n", text)
                 self.assertNotIn("MIT", text)
+
+    def test_process_names_with_wildcards(self):
+        procs = RuleSet(name="upstream/t/procs", source="t", origin="procs.list", rules=sort_rules([
+            Rule(Kind.PROCESS_NAME, "Telegram"), Rule(Kind.PROCESS_NAME, "qbittorrent*"),
+            Rule(Kind.PROCESS_NAME, "foo?bar")]))
+        body = "# name: upstream/t/procs\n# origin: t:procs.list\n# license: MIT\n# rules: 3\n"
+        out = mihomo.emit_all([procs], {"t": "MIT"})
+        self.assertEqual(out.files["mihomo/upstream/t/procs.list"].decode(), body + (
+            "PROCESS-NAME,Telegram\nPROCESS-NAME-WILDCARD,foo?bar\nPROCESS-NAME-WILDCARD,qbittorrent*\n"))
+        self.assertEqual(out.omitted, {})
+        out = surge.emit_all([procs], {"t": "MIT"})         # Surge takes patterns in PROCESS-NAME itself
+        self.assertEqual(out.files["surge/upstream/t/procs.list"].decode(), body + (
+            "PROCESS-NAME,Telegram\nPROCESS-NAME,foo?bar\nPROCESS-NAME,qbittorrent*\n"))

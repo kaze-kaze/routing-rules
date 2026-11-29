@@ -128,7 +128,7 @@ RULE-SET,https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge
 
 **名字里带 `@` 的规则集，在 Xray 里的分类名不一样。** Xray 会把 `@` 后面的内容当成属性筛选，所以分类名里的 `@` 都换成了 `_at_`。比如 `upstream/v2fly/apple@cn`，在 Xray 里要写 `ext:rr-site.dat:upstream/v2fly/apple_at_cn`。拿不准就以 `catalog.json` 里这份规则集的 `xray` → `tag` 为准。其他软件的文件名不受影响。
 
-**各个软件支持的规则类型不一样。** 某个软件表达不了的规则不会写进它的文件，所以同一份规则集在不同软件里条数可能不同。少了哪些类型、各多少条，记在 `catalog.json` 里这份规则集对应软件的 `omitted` 下。比如 `upstream/v2fly/openai` 的 Surge 版少 1 条 `DOMAIN-REGEX`。如果一条都表达不了，这个软件就没有这份文件。
+**各个软件支持的规则类型不一样。** 某个软件表达不了的规则不会写进它的文件，所以同一份规则集在不同软件里条数可能不同。少了哪些类型、各多少条，记在 `catalog.json` 里这份规则集对应软件的 `omitted` 下。比如 `upstream/v2fly/openai` 的 Surge 版少 1 条 `DOMAIN-REGEX`。如果一条都表达不了，这个软件就没有这份文件。另外，进程名规则来自各个上游，桌面程序名和安卓包名的写法混在一起，在 sing-box 和 mihomo 里不一定每条都生效；带通配符的进程名（如 `qbittorrent*`）sing-box 表达不了，同样记在 `omitted` 里。
 
 ## 上游和许可证
 

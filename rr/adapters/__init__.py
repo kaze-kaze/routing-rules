@@ -40,6 +40,17 @@ def split_supported(rs: RuleSet, caps: frozenset[Kind]) -> tuple[tuple[Rule, ...
     return kept, omitted
 
 
+def is_pattern(value: str) -> bool:
+    """True when a value uses the wildcard characters '*' or '?'."""
+    return "*" in value or "?" in value
+
+
+def count_omitted(omitted: Mapping[str, int], kind: Kind, count: int) -> dict[str, int]:
+    """omitted with count more rules of kind, still in kind declaration order."""
+    merged = {**omitted, kind.value: omitted.get(kind.value, 0) + count}
+    return {item.value: merged[item.value] for item in Kind if merged.get(item.value)}
+
+
 def text_header(rs: RuleSet, license: str, count: int) -> str:
     """Comment header of a text rule file; count is the number of rules written to this file."""
     return (f"# name: {rs.name}\n# origin: {rs.source}:{rs.origin}\n"

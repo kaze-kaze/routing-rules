@@ -6,7 +6,7 @@ from __future__ import annotations
 import json
 from collections.abc import Mapping, Sequence
 
-from rr.adapters import CAPS, AdapterOutput, split_supported
+from rr.adapters import CAPS, AdapterOutput, count_omitted, is_pattern, split_supported
 from rr.model import Kind, Rule, RuleSet
 from rr.wildcard import wildcard_to_regex
 
@@ -40,6 +40,11 @@ def emit_all(rulesets: Sequence[RuleSet], licenses: Mapping[str, str]) -> Adapte
     out = AdapterOutput()
     for rs in rulesets:
         kept, omitted = split_supported(rs, CAPS[NAME])
+        # process_name is an exact match in sing-box: a name with wildcards would be a rule that never fires.
+        patterns = {rule for rule in kept if rule.kind is Kind.PROCESS_NAME and is_pattern(rule.value)}
+        if patterns:
+            kept = tuple(rule for rule in kept if rule not in patterns)
+            omitted = count_omitted(omitted, Kind.PROCESS_NAME, len(patterns))
         if omitted:
             out.omitted[rs.name] = omitted
         if not kept:
