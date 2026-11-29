@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Iterator, Mapping
 from typing import NamedTuple
 
 from rr.model import Rule
@@ -26,7 +26,7 @@ def numbered_lines(text: str) -> Iterator[tuple[int, str]]:
 
 
 # ParseResult and numbered_lines must be defined before the submodules are imported.
-from rr.parsers import cidr, dnsmasq, domainset, gfwlist, surge  # noqa: E402
+from rr.parsers import cidr, dnsmasq, domainset, gfwlist, surge, v2fly  # noqa: E402
 
 FILE_PARSERS: dict[str, Callable[[str, str], ParseResult]] = {
     "surge": surge.parse,
@@ -34,4 +34,9 @@ FILE_PARSERS: dict[str, Callable[[str, str], ParseResult]] = {
     "dnsmasq": dnsmasq.parse,
     "cidr": cidr.parse,
     "gfwlist": gfwlist.parse,
+}
+
+# Parsers that need a whole directory at once: name -> parse_dir(files, where).
+DIR_PARSERS: dict[str, Callable[[Mapping[str, str], str], dict[str, ParseResult]]] = {
+    "v2fly": v2fly.parse_dir,
 }
