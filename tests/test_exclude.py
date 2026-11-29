@@ -75,6 +75,19 @@ class ExcludeTest(unittest.TestCase):
         self.assertEqual(out.rules, {Rule(C4, "10.0.0.0/9"): ("upstream/x/half", "upstream/x/wide")})
         self.assertEqual(out.removed, 1)
 
+    def test_a_regex_that_only_matches_subdomains_without_spelling_the_suffix_is_caught_by_the_probe(self):
+        gone = Rule(S, "foo.com")
+        regex = Rule(R, r"^[a-z-]+\.fo+\.com$")          # not foo.com itself, and "foo.com" is nowhere in it
+        out = run([regex], [gone])
+        self.assertEqual(out.still_matched, ((gone, regex),))
+        self.assertEqual(out.witnesses[gone, regex], "rr-excluded.foo.com")
+
+    def test_every_piece_of_a_cut_network_keeps_all_of_its_origins(self):
+        both = ("upstream/x/one", "upstream/y/two")
+        out = apply_excludes({Rule(C4, "10.0.0.0/8"): both}, [Rule(C4, "10.1.0.0/16")])
+        self.assertEqual(len(out.rules), 8)
+        self.assertEqual(set(out.rules.values()), {both})
+
     def test_many_exclusions_on_a_large_set_stay_fast(self):
         rules = [Rule(S, f"site{n}.example.com") for n in range(100_000)]
         excludes = [Rule(S, f"site{n}.example.com") for n in range(0, 100_000, 100)]

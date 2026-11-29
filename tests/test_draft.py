@@ -233,6 +233,14 @@ class DraftTest(unittest.TestCase):
         self.assertIn("source upstream/v/ad-netflix -> streaming/netflix", result.actions)
 
 
+    def test_a_list_that_is_as_much_cn_as_global_is_marked_cn(self):
+        self.v_files["tie"] = "tie-cn.example\ntie-global.example\n"
+        self.v_files["geolocation-cn"] += "tie-cn.example\n"
+        self.v_files["geolocation-!cn"] += "tie-global.example\n"
+        result = self.run_draft()
+        self.assertIn('\n[service.tie]\nregion = "cn"\nsources = ["upstream/v/tie"]\n', result.appends["misc.toml"])
+
+
 class DraftCommandTest(unittest.TestCase):
     SOURCES_TOML = '''
 [sources.d]

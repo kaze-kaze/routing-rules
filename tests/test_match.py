@@ -56,3 +56,8 @@ class MatcherTest(unittest.TestCase):
         m = Matcher([bad, Rule(S, "example.org")])
         self.assertEqual(m.unevaluated, (bad,))
         self.assertEqual(m.hits("abc.example.com"), ())
+
+    def test_a_keyword_matches_anywhere_in_the_name_not_only_as_a_whole_label(self):
+        keyword = Rule(K, "goog")
+        self.assertEqual(Matcher([keyword]).hits("www.google.com"), (keyword,))
+        self.assertEqual(Matcher([keyword]).hits("www.example.com"), ())

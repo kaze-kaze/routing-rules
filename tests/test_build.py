@@ -426,3 +426,15 @@ sources = ["upstream/t/other"]
         for name in ("overview.md", "taxonomy.md"):
             with self.subTest(name=name):
                 self.assertIn(row, (self.repo / "dist" / name).read_text())
+
+    def test_a_rule_from_several_lists_names_them_all_in_the_provenance_file(self):
+        (self.repo / "upstream/t/Twin.list").write_text("DOMAIN-SUFFIX,example.com\nDOMAIN,twin.example\n")
+        (self.repo / "rules/misc.toml").write_text(RULES_MISC.replace(
+            'sources = ["upstream/t/mix"]', 'sources = ["upstream/t/mix", "upstream/t/twin"]'))
+        out = self.repo / "dist"
+        build(self.repo, out)
+        self.assertEqual((out / "provenance/misc/mix.tsv").read_text(),
+                         "DOMAIN\ttwin.example\tupstream/t/twin\n"
+                         "DOMAIN-SUFFIX\texample.com\tupstream/t/mix,upstream/t/twin\n"
+                         "IP-CIDR\t203.0.113.0/24\tupstream/t/mix\n"
+                         "USER-AGENT\tNaver TV*\tupstream/t/mix\n")

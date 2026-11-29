@@ -288,3 +288,10 @@ class LayersTest(unittest.TestCase):
             ("streaming/netflix", "IP-ASN", 1, 1), ("streaming/netflix", "DOMAIN-REGEX", 1, 1),
             ("streaming/streaming", "DOMAIN-REGEX", 1, 1)))
         self.assertEqual(self.build()[0].unverified, ())
+
+    def test_without_takes_rules_out_of_upstream_lists_only_never_out_of_a_service(self):
+        streaming = STREAMING + '\n[service.steam]\nregion = "global"\nsources = ["upstream/v/steam"]\n'
+        lists = {**LISTS, "upstream/v/steam": ["DOMAIN-SUFFIX,steampowered.com"]}
+        _layers, by = self.build(streaming=streaming, lists=lists)
+        # The category list loses the rule (it is in the `without` list); the steam service keeps it.
+        self.assertEqual(by["streaming/streaming"].origins[Rule(S, "steampowered.com")], ("upstream/v/steam",))
