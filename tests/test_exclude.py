@@ -1,8 +1,9 @@
 import itertools
 import random
+import re
 import time
 import unittest
-from rr.exclude import apply_excludes, wildcard_witness
+from rr.exclude import apply_excludes, regex_names, wildcard_witness
 from rr.match import Matcher, parse_probe
 from rr.merge import tag
 from rr.model import Kind, Rule
@@ -208,10 +209,69 @@ class WildcardsAfterAnExclusionTest(unittest.TestCase):
                                          (gone, wildcard): "cdn.foo.com"})
 
 
+class RegexesAfterAnExclusionTest(unittest.TestCase):
+    """A regular expression fails a build only with a host name to show for it."""
+
+    def test_a_name_under_the_suffix_is_found_from_the_way_the_expression_is_written(self):
+        gone = Rule(S, "foo.com")
+        for pattern in (r"^cdn[0-9]+\.foo\.com$", r"^(img|cdn)\.(foo|bar)\.com$", r"^cdn\.fo{2}\.com$",
+                        r"(?i)^CDN\.FOO\.COM$", r"(\w+)-static-[0-9]+\.foo\.com$", r"-edge[1-3]?\.foo\.com$",
+                        r"^(?:a|b)?x\d{2,3}[.](?P<site>foo)\.com$", r"^[^.]+-[A-Za-z0-9]\.foo\.com$"):
+            with self.subTest(pattern=pattern):
+                regex = Rule(R, pattern)
+                out = run([regex], [gone])
+                self.assertEqual(out.still_matched, ((gone, regex),))
+                witness = out.witnesses[gone, regex]
+                self.assertTrue(is_host_name(witness) and host_is_under(witness, "foo.com"), witness)
+                self.assertEqual(Matcher([regex]).hits(witness), (regex,), witness)
+
+    def test_spelling_the_suffix_is_not_enough(self):
+        # 'foo.com' is written in each of them, but no name they match is under foo.com.
+        for pattern in (r"^cdn\.foo\.com\.cn$", r"(^|\.)foo\.com\.hk$", r"^(foo\.com|bar\.net)\.cn$"):
+            with self.subTest(pattern=pattern):
+                out = run([Rule(S, "foo.com"), Rule(R, pattern)], [Rule(S, "foo.com")])
+                self.assertEqual(out.still_matched, ())
+                self.assertEqual(out.unverified, ((Kind.DOMAIN_REGEX, 1, 1),))      # said, not failed
+
+    def test_an_expression_that_cannot_be_read_is_left_to_the_report(self):
+        # A lookahead, a backreference, a class with a class in it, text that is no expression at all.
+        for pattern in (r"^(?=cdn)[a-z]+\d\.foo\.com$", r"^(a)\1\.foo\.com$", r"^[[:alpha:]]+\d\.foo\.com$",
+                        r"^cdn(\.foo\.com$", r"^cdn)\.foo\.com$", "^cdn\\"):
+            with self.subTest(pattern=pattern):
+                out = run([Rule(R, pattern)], [Rule(S, "foo.com")])
+                self.assertEqual(out.still_matched, ())
+                self.assertEqual(out.unverified, ((Kind.DOMAIN_REGEX, 1, 1),))
+
+    def test_real_shapes_are_read(self):
+        # Shapes taken from the upstream lists: each gives at least one name the expression matches.
+        for pattern in (r"(^|\.)18tv[1-5]\.com$", r"(^|\.)2024(3[0-9]|4[0-9]|6[0-9]|7[0-9])\.xyz$",
+                        r"(^|\.)783([a-z][a-z]?)?\.tv$", r"(\w+)-static-[0-9]+\.cdntogo\.net$",
+                        r"(^|\.)69bag[0-1][1-9]?\.com$"):
+            with self.subTest(pattern=pattern):
+                names = regex_names(Rule(R, pattern))
+                self.assertTrue(names)
+                for name in names:
+                    self.assertTrue(is_host_name(name), name)
+                    self.assertTrue(re.search(pattern, name), name)
+
+    def test_many_alternatives_do_not_blow_up(self):
+        started = time.perf_counter()
+        names = regex_names(Rule(R, r"^" + r"(a|b|c|d|e|f|g|h)?" * 40 + r"\.foo\.com$"))
+        self.assertLess(time.perf_counter() - started, 1.0)
+        self.assertLessEqual(len(names), 100)
+
+    def test_repetitions_within_repetitions_do_not_blow_up(self):
+        started = time.perf_counter()
+        deep = "^" + "(" * 8 + "a" + "{63})" * 8 + r"\.foo\.com$"      # 63 ** 8 letters, were it written out
+        self.assertEqual(regex_names(Rule(R, deep)), ())
+        self.assertLess(time.perf_counter() - started, 1.0)
+
+
 class UnverifiableTest(unittest.TestCase):
     """What cannot be checked offline is said out loud; it is never silently counted as fine."""
 
-    ASN, REGEX = Rule(Kind.IP_ASN, "62041"), Rule(R, r"^(img|cdn)\.(foo|bar)\.com$")
+    # The lookahead keeps the probe out and is beyond what the sampler reads.
+    ASN, REGEX = Rule(Kind.IP_ASN, "62041"), Rule(R, r"^(?=img|cdn)[a-z]+\.(foo|bar)\.com$")
 
     def test_networks_excluded_while_as_numbers_remain(self):
         out = run([Rule(C4, "91.108.4.0/22"), self.ASN, Rule(Kind.IP_ASN, "59930")],
@@ -220,7 +280,7 @@ class UnverifiableTest(unittest.TestCase):
 
     def test_domains_excluded_while_regular_expressions_remain(self):
         out = run([Rule(S, "foo.com"), self.REGEX, self.ASN], [Rule(S, "foo.com"), Rule(D, "x.foo.com")])
-        self.assertEqual(out.still_matched, ())                         # neither probe nor spelling gives it away
+        self.assertEqual(out.still_matched, ())                         # no name could be found for it
         self.assertEqual(out.unverified, ((Kind.DOMAIN_REGEX, 2, 1),))
 
     def test_domains_or_networks_excluded_while_logical_rules_remain(self):
