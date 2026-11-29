@@ -7,6 +7,7 @@ completely, so a failure never leaves a half-written snapshot or lock entry.
 
 from __future__ import annotations
 
+import hashlib
 import http.client
 import json
 import posixpath
@@ -33,6 +34,19 @@ _USER_AGENT = "routing-rules"
 _TIMEOUT = 120
 _SHA = re.compile(r"[0-9a-f]{40}")
 _NETWORK_ERRORS = (OSError, http.client.HTTPException)
+
+
+def spec_hash(source: Source) -> str:
+    """Fingerprint of everything in sources.toml that decides which files a snapshot holds.
+
+    It is stored in the lock file, so that changing what is taken (not only
+    upstream moving on) makes the next fetch rebuild the snapshot.
+    """
+    spec = {"repo": source.repo, "branch": source.branch, "license_files": list(source.license_files),
+            "lists": [{"root": item.root, "include": list(item.include), "exclude": list(item.exclude)}
+                      for item in source.lists]}
+    canonical = json.dumps(spec, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return hashlib.sha256(canonical.encode()).hexdigest()
 
 
 def resolve_head(repo: str, branch: str, *, opener: Opener, token: str | None) -> tuple[str, str]:
@@ -104,17 +118,20 @@ def update_source(source: Source, repo_root: Path, lock: dict[str, dict], *,
     """Bring upstream/<id>/ to the branch head.
 
     True: the snapshot was replaced and lock[id] updated. False: already
-    current, nothing touched. On any failure FetchError is raised and both
-    the old snapshot and the lock stay as they were.
+    current (same commit, same selection, snapshot present), nothing touched.
+    On any failure FetchError is raised and both the old snapshot and the
+    lock stay as they were.
     """
     sha, committed_at = resolve_head(source.repo, source.branch, opener=opener, token=token)
-    if lock.get(source.id, {}).get("commit") == sha:
+    spec = spec_hash(source)
+    target = repo_root / "upstream" / source.id
+    locked = lock.get(source.id, {})
+    if locked.get("commit") == sha and locked.get("spec") == spec and target.is_dir():
         return False
     work = repo_root / ".cache" / "fetch"
     tar_path = work / f"{source.id}.tar.gz"
     staging = work / f"{source.id}.new"
     retired = work / f"{source.id}.old"
-    target = repo_root / "upstream" / source.id
     # The token is for the API only; the tarball host never sees it.
     url = f"https://codeload.github.com/{source.repo}/tar.gz/{sha}"
     request = urllib.request.Request(url, headers={"User-Agent": _USER_AGENT})
@@ -149,5 +166,5 @@ def update_source(source: Source, repo_root: Path, lock: dict[str, dict], *,
         tar_path.unlink(missing_ok=True)
         shutil.rmtree(staging, ignore_errors=True)
     lock[source.id] = {"repo": source.repo, "branch": source.branch, "commit": sha,
-                       "committed_at": committed_at, "files": len(written)}
+                       "committed_at": committed_at, "files": len(written), "spec": spec}
     return True

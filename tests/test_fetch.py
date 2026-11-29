@@ -1,13 +1,16 @@
 import contextlib
+import dataclasses
+import hashlib
 import io
 import json
 import pathlib
+import shutil
 import tarfile
 import tempfile
 import unittest
 from unittest import mock
 from rr.cli import main
-from rr.fetch import FetchError, extract_snapshot, resolve_head, update_source
+from rr.fetch import FetchError, extract_snapshot, resolve_head, spec_hash, update_source
 from rr.sources import ListSpec, Source
 
 SRC = Source(id="t", repo="o/r", branch="main", license="MIT", license_files=("LICENSE",),
@@ -99,11 +102,56 @@ class UpdateTest(unittest.TestCase):
         lock, opener = {}, FakeOpener(SHA1, self.tar_bytes)
         self.assertTrue(update_source(SRC, self.root, lock, opener=opener, token=None))
         self.assertEqual(lock["t"], {"repo": "o/r", "branch": "main", "commit": SHA1,
-                                     "committed_at": "2026-11-24T14:55:41Z", "files": 3})
+                                     "committed_at": "2026-11-24T14:55:41Z", "files": 3,
+                                     "spec": spec_hash(SRC)})
         self.assertTrue((self.root / "upstream/t/LICENSE").is_file())
         calls = len(opener.requests)
         self.assertFalse(update_source(SRC, self.root, lock, opener=opener, token=None))
         self.assertEqual(len(opener.requests), calls + 1)       # 只多问了一次提交号，没有再下载
+
+    def test_spec_hash_covers_exactly_what_decides_which_files_are_taken(self):
+        canonical = ('{"branch":"main","license_files":["LICENSE"],"lists":[{"exclude":["AdBlock.list"],'
+                     '"include":["**/*.list"],"root":"Surge/Surge 3/Provider"}],"repo":"o/r"}')
+        self.assertEqual(spec_hash(SRC), hashlib.sha256(canonical.encode()).hexdigest())
+        spec = SRC.lists[0]
+        same = [dataclasses.replace(SRC, id="other", license="GPL-2.0"),
+                dataclasses.replace(SRC, lists=(dataclasses.replace(spec, parser="domainset", strip_suffix="",
+                                                                    license="MIT"),))]
+        different = [dataclasses.replace(SRC, repo="o/other"), dataclasses.replace(SRC, branch="dev"),
+                     dataclasses.replace(SRC, license_files=()),
+                     dataclasses.replace(SRC, lists=(dataclasses.replace(spec, root="Surge"),)),
+                     dataclasses.replace(SRC, lists=(dataclasses.replace(spec, include=("*.list",)),)),
+                     dataclasses.replace(SRC, lists=(dataclasses.replace(spec, exclude=()),)),
+                     dataclasses.replace(SRC, lists=(spec, spec))]
+        for source in same:
+            self.assertEqual(spec_hash(source), spec_hash(SRC))
+        for source in different:
+            self.assertNotEqual(spec_hash(source), spec_hash(SRC))
+
+    def test_same_commit_but_changed_selection_is_fetched_again(self):
+        lock, opener = {}, FakeOpener(SHA1, self.tar_bytes)
+        update_source(SRC, self.root, lock, opener=opener, token=None)
+        self.assertTrue((self.root / "upstream/t/Surge/Surge 3/Provider/Media/Netflix.list").is_file())
+        top_level_only = dataclasses.replace(SRC, lists=(dataclasses.replace(SRC.lists[0], include=("*.list",)),))
+        self.assertTrue(update_source(top_level_only, self.root, lock, opener=opener, token=None))
+        self.assertFalse((self.root / "upstream/t/Surge/Surge 3/Provider/Media").exists())
+        self.assertEqual((lock["t"]["commit"], lock["t"]["files"], lock["t"]["spec"]),
+                         (SHA1, 2, spec_hash(top_level_only)))
+        self.assertFalse(update_source(top_level_only, self.root, lock, opener=opener, token=None))
+
+    def test_same_commit_but_missing_snapshot_is_fetched_again(self):
+        lock, opener = {}, FakeOpener(SHA1, self.tar_bytes)
+        update_source(SRC, self.root, lock, opener=opener, token=None)
+        shutil.rmtree(self.root / "upstream/t")
+        self.assertTrue(update_source(SRC, self.root, lock, opener=opener, token=None))
+        self.assertTrue((self.root / "upstream/t/LICENSE").is_file())
+
+    def test_a_lock_entry_without_spec_is_fetched_again(self):
+        lock, opener = {}, FakeOpener(SHA1, self.tar_bytes)
+        update_source(SRC, self.root, lock, opener=opener, token=None)
+        del lock["t"]["spec"]       # a lock file written before the key existed
+        self.assertTrue(update_source(SRC, self.root, lock, opener=opener, token=None))
+        self.assertEqual(lock["t"]["spec"], spec_hash(SRC))
 
     def test_failed_download_leaves_snapshot_and_lock_untouched(self):
         lock = {}
