@@ -18,6 +18,9 @@ v2fly = [
 names = ["rumble", "streamable", "kodi", "fzdm"]
 
 # v2fly nests its games category inside the entertainment one; `without` takes it out again.
+# The three services from news/ are here for their on-demand products: BBC iPlayer, FOX NOW,
+# Fox+ and encoreTVB were merged into the service of their brand through the alias table, and
+# that service lives in news/, which `services` does not sweep.
 [bundle.streaming]
 services = "global"
 members = [
@@ -27,6 +30,9 @@ members = [
     "upstream/v2fly/category-emby",
     "upstream/sukka/non_ip/stream",
     "upstream/sukka/ip/stream",
+    "news/bbc",
+    "news/fox",
+    "news/tvb",
 ]
 without = ["upstream/v2fly/category-games-!cn"]
 match = ["netflix.com"]

@@ -122,3 +122,14 @@ class RealLayersTest(unittest.TestCase):
         self.assertIn("games/hoyoverse", abroad.members)
         self.assertNotIn(Rule(S, "hoyoverse.com"), cn.ruleset.rules)
         self.assertIn(Rule(S, "hoyoverse.com"), abroad.ruleset.rules)
+
+    def test_on_demand_products_that_live_with_their_brand_are_part_of_streaming(self):
+        # BBC iPlayer, FOX NOW, Fox+ and encoreTVB were merged into news/bbc, news/fox and news/tvb
+        # through the alias table; the streaming bundle only sweeps in the services of streaming/.
+        streaming = self.by["streaming/streaming"]
+        raw = {rs.name: rs.rules for rs in self.raw.rulesets}
+        for service, product in [("news/bbc", "bbc-iplayer"), ("news/fox", "fox-now"), ("news/fox", "fox-plus"),
+                                 ("news/tvb", "encoretvb")]:
+            with self.subTest(product=product):
+                self.assertIn(service, streaming.members)
+                self.assertLessEqual(set(raw[f"{U}dler/media/{product}"]), set(streaming.origins))
