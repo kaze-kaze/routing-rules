@@ -1,0 +1,7 @@
+# name: upstream/v2fly/sci
+# layer: upstream
+# origin: v2fly:data/sci
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,isiknowledge.com
+DOMAIN-SUFFIX,newisiknowledge.com

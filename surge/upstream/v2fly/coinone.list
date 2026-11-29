@@ -1,0 +1,7 @@
+# name: upstream/v2fly/coinone
+# origin: v2fly:data/coinone
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,coinone.co.kr
+DOMAIN-SUFFIX,coinonecore.com
+DOMAIN-SUFFIX,coinonecorp.com

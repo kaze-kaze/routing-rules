@@ -1,0 +1,5 @@
+# name: upstream/v2fly/cainiao@telemetry
+# origin: v2fly:data/cainiao@telemetry
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,v6-adashx.ut.cainiao.com

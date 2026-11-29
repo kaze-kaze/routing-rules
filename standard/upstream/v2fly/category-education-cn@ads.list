@@ -1,0 +1,6 @@
+# name: upstream/v2fly/category-education-cn@ads
+# layer: upstream
+# origin: v2fly:data/category-education-cn@ads
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,syh.zybang.com

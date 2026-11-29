@@ -1,0 +1,8 @@
+# name: upstream/v2fly/inshot
+# layer: upstream
+# origin: v2fly:data/inshot
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,inshot.cc
+DOMAIN-SUFFIX,inshot.com
+DOMAIN-SUFFIX,inshotapp.com

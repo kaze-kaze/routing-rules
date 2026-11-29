@@ -1,0 +1,8 @@
+# name: upstream/v2fly/magnit
+# origin: v2fly:data/magnit
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,kazanexpress.ru
+DOMAIN-SUFFIX,magnit.com
+DOMAIN-SUFFIX,magnit.ru
+DOMAIN-SUFFIX,mm.ru

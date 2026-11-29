@@ -1,0 +1,8 @@
+# name: upstream/v2fly/xda
+# origin: v2fly:data/xda
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,xda-cdn.com
+DOMAIN-SUFFIX,xda-developers.com
+DOMAIN-SUFFIX,xdaforums.com
+DOMAIN-SUFFIX,xdaimages.com

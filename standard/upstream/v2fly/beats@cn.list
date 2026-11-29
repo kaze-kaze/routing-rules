@@ -1,0 +1,12 @@
+# name: upstream/v2fly/beats@cn
+# layer: upstream
+# origin: v2fly:data/beats@cn
+# license: MIT
+# rules: 7
+DOMAIN-SUFFIX,beats1.cn
+DOMAIN-SUFFIX,beats1.com.cn
+DOMAIN-SUFFIX,beats2.com.cn
+DOMAIN-SUFFIX,beats4.cn
+DOMAIN-SUFFIX,beatsbydre.com
+DOMAIN-SUFFIX,beatsbydre.com.cn
+DOMAIN-SUFFIX,beatsep.cn

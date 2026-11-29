@@ -1,0 +1,5 @@
+# name: upstream/v2fly/vanish@cn
+# origin: v2fly:data/vanish@cn
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,vanish.cn

@@ -1,0 +1,7 @@
+# name: upstream/v2fly/secom
+# origin: v2fly:data/secom
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,managedpki.ne.jp
+DOMAIN-SUFFIX,secom.co.jp
+DOMAIN-SUFFIX,secomtrust.net

@@ -1,0 +1,9 @@
+# name: upstream/v2fly/sentry
+# layer: upstream
+# origin: v2fly:data/sentry
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,getsentry.com
+DOMAIN-SUFFIX,sentry-cdn.com
+DOMAIN-SUFFIX,sentry.dev
+DOMAIN-SUFFIX,sentry.io

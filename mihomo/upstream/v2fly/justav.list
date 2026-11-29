@@ -1,0 +1,7 @@
+# name: upstream/v2fly/justav
+# origin: v2fly:data/justav
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,hkporn.net
+DOMAIN-SUFFIX,justav.net
+DOMAIN-SUFFIX,twporn.net

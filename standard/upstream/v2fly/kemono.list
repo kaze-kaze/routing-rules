@@ -1,0 +1,8 @@
+# name: upstream/v2fly/kemono
+# layer: upstream
+# origin: v2fly:data/kemono
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,kemono.cr
+DOMAIN-SUFFIX,kemono.party
+DOMAIN-SUFFIX,kemono.su

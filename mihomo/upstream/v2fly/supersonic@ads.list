@@ -1,0 +1,8 @@
+# name: upstream/v2fly/supersonic@ads
+# origin: v2fly:data/supersonic@ads
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,ssacdn.com
+DOMAIN-SUFFIX,supersonic.com
+DOMAIN-SUFFIX,supersonicads-a.akamaihd.net
+DOMAIN-SUFFIX,supersonicads.com

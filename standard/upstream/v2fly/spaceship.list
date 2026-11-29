@@ -1,0 +1,7 @@
+# name: upstream/v2fly/spaceship
+# layer: upstream
+# origin: v2fly:data/spaceship
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,spacemail.com
+DOMAIN-SUFFIX,spaceship.com

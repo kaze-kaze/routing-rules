@@ -1,0 +1,10 @@
+# name: upstream/v2fly/bilibili-game
+# origin: v2fly:data/bilibili-game
+# license: MIT
+# rules: 6
+DOMAIN-SUFFIX,bilibiligame.cn
+DOMAIN-SUFFIX,bilibiligame.co
+DOMAIN-SUFFIX,bilibiligame.net
+DOMAIN-SUFFIX,biligame.co
+DOMAIN-SUFFIX,biligame.com
+DOMAIN-SUFFIX,biligame.net

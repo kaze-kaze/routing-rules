@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain": [
+        "content.jwplatform.com",
+        "videos-f.jwpsrv.com"
+      ],
+      "domain_suffix": [
+        "encoretvb.com"
+      ]
+    }
+  ]
+}

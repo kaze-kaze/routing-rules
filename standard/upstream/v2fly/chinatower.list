@@ -1,0 +1,10 @@
+# name: upstream/v2fly/chinatower
+# layer: upstream
+# origin: v2fly:data/chinatower
+# license: MIT
+# rules: 5
+DOMAIN-SUFFIX,china-tower.com
+DOMAIN-SUFFIX,chinatowercom.cn
+DOMAIN-SUFFIX,tower.com.cn
+DOMAIN-SUFFIX,tower0788.cn
+DOMAIN-SUFFIX,tower0788.com

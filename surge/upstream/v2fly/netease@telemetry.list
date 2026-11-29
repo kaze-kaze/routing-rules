@@ -1,0 +1,8 @@
+# name: upstream/v2fly/netease@telemetry
+# origin: v2fly:data/netease@telemetry
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,analytics.163.com
+DOMAIN-SUFFIX,crash.163.com
+DOMAIN-SUFFIX,crashlytics.163.com
+DOMAIN-SUFFIX,sentry.music.163.com

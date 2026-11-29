@@ -1,0 +1,7 @@
+# name: upstream/v2fly/postimages
+# layer: upstream
+# origin: v2fly:data/postimages
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,postimages.org
+DOMAIN-SUFFIX,postimg.cc

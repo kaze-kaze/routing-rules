@@ -1,0 +1,9 @@
+# name: upstream/v2fly/bitwarden
+# origin: v2fly:data/bitwarden
+# license: MIT
+# rules: 5
+DOMAIN-SUFFIX,bitwarden.com
+DOMAIN-SUFFIX,bitwarden.eu
+DOMAIN-SUFFIX,bitwarden.net
+DOMAIN-SUFFIX,btwrdn.co
+DOMAIN-SUFFIX,btwrdn.com

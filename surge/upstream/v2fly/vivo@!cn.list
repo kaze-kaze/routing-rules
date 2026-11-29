@@ -1,0 +1,5 @@
+# name: upstream/v2fly/vivo@!cn
+# origin: v2fly:data/vivo@!cn
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,vivoglobal.com

@@ -1,0 +1,12 @@
+# name: upstream/v2fly/gmo-internet@cn
+# layer: upstream
+# origin: v2fly:data/gmo-internet@cn
+# license: MIT
+# rules: 7
+DOMAIN,cdn.globalsigncdn.com.cdn.cloudflare.net
+DOMAIN,crl.globalsign.net
+DOMAIN-SUFFIX,alphassl.com
+DOMAIN-SUFFIX,easy-signing.com
+DOMAIN-SUFFIX,globalsign.cn
+DOMAIN-SUFFIX,globalsign.com
+DOMAIN-SUFFIX,globalsigncdn.com

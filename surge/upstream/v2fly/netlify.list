@@ -1,0 +1,14 @@
+# name: upstream/v2fly/netlify
+# origin: v2fly:data/netlify
+# license: MIT
+# rules: 10
+DOMAIN,acd89244c803f7181.awsglobalaccelerator.com
+DOMAIN,afa7f374f51cc8991.awsglobalaccelerator.com
+DOMAIN,d33wubrfki0l68.cloudfront.net
+DOMAIN-SUFFIX,bitballoon.com
+DOMAIN-SUFFIX,netlify.app
+DOMAIN-SUFFIX,netlify.com
+DOMAIN-SUFFIX,netlifydns.com
+DOMAIN-SUFFIX,netlifystatus.com
+DOMAIN-SUFFIX,netlifyusercontent.com
+DOMAIN-SUFFIX,ntl.fyi

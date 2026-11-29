@@ -1,0 +1,8 @@
+# name: upstream/v2fly/bmw@cn
+# layer: upstream
+# origin: v2fly:data/bmw@cn
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,alphabet.com.cn
+DOMAIN-SUFFIX,alphabet.net.cn
+DOMAIN-SUFFIX,bmw.com.cn

@@ -1,0 +1,6 @@
+# name: upstream/v2fly/jetbrains@cn
+# origin: v2fly:data/jetbrains@cn
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,cdn.jetbrains.com
+DOMAIN-SUFFIX,jetbrains.com.cn

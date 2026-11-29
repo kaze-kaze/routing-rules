@@ -1,0 +1,7 @@
+# name: upstream/v2fly/woolite@cn
+# layer: upstream
+# origin: v2fly:data/woolite@cn
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,woolite.cn
+DOMAIN-SUFFIX,woolite.com.cn

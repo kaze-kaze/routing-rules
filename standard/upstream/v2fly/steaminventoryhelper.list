@@ -1,0 +1,8 @@
+# name: upstream/v2fly/steaminventoryhelper
+# layer: upstream
+# origin: v2fly:data/steaminventoryhelper
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,sih-db.com
+DOMAIN-SUFFIX,sih.app
+DOMAIN-SUFFIX,steaminventoryhelper.com

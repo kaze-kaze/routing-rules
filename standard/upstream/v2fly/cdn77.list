@@ -1,0 +1,7 @@
+# name: upstream/v2fly/cdn77
+# layer: upstream
+# origin: v2fly:data/cdn77
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,cdn77.com
+DOMAIN-SUFFIX,cdn77.org

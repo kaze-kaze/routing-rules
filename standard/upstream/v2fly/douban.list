@@ -1,0 +1,8 @@
+# name: upstream/v2fly/douban
+# layer: upstream
+# origin: v2fly:data/douban
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,douban.com
+DOMAIN-SUFFIX,douban.fm
+DOMAIN-SUFFIX,doubanio.com

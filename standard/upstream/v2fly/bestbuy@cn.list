@@ -1,0 +1,8 @@
+# name: upstream/v2fly/bestbuy@cn
+# layer: upstream
+# origin: v2fly:data/bestbuy@cn
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,bestbuy.cn
+DOMAIN-SUFFIX,bestbuy.com.cn
+DOMAIN-SUFFIX,magnoliaav.com.cn

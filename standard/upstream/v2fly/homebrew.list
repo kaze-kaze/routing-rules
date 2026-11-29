@@ -1,0 +1,7 @@
+# name: upstream/v2fly/homebrew
+# layer: upstream
+# origin: v2fly:data/homebrew
+# license: MIT
+# rules: 2
+DOMAIN,homebrew.bintray.com
+DOMAIN-SUFFIX,brew.sh

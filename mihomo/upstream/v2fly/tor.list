@@ -1,0 +1,7 @@
+# name: upstream/v2fly/tor
+# origin: v2fly:data/tor
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,exit
+DOMAIN-SUFFIX,onion
+DOMAIN-SUFFIX,tor

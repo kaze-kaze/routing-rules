@@ -1,0 +1,7 @@
+# name: upstream/v2fly/jable
+# origin: v2fly:data/jable
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,cdnlab.live
+DOMAIN-SUFFIX,jable.tv
+DOMAIN-SUFFIX,mushroomtrack.com

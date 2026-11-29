@@ -1,0 +1,5 @@
+# name: upstream/v2fly/pbs
+# origin: v2fly:data/pbs
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,pbs.org

@@ -1,0 +1,7 @@
+# name: upstream/v2fly/fzdm
+# layer: upstream
+# origin: v2fly:data/fzdm
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,fffdm.com
+DOMAIN-SUFFIX,fzdm.com

@@ -1,0 +1,6 @@
+# name: upstream/dler/media/letv
+# layer: upstream
+# origin: dler:Surge/Surge 3/Provider/Media/Letv.list
+# license: NONE
+# rules: 1
+DOMAIN-SUFFIX,api.mob.app.letv.com

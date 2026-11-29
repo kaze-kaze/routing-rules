@@ -1,0 +1,5 @@
+# name: upstream/v2fly/okx@cn
+# origin: v2fly:data/okx@cn
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,oklink.com

@@ -1,0 +1,7 @@
+# name: upstream/v2fly/blender
+# origin: v2fly:data/blender
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,bigbuckbunny.org
+DOMAIN-SUFFIX,blender.org
+DOMAIN-SUFFIX,elephantsdream.org

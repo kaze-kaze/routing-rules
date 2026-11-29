@@ -1,0 +1,8 @@
+# name: upstream/v2fly/onekey
+# origin: v2fly:data/onekey
+# license: MIT
+# rules: 4
+DOMAIN,onekey.zendesk.com
+DOMAIN-SUFFIX,onekey-asset.com
+DOMAIN-SUFFIX,onekey.so
+DOMAIN-SUFFIX,onekeycn.com

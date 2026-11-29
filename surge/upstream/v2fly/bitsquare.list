@@ -1,0 +1,7 @@
+# name: upstream/v2fly/bitsquare
+# origin: v2fly:data/bitsquare
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,bisq.io
+DOMAIN-SUFFIX,bisq.network
+DOMAIN-SUFFIX,bitsquare.io

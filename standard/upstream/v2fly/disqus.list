@@ -1,0 +1,9 @@
+# name: upstream/v2fly/disqus
+# layer: upstream
+# origin: v2fly:data/disqus
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,disq.us
+DOMAIN-SUFFIX,disqus.com
+DOMAIN-SUFFIX,disquscdn.com
+DOMAIN-SUFFIX,disqusservice.com

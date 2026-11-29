@@ -1,0 +1,7 @@
+# name: upstream/v2fly/duolingo@telemetry
+# layer: upstream
+# origin: v2fly:data/duolingo@telemetry
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,analytics.vpc.duolingo.com
+DOMAIN-SUFFIX,metrics.duolingo.com

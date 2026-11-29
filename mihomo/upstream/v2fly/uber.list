@@ -1,0 +1,7 @@
+# name: upstream/v2fly/uber
+# origin: v2fly:data/uber
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,uber-assets.com
+DOMAIN-SUFFIX,uber.com
+DOMAIN-SUFFIX,ubereats.com

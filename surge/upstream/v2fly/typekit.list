@@ -1,0 +1,6 @@
+# name: upstream/v2fly/typekit
+# origin: v2fly:data/typekit
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,typekit.com
+DOMAIN-SUFFIX,typekit.net

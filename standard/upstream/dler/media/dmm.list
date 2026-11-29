@@ -1,0 +1,12 @@
+# name: upstream/dler/media/dmm
+# layer: upstream
+# origin: dler:Surge/Surge 3/Provider/Media/DMM.list
+# license: NONE
+# rules: 7
+DOMAIN-SUFFIX,dmm-extension.com
+DOMAIN-SUFFIX,dmm.co.jp
+DOMAIN-SUFFIX,dmm.com
+DOMAIN-SUFFIX,img.vm-movie.jp
+DOMAIN-SUFFIX,p-smith.com
+DOMAIN-SUFFIX,videomarket.jp
+DOMAIN-SUFFIX,vmdash-cenc.akamaized.net

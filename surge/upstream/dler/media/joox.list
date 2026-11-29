@@ -1,0 +1,7 @@
+# name: upstream/dler/media/joox
+# origin: dler:Surge/Surge 3/Provider/Media/JOOX.list
+# license: NONE
+# rules: 3
+DOMAIN-SUFFIX,joox.com
+USER-AGENT,JOOX*
+USER-AGENT,WeMusic*

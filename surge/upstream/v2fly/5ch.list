@@ -1,0 +1,7 @@
+# name: upstream/v2fly/5ch
+# origin: v2fly:data/5ch
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,2ch.net
+DOMAIN-SUFFIX,5ch.io
+DOMAIN-SUFFIX,5ch.net

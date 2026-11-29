@@ -1,0 +1,11 @@
+# name: upstream/v2fly/chinatelecom@!cn
+# origin: v2fly:data/chinatelecom@!cn
+# license: MIT
+# rules: 7
+DOMAIN-SUFFIX,chinatelecomglobal.com
+DOMAIN-SUFFIX,chinatelecomhk.com
+DOMAIN-SUFFIX,ctexcel.ca
+DOMAIN-SUFFIX,ctexcel.com
+DOMAIN-SUFFIX,ctexcel.com.hk
+DOMAIN-SUFFIX,ctexcel.fr
+DOMAIN-SUFFIX,ctexcel.us

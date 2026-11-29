@@ -1,0 +1,6 @@
+# name: upstream/v2fly/flibusta
+# origin: v2fly:data/flibusta
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,flibusta.is
+DOMAIN-SUFFIX,flisland.net

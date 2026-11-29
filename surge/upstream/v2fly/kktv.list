@@ -1,0 +1,7 @@
+# name: upstream/v2fly/kktv
+# origin: v2fly:data/kktv
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,kktv.com.tw
+DOMAIN-SUFFIX,kktv.me
+DOMAIN-SUFFIX,theater-kktv.cdn.hinet.net

@@ -1,0 +1,7 @@
+# name: upstream/v2fly/edx
+# layer: upstream
+# origin: v2fly:data/edx
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,edx-cdn.org
+DOMAIN-SUFFIX,edx.org

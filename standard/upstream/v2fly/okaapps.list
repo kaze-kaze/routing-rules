@@ -1,0 +1,7 @@
+# name: upstream/v2fly/okaapps
+# layer: upstream
+# origin: v2fly:data/okaapps
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,okaapps.com
+DOMAIN-REGEX,^(.+\.)*zh\.okaapps\.com$

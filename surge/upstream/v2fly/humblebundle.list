@@ -1,0 +1,6 @@
+# name: upstream/v2fly/humblebundle
+# origin: v2fly:data/humblebundle
+# license: MIT
+# rules: 2
+DOMAIN,hb.imgix.net
+DOMAIN-SUFFIX,humblebundle.com

@@ -1,0 +1,7 @@
+# name: upstream/v2fly/eneba
+# layer: upstream
+# origin: v2fly:data/eneba
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,eneba.com
+DOMAIN-SUFFIX,eneba.games

@@ -1,0 +1,6 @@
+# name: upstream/v2fly/strepsils@cn
+# origin: v2fly:data/strepsils@cn
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,strepsils.cn
+DOMAIN-SUFFIX,strepsils.com.cn

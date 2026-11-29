@@ -1,0 +1,8 @@
+# name: upstream/v2fly/openspeedtest
+# origin: v2fly:data/openspeedtest
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,open.cachefly.net
+DOMAIN-SUFFIX,openspeedtest.com
+DOMAIN-SUFFIX,openspeedtest.in
+DOMAIN-SUFFIX,openspeedtest.org

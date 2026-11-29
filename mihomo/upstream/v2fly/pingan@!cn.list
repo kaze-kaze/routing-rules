@@ -1,0 +1,5 @@
+# name: upstream/v2fly/pingan@!cn
+# origin: v2fly:data/pingan@!cn
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,pingan.com.hk

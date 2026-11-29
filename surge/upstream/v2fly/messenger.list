@@ -1,0 +1,8 @@
+# name: upstream/v2fly/messenger
+# origin: v2fly:data/messenger
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,fbmessenger.com
+DOMAIN-SUFFIX,m.me
+DOMAIN-SUFFIX,messenger.com
+DOMAIN-SUFFIX,nbabot.net

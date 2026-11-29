@@ -1,0 +1,7 @@
+# name: upstream/v2fly/bluesky
+# origin: v2fly:data/bluesky
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,bsky.app
+DOMAIN-SUFFIX,bsky.network
+DOMAIN-SUFFIX,bsky.social

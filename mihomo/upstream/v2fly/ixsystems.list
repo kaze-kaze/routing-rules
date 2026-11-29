@@ -1,0 +1,6 @@
+# name: upstream/v2fly/ixsystems
+# origin: v2fly:data/ixsystems
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,ixsystems.com
+DOMAIN-SUFFIX,truenas.com

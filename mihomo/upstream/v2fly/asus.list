@@ -1,0 +1,8 @@
+# name: upstream/v2fly/asus
+# origin: v2fly:data/asus
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,asus.com
+DOMAIN-SUFFIX,asus.com.cn
+DOMAIN-SUFFIX,asuscloud.com
+DOMAIN-SUFFIX,asuswebstorage.com

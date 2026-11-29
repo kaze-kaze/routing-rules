@@ -1,0 +1,7 @@
+# name: upstream/v2fly/bestchange
+# origin: v2fly:data/bestchange
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,bestchange.com
+DOMAIN-SUFFIX,bestchange.net
+DOMAIN-SUFFIX,bestchange.ru

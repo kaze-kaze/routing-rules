@@ -1,0 +1,10 @@
+# name: upstream/v2fly/openx@ads
+# layer: upstream
+# origin: v2fly:data/openx@ads
+# license: MIT
+# rules: 5
+DOMAIN-SUFFIX,openx.net
+DOMAIN-SUFFIX,openxadexchange.com
+DOMAIN-SUFFIX,openxcdn.net
+DOMAIN-SUFFIX,openxenterprise.com
+DOMAIN-SUFFIX,openxmarket.asia

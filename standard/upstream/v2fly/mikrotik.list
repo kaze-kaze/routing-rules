@@ -1,0 +1,9 @@
+# name: upstream/v2fly/mikrotik
+# layer: upstream
+# origin: v2fly:data/mikrotik
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,mikrotik.com
+DOMAIN-SUFFIX,mt.lv
+DOMAIN-SUFFIX,mynetname.net
+DOMAIN-SUFFIX,routerboard.com

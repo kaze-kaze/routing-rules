@@ -1,0 +1,8 @@
+# name: upstream/dler/media/viutv
+# origin: dler:Surge/Surge 3/Provider/Media/ViuTV.list
+# license: NONE
+# rules: 4
+DOMAIN-SUFFIX,nowe.com
+DOMAIN-SUFFIX,viu.com
+DOMAIN-SUFFIX,viu.now.com
+DOMAIN-SUFFIX,viu.tv

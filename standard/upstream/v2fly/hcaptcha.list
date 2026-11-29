@@ -1,0 +1,8 @@
+# name: upstream/v2fly/hcaptcha
+# layer: upstream
+# origin: v2fly:data/hcaptcha
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,botstop.com
+DOMAIN-SUFFIX,hcaptcha.com
+DOMAIN-SUFFIX,hcaptchastatus.com

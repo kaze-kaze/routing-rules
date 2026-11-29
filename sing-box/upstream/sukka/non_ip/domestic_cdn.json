@@ -1,0 +1,35 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain": [
+        "7h15.ru1353t.1s.m4d3.by.5ukk4w.skk.moe",
+        "app.jianguoyun.com",
+        "comet.jianguoyun.com",
+        "registry.npmmirror.com",
+        "time.xtracloud.net"
+      ],
+      "domain_suffix": [
+        "360buyimg.com",
+        "ali-safety-video.acfun.cn",
+        "alicdn.com",
+        "alipayobjects.com",
+        "biliimg.com",
+        "hdslb.com",
+        "music.126.net",
+        "qhimg.com",
+        "qhimgs.com",
+        "qhres.com",
+        "qhres2.com",
+        "sinaimg.cn",
+        "sinaimg.com",
+        "tbcdn.cn",
+        "tx-safety-video.acfun.cn",
+        "zhimg.com"
+      ],
+      "domain_regex": [
+        "^qhimgs.\\.com$"
+      ]
+    }
+  ]
+}

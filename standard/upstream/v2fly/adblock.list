@@ -1,0 +1,7 @@
+# name: upstream/v2fly/adblock
+# layer: upstream
+# origin: v2fly:data/adblock
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,adblockcdn.com
+DOMAIN-SUFFIX,getadblock.com

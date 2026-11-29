@@ -1,0 +1,6 @@
+# name: upstream/v2fly/peppy@telemetry
+# layer: upstream
+# origin: v2fly:data/peppy@telemetry
+# license: MIT
+# rules: 1
+DOMAIN,sentry.ppy.sh

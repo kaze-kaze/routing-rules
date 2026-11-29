@@ -1,0 +1,6 @@
+# name: upstream/v2fly/demonoid
+# layer: upstream
+# origin: v2fly:data/demonoid
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,demonoid.is

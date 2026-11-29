@@ -1,0 +1,8 @@
+# name: upstream/v2fly/bjyouth
+# origin: v2fly:data/bjyouth
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,bjyouth.gov.cn
+DOMAIN-SUFFIX,bjyouth.net
+DOMAIN-SUFFIX,sqqnh.cn
+DOMAIN-SUFFIX,sqqnh.org

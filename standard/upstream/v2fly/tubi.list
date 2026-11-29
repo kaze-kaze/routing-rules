@@ -1,0 +1,9 @@
+# name: upstream/v2fly/tubi
+# layer: upstream
+# origin: v2fly:data/tubi
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,tubi.io
+DOMAIN-SUFFIX,tubi.tv
+DOMAIN-SUFFIX,tubi.video
+DOMAIN-SUFFIX,tubitv.com

@@ -1,0 +1,7 @@
+# name: upstream/v2fly/zhihu@telemetry
+# layer: upstream
+# origin: v2fly:data/zhihu@telemetry
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,crash2.zhihu.com
+DOMAIN-SUFFIX,zhihu-web-analytics.zhihu.com

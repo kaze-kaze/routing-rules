@@ -1,0 +1,8 @@
+# name: upstream/v2fly/quip
+# layer: upstream
+# origin: v2fly:data/quip
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,quip-cdn.com
+DOMAIN-SUFFIX,quip.com
+DOMAIN-SUFFIX,quipelements.com

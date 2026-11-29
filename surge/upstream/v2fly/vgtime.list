@@ -1,0 +1,5 @@
+# name: upstream/v2fly/vgtime
+# origin: v2fly:data/vgtime
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,vgtime.com

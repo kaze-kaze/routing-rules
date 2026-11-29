@@ -1,0 +1,7 @@
+# name: upstream/v2fly/vaptcha
+# layer: upstream
+# origin: v2fly:data/vaptcha
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,vaptcha.com
+DOMAIN-SUFFIX,vaptcha.net

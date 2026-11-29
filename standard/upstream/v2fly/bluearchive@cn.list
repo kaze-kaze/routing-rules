@@ -1,0 +1,6 @@
+# name: upstream/v2fly/bluearchive@cn
+# layer: upstream
+# origin: v2fly:data/bluearchive@cn
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,bluearchive-cn.com

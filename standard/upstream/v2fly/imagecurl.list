@@ -1,0 +1,8 @@
+# name: upstream/v2fly/imagecurl
+# layer: upstream
+# origin: v2fly:data/imagecurl
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,imagecurl.com
+DOMAIN-SUFFIX,imagecurl.org
+DOMAIN-SUFFIX,imgcrl.org

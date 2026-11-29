@@ -1,0 +1,5 @@
+# name: upstream/v2fly/tiktok@ads
+# origin: v2fly:data/tiktok@ads
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,analytics.tiktok.com

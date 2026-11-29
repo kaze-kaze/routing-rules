@@ -1,0 +1,7 @@
+# name: upstream/v2fly/fibank
+# origin: v2fly:data/fibank
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,fibank.bg
+DOMAIN-SUFFIX,meawallet.app
+DOMAIN-SUFFIX,myfin.bg

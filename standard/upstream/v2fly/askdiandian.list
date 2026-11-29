@@ -1,0 +1,7 @@
+# name: upstream/v2fly/askdiandian
+# layer: upstream
+# origin: v2fly:data/askdiandian
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,askdiandian.com
+DOMAIN-SUFFIX,diandianlife.top

@@ -1,0 +1,7 @@
+# name: upstream/v2fly/coomer
+# origin: v2fly:data/coomer
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,coomer.party
+DOMAIN-SUFFIX,coomer.st
+DOMAIN-SUFFIX,coomer.su

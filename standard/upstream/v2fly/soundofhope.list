@@ -1,0 +1,13 @@
+# name: upstream/v2fly/soundofhope
+# layer: upstream
+# origin: v2fly:data/soundofhope
+# license: MIT
+# rules: 8
+DOMAIN-SUFFIX,bayvoice.net
+DOMAIN-SUFFIX,ozvoice.org
+DOMAIN-SUFFIX,sohcradio.com
+DOMAIN-SUFFIX,sohfrance.org
+DOMAIN-SUFFIX,soundofhope.eu
+DOMAIN-SUFFIX,soundofhope.kr
+DOMAIN-SUFFIX,soundofhope.org
+DOMAIN-SUFFIX,wanokokorosoh.com

@@ -1,0 +1,5 @@
+# name: upstream/v2fly/category-outsource-cn
+# origin: v2fly:data/category-outsource-cn
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,mihuashi.com

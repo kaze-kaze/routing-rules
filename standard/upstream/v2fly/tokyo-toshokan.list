@@ -1,0 +1,8 @@
+# name: upstream/v2fly/tokyo-toshokan
+# layer: upstream
+# origin: v2fly:data/tokyo-toshokan
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,tokyo-tosho.net
+DOMAIN-SUFFIX,tokyotosho.info
+DOMAIN-SUFFIX,tokyotosho.se

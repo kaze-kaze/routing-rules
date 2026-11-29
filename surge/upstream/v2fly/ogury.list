@@ -1,0 +1,7 @@
+# name: upstream/v2fly/ogury
+# origin: v2fly:data/ogury
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,ogury.co
+DOMAIN-SUFFIX,ogury.com
+DOMAIN-SUFFIX,presage.io

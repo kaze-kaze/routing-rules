@@ -1,0 +1,21 @@
+# name: upstream/v2fly/voxmedia
+# layer: upstream
+# origin: v2fly:data/voxmedia
+# license: MIT
+# rules: 16
+DOMAIN-SUFFIX,cstatic.net
+DOMAIN-SUFFIX,curbed.com
+DOMAIN-SUFFIX,eater.com
+DOMAIN-SUFFIX,funnyordie.com
+DOMAIN-SUFFIX,meridian.net
+DOMAIN-SUFFIX,polygon.com
+DOMAIN-SUFFIX,racked.com
+DOMAIN-SUFFIX,recode.net
+DOMAIN-SUFFIX,sbnation.com
+DOMAIN-SUFFIX,theverge.com
+DOMAIN-SUFFIX,vox-cdn.com
+DOMAIN-SUFFIX,vox.com
+DOMAIN-SUFFIX,voxcreative.com
+DOMAIN-SUFFIX,voxfieldguide.com
+DOMAIN-SUFFIX,voxmedia.com
+DOMAIN-SUFFIX,voxops.net

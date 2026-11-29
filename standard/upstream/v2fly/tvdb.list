@@ -1,0 +1,6 @@
+# name: upstream/v2fly/tvdb
+# layer: upstream
+# origin: v2fly:data/tvdb
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,thetvdb.com

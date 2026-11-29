@@ -1,0 +1,9 @@
+# name: upstream/v2fly/weathercn
+# origin: v2fly:data/weathercn
+# license: MIT
+# rules: 5
+DOMAIN-SUFFIX,hf-aw.cn
+DOMAIN-SUFFIX,hf-aw.com
+DOMAIN-SUFFIX,huafeng-accuweather.cn
+DOMAIN-SUFFIX,huafengaw.com
+DOMAIN-SUFFIX,weathercn.com

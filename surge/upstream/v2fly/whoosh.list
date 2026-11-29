@@ -1,0 +1,6 @@
+# name: upstream/v2fly/whoosh
+# origin: v2fly:data/whoosh
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,whoosh-bike.ru
+DOMAIN-SUFFIX,whoosh.bike

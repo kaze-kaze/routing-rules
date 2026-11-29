@@ -1,0 +1,12 @@
+# name: upstream/v2fly/cdprojekt
+# layer: upstream
+# origin: v2fly:data/cdprojekt
+# license: MIT
+# rules: 7
+DOMAIN-SUFFIX,cdpred.services
+DOMAIN-SUFFIX,cdprojekt.com
+DOMAIN-SUFFIX,cdprojekt.red
+DOMAIN-SUFFIX,cdprojektred.com
+DOMAIN-SUFFIX,cyberpunk.net
+DOMAIN-SUFFIX,playgwent.com
+DOMAIN-SUFFIX,thewitcher.com

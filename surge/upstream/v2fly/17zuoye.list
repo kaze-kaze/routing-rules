@@ -1,0 +1,7 @@
+# name: upstream/v2fly/17zuoye
+# origin: v2fly:data/17zuoye
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,17zuoye.cn
+DOMAIN-SUFFIX,17zuoye.com
+DOMAIN-SUFFIX,17zuoye.net

@@ -1,0 +1,7 @@
+# name: upstream/v2fly/bridgestone@cn
+# origin: v2fly:data/bridgestone@cn
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,bridgestone.cn
+DOMAIN-SUFFIX,bridgestone.com.cn
+DOMAIN-SUFFIX,nokiantyres.cn

@@ -1,0 +1,9 @@
+# name: upstream/v2fly/category-network-security-cn
+# origin: v2fly:data/category-network-security-cn
+# license: MIT
+# rules: 5
+DOMAIN-SUFFIX,cnmstl.net
+DOMAIN-SUFFIX,fofa.so
+DOMAIN-SUFFIX,t00ls.cc
+DOMAIN-SUFFIX,t00ls.net
+DOMAIN-SUFFIX,tools.team

@@ -1,0 +1,6 @@
+# name: upstream/gaoyifan/googlecn
+# layer: upstream
+# origin: gaoyifan:googlecn.txt
+# license: MIT
+# rules: 1
+IP-CIDR,203.208.32.0/19

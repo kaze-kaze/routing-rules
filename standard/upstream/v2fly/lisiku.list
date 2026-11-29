@@ -1,0 +1,7 @@
+# name: upstream/v2fly/lisiku
+# layer: upstream
+# origin: v2fly:data/lisiku
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,lisiku.com
+DOMAIN-SUFFIX,lisiku1.com

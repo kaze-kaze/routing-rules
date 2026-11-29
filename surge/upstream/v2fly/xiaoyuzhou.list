@@ -1,0 +1,9 @@
+# name: upstream/v2fly/xiaoyuzhou
+# origin: v2fly:data/xiaoyuzhou
+# license: MIT
+# rules: 5
+DOMAIN-SUFFIX,podcast.xyz
+DOMAIN-SUFFIX,xiaoyuzhoufm.com
+DOMAIN-SUFFIX,xyzcdn.net
+DOMAIN-SUFFIX,xyzfm.link
+DOMAIN-SUFFIX,xyzfm.space

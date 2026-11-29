@@ -1,0 +1,6 @@
+# name: upstream/v2fly/dettol@cn
+# layer: upstream
+# origin: v2fly:data/dettol@cn
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,dettol.com.cn

@@ -1,0 +1,9 @@
+# name: upstream/v2fly/standardchartered
+# layer: upstream
+# origin: v2fly:data/standardchartered
+# license: MIT
+# rules: 4
+DOMAIN,standchartbank.sc.omtrdc.net
+DOMAIN,standchartbank.tt.omtrdc.net
+DOMAIN-SUFFIX,sc.com
+DOMAIN-SUFFIX,standardchartered.com

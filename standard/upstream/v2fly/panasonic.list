@@ -1,0 +1,10 @@
+# name: upstream/v2fly/panasonic
+# layer: upstream
+# origin: v2fly:data/panasonic
+# license: MIT
+# rules: 5
+DOMAIN-SUFFIX,panasonic
+DOMAIN-SUFFIX,panasonic.cn
+DOMAIN-SUFFIX,panasonic.com
+DOMAIN-SUFFIX,panasonic.jp
+DOMAIN-SUFFIX,technics.com

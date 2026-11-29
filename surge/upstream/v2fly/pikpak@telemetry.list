@@ -1,0 +1,5 @@
+# name: upstream/v2fly/pikpak@telemetry
+# origin: v2fly:data/pikpak@telemetry
+# license: MIT
+# rules: 1
+DOMAIN,o4504926511693824.ingest.sentry.io

@@ -1,0 +1,5 @@
+# name: upstream/v2fly/wish
+# origin: v2fly:data/wish
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,wish.com

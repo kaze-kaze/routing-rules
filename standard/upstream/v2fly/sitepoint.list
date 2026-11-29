@@ -1,0 +1,6 @@
+# name: upstream/v2fly/sitepoint
+# layer: upstream
+# origin: v2fly:data/sitepoint
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,sitepoint.com

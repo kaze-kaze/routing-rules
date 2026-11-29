@@ -1,0 +1,5 @@
+# name: upstream/v2fly/ynoproject
+# origin: v2fly:data/ynoproject
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,ynoproject.net

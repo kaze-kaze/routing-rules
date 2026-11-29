@@ -1,0 +1,7 @@
+# name: upstream/v2fly/aparat
+# origin: v2fly:data/aparat
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,aparat.com
+DOMAIN-SUFFIX,aparatkids.com
+DOMAIN-SUFFIX,aparatsport.com

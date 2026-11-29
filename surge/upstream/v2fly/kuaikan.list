@@ -1,0 +1,7 @@
+# name: upstream/v2fly/kuaikan
+# origin: v2fly:data/kuaikan
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,kkmh.com
+DOMAIN-SUFFIX,kuaikanmanhua.com
+DOMAIN-SUFFIX,v3mh.com

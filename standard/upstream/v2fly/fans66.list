@@ -1,0 +1,7 @@
+# name: upstream/v2fly/fans66
+# layer: upstream
+# origin: v2fly:data/fans66
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,fans66.tw
+DOMAIN-SUFFIX,fansking.tw

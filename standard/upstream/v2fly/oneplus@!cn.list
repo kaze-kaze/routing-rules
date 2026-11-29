@@ -1,0 +1,6 @@
+# name: upstream/v2fly/oneplus@!cn
+# layer: upstream
+# origin: v2fly:data/oneplus@!cn
+# license: MIT
+# rules: 1
+DOMAIN,community.oneplus.com

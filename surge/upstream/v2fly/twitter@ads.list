@@ -1,0 +1,5 @@
+# name: upstream/v2fly/twitter@ads
+# origin: v2fly:data/twitter@ads
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,ads-twitter.com

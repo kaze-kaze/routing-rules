@@ -1,0 +1,10 @@
+# name: upstream/v2fly/chinaunicom@!cn
+# layer: upstream
+# origin: v2fly:data/chinaunicom@!cn
+# license: MIT
+# rules: 5
+DOMAIN-SUFFIX,chinaunicom.com.hk
+DOMAIN-SUFFIX,chinaunicomglobal.com
+DOMAIN-SUFFIX,cuguplus.com
+DOMAIN-SUFFIX,cuniq.com
+DOMAIN-SUFFIX,cuniq.sg

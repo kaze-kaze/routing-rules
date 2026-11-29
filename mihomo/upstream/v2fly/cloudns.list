@@ -1,0 +1,6 @@
+# name: upstream/v2fly/cloudns
+# origin: v2fly:data/cloudns
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,cloudns.nz
+DOMAIN-SUFFIX,cloudns.ph

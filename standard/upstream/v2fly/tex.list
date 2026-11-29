@@ -1,0 +1,9 @@
+# name: upstream/v2fly/tex
+# layer: upstream
+# origin: v2fly:data/tex
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,ctan.org
+DOMAIN-SUFFIX,latex-project.org
+DOMAIN-SUFFIX,miktex.org
+DOMAIN-SUFFIX,tug.org

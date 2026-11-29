@@ -1,0 +1,6 @@
+# name: upstream/v2fly/staticfile
+# origin: v2fly:data/staticfile
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,staticfile.net
+DOMAIN-SUFFIX,staticfile.org

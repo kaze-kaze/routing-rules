@@ -1,0 +1,6 @@
+# name: upstream/v2fly/gravatar
+# layer: upstream
+# origin: v2fly:data/gravatar
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,gravatar.com

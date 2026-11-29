@@ -1,0 +1,7 @@
+# name: upstream/v2fly/straitsx
+# origin: v2fly:data/straitsx
+# license: MIT
+# rules: 3
+DOMAIN,d3r7nsslvs6aaf.cloudfront.net
+DOMAIN,straitsx-826709081262441084-b790f87a2ae6fd417434295.freshchat.com
+DOMAIN-SUFFIX,straitsx.com

@@ -1,0 +1,10 @@
+# name: upstream/dler/media/bahamut
+# origin: dler:Surge/Surge 3/Provider/Media/Bahamut.list
+# license: NONE
+# rules: 6
+DOMAIN,bahamut.akamaized.net
+DOMAIN,gamer-cds.cdn.hinet.net
+DOMAIN,gamer2-cds.cdn.hinet.net
+DOMAIN-SUFFIX,bahamut.com.tw
+DOMAIN-SUFFIX,gamer.com.tw
+USER-AGENT,Anime*

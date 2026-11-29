@@ -1,0 +1,10 @@
+# name: upstream/v2fly/bahamut
+# layer: upstream
+# origin: v2fly:data/bahamut
+# license: MIT
+# rules: 5
+DOMAIN,gamer-cds.cdn.hinet.net
+DOMAIN,gamer2-cds.cdn.hinet.net
+DOMAIN-SUFFIX,bahamut.akamaized.net
+DOMAIN-SUFFIX,bahamut.com.tw
+DOMAIN-SUFFIX,gamer.com.tw

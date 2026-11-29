@@ -1,0 +1,7 @@
+# name: upstream/v2fly/linguee
+# layer: upstream
+# origin: v2fly:data/linguee
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,deepl.com
+DOMAIN-SUFFIX,linguee.com

@@ -1,0 +1,18 @@
+# name: upstream/dler/media/disney-plus
+# layer: upstream
+# origin: dler:Surge/Surge 3/Provider/Media/Disney Plus.list
+# license: NONE
+# rules: 13
+DOMAIN,authorization.go.com
+DOMAIN,disney.content.edge.bamgrid.com
+DOMAIN,disney.playback.edge.bamgrid.com
+DOMAIN,login.disney.com
+DOMAIN-SUFFIX,cdn.registerdisney.go.com
+DOMAIN-SUFFIX,disney-plus.net
+DOMAIN-SUFFIX,disney.api.edge.bamgrid.com
+DOMAIN-SUFFIX,disney.connections.edge.bamgrid.com
+DOMAIN-SUFFIX,disneynow.com
+DOMAIN-SUFFIX,disneyplus.com
+DOMAIN-SUFFIX,disneystreaming.com
+DOMAIN-SUFFIX,dssott.com
+USER-AGENT,Disney*

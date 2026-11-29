@@ -1,0 +1,7 @@
+# name: upstream/v2fly/poe
+# layer: upstream
+# origin: v2fly:data/poe
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,poe.com
+DOMAIN-SUFFIX,poecdn.net

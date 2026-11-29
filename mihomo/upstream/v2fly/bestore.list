@@ -1,0 +1,7 @@
+# name: upstream/v2fly/bestore
+# origin: v2fly:data/bestore
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,517lppz.com
+DOMAIN-SUFFIX,lppz.com
+DOMAIN-SUFFIX,lppzimg.com

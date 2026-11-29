@@ -1,0 +1,9 @@
+# name: upstream/v2fly/zhimeishe
+# origin: v2fly:data/zhimeishe
+# license: MIT
+# rules: 5
+DOMAIN-SUFFIX,168sex.top
+DOMAIN-SUFFIX,a7sex.com
+DOMAIN-SUFFIX,ctotires.com
+DOMAIN-SUFFIX,ferryclean.com
+DOMAIN-SUFFIX,zhimeishe888.com

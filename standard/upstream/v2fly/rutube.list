@@ -1,0 +1,9 @@
+# name: upstream/v2fly/rutube
+# layer: upstream
+# origin: v2fly:data/rutube
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,rtbcdn.ru
+DOMAIN-SUFFIX,rutube.ru
+DOMAIN-SUFFIX,rutube.sport
+DOMAIN-SUFFIX,rutubelist.ru

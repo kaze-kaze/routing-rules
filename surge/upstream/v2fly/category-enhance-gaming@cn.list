@@ -1,0 +1,10 @@
+# name: upstream/v2fly/category-enhance-gaming@cn
+# origin: v2fly:data/category-enhance-gaming@cn
+# license: MIT
+# rules: 6
+DOMAIN-SUFFIX,heavenlywind.cc
+DOMAIN-SUFFIX,ldmnq.com
+DOMAIN-SUFFIX,lsplayer.com
+DOMAIN-SUFFIX,rpglogs.cn
+DOMAIN-SUFFIX,steampp.net
+DOMAIN-SUFFIX,yeshen.com

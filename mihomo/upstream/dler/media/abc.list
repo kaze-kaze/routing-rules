@@ -1,0 +1,6 @@
+# name: upstream/dler/media/abc
+# origin: dler:Surge/Surge 3/Provider/Media/ABC.list
+# license: NONE
+# rules: 2
+DOMAIN-SUFFIX,edgedatg.com
+DOMAIN-SUFFIX,go.com

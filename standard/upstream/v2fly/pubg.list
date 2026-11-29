@@ -1,0 +1,9 @@
+# name: upstream/v2fly/pubg
+# layer: upstream
+# origin: v2fly:data/pubg
+# license: MIT
+# rules: 4
+DOMAIN,pubg1.battleye.com
+DOMAIN-SUFFIX,kraftonde.com
+DOMAIN-SUFFIX,playbattlegrounds.com
+DOMAIN-SUFFIX,pubg.com

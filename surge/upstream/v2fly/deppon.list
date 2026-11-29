@@ -1,0 +1,7 @@
+# name: upstream/v2fly/deppon
+# origin: v2fly:data/deppon
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,deppon.com
+DOMAIN-SUFFIX,deppon.com.cn
+DOMAIN-SUFFIX,dpma.cc

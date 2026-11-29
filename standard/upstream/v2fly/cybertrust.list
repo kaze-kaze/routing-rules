@@ -1,0 +1,7 @@
+# name: upstream/v2fly/cybertrust
+# layer: upstream
+# origin: v2fly:data/cybertrust
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,cybertrust.co.jp
+DOMAIN-SUFFIX,cybertrust.ne.jp

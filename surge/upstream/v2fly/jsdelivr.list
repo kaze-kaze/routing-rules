@@ -1,0 +1,7 @@
+# name: upstream/v2fly/jsdelivr
+# origin: v2fly:data/jsdelivr
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,esm.run
+DOMAIN-SUFFIX,jsdelivr.com
+DOMAIN-SUFFIX,jsdelivr.net

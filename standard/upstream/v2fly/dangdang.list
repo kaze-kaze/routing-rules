@@ -1,0 +1,7 @@
+# name: upstream/v2fly/dangdang
+# layer: upstream
+# origin: v2fly:data/dangdang
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,dangdang.com
+DOMAIN-SUFFIX,ddimg.cn

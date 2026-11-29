@@ -1,0 +1,10 @@
+# name: upstream/v2fly/javdb
+# layer: upstream
+# origin: v2fly:data/javdb
+# license: MIT
+# rules: 5
+DOMAIN-SUFFIX,jav.app
+DOMAIN-SUFFIX,javdb.com
+DOMAIN-SUFFIX,jdbimgs.com
+DOMAIN-SUFFIX,jdbstatic.com
+DOMAIN-REGEX,(^|\.)javdb\d+\.com$

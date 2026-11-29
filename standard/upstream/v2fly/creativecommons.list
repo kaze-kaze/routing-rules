@@ -1,0 +1,9 @@
+# name: upstream/v2fly/creativecommons
+# layer: upstream
+# origin: v2fly:data/creativecommons
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,ccstatic.org
+DOMAIN-SUFFIX,creativecommons.engineering
+DOMAIN-SUFFIX,creativecommons.org
+DOMAIN-SUFFIX,licensebuttons.net

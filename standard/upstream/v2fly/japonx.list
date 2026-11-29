@@ -1,0 +1,9 @@
+# name: upstream/v2fly/japonx
+# layer: upstream
+# origin: v2fly:data/japonx
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,x18r.co
+DOMAIN-SUFFIX,x18r.com
+DOMAIN-SUFFIX,z18r.co
+DOMAIN-SUFFIX,z18r.com

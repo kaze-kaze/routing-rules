@@ -1,0 +1,9 @@
+# name: upstream/v2fly/intercom
+# layer: upstream
+# origin: v2fly:data/intercom
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,intercom.com
+DOMAIN-SUFFIX,intercom.io
+DOMAIN-SUFFIX,intercomassets.com
+DOMAIN-SUFFIX,intercomcdn.com

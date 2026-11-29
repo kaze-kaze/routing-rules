@@ -1,0 +1,21 @@
+# name: upstream/sukka/non_ip/my_proxy
+# origin: sukka:List/non_ip/my_proxy.conf
+# license: AGPL-3.0
+# rules: 17
+DOMAIN,7h15.ru1353t.1s.m4d3.by.5ukk4w.skk.moe
+DOMAIN,fonts.googleapis.cn
+DOMAIN,fonts.gstatic.cn
+DOMAIN,ip.cn
+DOMAIN,sglong.wechat.com
+DOMAIN,sgminorshort.wechat.com
+DOMAIN,sgshort.wechat.com
+DOMAIN-SUFFIX,db-ip.com
+DOMAIN-SUFFIX,ip-api.com
+DOMAIN-SUFFIX,ip.sb
+DOMAIN-SUFFIX,ipdata.co
+DOMAIN-SUFFIX,ipgeolocation.io
+DOMAIN-SUFFIX,ipregistry.co
+DOMAIN-SUFFIX,ipstack.com
+DOMAIN-SUFFIX,ipwho.is
+DOMAIN-SUFFIX,nextdns.io
+DOMAIN-SUFFIX,services.googleapis.cn

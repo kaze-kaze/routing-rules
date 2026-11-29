@@ -1,0 +1,7 @@
+# name: upstream/v2fly/youmind
+# origin: v2fly:data/youmind
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,youmind.ai
+DOMAIN-SUFFIX,youmind.com
+DOMAIN-SUFFIX,youmind.site

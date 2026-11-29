@@ -1,0 +1,6 @@
+# name: upstream/v2fly/nexo
+# origin: v2fly:data/nexo
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,nexo.com
+DOMAIN-SUFFIX,nexo.io

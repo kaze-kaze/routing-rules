@@ -1,0 +1,8 @@
+# name: upstream/v2fly/bilibili@!cn
+# origin: v2fly:data/bilibili@!cn
+# license: MIT
+# rules: 4
+DOMAIN,upos-hz-mirrorakam.akamaized.net
+DOMAIN-SUFFIX,bilibili.tv
+DOMAIN-SUFFIX,biliintl.com
+DOMAIN-SUFFIX,dreamcast.hk

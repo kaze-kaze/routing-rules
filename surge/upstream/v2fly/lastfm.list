@@ -1,0 +1,8 @@
+# name: upstream/v2fly/lastfm
+# origin: v2fly:data/lastfm
+# license: MIT
+# rules: 4
+DOMAIN,lastfm-img.freetls.fastly.net
+DOMAIN,lastfm.freetls.fastly.net
+DOMAIN,ws.audioscrobbler.com
+DOMAIN-SUFFIX,last.fm

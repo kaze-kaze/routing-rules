@@ -1,0 +1,8 @@
+# name: upstream/v2fly/v2ray
+# layer: upstream
+# origin: v2fly:data/v2ray
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,v2fly.org
+DOMAIN-SUFFIX,v2ray.com
+DOMAIN-SUFFIX,v2ray.cool

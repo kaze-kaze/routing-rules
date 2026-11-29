@@ -1,0 +1,5 @@
+# name: upstream/v2fly/imagetwist
+# origin: v2fly:data/imagetwist
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,imagetwist.com

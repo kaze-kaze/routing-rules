@@ -1,0 +1,16 @@
+# name: upstream/sukka/ip/lan
+# origin: sukka:List/ip/lan.conf
+# license: AGPL-3.0
+# rules: 12
+DOMAIN,7h15.ru1353t.1s.m4d3.by.5ukk4w.skk.moe
+IP-CIDR,0.0.0.0/8,no-resolve
+IP-CIDR,10.0.0.0/8,no-resolve
+IP-CIDR,100.64.0.0/10,no-resolve
+IP-CIDR,127.0.0.0/8,no-resolve
+IP-CIDR,169.254.0.0/16,no-resolve
+IP-CIDR,172.16.0.0/12,no-resolve
+IP-CIDR,192.168.0.0/16,no-resolve
+IP-CIDR,224.0.0.0/4,no-resolve
+IP-CIDR6,::1/128,no-resolve
+IP-CIDR6,fc00::/7,no-resolve
+IP-CIDR6,fe80::/10,no-resolve

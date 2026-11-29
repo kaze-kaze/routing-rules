@@ -1,0 +1,6 @@
+# name: upstream/v2fly/aliyun@telemetry
+# origin: v2fly:data/aliyun@telemetry
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,adash-emas.cn-hangzhou.aliyuncs.com
+DOMAIN-SUFFIX,adash.man.aliyuncs.com

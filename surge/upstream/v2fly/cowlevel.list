@@ -1,0 +1,6 @@
+# name: upstream/v2fly/cowlevel
+# origin: v2fly:data/cowlevel
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,cdncl.net
+DOMAIN-SUFFIX,cowlevel.net

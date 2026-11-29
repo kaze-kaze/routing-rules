@@ -1,0 +1,5 @@
+# name: upstream/v2fly/w3schools
+# origin: v2fly:data/w3schools
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,w3schools.com

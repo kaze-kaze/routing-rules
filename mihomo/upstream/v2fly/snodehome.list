@@ -1,0 +1,7 @@
+# name: upstream/v2fly/snodehome
+# origin: v2fly:data/snodehome
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,snodehome.cn
+DOMAIN-SUFFIX,snodehome.com
+DOMAIN-SUFFIX,szbdyd.com

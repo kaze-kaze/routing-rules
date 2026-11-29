@@ -1,0 +1,7 @@
+# name: upstream/v2fly/radiko
+# origin: v2fly:data/radiko
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,radiko-cf.com
+DOMAIN-SUFFIX,radiko.jp
+DOMAIN-SUFFIX,smartstream.ne.jp

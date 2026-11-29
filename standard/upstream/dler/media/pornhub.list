@@ -1,0 +1,9 @@
+# name: upstream/dler/media/pornhub
+# layer: upstream
+# origin: dler:Surge/Surge 3/Provider/Media/Pornhub.list
+# license: NONE
+# rules: 4
+DOMAIN-SUFFIX,phncdn.com
+DOMAIN-SUFFIX,phprcdn.com
+DOMAIN-SUFFIX,pornhub.com
+DOMAIN-SUFFIX,pornhubpremium.com

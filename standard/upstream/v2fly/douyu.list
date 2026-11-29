@@ -1,0 +1,12 @@
+# name: upstream/v2fly/douyu
+# layer: upstream
+# origin: v2fly:data/douyu
+# license: MIT
+# rules: 7
+DOMAIN-SUFFIX,douyu.com
+DOMAIN-SUFFIX,douyu.tv
+DOMAIN-SUFFIX,douyucdn.cn
+DOMAIN-SUFFIX,douyucdn2.cn
+DOMAIN-SUFFIX,douyuscdn.com
+DOMAIN-SUFFIX,douyutv.com
+DOMAIN-SUFFIX,edgesrv.com

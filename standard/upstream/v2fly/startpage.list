@@ -1,0 +1,7 @@
+# name: upstream/v2fly/startpage
+# layer: upstream
+# origin: v2fly:data/startpage
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,ixquick.com
+DOMAIN-SUFFIX,startpage.com

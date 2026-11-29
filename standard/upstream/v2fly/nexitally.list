@@ -1,0 +1,8 @@
+# name: upstream/v2fly/nexitally
+# layer: upstream
+# origin: v2fly:data/nexitally
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,nexitally.com
+DOMAIN-SUFFIX,nexitallysafe.com
+DOMAIN-SUFFIX,nexitcore.com

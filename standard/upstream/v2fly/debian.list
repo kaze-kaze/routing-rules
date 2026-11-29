@@ -1,0 +1,8 @@
+# name: upstream/v2fly/debian
+# layer: upstream
+# origin: v2fly:data/debian
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,debian.map.fastlydns.net
+DOMAIN-SUFFIX,debian.org
+DOMAIN-SUFFIX,dotdeb.org

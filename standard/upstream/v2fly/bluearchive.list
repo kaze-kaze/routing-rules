@@ -1,0 +1,8 @@
+# name: upstream/v2fly/bluearchive
+# layer: upstream
+# origin: v2fly:data/bluearchive
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,bluearchive-cn.com
+DOMAIN-SUFFIX,bluearchive.jp
+DOMAIN-SUFFIX,bluearchive.nexon.com

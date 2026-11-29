@@ -1,0 +1,7 @@
+# name: upstream/v2fly/sehuatang
+# layer: upstream
+# origin: v2fly:data/sehuatang
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,sehuatang.net
+DOMAIN-SUFFIX,sehuatang.org

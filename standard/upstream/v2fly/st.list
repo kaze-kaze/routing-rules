@@ -1,0 +1,7 @@
+# name: upstream/v2fly/st
+# layer: upstream
+# origin: v2fly:data/st
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,st.com
+DOMAIN-SUFFIX,stmicroelectronics.com.cn

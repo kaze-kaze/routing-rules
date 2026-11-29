@@ -1,0 +1,10 @@
+# name: upstream/v2fly/nexon
+# origin: v2fly:data/nexon
+# license: MIT
+# rules: 6
+DOMAIN-SUFFIX,nexon.co.jp
+DOMAIN-SUFFIX,nexon.com
+DOMAIN-SUFFIX,nexon.io
+DOMAIN-SUFFIX,nexon.net
+DOMAIN-SUFFIX,nexoncdn.co.kr
+DOMAIN-SUFFIX,nexongames.co.kr

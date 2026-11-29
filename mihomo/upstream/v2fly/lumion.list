@@ -1,0 +1,10 @@
+# name: upstream/v2fly/lumion
+# origin: v2fly:data/lumion
+# license: MIT
+# rules: 6
+DOMAIN-SUFFIX,lumion-la.com
+DOMAIN-SUFFIX,lumion.com
+DOMAIN-SUFFIX,lumion3d.com.my
+DOMAIN-SUFFIX,lumion3d.net
+DOMAIN-SUFFIX,lumiontech.net
+DOMAIN-SUFFIX,mylumion.com

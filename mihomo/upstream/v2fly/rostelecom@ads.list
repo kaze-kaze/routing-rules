@@ -1,0 +1,5 @@
+# name: upstream/v2fly/rostelecom@ads
+# origin: v2fly:data/rostelecom@ads
+# license: MIT
+# rules: 1
+DOMAIN,sentry.iptv.rt.ru

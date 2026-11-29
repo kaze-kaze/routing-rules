@@ -1,0 +1,10 @@
+# name: upstream/v2fly/qweather
+# layer: upstream
+# origin: v2fly:data/qweather
+# license: MIT
+# rules: 5
+DOMAIN-SUFFIX,hecdn.net
+DOMAIN-SUFFIX,heweather.net
+DOMAIN-SUFFIX,qweather.com
+DOMAIN-SUFFIX,qweather.net
+DOMAIN-SUFFIX,qweatherapi.com

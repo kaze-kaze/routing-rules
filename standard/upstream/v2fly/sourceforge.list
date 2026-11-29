@@ -1,0 +1,9 @@
+# name: upstream/v2fly/sourceforge
+# layer: upstream
+# origin: v2fly:data/sourceforge
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,fsdn.com
+DOMAIN-SUFFIX,sf.net
+DOMAIN-SUFFIX,sourceforge.com
+DOMAIN-SUFFIX,sourceforge.net

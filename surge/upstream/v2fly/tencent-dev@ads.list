@@ -1,0 +1,5 @@
+# name: upstream/v2fly/tencent-dev@ads
+# origin: v2fly:data/tencent-dev@ads
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,badjs.weixinbridge.com

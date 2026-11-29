@@ -1,0 +1,6 @@
+# name: upstream/dler/media/fox-plus
+# origin: dler:Surge/Surge 3/Provider/Media/Fox+.list
+# license: NONE
+# rules: 2
+DOMAIN-SUFFIX,foxplus.com
+USER-AGENT,FOXPlus*

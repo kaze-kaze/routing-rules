@@ -1,0 +1,8 @@
+# name: upstream/v2fly/sxl
+# origin: v2fly:data/sxl
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,mysxl.cn
+DOMAIN-SUFFIX,sxl.cn
+DOMAIN-SUFFIX,sxlcdn.cn
+DOMAIN-SUFFIX,sxlcdn.com

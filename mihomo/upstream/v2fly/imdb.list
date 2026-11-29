@@ -1,0 +1,9 @@
+# name: upstream/v2fly/imdb
+# origin: v2fly:data/imdb
+# license: MIT
+# rules: 5
+DOMAIN-SUFFIX,boxofficemojo.com
+DOMAIN-SUFFIX,imdb
+DOMAIN-SUFFIX,imdb.com
+DOMAIN-SUFFIX,imdb.to
+DOMAIN-SUFFIX,media-imdb.com

@@ -1,0 +1,8 @@
+# name: upstream/v2fly/dailymotion
+# layer: upstream
+# origin: v2fly:data/dailymotion
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,dailymotion.com
+DOMAIN-SUFFIX,dm-event.net
+DOMAIN-SUFFIX,dmcdn.net

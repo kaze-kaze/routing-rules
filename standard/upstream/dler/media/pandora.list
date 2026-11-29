@@ -1,0 +1,6 @@
+# name: upstream/dler/media/pandora
+# layer: upstream
+# origin: dler:Surge/Surge 3/Provider/Media/Pandora.list
+# license: NONE
+# rules: 1
+DOMAIN-SUFFIX,pandora.com

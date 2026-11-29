@@ -1,0 +1,6 @@
+# name: upstream/v2fly/gfycat
+# layer: upstream
+# origin: v2fly:data/gfycat
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,gfycat.com

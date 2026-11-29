@@ -1,0 +1,14 @@
+# name: upstream/dler/media/niconico
+# layer: upstream
+# origin: dler:Surge/Surge 3/Provider/Media/Niconico.list
+# license: NONE
+# rules: 9
+DOMAIN-SUFFIX,dmc.nico
+DOMAIN-SUFFIX,nicodic.jp
+DOMAIN-SUFFIX,nicomanga.jp
+DOMAIN-SUFFIX,niconico.com
+DOMAIN-SUFFIX,nicoseiga.jp
+DOMAIN-SUFFIX,nicovideo.jp
+DOMAIN-SUFFIX,nimg.jp
+DOMAIN-SUFFIX,simg.jp
+DOMAIN-SUFFIX,socdm.com

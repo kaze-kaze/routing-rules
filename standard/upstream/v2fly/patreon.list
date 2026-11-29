@@ -1,0 +1,9 @@
+# name: upstream/v2fly/patreon
+# layer: upstream
+# origin: v2fly:data/patreon
+# license: MIT
+# rules: 4
+DOMAIN,live-patreon-marketing.pantheonsite.io
+DOMAIN-SUFFIX,patreon.com
+DOMAIN-SUFFIX,patreoncommunity.com
+DOMAIN-SUFFIX,patreonusercontent.com

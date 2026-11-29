@@ -1,0 +1,8 @@
+# name: upstream/dler/media/mytv-super
+# origin: dler:Surge/Surge 3/Provider/Media/myTV SUPER.list
+# license: NONE
+# rules: 4
+DOMAIN,rthklive2-lh.akamaihd.net
+DOMAIN-SUFFIX,mytvsuper.com
+DOMAIN-SUFFIX,tvb.com
+USER-AGENT,mytv*

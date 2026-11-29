@@ -1,0 +1,9 @@
+# name: upstream/v2fly/hotstar
+# origin: v2fly:data/hotstar
+# license: MIT
+# rules: 5
+DOMAIN-SUFFIX,hotstar-cdn.net
+DOMAIN-SUFFIX,hotstar-labs.com
+DOMAIN-SUFFIX,hotstar.com
+DOMAIN-SUFFIX,hotstarext.com
+DOMAIN-SUFFIX,hsprepack.akamaized.net

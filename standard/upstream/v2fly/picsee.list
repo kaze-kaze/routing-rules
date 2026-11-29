@@ -1,0 +1,11 @@
+# name: upstream/v2fly/picsee
+# layer: upstream
+# origin: v2fly:data/picsee
+# license: MIT
+# rules: 6
+DOMAIN-SUFFIX,pics.ee
+DOMAIN-SUFFIX,picsee.co
+DOMAIN-SUFFIX,picsee.pro
+DOMAIN-SUFFIX,pise.pw
+DOMAIN-SUFFIX,pros.ee
+DOMAIN-SUFFIX,pse.is

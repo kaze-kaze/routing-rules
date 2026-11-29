@@ -1,0 +1,5 @@
+# name: upstream/v2fly/lowiro
+# origin: v2fly:data/lowiro
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,lowiro.com

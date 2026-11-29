@@ -1,0 +1,8 @@
+# name: upstream/v2fly/dcard
+# origin: v2fly:data/dcard
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,dcard.cc
+DOMAIN-SUFFIX,dcard.io
+DOMAIN-SUFFIX,dcard.link
+DOMAIN-SUFFIX,dcard.tw

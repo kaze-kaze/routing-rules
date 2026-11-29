@@ -1,0 +1,7 @@
+# name: upstream/v2fly/moonvy
+# layer: upstream
+# origin: v2fly:data/moonvy
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,moonvy.com
+DOMAIN-SUFFIX,moonvy.cool

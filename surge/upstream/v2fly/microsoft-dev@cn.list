@@ -1,0 +1,9 @@
+# name: upstream/v2fly/microsoft-dev@cn
+# origin: v2fly:data/microsoft-dev@cn
+# license: MIT
+# rules: 5
+DOMAIN,download.visualstudio.microsoft.com
+DOMAIN,vscode.download.prss.microsoft.com
+DOMAIN-SUFFIX,microsoftreactor.cn
+DOMAIN-SUFFIX,microsoftreactor.com.cn
+DOMAIN-SUFFIX,reactorms.com.cn

@@ -1,0 +1,8 @@
+# name: upstream/v2fly/addthis
+# layer: upstream
+# origin: v2fly:data/addthis
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,addthis.com
+DOMAIN-SUFFIX,addthiscdn.com
+DOMAIN-SUFFIX,addthisedge.com

@@ -1,0 +1,14 @@
+# name: upstream/gaoyifan/cstnet6
+# layer: upstream
+# origin: gaoyifan:cstnet6.txt
+# license: MIT
+# rules: 9
+IP-CIDR6,2001:cc0::/32
+IP-CIDR6,2001:dcc:501::/48
+IP-CIDR6,2400:9580:300::/48
+IP-CIDR6,2400:dd00::/28
+IP-CIDR6,2401:8d00:12::/48
+IP-CIDR6,2401:8d00:3::/48
+IP-CIDR6,2401:8d00:7::/48
+IP-CIDR6,2401:de00::/32
+IP-CIDR6,2620:57:4004::/47

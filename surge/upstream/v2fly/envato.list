@@ -1,0 +1,8 @@
+# name: upstream/v2fly/envato
+# origin: v2fly:data/envato
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,envato-static.com
+DOMAIN-SUFFIX,envato.com
+DOMAIN-SUFFIX,envatousercontent.com
+DOMAIN-SUFFIX,themeforest.net

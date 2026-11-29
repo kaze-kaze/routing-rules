@@ -1,0 +1,7 @@
+# name: upstream/v2fly/pornpros
+# layer: upstream
+# origin: v2fly:data/pornpros
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,pornpros.com
+DOMAIN-SUFFIX,pornprosnetwork.com

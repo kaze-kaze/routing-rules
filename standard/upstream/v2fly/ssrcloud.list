@@ -1,0 +1,8 @@
+# name: upstream/v2fly/ssrcloud
+# layer: upstream
+# origin: v2fly:data/ssrcloud
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,airport-gov-cn.com
+DOMAIN-SUFFIX,cnix-gov-cn.com
+DOMAIN-SUFFIX,xn--d4ty0ojsqzfd.com

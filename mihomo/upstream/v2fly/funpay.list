@@ -1,0 +1,7 @@
+# name: upstream/v2fly/funpay
+# origin: v2fly:data/funpay
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,funpay.com
+DOMAIN-SUFFIX,funpay.ru
+DOMAIN-SUFFIX,sfunpay.com

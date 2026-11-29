@@ -1,0 +1,7 @@
+# name: upstream/v2fly/bangumi
+# origin: v2fly:data/bangumi
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,bangumi.tv
+DOMAIN-SUFFIX,bgm.tv
+DOMAIN-SUFFIX,chii.in

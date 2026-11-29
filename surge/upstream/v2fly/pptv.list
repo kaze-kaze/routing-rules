@@ -1,0 +1,7 @@
+# name: upstream/v2fly/pptv
+# origin: v2fly:data/pptv
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,pplive.cn
+DOMAIN-SUFFIX,pplive.com
+DOMAIN-SUFFIX,pptv.com

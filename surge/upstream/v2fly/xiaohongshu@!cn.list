@@ -1,0 +1,7 @@
+# name: upstream/v2fly/xiaohongshu@!cn
+# origin: v2fly:data/xiaohongshu@!cn
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,rednote.com
+DOMAIN-SUFFIX,rednote.com.my
+DOMAIN-SUFFIX,rednotecdn.com

@@ -1,0 +1,7 @@
+# name: upstream/v2fly/rthk
+# layer: upstream
+# origin: v2fly:data/rthk
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,etvonline.hk
+DOMAIN-SUFFIX,rthk.hk

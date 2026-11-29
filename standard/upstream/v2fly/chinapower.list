@@ -1,0 +1,6 @@
+# name: upstream/v2fly/chinapower
+# layer: upstream
+# origin: v2fly:data/chinapower
+# license: MIT
+# rules: 1
+DOMAIN,chinapower.csis.org

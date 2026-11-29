@@ -1,0 +1,5 @@
+# name: upstream/v2fly/lavteam
+# origin: v2fly:data/lavteam
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,lavteam.org

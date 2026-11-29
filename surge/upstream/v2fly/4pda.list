@@ -1,0 +1,5 @@
+# name: upstream/v2fly/4pda
+# origin: v2fly:data/4pda
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,4pda.to

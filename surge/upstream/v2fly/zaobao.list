@@ -1,0 +1,7 @@
+# name: upstream/v2fly/zaobao
+# origin: v2fly:data/zaobao
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,zaobao.com
+DOMAIN-SUFFIX,zaobao.com.sg
+DOMAIN-SUFFIX,zaobao.sg

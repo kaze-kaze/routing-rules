@@ -1,0 +1,6 @@
+# name: upstream/v2fly/apple-podcasts@cn
+# origin: v2fly:data/apple-podcasts@cn
+# license: MIT
+# rules: 2
+DOMAIN,amp-api.podcasts.apple.com
+DOMAIN,podcasts.apple.com

@@ -1,0 +1,5 @@
+# name: upstream/v2fly/ifast@cn
+# origin: v2fly:data/ifast@cn
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,ifastps.com.cn

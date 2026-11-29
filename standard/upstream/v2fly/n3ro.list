@@ -1,0 +1,8 @@
+# name: upstream/v2fly/n3ro
+# layer: upstream
+# origin: v2fly:data/n3ro
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,n3ro.lol
+DOMAIN-SUFFIX,n3ro.net
+DOMAIN-SUFFIX,n3ro.wtf

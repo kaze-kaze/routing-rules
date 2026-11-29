@@ -1,0 +1,5 @@
+# name: upstream/v2fly/nicegram@ads
+# origin: v2fly:data/nicegram@ads
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,adsgram.ai

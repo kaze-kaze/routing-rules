@@ -1,0 +1,8 @@
+# name: upstream/v2fly/hkbu
+# layer: upstream
+# origin: v2fly:data/hkbu
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,hkbu.edu.hk
+DOMAIN-SUFFIX,hkbu.hk
+DOMAIN-SUFFIX,xn--pssu7ci3q5oge0ai91q.xn--j6w193g

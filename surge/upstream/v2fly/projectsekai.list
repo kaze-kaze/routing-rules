@@ -1,0 +1,6 @@
+# name: upstream/v2fly/projectsekai
+# origin: v2fly:data/projectsekai
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,pjsekai.sega.jp
+DOMAIN-SUFFIX,sekai.colorfulpalette.org

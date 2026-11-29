@@ -1,0 +1,10 @@
+# name: upstream/v2fly/tutanota
+# origin: v2fly:data/tutanota
+# license: MIT
+# rules: 6
+DOMAIN-SUFFIX,keemail.me
+DOMAIN-SUFFIX,tuta.com
+DOMAIN-SUFFIX,tuta.io
+DOMAIN-SUFFIX,tutamail.com
+DOMAIN-SUFFIX,tutanota.com
+DOMAIN-SUFFIX,tutanota.de

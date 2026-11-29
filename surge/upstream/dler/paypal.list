@@ -1,0 +1,7 @@
+# name: upstream/dler/paypal
+# origin: dler:Surge/Surge 3/Provider/PayPal.list
+# license: NONE
+# rules: 3
+DOMAIN-SUFFIX,paypal.com
+DOMAIN-SUFFIX,paypalobjects.com
+USER-AGENT,PayPal*

@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain_suffix": [
+        "disco-api.com",
+        "discoveryplus.com",
+        "fwmrm.net",
+        "getblueshift.com",
+        "litix.io",
+        "mobile-collector.newrelic.com",
+        "uplynk.com"
+      ]
+    }
+  ]
+}

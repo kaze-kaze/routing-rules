@@ -1,0 +1,8 @@
+# name: upstream/v2fly/maocloud
+# layer: upstream
+# origin: v2fly:data/maocloud
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,maoyun.com
+DOMAIN-SUFFIX,maoyuncloud.cn
+DOMAIN-SUFFIX,maoyuncloud.com

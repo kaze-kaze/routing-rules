@@ -1,0 +1,12 @@
+# name: upstream/sukka/non_ip/my_us
+# layer: upstream
+# origin: sukka:List/non_ip/my_us.conf
+# license: AGPL-3.0
+# rules: 7
+DOMAIN,7h15.ru1353t.1s.m4d3.by.5ukk4w.skk.moe
+DOMAIN,cableav.tv
+DOMAIN,copymanga.site
+DOMAIN,jav.guru
+DOMAIN,www.coinbase.com
+DOMAIN-SUFFIX,crunchyroll.com
+DOMAIN-SUFFIX,mandaom.com

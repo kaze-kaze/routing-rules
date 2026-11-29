@@ -1,0 +1,10 @@
+# name: upstream/v2fly/firebase@telemetry
+# layer: upstream
+# origin: v2fly:data/firebase@telemetry
+# license: MIT
+# rules: 5
+DOMAIN,crashlyticsreports-pa.googleapis.com
+DOMAIN,firebase-settings.crashlytics.com
+DOMAIN,firebaselogging-pa.googleapis.com
+DOMAIN,firebaselogging.googleapis.com
+DOMAIN,update.crashlytics.com

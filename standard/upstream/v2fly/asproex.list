@@ -1,0 +1,7 @@
+# name: upstream/v2fly/asproex
+# layer: upstream
+# origin: v2fly:data/asproex
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,asproex.com
+DOMAIN-SUFFIX,asproexapi.com

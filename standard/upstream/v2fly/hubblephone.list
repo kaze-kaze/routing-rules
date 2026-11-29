@@ -1,0 +1,7 @@
+# name: upstream/v2fly/hubblephone
+# layer: upstream
+# origin: v2fly:data/hubblephone
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,hubblephone.com
+DOMAIN-SUFFIX,tsi.ai

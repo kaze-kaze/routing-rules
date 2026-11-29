@@ -1,0 +1,7 @@
+# name: upstream/v2fly/amazontrust
+# origin: v2fly:data/amazontrust
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,amazontrust.com
+DOMAIN-SUFFIX,awstrust.com
+DOMAIN-SUFFIX,ss2.us

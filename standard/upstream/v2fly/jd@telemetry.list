@@ -1,0 +1,6 @@
+# name: upstream/v2fly/jd@telemetry
+# layer: upstream
+# origin: v2fly:data/jd@telemetry
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,stat.m.jd.com

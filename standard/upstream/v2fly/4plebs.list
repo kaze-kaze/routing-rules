@@ -1,0 +1,7 @@
+# name: upstream/v2fly/4plebs
+# layer: upstream
+# origin: v2fly:data/4plebs
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,4pcdn.org
+DOMAIN-SUFFIX,4plebs.org

@@ -1,0 +1,12 @@
+# name: upstream/v2fly/hanyi
+# layer: upstream
+# origin: v2fly:data/hanyi
+# license: MIT
+# rules: 7
+DOMAIN,hellofontpreview.oss-cn-beijing.aliyuncs.com
+DOMAIN,hellowebfonts.oss-cn-beijing.aliyuncs.com
+DOMAIN-SUFFIX,fontstar.com.cn
+DOMAIN-SUFFIX,hanyi.com
+DOMAIN-SUFFIX,hanyi.com.cn
+DOMAIN-SUFFIX,hellofont.cn
+DOMAIN-SUFFIX,hellowebfont.com

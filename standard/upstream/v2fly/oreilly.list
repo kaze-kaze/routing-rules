@@ -1,0 +1,11 @@
+# name: upstream/v2fly/oreilly
+# layer: upstream
+# origin: v2fly:data/oreilly
+# license: MIT
+# rules: 6
+DOMAIN-SUFFIX,oreil.ly
+DOMAIN-SUFFIX,oreilly.com
+DOMAIN-SUFFIX,oreilly.com.cn
+DOMAIN-SUFFIX,oreilly.review
+DOMAIN-SUFFIX,oreillystatic.com
+DOMAIN-SUFFIX,orl.ly

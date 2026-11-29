@@ -1,0 +1,6 @@
+# name: upstream/v2fly/feedly
+# layer: upstream
+# origin: v2fly:data/feedly
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,feedly.com

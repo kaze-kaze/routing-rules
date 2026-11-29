@@ -1,0 +1,7 @@
+# name: upstream/sukka/non_ip/neteasemusic
+# origin: sukka:List/non_ip/neteasemusic.conf
+# license: AGPL-3.0
+# rules: 3
+DOMAIN,7h15.ru1353t.1s.m4d3.by.5ukk4w.skk.moe
+DOMAIN-SUFFIX,music.126.net
+DOMAIN-SUFFIX,music.163.com

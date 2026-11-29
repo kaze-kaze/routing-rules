@@ -1,0 +1,7 @@
+# name: upstream/v2fly/adobe@ads
+# origin: v2fly:data/adobe@ads
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,advertising.adobe.com
+DOMAIN-SUFFIX,demdex.net
+DOMAIN-SUFFIX,tubemogul.com

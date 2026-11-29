@@ -1,0 +1,6 @@
+# name: upstream/sukka/ip/stream_hk
+# layer: upstream
+# origin: sukka:List/ip/stream_hk.conf
+# license: AGPL-3.0
+# rules: 1
+DOMAIN,7h15.ru1353t.1s.m4d3.by.5ukk4w.skk.moe

@@ -1,0 +1,10 @@
+# name: upstream/v2fly/lianjia
+# layer: upstream
+# origin: v2fly:data/lianjia
+# license: MIT
+# rules: 5
+DOMAIN-SUFFIX,beckyroom.com
+DOMAIN-SUFFIX,bkzhibo.com
+DOMAIN-SUFFIX,ke.com
+DOMAIN-SUFFIX,lianjia.com
+DOMAIN-SUFFIX,ljcdn.com

@@ -1,0 +1,8 @@
+# name: upstream/v2fly/petrochina
+# origin: v2fly:data/petrochina
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,95504.net
+DOMAIN-SUFFIX,95504test.com
+DOMAIN-SUFFIX,cnpc.com.cn
+DOMAIN-SUFFIX,petrochina.com.cn

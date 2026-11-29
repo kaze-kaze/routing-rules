@@ -1,0 +1,7 @@
+# name: upstream/v2fly/pugpig
+# origin: v2fly:data/pugpig
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,pugpig-dev.com
+DOMAIN-SUFFIX,pugpig-stage.com
+DOMAIN-SUFFIX,pugpig.com

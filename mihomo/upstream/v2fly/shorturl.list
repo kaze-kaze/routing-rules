@@ -1,0 +1,5 @@
+# name: upstream/v2fly/shorturl
+# origin: v2fly:data/shorturl
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,shorturl.at

@@ -1,0 +1,5 @@
+# name: upstream/v2fly/category-logistics-cn@telemetry
+# origin: v2fly:data/category-logistics-cn@telemetry
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,v6-adashx.ut.cainiao.com

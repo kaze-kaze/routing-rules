@@ -1,0 +1,7 @@
+# name: upstream/v2fly/ximalaya@ads
+# origin: v2fly:data/ximalaya@ads
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,adbehavior.ximalaya.com
+DOMAIN-SUFFIX,adse.wsa.ximalaya.com
+DOMAIN-SUFFIX,adse.ximalaya.com

@@ -1,0 +1,7 @@
+# name: upstream/v2fly/ymtc
+# origin: v2fly:data/ymtc
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,ymtc.cn
+DOMAIN-SUFFIX,ymtc.com
+DOMAIN-SUFFIX,ymtc.com.cn

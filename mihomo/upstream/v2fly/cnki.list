@@ -1,0 +1,7 @@
+# name: upstream/v2fly/cnki
+# origin: v2fly:data/cnki
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,chndoi.org
+DOMAIN-SUFFIX,cnki.com.cn
+DOMAIN-SUFFIX,cnki.net

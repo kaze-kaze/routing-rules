@@ -1,0 +1,13 @@
+# name: upstream/v2fly/oneplus
+# layer: upstream
+# origin: v2fly:data/oneplus
+# license: MIT
+# rules: 8
+DOMAIN,community.oneplus.com
+DOMAIN-SUFFIX,h2os.com
+DOMAIN-SUFFIX,oneplus.cn
+DOMAIN-SUFFIX,oneplus.com
+DOMAIN-SUFFIX,oneplus.net
+DOMAIN-SUFFIX,oneplusbbs.com
+DOMAIN-SUFFIX,oneplusmobile.com
+DOMAIN-SUFFIX,opstatics.com

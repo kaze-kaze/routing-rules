@@ -1,0 +1,8 @@
+# name: upstream/v2fly/haier
+# origin: v2fly:data/haier
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,ehaier.com
+DOMAIN-SUFFIX,haier.com
+DOMAIN-SUFFIX,haier.net
+DOMAIN-SUFFIX,haiersmarthomes.com

@@ -1,0 +1,9 @@
+# name: upstream/v2fly/suishouji
+# origin: v2fly:data/suishouji
+# license: MIT
+# rules: 5
+DOMAIN-SUFFIX,feidee.cn
+DOMAIN-SUFFIX,feidee.com
+DOMAIN-SUFFIX,feidee.net
+DOMAIN-SUFFIX,ssjlicai.com
+DOMAIN-SUFFIX,sui.com

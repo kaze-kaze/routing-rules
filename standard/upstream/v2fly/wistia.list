@@ -1,0 +1,8 @@
+# name: upstream/v2fly/wistia
+# layer: upstream
+# origin: v2fly:data/wistia
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,embedwistia-a.akamaihd.net
+DOMAIN-SUFFIX,wistia.com
+DOMAIN-SUFFIX,wistia.net

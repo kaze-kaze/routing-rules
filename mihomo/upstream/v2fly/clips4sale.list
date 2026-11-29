@@ -1,0 +1,7 @@
+# name: upstream/v2fly/clips4sale
+# origin: v2fly:data/clips4sale
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,c4slive.com
+DOMAIN-SUFFIX,clips4sale.com
+DOMAIN-SUFFIX,videos4sale.com

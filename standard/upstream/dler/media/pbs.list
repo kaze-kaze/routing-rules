@@ -1,0 +1,7 @@
+# name: upstream/dler/media/pbs
+# layer: upstream
+# origin: dler:Surge/Surge 3/Provider/Media/PBS.list
+# license: NONE
+# rules: 2
+DOMAIN-SUFFIX,pbs.org
+USER-AGENT,PBS*

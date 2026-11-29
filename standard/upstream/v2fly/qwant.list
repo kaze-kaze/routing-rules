@@ -1,0 +1,9 @@
+# name: upstream/v2fly/qwant
+# layer: upstream
+# origin: v2fly:data/qwant
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,qwant.com
+DOMAIN-SUFFIX,qwant.de
+DOMAIN-SUFFIX,qwant.fr
+DOMAIN-SUFFIX,qwant.it

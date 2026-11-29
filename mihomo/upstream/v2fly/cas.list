@@ -1,0 +1,7 @@
+# name: upstream/v2fly/cas
+# origin: v2fly:data/cas
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,csdl.ac.cn
+DOMAIN-SUFFIX,iscas.ac.cn
+DOMAIN-SUFFIX,las.ac.cn

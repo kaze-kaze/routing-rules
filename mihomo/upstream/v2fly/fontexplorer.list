@@ -1,0 +1,5 @@
+# name: upstream/v2fly/fontexplorer
+# origin: v2fly:data/fontexplorer
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,fontexplorerx.com

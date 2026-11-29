@@ -1,0 +1,16 @@
+# name: upstream/v2fly/mortein
+# layer: upstream
+# origin: v2fly:data/mortein
+# license: MIT
+# rules: 11
+DOMAIN-SUFFIX,mortein.cn
+DOMAIN-SUFFIX,mortein.co.in
+DOMAIN-SUFFIX,mortein.co.nz
+DOMAIN-SUFFIX,mortein.co.za
+DOMAIN-SUFFIX,mortein.com
+DOMAIN-SUFFIX,mortein.com.au
+DOMAIN-SUFFIX,mortein.com.br
+DOMAIN-SUFFIX,mortein.com.ng
+DOMAIN-SUFFIX,mortein.com.pk
+DOMAIN-SUFFIX,morteincam.com
+DOMAIN-SUFFIX,pifpafarabia.com

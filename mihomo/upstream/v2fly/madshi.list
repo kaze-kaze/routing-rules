@@ -1,0 +1,8 @@
+# name: upstream/v2fly/madshi
+# origin: v2fly:data/madshi
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,madshi.net
+DOMAIN-SUFFIX,madvr.com
+DOMAIN-SUFFIX,madvr.net
+DOMAIN-SUFFIX,madvrlabs.llc

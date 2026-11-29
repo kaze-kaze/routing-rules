@@ -1,0 +1,6 @@
+# name: upstream/v2fly/nyaa
+# origin: v2fly:data/nyaa
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,nyaa.net
+DOMAIN-SUFFIX,nyaa.si

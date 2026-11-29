@@ -1,0 +1,8 @@
+# name: upstream/v2fly/zoom
+# layer: upstream
+# origin: v2fly:data/zoom
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,zoom.com
+DOMAIN-SUFFIX,zoom.com.cn
+DOMAIN-SUFFIX,zoom.us

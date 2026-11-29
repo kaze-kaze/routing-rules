@@ -1,0 +1,6 @@
+# name: upstream/v2fly/westerndigital@cn
+# layer: upstream
+# origin: v2fly:data/westerndigital@cn
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,sandisk.cn

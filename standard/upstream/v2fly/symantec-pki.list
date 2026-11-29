@@ -1,0 +1,10 @@
+# name: upstream/v2fly/symantec-pki
+# layer: upstream
+# origin: v2fly:data/symantec-pki
+# license: MIT
+# rules: 5
+DOMAIN-SUFFIX,pki.symantec.com
+DOMAIN-SUFFIX,symauth.com
+DOMAIN-SUFFIX,symcb.com
+DOMAIN-SUFFIX,symcd.com
+DOMAIN-SUFFIX,ws.symantec.com

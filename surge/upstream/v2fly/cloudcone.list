@@ -1,0 +1,8 @@
+# name: upstream/v2fly/cloudcone
+# origin: v2fly:data/cloudcone
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,clco.cc
+DOMAIN-SUFFIX,cloudc.one
+DOMAIN-SUFFIX,cloudcone.com
+DOMAIN-SUFFIX,cloudcone.net

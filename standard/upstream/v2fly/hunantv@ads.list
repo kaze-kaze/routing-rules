@@ -1,0 +1,11 @@
+# name: upstream/v2fly/hunantv@ads
+# layer: upstream
+# origin: v2fly:data/hunantv@ads
+# license: MIT
+# rules: 6
+DOMAIN-SUFFIX,click.hunantv.com
+DOMAIN-SUFFIX,da.hunantv.com
+DOMAIN-SUFFIX,da.mgtv.com
+DOMAIN-SUFFIX,log.hunantv.com
+DOMAIN-SUFFIX,log.v2.hunantv.com
+DOMAIN-SUFFIX,res.hunantv.com

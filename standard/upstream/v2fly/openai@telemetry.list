@@ -1,0 +1,8 @@
+# name: upstream/v2fly/openai@telemetry
+# layer: upstream
+# origin: v2fly:data/openai@telemetry
+# license: MIT
+# rules: 3
+DOMAIN,browser-intake-datadoghq.com
+DOMAIN,o33249.ingest.sentry.io
+DOMAIN,o33249.ingest.us.sentry.io

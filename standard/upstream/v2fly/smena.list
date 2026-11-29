@@ -1,0 +1,6 @@
+# name: upstream/v2fly/smena
+# layer: upstream
+# origin: v2fly:data/smena
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,smena.cafe

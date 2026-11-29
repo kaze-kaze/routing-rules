@@ -1,0 +1,8 @@
+# name: upstream/v2fly/taikang
+# origin: v2fly:data/taikang
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,taikang.com
+DOMAIN-SUFFIX,taikanglife.com
+DOMAIN-SUFFIX,taikangzhijia.com
+DOMAIN-SUFFIX,tkhealthcare.com

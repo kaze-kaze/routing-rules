@@ -1,0 +1,7 @@
+# name: upstream/v2fly/pagecdn
+# layer: upstream
+# origin: v2fly:data/pagecdn
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,pagecdn.com
+DOMAIN-SUFFIX,pagecdn.io

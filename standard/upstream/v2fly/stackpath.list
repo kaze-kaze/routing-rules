@@ -1,0 +1,7 @@
+# name: upstream/v2fly/stackpath
+# layer: upstream
+# origin: v2fly:data/stackpath
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,stackpath.com
+DOMAIN-SUFFIX,stackpath.dev

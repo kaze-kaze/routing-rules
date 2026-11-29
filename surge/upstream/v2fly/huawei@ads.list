@@ -1,0 +1,5 @@
+# name: upstream/v2fly/huawei@ads
+# origin: v2fly:data/huawei@ads
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,dt.dbankcloud.ru

@@ -1,0 +1,7 @@
+# name: upstream/v2fly/johren
+# layer: upstream
+# origin: v2fly:data/johren
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,johren.games
+DOMAIN-SUFFIX,johren.net

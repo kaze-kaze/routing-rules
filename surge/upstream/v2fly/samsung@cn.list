@@ -1,0 +1,8 @@
+# name: upstream/v2fly/samsung@cn
+# origin: v2fly:data/samsung@cn
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,samsung.com.cn
+DOMAIN-SUFFIX,samsungcloudcn.com
+DOMAIN-SUFFIX,samsungeshop.com.cn
+DOMAIN-SUFFIX,samsunghealthcn.com

@@ -1,0 +1,6 @@
+# name: upstream/v2fly/mapbox
+# origin: v2fly:data/mapbox
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,mapbox.cn
+DOMAIN-SUFFIX,mapbox.com

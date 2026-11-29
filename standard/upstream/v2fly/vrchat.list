@@ -1,0 +1,8 @@
+# name: upstream/v2fly/vrchat
+# layer: upstream
+# origin: v2fly:data/vrchat
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,vrchat.cloud
+DOMAIN-SUFFIX,vrchat.com
+DOMAIN-SUFFIX,vrchat.net

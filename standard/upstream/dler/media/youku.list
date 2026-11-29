@@ -1,0 +1,8 @@
+# name: upstream/dler/media/youku
+# layer: upstream
+# origin: dler:Surge/Surge 3/Provider/Media/Youku.list
+# license: NONE
+# rules: 3
+DOMAIN-SUFFIX,soku.com
+DOMAIN-SUFFIX,ykimg.com
+DOMAIN-SUFFIX,youku.com

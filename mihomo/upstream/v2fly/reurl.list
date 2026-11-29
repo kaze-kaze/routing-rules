@@ -1,0 +1,5 @@
+# name: upstream/v2fly/reurl
+# origin: v2fly:data/reurl
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,reurl.cc

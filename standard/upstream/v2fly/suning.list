@@ -1,0 +1,11 @@
+# name: upstream/v2fly/suning
+# layer: upstream
+# origin: v2fly:data/suning
+# license: MIT
+# rules: 6
+DOMAIN-SUFFIX,cnsuning.com
+DOMAIN-SUFFIX,suning.cn
+DOMAIN-SUFFIX,suning.com
+DOMAIN-SUFFIX,suningcloud.com
+DOMAIN-SUFFIX,suningestate.com
+DOMAIN-SUFFIX,suningholdings.com

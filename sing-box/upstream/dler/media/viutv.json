@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain_suffix": [
+        "nowe.com",
+        "viu.com",
+        "viu.now.com",
+        "viu.tv"
+      ]
+    }
+  ]
+}

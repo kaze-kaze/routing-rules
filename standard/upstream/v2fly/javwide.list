@@ -1,0 +1,7 @@
+# name: upstream/v2fly/javwide
+# layer: upstream
+# origin: v2fly:data/javwide
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,javwide.com
+DOMAIN-SUFFIX,javwide.tv

@@ -1,0 +1,7 @@
+# name: upstream/v2fly/kugou@ads
+# origin: v2fly:data/kugou@ads
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,ads.service.kugou.com
+DOMAIN-SUFFIX,adserviceretry.kglink.cn
+DOMAIN-SUFFIX,adserviceretry.kugou.com

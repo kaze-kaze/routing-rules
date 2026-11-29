@@ -1,0 +1,7 @@
+# name: upstream/v2fly/kindle@cn
+# origin: v2fly:data/kindle@cn
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,kindle.cn
+DOMAIN-SUFFIX,kindleoasis.cn
+DOMAIN-SUFFIX,kindleoasis.com.cn

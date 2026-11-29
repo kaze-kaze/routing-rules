@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "main_commit": "2e000c95b6924e7020a99dcecf411bce2f4b68a3",
+  "sources": {
+    "dler": {
+      "repo": "dler-io/Rules",
+      "branch": "main",
+      "commit": "1893c8accfcbeb8f3e3ba2ab8740c40d92d662da",
+      "committed_at": "2026-11-24T14:55:41Z",
+      "license": "NONE"
+    },
+    "sukka": {
+      "repo": "SukkaLab/ruleset.skk.moe",
+      "branch": "master",
+      "commit": "c1a0638df2e801685c72e6cc4b872afb70ffb387",
+      "committed_at": "2026-11-28T22:46:51Z",
+      "license": "AGPL-3.0"
+    },
+    "v2fly": {
+      "repo": "v2fly/domain-list-community",
+      "branch": "master",
+      "commit": "a8727b99c31d7868243010ebdafb65fbfb6d19d6",
+      "committed_at": "2026-11-29T02:19:01Z",
+      "license": "MIT"
+    },
+    "gfwlist": {
+      "repo": "gfwlist/gfwlist",
+      "branch": "master",
+      "commit": "644ecc2e10da60b0f5cd774bf4f41c8a4f1e74b7",
+      "committed_at": "2026-11-27T10:49:09Z",
+      "license": "LGPL-2.1"
+    },
+    "chinalist": {
+      "repo": "felixonmars/dnsmasq-china-list",
+      "branch": "master",
+      "commit": "a30697b2725cbe2691312e12878ab3fea5697513",
+      "committed_at": "2026-11-14T12:58:28Z",
+      "license": "WTFPL"
+    },
+    "gaoyifan": {
+      "repo": "gaoyifan/china-operator-ip",
+      "branch": "ip-lists",
+      "commit": "694f2ff3c1517a7e4bfe8f265752afd43f815e54",
+      "committed_at": "2026-11-28T11:01:21Z",
+      "license": "MIT"
+    },
+    "chnroutes2": {
+      "repo": "misakaio/chnroutes2",
+      "branch": "master",
+      "commit": "7d78fa25063beb6138d864498c313143f0c9cfbe",
+      "committed_at": "2026-11-29T10:00:04Z",
+      "license": "CC-BY-SA-4.0"
+    },
+    "viewer12": {
+      "repo": "viewer12/OverseasAI.list",
+      "branch": "main",
+      "commit": "b450009533f61a4b188bf3529882f861a052a982",
+      "committed_at": "2026-11-29T09:36:01Z",
+      "license": "GPL-2.0"
+    }
+  },
+  "tools": {
+    "sing-box": "1.14.2",
+    "xray": "26.11.9"
+  },
+  "totals": {
+    "rulesets": 2179,
+    "rules": 315733,
+    "empty": 3
+  }
+}

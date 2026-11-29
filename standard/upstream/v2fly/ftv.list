@@ -1,0 +1,8 @@
+# name: upstream/v2fly/ftv
+# layer: upstream
+# origin: v2fly:data/ftv
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,4gtv.tv
+DOMAIN-SUFFIX,ftv.com.tw
+DOMAIN-SUFFIX,ftvnews.com.tw

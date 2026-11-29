@@ -1,0 +1,8 @@
+# name: upstream/v2fly/gamesplanet
+# layer: upstream
+# origin: v2fly:data/gamesplanet
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,gamesplanet.com
+DOMAIN-SUFFIX,gametap.com
+DOMAIN-SUFFIX,gpstatic.com

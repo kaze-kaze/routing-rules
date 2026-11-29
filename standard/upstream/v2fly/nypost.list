@@ -1,0 +1,8 @@
+# name: upstream/v2fly/nypost
+# layer: upstream
+# origin: v2fly:data/nypost
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,nypost.com
+DOMAIN-SUFFIX,nypost.help
+DOMAIN-SUFFIX,nypostreprints.com

@@ -1,0 +1,6 @@
+# name: upstream/v2fly/medium
+# origin: v2fly:data/medium
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,medium.com
+DOMAIN-SUFFIX,medium.systems

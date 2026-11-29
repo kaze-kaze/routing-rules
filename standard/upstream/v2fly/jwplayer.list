@@ -1,0 +1,11 @@
+# name: upstream/v2fly/jwplayer
+# layer: upstream
+# origin: v2fly:data/jwplayer
+# license: MIT
+# rules: 6
+DOMAIN-SUFFIX,jwpcdn.com
+DOMAIN-SUFFIX,jwplatform.com
+DOMAIN-SUFFIX,jwplayer.com
+DOMAIN-SUFFIX,jwpltx.com
+DOMAIN-SUFFIX,jwpsrv.com
+DOMAIN-SUFFIX,longtailvideo.com

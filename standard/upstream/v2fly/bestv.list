@@ -1,0 +1,12 @@
+# name: upstream/v2fly/bestv
+# layer: upstream
+# origin: v2fly:data/bestv
+# license: MIT
+# rules: 7
+DOMAIN-SUFFIX,bbtv.cn
+DOMAIN-SUFFIX,bestv.com.cn
+DOMAIN-SUFFIX,bestvcdn.cn
+DOMAIN-SUFFIX,bestvcdn.com
+DOMAIN-SUFFIX,bestvcdn.com.cn
+DOMAIN-SUFFIX,bestvcdn.net
+DOMAIN-SUFFIX,smgbb.cn

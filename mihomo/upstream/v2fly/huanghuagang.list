@@ -1,0 +1,5 @@
+# name: upstream/v2fly/huanghuagang
+# origin: v2fly:data/huanghuagang
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,huanghuagang.org

@@ -1,0 +1,7 @@
+# name: upstream/v2fly/flyio
+# origin: v2fly:data/flyio
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,fly.dev
+DOMAIN-SUFFIX,fly.io
+DOMAIN-SUFFIX,flyio.net

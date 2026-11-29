@@ -1,0 +1,10 @@
+# name: upstream/v2fly/colorfulclouds
+# origin: v2fly:data/colorfulclouds
+# license: MIT
+# rules: 6
+DOMAIN-SUFFIX,caiyunai.com
+DOMAIN-SUFFIX,caiyunapp.com
+DOMAIN-SUFFIX,caiyuncdn.com
+DOMAIN-SUFFIX,colorfulclouds.com
+DOMAIN-SUFFIX,colorfulclouds.net
+DOMAIN-SUFFIX,xiaomengai.com

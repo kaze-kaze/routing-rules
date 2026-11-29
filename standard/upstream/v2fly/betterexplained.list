@@ -1,0 +1,6 @@
+# name: upstream/v2fly/betterexplained
+# layer: upstream
+# origin: v2fly:data/betterexplained
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,betterexplained.com

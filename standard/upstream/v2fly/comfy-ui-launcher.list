@@ -1,0 +1,6 @@
+# name: upstream/v2fly/comfy-ui-launcher
+# layer: upstream
+# origin: v2fly:data/comfy-ui-launcher
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,oystermercury.top

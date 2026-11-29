@@ -1,0 +1,9 @@
+# name: upstream/dler/media/line-tv
+# layer: upstream
+# origin: dler:Surge/Surge 3/Provider/Media/Line TV.list
+# license: NONE
+# rules: 4
+DOMAIN-SUFFIX,d3c7rimkq79yfu.cloudfront.net
+DOMAIN-SUFFIX,linetv.tw
+DOMAIN-SUFFIX,profile.line-scdn.net
+USER-AGENT,LINE*

@@ -1,0 +1,7 @@
+# name: upstream/v2fly/duolingo@ads
+# origin: v2fly:data/duolingo@ads
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,ads-api.duolingo.com
+DOMAIN-SUFFIX,analytics.vpc.duolingo.com
+DOMAIN-SUFFIX,metrics.duolingo.com

@@ -1,0 +1,9 @@
+# name: upstream/v2fly/bootcdn
+# layer: upstream
+# origin: v2fly:data/bootcdn
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,bootcdn.cn
+DOMAIN-SUFFIX,bootcdn.net
+DOMAIN-SUFFIX,bootcss.com
+DOMAIN-SUFFIX,phpcomposer.com

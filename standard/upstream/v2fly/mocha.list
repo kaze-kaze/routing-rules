@@ -1,0 +1,6 @@
+# name: upstream/v2fly/mocha
+# layer: upstream
+# origin: v2fly:data/mocha
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,mochajs.org

@@ -1,0 +1,7 @@
+# name: upstream/v2fly/scala
+# layer: upstream
+# origin: v2fly:data/scala
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,scala-lang.org
+DOMAIN-SUFFIX,scala-sbt.org

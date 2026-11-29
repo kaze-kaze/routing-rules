@@ -1,0 +1,10 @@
+# name: upstream/v2fly/hisense
+# origin: v2fly:data/hisense
+# license: MIT
+# rules: 6
+DOMAIN-SUFFIX,hisense-home.com
+DOMAIN-SUFFIX,hisense.com
+DOMAIN-SUFFIX,hisensehitachi.com
+DOMAIN-SUFFIX,hisensekf.com
+DOMAIN-SUFFIX,hismarttv.com
+DOMAIN-SUFFIX,juhaokan.org

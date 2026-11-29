@@ -1,0 +1,12 @@
+# name: upstream/v2fly/archivetoday
+# layer: upstream
+# origin: v2fly:data/archivetoday
+# license: MIT
+# rules: 7
+DOMAIN-SUFFIX,archive.fo
+DOMAIN-SUFFIX,archive.is
+DOMAIN-SUFFIX,archive.li
+DOMAIN-SUFFIX,archive.md
+DOMAIN-SUFFIX,archive.ph
+DOMAIN-SUFFIX,archive.today
+DOMAIN-SUFFIX,archive.vn

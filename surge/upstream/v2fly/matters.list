@@ -1,0 +1,8 @@
+# name: upstream/v2fly/matters
+# origin: v2fly:data/matters
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,matters.news
+DOMAIN-SUFFIX,matters.one
+DOMAIN-SUFFIX,matters.town
+DOMAIN-SUFFIX,mattersprotocol.io

@@ -1,0 +1,5 @@
+# name: upstream/v2fly/skillshare
+# origin: v2fly:data/skillshare
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,skillshare.com

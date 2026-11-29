@@ -1,0 +1,7 @@
+# name: upstream/v2fly/pingsx
+# layer: upstream
+# origin: v2fly:data/pingsx
+# license: MIT
+# rules: 2
+DOMAIN,public-us-pingsx.api.clonoth.com
+DOMAIN-SUFFIX,ping.sx

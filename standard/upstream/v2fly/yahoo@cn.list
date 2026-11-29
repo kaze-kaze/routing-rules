@@ -1,0 +1,7 @@
+# name: upstream/v2fly/yahoo@cn
+# layer: upstream
+# origin: v2fly:data/yahoo@cn
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,yahoo.cn
+DOMAIN-SUFFIX,yahoo.com.cn

@@ -1,0 +1,6 @@
+# name: upstream/v2fly/betboom
+# origin: v2fly:data/betboom
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,betboom.ru
+DOMAIN-SUFFIX,mobile-bb.com

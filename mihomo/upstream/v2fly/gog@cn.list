@@ -1,0 +1,5 @@
+# name: upstream/v2fly/gog@cn
+# origin: v2fly:data/gog@cn
+# license: MIT
+# rules: 1
+DOMAIN,gog.qtlglb.com

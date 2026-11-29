@@ -1,0 +1,6 @@
+# name: upstream/v2fly/addtoany
+# layer: upstream
+# origin: v2fly:data/addtoany
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,addtoany.com

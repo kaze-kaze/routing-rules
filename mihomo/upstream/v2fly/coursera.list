@@ -1,0 +1,8 @@
+# name: upstream/v2fly/coursera
+# origin: v2fly:data/coursera
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,coursera-for-business.org
+DOMAIN-SUFFIX,coursera.community
+DOMAIN-SUFFIX,coursera.help
+DOMAIN-SUFFIX,coursera.org

@@ -1,0 +1,9 @@
+# name: upstream/v2fly/segment
+# layer: upstream
+# origin: v2fly:data/segment
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,segment.com
+DOMAIN-SUFFIX,segment.io
+DOMAIN-SUFFIX,segmenthub.com
+DOMAIN-SUFFIX,segmentify.com

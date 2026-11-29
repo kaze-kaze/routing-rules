@@ -1,0 +1,10 @@
+# name: upstream/v2fly/cnet
+# layer: upstream
+# origin: v2fly:data/cnet
+# license: MIT
+# rules: 5
+DOMAIN-SUFFIX,cnet.co.kr
+DOMAIN-SUFFIX,cnet.com
+DOMAIN-SUFFIX,cnet.de
+DOMAIN-SUFFIX,cnetfrance.fr
+DOMAIN-SUFFIX,download.com

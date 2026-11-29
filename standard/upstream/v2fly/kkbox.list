@@ -1,0 +1,10 @@
+# name: upstream/v2fly/kkbox
+# layer: upstream
+# origin: v2fly:data/kkbox
+# license: MIT
+# rules: 5
+DOMAIN-SUFFIX,kfs.io
+DOMAIN-SUFFIX,kk.stream
+DOMAIN-SUFFIX,kkbox.com
+DOMAIN-SUFFIX,kkbox.com.tw
+DOMAIN-SUFFIX,kktix.com

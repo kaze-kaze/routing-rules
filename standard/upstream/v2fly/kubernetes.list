@@ -1,0 +1,7 @@
+# name: upstream/v2fly/kubernetes
+# layer: upstream
+# origin: v2fly:data/kubernetes
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,k8s.io
+DOMAIN-SUFFIX,kubernetes.io

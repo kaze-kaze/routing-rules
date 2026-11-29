@@ -1,0 +1,10 @@
+# name: upstream/v2fly/zhubajie
+# layer: upstream
+# origin: v2fly:data/zhubajie
+# license: MIT
+# rules: 5
+DOMAIN-SUFFIX,tianpeng.com
+DOMAIN-SUFFIX,zbj.com
+DOMAIN-SUFFIX,zbjdev.com
+DOMAIN-SUFFIX,zbjimg.com
+DOMAIN-SUFFIX,zhubajie.com

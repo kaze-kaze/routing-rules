@@ -1,0 +1,9 @@
+# name: upstream/v2fly/unitychina@ads
+# origin: v2fly:data/unitychina@ads
+# license: MIT
+# rules: 5
+DOMAIN-SUFFIX,ads.unitychina.cn
+DOMAIN-SUFFIX,splash-ads.cdn.unity.cn
+DOMAIN-SUFFIX,splash-ads.unitychina.cn
+DOMAIN-SUFFIX,unityads.unity.cn
+DOMAIN-SUFFIX,unityads.unitychina.cn

@@ -1,0 +1,10 @@
+# name: upstream/v2fly/kurogames@!cn
+# layer: upstream
+# origin: v2fly:data/kurogames@!cn
+# license: MIT
+# rules: 5
+DOMAIN-SUFFIX,aki-game.net
+DOMAIN-SUFFIX,aki-game2.net
+DOMAIN-SUFFIX,kurogame-service.com
+DOMAIN-SUFFIX,kurogame.net
+DOMAIN-SUFFIX,kurogames.net

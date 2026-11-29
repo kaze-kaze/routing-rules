@@ -1,0 +1,5 @@
+# name: upstream/v2fly/code
+# origin: v2fly:data/code
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,code.org

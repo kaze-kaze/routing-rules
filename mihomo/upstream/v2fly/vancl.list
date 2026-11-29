@@ -1,0 +1,7 @@
+# name: upstream/v2fly/vancl
+# origin: v2fly:data/vancl
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,vancl.com
+DOMAIN-SUFFIX,vanclimg.com
+DOMAIN-SUFFIX,vcimg.com

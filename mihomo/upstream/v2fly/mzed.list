@@ -1,0 +1,5 @@
+# name: upstream/v2fly/mzed
+# origin: v2fly:data/mzed
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,mzed.com

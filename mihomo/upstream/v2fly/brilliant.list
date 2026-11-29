@@ -1,0 +1,5 @@
+# name: upstream/v2fly/brilliant
+# origin: v2fly:data/brilliant
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,brilliant.org

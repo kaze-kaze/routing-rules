@@ -1,0 +1,7 @@
+# name: upstream/v2fly/vrcdn
+# origin: v2fly:data/vrcdn
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,vrcdn.cloud
+DOMAIN-SUFFIX,vrcdn.live
+DOMAIN-SUFFIX,vrcdn.video

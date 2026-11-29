@@ -1,0 +1,6 @@
+# name: upstream/v2fly/linotype
+# layer: upstream
+# origin: v2fly:data/linotype
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,linotype.com

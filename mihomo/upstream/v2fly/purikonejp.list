@@ -1,0 +1,8 @@
+# name: upstream/v2fly/purikonejp
+# origin: v2fly:data/purikonejp
+# license: MIT
+# rules: 4
+DOMAIN,prd-priconne-redive.akamaized.net
+DOMAIN-SUFFIX,api-priconne-redive.cygames.jp
+DOMAIN-SUFFIX,omotenashi.cygames.jp
+DOMAIN-SUFFIX,priconne-redive.jp

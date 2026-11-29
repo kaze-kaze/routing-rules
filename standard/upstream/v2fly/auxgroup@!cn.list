@@ -1,0 +1,12 @@
+# name: upstream/v2fly/auxgroup@!cn
+# layer: upstream
+# origin: v2fly:data/auxgroup@!cn
+# license: MIT
+# rules: 7
+DOMAIN-SUFFIX,aufit-air.com
+DOMAIN-SUFFIX,aux-global.com
+DOMAIN-SUFFIX,auxair.com
+DOMAIN-SUFFIX,auxcac.cn
+DOMAIN-SUFFIX,auxsmart.com
+DOMAIN-SUFFIX,sanxingelectric.com
+DOMAIN-SUFFIX,shinflow.com

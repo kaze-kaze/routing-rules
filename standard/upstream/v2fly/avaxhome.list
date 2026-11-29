@@ -1,0 +1,12 @@
+# name: upstream/v2fly/avaxhome
+# layer: upstream
+# origin: v2fly:data/avaxhome
+# license: MIT
+# rules: 7
+DOMAIN-SUFFIX,avh.world
+DOMAIN-SUFFIX,avxde.org
+DOMAIN-SUFFIX,avxhm.is
+DOMAIN-SUFFIX,avxhm.se
+DOMAIN-SUFFIX,avxlive.icu
+DOMAIN-SUFFIX,xsava.xyz
+DOMAIN-SUFFIX,zavat.pw

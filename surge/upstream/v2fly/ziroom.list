@@ -1,0 +1,6 @@
+# name: upstream/v2fly/ziroom
+# origin: v2fly:data/ziroom
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,ziroom.com
+DOMAIN-SUFFIX,ziroomapartment.com

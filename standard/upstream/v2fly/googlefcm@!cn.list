@@ -1,0 +1,12 @@
+# name: upstream/v2fly/googlefcm@!cn
+# layer: upstream
+# origin: v2fly:data/googlefcm@!cn
+# license: MIT
+# rules: 7
+DOMAIN,alt1-mtalk.google.com
+DOMAIN,alt2-mtalk.google.com
+DOMAIN,alt3-mtalk.google.com
+DOMAIN,alt4-mtalk.google.com
+DOMAIN,alt5-mtalk.google.com
+DOMAIN,alt6-mtalk.google.com
+DOMAIN,mtalk.google.com

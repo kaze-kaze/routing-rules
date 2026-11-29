@@ -1,0 +1,6 @@
+# name: upstream/v2fly/msn@cn
+# origin: v2fly:data/msn@cn
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,microsoftnews.cn
+DOMAIN-SUFFIX,msn.cn

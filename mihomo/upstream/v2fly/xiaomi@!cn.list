@@ -1,0 +1,6 @@
+# name: upstream/v2fly/xiaomi@!cn
+# origin: v2fly:data/xiaomi@!cn
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,c.mi.com
+DOMAIN-SUFFIX,global.market.xiaomi.com

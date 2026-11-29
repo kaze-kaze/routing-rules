@@ -1,0 +1,7 @@
+# name: upstream/v2fly/linkedin@cn
+# layer: upstream
+# origin: v2fly:data/linkedin@cn
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,licdn.cn
+DOMAIN-SUFFIX,linkedin.cn

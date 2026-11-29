@@ -1,0 +1,10 @@
+# name: upstream/v2fly/qualcomm@cn
+# origin: v2fly:data/qualcomm@cn
+# license: MIT
+# rules: 6
+DOMAIN-SUFFIX,gpsonextra.net
+DOMAIN-SUFFIX,izatcloud.net
+DOMAIN-SUFFIX,qceventscenter.com.cn
+DOMAIN-SUFFIX,qualcomm.cn
+DOMAIN-SUFFIX,qualcomm.cn.cdn.cloudflare.net
+DOMAIN-SUFFIX,xtracloud.cn

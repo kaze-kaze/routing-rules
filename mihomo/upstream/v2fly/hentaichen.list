@@ -1,0 +1,10 @@
+# name: upstream/v2fly/hentaichen
+# origin: v2fly:data/hentaichen
+# license: MIT
+# rules: 6
+DOMAIN-SUFFIX,h-chan.me
+DOMAIN-SUFFIX,hentai-chan.com
+DOMAIN-SUFFIX,hentai-chan.live
+DOMAIN-SUFFIX,hentaichan.live
+DOMAIN-SUFFIX,hentaichan.me
+DOMAIN-SUFFIX,imgschan.xyz

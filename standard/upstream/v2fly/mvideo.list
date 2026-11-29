@@ -1,0 +1,8 @@
+# name: upstream/v2fly/mvideo
+# layer: upstream
+# origin: v2fly:data/mvideo
+# license: MIT
+# rules: 3
+DOMAIN,mvideo.edna.io
+DOMAIN-SUFFIX,acmvid.com
+DOMAIN-SUFFIX,mvideo.ru

@@ -1,0 +1,11 @@
+# name: upstream/v2fly/category-travel-ir
+# origin: v2fly:data/category-travel-ir
+# license: MIT
+# rules: 7
+DOMAIN-SUFFIX,alibaba.ir
+DOMAIN-SUFFIX,flightio.com
+DOMAIN-SUFFIX,mrbilit.com
+DOMAIN-SUFFIX,tap30.services
+DOMAIN-SUFFIX,tap33.me
+DOMAIN-SUFFIX,tapsi.cab
+DOMAIN-SUFFIX,tapsi.ir

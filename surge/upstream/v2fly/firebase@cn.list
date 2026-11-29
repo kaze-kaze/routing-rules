@@ -1,0 +1,7 @@
+# name: upstream/v2fly/firebase@cn
+# origin: v2fly:data/firebase@cn
+# license: MIT
+# rules: 3
+DOMAIN,crashlyticsreports-pa.googleapis.com
+DOMAIN,firebase-settings.crashlytics.com
+DOMAIN,update.crashlytics.com

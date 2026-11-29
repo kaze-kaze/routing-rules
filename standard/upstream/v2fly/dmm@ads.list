@@ -1,0 +1,16 @@
+# name: upstream/v2fly/dmm@ads
+# layer: upstream
+# origin: v2fly:data/dmm@ads
+# license: MIT
+# rules: 11
+DOMAIN-SUFFIX,ad.games.dmm.com
+DOMAIN-SUFFIX,bluekai.com
+DOMAIN-SUFFIX,fout.jp
+DOMAIN-SUFFIX,gmossp-sp.jp
+DOMAIN-SUFFIX,i-mobile.co.jp
+DOMAIN-SUFFIX,im-apps.net
+DOMAIN-SUFFIX,impact-ad.jp
+DOMAIN-SUFFIX,ladsp.com
+DOMAIN-SUFFIX,microad.co.jp
+DOMAIN-SUFFIX,microad.jp
+DOMAIN-SUFFIX,socdm.com

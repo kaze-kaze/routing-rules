@@ -1,0 +1,7 @@
+# name: upstream/dler/media/moo
+# layer: upstream
+# origin: dler:Surge/Surge 3/Provider/Media/MOO.list
+# license: NONE
+# rules: 2
+USER-AGENT,MOO*
+USER-AGENT,TencentMidasConnect*

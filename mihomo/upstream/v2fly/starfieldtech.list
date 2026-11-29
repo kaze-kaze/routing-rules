@@ -1,0 +1,5 @@
+# name: upstream/v2fly/starfieldtech
+# origin: v2fly:data/starfieldtech
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,starfieldtech.com

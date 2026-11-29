@@ -1,0 +1,6 @@
+# name: upstream/v2fly/rsshub
+# layer: upstream
+# origin: v2fly:data/rsshub
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,rsshub.app

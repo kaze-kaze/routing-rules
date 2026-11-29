@@ -1,0 +1,5 @@
+# name: upstream/v2fly/starbucks@cn
+# origin: v2fly:data/starbucks@cn
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,starbucks.com.cn

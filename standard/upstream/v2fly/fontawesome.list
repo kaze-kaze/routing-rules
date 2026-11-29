@@ -1,0 +1,7 @@
+# name: upstream/v2fly/fontawesome
+# layer: upstream
+# origin: v2fly:data/fontawesome
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,fontawesome.com
+DOMAIN-SUFFIX,fortawesome.com

@@ -1,0 +1,7 @@
+# name: upstream/v2fly/haveibeenpwned
+# layer: upstream
+# origin: v2fly:data/haveibeenpwned
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,haveibeenpwned.com
+DOMAIN-SUFFIX,pwnedpasswords.com

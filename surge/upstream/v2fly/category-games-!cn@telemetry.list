@@ -1,0 +1,7 @@
+# name: upstream/v2fly/category-games-!cn@telemetry
+# origin: v2fly:data/category-games-!cn@telemetry
+# license: MIT
+# rules: 3
+DOMAIN,sentry.ppy.sh
+DOMAIN-SUFFIX,insights-collector.gog.com
+DOMAIN-SUFFIX,log-upload-os.hoyoverse.com

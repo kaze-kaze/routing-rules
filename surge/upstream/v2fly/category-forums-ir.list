@@ -1,0 +1,6 @@
+# name: upstream/v2fly/category-forums-ir
+# origin: v2fly:data/category-forums-ir
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,quera.ir
+DOMAIN-SUFFIX,quera.org

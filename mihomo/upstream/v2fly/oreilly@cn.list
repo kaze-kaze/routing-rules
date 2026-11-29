@@ -1,0 +1,5 @@
+# name: upstream/v2fly/oreilly@cn
+# origin: v2fly:data/oreilly@cn
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,oreilly.com.cn

@@ -1,0 +1,7 @@
+# name: upstream/v2fly/imgur
+# origin: v2fly:data/imgur
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,imgur.com
+DOMAIN-SUFFIX,imgur.io
+DOMAIN-SUFFIX,imgurinc.com

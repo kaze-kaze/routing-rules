@@ -1,0 +1,11 @@
+# name: upstream/v2fly/category-ai-chat-!cn@!cn
+# origin: v2fly:data/category-ai-chat-!cn@!cn
+# license: MIT
+# rules: 7
+DOMAIN-SUFFIX,cici.com
+DOMAIN-SUFFIX,ciciai.com
+DOMAIN-SUFFIX,ciciaicdn.com
+DOMAIN-SUFFIX,coze.com
+DOMAIN-SUFFIX,dola.com
+DOMAIN-SUFFIX,marscode.com
+DOMAIN-SUFFIX,trae.ai

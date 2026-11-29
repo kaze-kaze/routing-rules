@@ -1,0 +1,7 @@
+# name: upstream/v2fly/jinshuju
+# origin: v2fly:data/jinshuju
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,jinshuju.net
+DOMAIN-SUFFIX,jinshujucdn.com
+DOMAIN-SUFFIX,jsj.top

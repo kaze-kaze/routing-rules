@@ -1,0 +1,7 @@
+# name: upstream/v2fly/certum
+# origin: v2fly:data/certum
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,certum.pl
+DOMAIN-SUFFIX,ocsp-certum.com
+DOMAIN-SUFFIX,ocsp-responder.com

@@ -1,0 +1,6 @@
+# name: upstream/v2fly/evernote
+# layer: upstream
+# origin: v2fly:data/evernote
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,evernote.com

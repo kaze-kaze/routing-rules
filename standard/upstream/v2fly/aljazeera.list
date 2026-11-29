@@ -1,0 +1,12 @@
+# name: upstream/v2fly/aljazeera
+# layer: upstream
+# origin: v2fly:data/aljazeera
+# license: MIT
+# rules: 7
+DOMAIN-SUFFIX,ajplus.net
+DOMAIN-SUFFIX,aljazeera.com
+DOMAIN-SUFFIX,aljazeera.net
+DOMAIN-SUFFIX,palestineremix.com
+DOMAIN-SUFFIX,sarajevopodopsadom.com
+DOMAIN-SUFFIX,srebrenica360.com
+DOMAIN-SUFFIX,syhacked.com

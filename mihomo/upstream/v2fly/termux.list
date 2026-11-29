@@ -1,0 +1,7 @@
+# name: upstream/v2fly/termux
+# origin: v2fly:data/termux
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,termux.com
+DOMAIN-SUFFIX,termux.dev
+DOMAIN-SUFFIX,termux.org

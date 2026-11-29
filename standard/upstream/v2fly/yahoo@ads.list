@@ -1,0 +1,8 @@
+# name: upstream/v2fly/yahoo@ads
+# layer: upstream
+# origin: v2fly:data/yahoo@ads
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,ads.yahoo.com
+DOMAIN-SUFFIX,gemini.yahoo.com
+DOMAIN-SUFFIX,ysm.yahoo.com

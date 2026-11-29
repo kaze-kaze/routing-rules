@@ -1,0 +1,5 @@
+# name: upstream/sukka/ip/stream_biliintl
+# origin: sukka:List/ip/stream_biliintl.conf
+# license: AGPL-3.0
+# rules: 1
+DOMAIN,this_ruleset_is_made_by_sukkaw.ruleset.skk.moe

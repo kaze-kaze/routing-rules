@@ -1,0 +1,11 @@
+# name: upstream/v2fly/volvo@cn
+# layer: upstream
+# origin: v2fly:data/volvo@cn
+# license: MIT
+# rules: 6
+DOMAIN-SUFFIX,vfsco.com.cn
+DOMAIN-SUFFIX,volvo.cn
+DOMAIN-SUFFIX,volvo.com.cn
+DOMAIN-SUFFIX,volvogroup.cn
+DOMAIN-SUFFIX,volvogroup.com.cn
+DOMAIN-SUFFIX,volvotrucks.com.cn

@@ -1,0 +1,11 @@
+# name: upstream/v2fly/tilda
+# layer: upstream
+# origin: v2fly:data/tilda
+# license: MIT
+# rules: 6
+DOMAIN-SUFFIX,tilda.cc
+DOMAIN-SUFFIX,tilda.ru
+DOMAIN-SUFFIX,tilda.ws
+DOMAIN-SUFFIX,tildaapi.com
+DOMAIN-SUFFIX,tildacdn.com
+DOMAIN-SUFFIX,tildacdn.net

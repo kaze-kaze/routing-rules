@@ -1,0 +1,7 @@
+# name: upstream/v2fly/clearbit@ads
+# origin: v2fly:data/clearbit@ads
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,clearbit.com
+DOMAIN-SUFFIX,clearbitjs.com
+DOMAIN-SUFFIX,clearbitscripts.com

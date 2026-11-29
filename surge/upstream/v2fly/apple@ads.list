@@ -1,0 +1,9 @@
+# name: upstream/v2fly/apple@ads
+# origin: v2fly:data/apple@ads
+# license: MIT
+# rules: 5
+DOMAIN-SUFFIX,advertising.apple.com
+DOMAIN-SUFFIX,api-adservices.apple.com
+DOMAIN-SUFFIX,iad.apple.com
+DOMAIN-SUFFIX,iadsdk.apple.com
+DOMAIN-SUFFIX,qwapi.com

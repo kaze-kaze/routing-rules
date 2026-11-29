@@ -1,0 +1,6 @@
+# name: upstream/v2fly/steamunlocked
+# layer: upstream
+# origin: v2fly:data/steamunlocked
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,steamunlocked.net

@@ -1,0 +1,9 @@
+# name: upstream/v2fly/kuaidi100
+# layer: upstream
+# origin: v2fly:data/kuaidi100
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,ckd.im
+DOMAIN-SUFFIX,kd100.com
+DOMAIN-SUFFIX,kuaidi100.com
+DOMAIN-SUFFIX,kuaidilab.com

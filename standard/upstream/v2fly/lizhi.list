@@ -1,0 +1,11 @@
+# name: upstream/v2fly/lizhi
+# layer: upstream
+# origin: v2fly:data/lizhi
+# license: MIT
+# rules: 6
+DOMAIN-SUFFIX,gzlzfm.com
+DOMAIN-SUFFIX,lizhi.fm
+DOMAIN-SUFFIX,lizhifm.com
+DOMAIN-SUFFIX,lizhiinc.com
+DOMAIN-SUFFIX,lz310.com
+DOMAIN-SUFFIX,lzpipi.com

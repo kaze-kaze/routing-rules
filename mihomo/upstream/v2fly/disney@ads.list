@@ -1,0 +1,5 @@
+# name: upstream/v2fly/disney@ads
+# origin: v2fly:data/disney@ads
+# license: MIT
+# rules: 1
+DOMAIN,disney.my.sentry.io

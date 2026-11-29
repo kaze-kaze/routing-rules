@@ -1,0 +1,8 @@
+# name: upstream/v2fly/slideshare
+# layer: upstream
+# origin: v2fly:data/slideshare
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,slideshare.com
+DOMAIN-SUFFIX,slideshare.net
+DOMAIN-SUFFIX,slidesharecdn.com

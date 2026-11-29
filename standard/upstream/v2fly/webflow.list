@@ -1,0 +1,9 @@
+# name: upstream/v2fly/webflow
+# layer: upstream
+# origin: v2fly:data/webflow
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,webflow-ext.com
+DOMAIN-SUFFIX,webflow.com
+DOMAIN-SUFFIX,webflow.io
+DOMAIN-SUFFIX,website-files.com

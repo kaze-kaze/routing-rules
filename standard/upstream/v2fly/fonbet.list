@@ -1,0 +1,9 @@
+# name: upstream/v2fly/fonbet
+# layer: upstream
+# origin: v2fly:data/fonbet
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,bk6bba-resources.com
+DOMAIN-SUFFIX,bk6bba-resources.ru
+DOMAIN-SUFFIX,fon.bet
+DOMAIN-SUFFIX,fon.promo

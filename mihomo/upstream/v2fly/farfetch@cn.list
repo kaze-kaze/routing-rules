@@ -1,0 +1,7 @@
+# name: upstream/v2fly/farfetch@cn
+# origin: v2fly:data/farfetch@cn
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,farfetch.cn
+DOMAIN-SUFFIX,farfetch.com.cn
+DOMAIN-SUFFIX,farfetch.net.cn

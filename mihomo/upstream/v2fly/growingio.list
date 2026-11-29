@@ -1,0 +1,10 @@
+# name: upstream/v2fly/growingio
+# origin: v2fly:data/growingio
+# license: MIT
+# rules: 6
+DOMAIN-SUFFIX,datayi.cn
+DOMAIN-SUFFIX,gio.ren
+DOMAIN-SUFFIX,giocdn.com
+DOMAIN-SUFFIX,growin.cn
+DOMAIN-SUFFIX,growingio.cn
+DOMAIN-SUFFIX,growingio.com

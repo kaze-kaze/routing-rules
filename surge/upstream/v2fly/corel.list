@@ -1,0 +1,9 @@
+# name: upstream/v2fly/corel
+# origin: v2fly:data/corel
+# license: MIT
+# rules: 5
+DOMAIN-SUFFIX,corel.com
+DOMAIN-SUFFIX,corel.net
+DOMAIN-SUFFIX,coreldraw.app
+DOMAIN-SUFFIX,coreldraw.com
+DOMAIN-SUFFIX,corelstore.com

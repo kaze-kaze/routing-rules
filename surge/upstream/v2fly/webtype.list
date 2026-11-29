@@ -1,0 +1,5 @@
+# name: upstream/v2fly/webtype
+# origin: v2fly:data/webtype
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,webtype.com

@@ -1,0 +1,5 @@
+# name: upstream/v2fly/category-porn@telemetry
+# origin: v2fly:data/category-porn@telemetry
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,collector.xhamster.com

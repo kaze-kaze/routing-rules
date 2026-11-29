@@ -1,0 +1,9 @@
+# name: upstream/v2fly/uoliv
+# layer: upstream
+# origin: v2fly:data/uoliv
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,liv.ac.uk
+DOMAIN-SUFFIX,liverpool.ac.uk
+DOMAIN-SUFFIX,livinno.org
+DOMAIN-SUFFIX,opac-project.eu

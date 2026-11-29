@@ -1,0 +1,9 @@
+# name: upstream/v2fly/category-urlshortner
+# origin: v2fly:data/category-urlshortner
+# license: MIT
+# rules: 5
+DOMAIN-SUFFIX,bit.ly
+DOMAIN-SUFFIX,bitly.com
+DOMAIN-SUFFIX,bitly.is
+DOMAIN-SUFFIX,shorturl.at
+DOMAIN-SUFFIX,tinyurl.com

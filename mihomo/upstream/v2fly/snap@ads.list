@@ -1,0 +1,5 @@
+# name: upstream/v2fly/snap@ads
+# origin: v2fly:data/snap@ads
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,snapads.com

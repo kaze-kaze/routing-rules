@@ -1,0 +1,9 @@
+# name: upstream/v2fly/f-droid
+# layer: upstream
+# origin: v2fly:data/f-droid
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,f-dro1d.org
+DOMAIN-SUFFIX,f-droid.com
+DOMAIN-SUFFIX,f-droid.org
+DOMAIN-SUFFIX,fdroid.org

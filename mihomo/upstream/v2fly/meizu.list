@@ -1,0 +1,10 @@
+# name: upstream/v2fly/meizu
+# origin: v2fly:data/meizu
+# license: MIT
+# rules: 6
+DOMAIN-SUFFIX,flyme.cn
+DOMAIN-SUFFIX,flyme.com
+DOMAIN-SUFFIX,flymeauto.com
+DOMAIN-SUFFIX,meizu.cn
+DOMAIN-SUFFIX,meizu.com
+DOMAIN-SUFFIX,mzres.com

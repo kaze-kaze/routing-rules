@@ -1,0 +1,8 @@
+# name: upstream/v2fly/ciweimao
+# layer: upstream
+# origin: v2fly:data/ciweimao
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,ciweimao.com
+DOMAIN-SUFFIX,hbooker.com
+DOMAIN-SUFFIX,kuangxiangit.com

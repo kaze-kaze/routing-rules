@@ -1,0 +1,7 @@
+# name: upstream/v2fly/nurofen@cn
+# layer: upstream
+# origin: v2fly:data/nurofen@cn
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,nurofen.cn
+DOMAIN-SUFFIX,nurofen.com.cn

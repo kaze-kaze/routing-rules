@@ -1,0 +1,8 @@
+# name: upstream/v2fly/identrust
+# layer: upstream
+# origin: v2fly:data/identrust
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,identrust.co.uk
+DOMAIN-SUFFIX,identrust.com
+DOMAIN-SUFFIX,identrust.net

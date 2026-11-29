@@ -1,0 +1,7 @@
+# name: upstream/v2fly/discuz
+# origin: v2fly:data/discuz
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,comsenz.com
+DOMAIN-SUFFIX,discuz.net
+DOMAIN-SUFFIX,discuz.org

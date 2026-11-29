@@ -1,0 +1,9 @@
+# name: upstream/v2fly/launchpad
+# origin: v2fly:data/launchpad
+# license: MIT
+# rules: 5
+DOMAIN-SUFFIX,launchpad.net
+DOMAIN-SUFFIX,launchpadcontent.net
+DOMAIN-SUFFIX,launchpadlibrarian.com
+DOMAIN-SUFFIX,launchpadlibrarian.net
+DOMAIN-SUFFIX,launchpadlibrarian.org

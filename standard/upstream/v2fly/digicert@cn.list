@@ -1,0 +1,7 @@
+# name: upstream/v2fly/digicert@cn
+# layer: upstream
+# origin: v2fly:data/digicert@cn
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,dcocsp.cn
+DOMAIN-SUFFIX,digicert.cn

@@ -1,0 +1,10 @@
+# name: upstream/v2fly/xnxx
+# layer: upstream
+# origin: v2fly:data/xnxx
+# license: MIT
+# rules: 5
+DOMAIN-SUFFIX,xnxx-cdn.com
+DOMAIN-SUFFIX,xnxx.com
+DOMAIN-SUFFIX,xnxx.net
+DOMAIN-SUFFIX,xnxx.tv
+DOMAIN-SUFFIX,xnxx3.com

@@ -1,0 +1,6 @@
+# name: upstream/v2fly/epicgames@cn
+# origin: v2fly:data/epicgames@cn
+# license: MIT
+# rules: 2
+DOMAIN-REGEX,^cdn\d-epicgames-\d+\.file\.myqcloud\.com$
+DOMAIN-REGEX,^epicgames-download\d-\d+\.file\.myqcloud\.com$

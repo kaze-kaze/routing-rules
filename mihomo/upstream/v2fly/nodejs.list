@@ -1,0 +1,5 @@
+# name: upstream/v2fly/nodejs
+# origin: v2fly:data/nodejs
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,nodejs.org

@@ -1,0 +1,6 @@
+# name: upstream/v2fly/aixcoder
+# origin: v2fly:data/aixcoder
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,aixcoder.com
+DOMAIN-SUFFIX,nnthink.com

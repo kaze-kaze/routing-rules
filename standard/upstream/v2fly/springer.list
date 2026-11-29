@@ -1,0 +1,10 @@
+# name: upstream/v2fly/springer
+# layer: upstream
+# origin: v2fly:data/springer
+# license: MIT
+# rules: 5
+DOMAIN-SUFFIX,apress.com
+DOMAIN-SUFFIX,springer.com
+DOMAIN-SUFFIX,springerlink.com
+DOMAIN-SUFFIX,springernature.com
+DOMAIN-SUFFIX,wkap.nl

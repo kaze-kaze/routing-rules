@@ -1,0 +1,7 @@
+# name: upstream/v2fly/mogujie
+# origin: v2fly:data/mogujie
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,mogu.com
+DOMAIN-SUFFIX,mogucdn.com
+DOMAIN-SUFFIX,mogujie.com

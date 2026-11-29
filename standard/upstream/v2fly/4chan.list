@@ -1,0 +1,8 @@
+# name: upstream/v2fly/4chan
+# layer: upstream
+# origin: v2fly:data/4chan
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,4cdn.org
+DOMAIN-SUFFIX,4chan.org
+DOMAIN-SUFFIX,4channel.org

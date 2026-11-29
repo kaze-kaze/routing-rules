@@ -1,0 +1,6 @@
+# name: upstream/v2fly/pastebin
+# layer: upstream
+# origin: v2fly:data/pastebin
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,pastebin.com

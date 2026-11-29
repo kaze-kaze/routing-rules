@@ -1,0 +1,6 @@
+# name: upstream/v2fly/freenode
+# layer: upstream
+# origin: v2fly:data/freenode
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,freenode.net

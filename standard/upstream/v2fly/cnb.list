@@ -1,0 +1,7 @@
+# name: upstream/v2fly/cnb
+# layer: upstream
+# origin: v2fly:data/cnb
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,cnb.cool
+DOMAIN-SUFFIX,cnb.space

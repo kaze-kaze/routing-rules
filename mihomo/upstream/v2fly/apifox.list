@@ -1,0 +1,6 @@
+# name: upstream/v2fly/apifox
+# origin: v2fly:data/apifox
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,apifox.cn
+DOMAIN-SUFFIX,apifox.com

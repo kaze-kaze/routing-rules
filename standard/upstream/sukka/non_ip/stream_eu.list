@@ -1,0 +1,16 @@
+# name: upstream/sukka/non_ip/stream_eu
+# layer: upstream
+# origin: sukka:List/non_ip/stream_eu.conf
+# license: AGPL-3.0
+# rules: 11
+DOMAIN,7h15.ru1353t.1s.m4d3.by.5ukk4w.skk.moe
+DOMAIN,bbc.mp-pxcdn.com
+DOMAIN,itvpnpmobile-a.akamaihd.net
+DOMAIN-SUFFIX,bbc.co.uk
+DOMAIN-SUFFIX,bbci.co.uk
+DOMAIN-SUFFIX,itv.com
+DOMAIN-SUFFIX,tvlicensing.co.uk
+DOMAIN-KEYWORD,bbcfmt
+DOMAIN-KEYWORD,uk-live
+USER-AGENT,BBCiPlayer*
+USER-AGENT,ITV_Player*

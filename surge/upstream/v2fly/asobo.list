@@ -1,0 +1,7 @@
+# name: upstream/v2fly/asobo
+# origin: v2fly:data/asobo
+# license: MIT
+# rules: 3
+DOMAIN,flightsimulator.azureedge.net
+DOMAIN-SUFFIX,asobostudio.com
+DOMAIN-SUFFIX,flightsimulator.com

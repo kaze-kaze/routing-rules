@@ -1,0 +1,8 @@
+# name: upstream/v2fly/t2-ru
+# layer: upstream
+# origin: v2fly:data/t2-ru
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,b2c-digest.ru
+DOMAIN-SUFFIX,t2.ru
+DOMAIN-SUFFIX,tele2.ru

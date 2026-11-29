@@ -1,0 +1,8 @@
+# name: upstream/v2fly/arphic
+# origin: v2fly:data/arphic
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,arphic.com
+DOMAIN-SUFFIX,arphic.com.cn
+DOMAIN-SUFFIX,arphic.com.tw
+DOMAIN-SUFFIX,ifontcloud.com

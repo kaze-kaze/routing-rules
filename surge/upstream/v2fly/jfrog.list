@@ -1,0 +1,8 @@
+# name: upstream/v2fly/jfrog
+# origin: v2fly:data/jfrog
+# license: MIT
+# rules: 4
+DOMAIN,d29vzk4ow07wi7.cloudfront.net
+DOMAIN-SUFFIX,bintray.com
+DOMAIN-SUFFIX,jfrog.com
+DOMAIN-SUFFIX,jfrog.org

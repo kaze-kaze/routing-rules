@@ -1,0 +1,7 @@
+# name: upstream/v2fly/swift@cn
+# layer: upstream
+# origin: v2fly:data/swift@cn
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,swiftui.cn
+DOMAIN-SUFFIX,swiftui.com.cn

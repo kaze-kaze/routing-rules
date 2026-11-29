@@ -1,0 +1,5 @@
+# name: upstream/v2fly/mytvsuper
+# origin: v2fly:data/mytvsuper
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,mytvsuper.com

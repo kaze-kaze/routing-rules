@@ -1,0 +1,9 @@
+# name: upstream/v2fly/hentaivn
+# layer: upstream
+# origin: v2fly:data/hentaivn
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,hentaivn.de
+DOMAIN-SUFFIX,hentaivn.la
+DOMAIN-SUFFIX,hentaivn.net
+DOMAIN-SUFFIX,htvncdn.net

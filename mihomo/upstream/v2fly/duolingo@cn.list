@@ -1,0 +1,5 @@
+# name: upstream/v2fly/duolingo@cn
+# origin: v2fly:data/duolingo@cn
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,duolingo.cn

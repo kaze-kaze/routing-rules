@@ -1,0 +1,7 @@
+# name: upstream/v2fly/tiancity
+# layer: upstream
+# origin: v2fly:data/tiancity
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,tiancity.com
+DOMAIN-SUFFIX,tiancitycdn.com

@@ -1,0 +1,7 @@
+# name: upstream/v2fly/mixi
+# origin: v2fly:data/mixi
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,mixi.co.jp
+DOMAIN-SUFFIX,mixi.jp
+DOMAIN-SUFFIX,mixi.net

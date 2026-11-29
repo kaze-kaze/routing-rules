@@ -1,0 +1,11 @@
+# name: upstream/v2fly/anker@!cn
+# origin: v2fly:data/anker@!cn
+# license: MIT
+# rules: 7
+DOMAIN-SUFFIX,anker-in.com
+DOMAIN-SUFFIX,anker.com
+DOMAIN-SUFFIX,ankersolix.com
+DOMAIN-SUFFIX,eufy.com
+DOMAIN-SUFFIX,eufylife.com
+DOMAIN-SUFFIX,eufymake.com
+DOMAIN-SUFFIX,soundcore.com

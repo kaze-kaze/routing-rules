@@ -1,0 +1,5 @@
+# name: upstream/v2fly/kindle4rss
+# origin: v2fly:data/kindle4rss
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,kindle4rss.com

@@ -1,0 +1,7 @@
+# name: upstream/v2fly/microsoft-dev@telemetry
+# layer: upstream
+# origin: v2fly:data/microsoft-dev@telemetry
+# license: MIT
+# rules: 2
+DOMAIN,dc.services.visualstudio.com
+DOMAIN,rt.services.visualstudio.com

@@ -1,0 +1,6 @@
+# name: upstream/v2fly/udacity
+# layer: upstream
+# origin: v2fly:data/udacity
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,udacity.com

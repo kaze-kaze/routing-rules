@@ -1,0 +1,10 @@
+# name: upstream/v2fly/cursor
+# layer: upstream
+# origin: v2fly:data/cursor
+# license: MIT
+# rules: 5
+DOMAIN-SUFFIX,cursor-cdn.com
+DOMAIN-SUFFIX,cursor.com
+DOMAIN-SUFFIX,cursor.sh
+DOMAIN-SUFFIX,cursorapi.com
+DOMAIN-SUFFIX,cursorvm.com

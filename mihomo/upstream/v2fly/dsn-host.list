@@ -1,0 +1,7 @@
+# name: upstream/v2fly/dsn-host
+# origin: v2fly:data/dsn-host
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,ds-servers.com
+DOMAIN-SUFFIX,dsn.host
+DOMAIN-SUFFIX,dsncdn.net

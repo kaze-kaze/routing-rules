@@ -1,0 +1,5 @@
+# name: upstream/v2fly/tencent-dev@telemetry
+# origin: v2fly:data/tencent-dev@telemetry
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,badjs.weixinbridge.com

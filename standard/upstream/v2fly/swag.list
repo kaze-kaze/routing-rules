@@ -1,0 +1,8 @@
+# name: upstream/v2fly/swag
+# layer: upstream
+# origin: v2fly:data/swag
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,5w.ag
+DOMAIN-SUFFIX,swag-live.co
+DOMAIN-SUFFIX,swag.live

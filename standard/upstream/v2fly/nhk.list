@@ -1,0 +1,9 @@
+# name: upstream/v2fly/nhk
+# layer: upstream
+# origin: v2fly:data/nhk
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,nhk
+DOMAIN-SUFFIX,nhk.jp
+DOMAIN-SUFFIX,nhk.or.jp
+DOMAIN-SUFFIX,nhkworld.jp

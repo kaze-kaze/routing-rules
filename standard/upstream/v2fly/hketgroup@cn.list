@@ -1,0 +1,7 @@
+# name: upstream/v2fly/hketgroup@cn
+# layer: upstream
+# origin: v2fly:data/hketgroup@cn
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,etnet.com.cn
+DOMAIN-SUFFIX,etnetchina.com.cn

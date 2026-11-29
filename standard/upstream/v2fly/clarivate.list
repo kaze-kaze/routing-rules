@@ -1,0 +1,10 @@
+# name: upstream/v2fly/clarivate
+# layer: upstream
+# origin: v2fly:data/clarivate
+# license: MIT
+# rules: 5
+DOMAIN-SUFFIX,clarivate.com
+DOMAIN-SUFFIX,isiknowledge.com
+DOMAIN-SUFFIX,newisiknowledge.com
+DOMAIN-SUFFIX,webofknowledge.com
+DOMAIN-SUFFIX,webofscience.com

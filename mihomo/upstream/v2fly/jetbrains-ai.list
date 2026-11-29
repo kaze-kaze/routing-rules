@@ -1,0 +1,7 @@
+# name: upstream/v2fly/jetbrains-ai
+# origin: v2fly:data/jetbrains-ai
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,grazie.ai
+DOMAIN-SUFFIX,grazie.aws.intellij.net
+DOMAIN-SUFFIX,jetbrains.ai

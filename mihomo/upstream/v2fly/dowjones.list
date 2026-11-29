@@ -1,0 +1,8 @@
+# name: upstream/v2fly/dowjones
+# origin: v2fly:data/dowjones
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,djreprints.com
+DOMAIN-SUFFIX,dowjones.com
+DOMAIN-SUFFIX,dowjones.io
+DOMAIN-SUFFIX,dowjoneson.com

@@ -1,0 +1,6 @@
+# name: upstream/v2fly/snapcraft
+# origin: v2fly:data/snapcraft
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,snapcraft.io
+DOMAIN-SUFFIX,snapstore.io

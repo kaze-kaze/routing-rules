@@ -1,0 +1,6 @@
+# name: upstream/v2fly/samsung@ads
+# origin: v2fly:data/samsung@ads
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,samsungadhub.com
+DOMAIN-SUFFIX,samsungads.com

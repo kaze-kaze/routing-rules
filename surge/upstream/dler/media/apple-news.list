@@ -1,0 +1,9 @@
+# name: upstream/dler/media/apple-news
+# origin: dler:Surge/Surge 3/Provider/Media/Apple News.list
+# license: NONE
+# rules: 5
+DOMAIN,gspe1-ssl.ls.apple.com
+DOMAIN-SUFFIX,apple.comscoreresearch.com
+DOMAIN-SUFFIX,apple.news
+USER-AGENT,AppleNews*
+USER-AGENT,com.apple.news*

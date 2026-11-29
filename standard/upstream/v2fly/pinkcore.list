@@ -1,0 +1,7 @@
+# name: upstream/v2fly/pinkcore
+# layer: upstream
+# origin: v2fly:data/pinkcore
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,pinkcore.com
+DOMAIN-SUFFIX,pinkcore.net

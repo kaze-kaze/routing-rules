@@ -1,0 +1,7 @@
+# name: upstream/v2fly/trackernetwork
+# origin: v2fly:data/trackernetwork
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,thetrackernetwork.com
+DOMAIN-SUFFIX,tracker.gg
+DOMAIN-SUFFIX,tracker.network

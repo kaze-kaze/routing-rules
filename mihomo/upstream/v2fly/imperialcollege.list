@@ -1,0 +1,8 @@
+# name: upstream/v2fly/imperialcollege
+# origin: v2fly:data/imperialcollege
+# license: MIT
+# rules: 4
+DOMAIN,imperial.insendi.com
+DOMAIN-SUFFIX,ic.ac.uk
+DOMAIN-SUFFIX,imperial.ac.uk
+DOMAIN-SUFFIX,imperialbusiness.school

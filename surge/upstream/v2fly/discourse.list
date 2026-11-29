@@ -1,0 +1,7 @@
+# name: upstream/v2fly/discourse
+# origin: v2fly:data/discourse
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,discourse-cdn.com
+DOMAIN-SUFFIX,discourse.group
+DOMAIN-SUFFIX,discourse.org

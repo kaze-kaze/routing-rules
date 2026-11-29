@@ -1,0 +1,18 @@
+# name: upstream/v2fly/category-ai-ru
+# layer: upstream
+# origin: v2fly:data/category-ai-ru
+# license: MIT
+# rules: 13
+DOMAIN-SUFFIX,aiesa.ru
+DOMAIN-SUFFIX,alice.yandex.net
+DOMAIN-SUFFIX,alice.yandex.ru
+DOMAIN-SUFFIX,alicepro.yandex.ru
+DOMAIN-SUFFIX,copymonkey.app
+DOMAIN-SUFFIX,devmachine.ai
+DOMAIN-SUFFIX,gerwin.io
+DOMAIN-SUFFIX,giga.chat
+DOMAIN-SUFFIX,gptunnel.ru
+DOMAIN-SUFFIX,polza.ai
+DOMAIN-SUFFIX,robotext.io
+DOMAIN-SUFFIX,rugpt.io
+DOMAIN-SUFFIX,tokenator.top

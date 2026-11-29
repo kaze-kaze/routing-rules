@@ -1,0 +1,7 @@
+# name: upstream/v2fly/bilibili2
+# origin: v2fly:data/bilibili2
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,bili2.cc
+DOMAIN-SUFFIX,bili888.com
+DOMAIN-SUFFIX,bili999.com

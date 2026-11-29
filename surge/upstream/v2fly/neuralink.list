@@ -1,0 +1,5 @@
+# name: upstream/v2fly/neuralink
+# origin: v2fly:data/neuralink
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,neuralink.com

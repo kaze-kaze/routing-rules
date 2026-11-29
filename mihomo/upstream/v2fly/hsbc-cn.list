@@ -1,0 +1,7 @@
+# name: upstream/v2fly/hsbc-cn
+# origin: v2fly:data/hsbc-cn
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,hsbc.com.cn
+DOMAIN-SUFFIX,hsbcinsurance.com.cn
+DOMAIN-SUFFIX,hsbcqh.com.cn

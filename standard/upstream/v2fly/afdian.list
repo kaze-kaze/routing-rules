@@ -1,0 +1,9 @@
+# name: upstream/v2fly/afdian
+# layer: upstream
+# origin: v2fly:data/afdian
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,afdian.com
+DOMAIN-SUFFIX,afdian.net
+DOMAIN-SUFFIX,afdiancdn.com
+DOMAIN-SUFFIX,ifdian.net

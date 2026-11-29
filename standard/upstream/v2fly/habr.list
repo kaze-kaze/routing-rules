@@ -1,0 +1,7 @@
+# name: upstream/v2fly/habr
+# layer: upstream
+# origin: v2fly:data/habr
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,habr.com
+DOMAIN-SUFFIX,habrastorage.org

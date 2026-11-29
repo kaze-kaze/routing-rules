@@ -1,0 +1,7 @@
+# name: upstream/v2fly/ideco-ru
+# origin: v2fly:data/ideco-ru
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,ideco.dev
+DOMAIN-SUFFIX,ideco.ru
+DOMAIN-SUFFIX,idecosoftware.ru

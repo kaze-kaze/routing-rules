@@ -1,0 +1,10 @@
+# name: upstream/v2fly/digitalocean
+# origin: v2fly:data/digitalocean
+# license: MIT
+# rules: 6
+DOMAIN-SUFFIX,digitalocean-ui.com
+DOMAIN-SUFFIX,digitalocean.com
+DOMAIN-SUFFIX,digitaloceanspaces.com
+DOMAIN-SUFFIX,do.co
+DOMAIN-SUFFIX,nginxconfig.io
+DOMAIN-SUFFIX,ondigitalocean.com

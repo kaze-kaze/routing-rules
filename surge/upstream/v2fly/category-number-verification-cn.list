@@ -1,0 +1,10 @@
+# name: upstream/v2fly/category-number-verification-cn
+# origin: v2fly:data/category-number-verification-cn
+# license: MIT
+# rules: 6
+DOMAIN,enrichgw.10010.com
+DOMAIN,hap.10010.com
+DOMAIN,hs.wosms.cn
+DOMAIN,id6.me
+DOMAIN,opencloud.wostore.cn
+DOMAIN-SUFFIX,cmpassport.com

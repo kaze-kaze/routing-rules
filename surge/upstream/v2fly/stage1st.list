@@ -1,0 +1,6 @@
+# name: upstream/v2fly/stage1st
+# origin: v2fly:data/stage1st
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,saraba1st.com
+DOMAIN-SUFFIX,stage1st.com

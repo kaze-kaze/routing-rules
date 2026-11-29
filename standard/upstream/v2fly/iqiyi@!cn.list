@@ -1,0 +1,6 @@
+# name: upstream/v2fly/iqiyi@!cn
+# layer: upstream
+# origin: v2fly:data/iqiyi@!cn
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,iq.com

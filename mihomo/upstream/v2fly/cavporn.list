@@ -1,0 +1,7 @@
+# name: upstream/v2fly/cavporn
+# origin: v2fly:data/cavporn
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,cavporn.com
+DOMAIN-SUFFIX,cavporn.github.io
+DOMAIN-REGEX,(^|\.)cav1(0[2-9]|1[0-9])\.com$

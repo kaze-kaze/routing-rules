@@ -1,0 +1,7 @@
+# name: upstream/v2fly/pocketcasts
+# layer: upstream
+# origin: v2fly:data/pocketcasts
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,pca.st
+DOMAIN-SUFFIX,pocketcasts.com

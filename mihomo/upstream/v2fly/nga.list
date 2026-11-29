@@ -1,0 +1,8 @@
+# name: upstream/v2fly/nga
+# origin: v2fly:data/nga
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,178.com
+DOMAIN-SUFFIX,nga.cn
+DOMAIN-SUFFIX,ngabbs.com
+DOMAIN-SUFFIX,ngacn.cc

@@ -1,0 +1,18 @@
+# name: upstream/v2fly/category-enterprise-query-platform-cn
+# layer: upstream
+# origin: v2fly:data/category-enterprise-query-platform-cn
+# license: MIT
+# rules: 13
+DOMAIN-SUFFIX,aiqicha.baidu.com
+DOMAIN-SUFFIX,aiqicha.cn
+DOMAIN-SUFFIX,aiqicha.com
+DOMAIN-SUFFIX,jindidata.com
+DOMAIN-SUFFIX,qcc.com
+DOMAIN-SUFFIX,qichacha.com
+DOMAIN-SUFFIX,qichamao.com
+DOMAIN-SUFFIX,qixin.com
+DOMAIN-SUFFIX,qyyjt.cn
+DOMAIN-SUFFIX,tianyancha.com
+DOMAIN-SUFFIX,x315.com
+DOMAIN-SUFFIX,xcc.cn
+DOMAIN-SUFFIX,xinchacha.com

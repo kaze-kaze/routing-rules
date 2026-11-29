@@ -1,0 +1,8 @@
+# name: upstream/v2fly/reuters
+# origin: v2fly:data/reuters
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,reut.rs
+DOMAIN-SUFFIX,reuters.com
+DOMAIN-SUFFIX,reuters.tv
+DOMAIN-SUFFIX,reutersmedia.net

@@ -1,0 +1,7 @@
+# name: upstream/v2fly/msi
+# layer: upstream
+# origin: v2fly:data/msi
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,msi.cn
+DOMAIN-SUFFIX,msi.com

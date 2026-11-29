@@ -1,0 +1,11 @@
+# name: upstream/v2fly/phoenix
+# layer: upstream
+# origin: v2fly:data/phoenix
+# license: MIT
+# rules: 6
+DOMAIN-SUFFIX,fengcx.com
+DOMAIN-SUFFIX,fengedu.com
+DOMAIN-SUFFIX,ifeng.com
+DOMAIN-SUFFIX,ifengimg.com
+DOMAIN-SUFFIX,ifengweekly.com
+DOMAIN-SUFFIX,phoenixcenter.cn

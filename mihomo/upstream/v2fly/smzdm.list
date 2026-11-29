@@ -1,0 +1,8 @@
+# name: upstream/v2fly/smzdm
+# origin: v2fly:data/smzdm
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,smzdm.com
+DOMAIN-SUFFIX,smzdmimg.com
+DOMAIN-SUFFIX,zdmimg.com
+DOMAIN-SUFFIX,zhidemai.com

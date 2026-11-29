@@ -1,0 +1,8 @@
+# name: upstream/v2fly/tonec
+# layer: upstream
+# origin: v2fly:data/tonec
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,internetdownloadmanager.com
+DOMAIN-SUFFIX,registeridm.com
+DOMAIN-SUFFIX,tonec.com

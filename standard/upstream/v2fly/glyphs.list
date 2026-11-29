@@ -1,0 +1,6 @@
+# name: upstream/v2fly/glyphs
+# layer: upstream
+# origin: v2fly:data/glyphs
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,glyphsapp.com

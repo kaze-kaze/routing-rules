@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain": [
+        "apm-misaka.biliapi.net",
+        "this_ruleset_is_made_by_sukkaw.ruleset.skk.moe",
+        "upos-bstar-mirrorakam.akamaized.net",
+        "upos-bstar1-mirrorakam.akamaized.net"
+      ],
+      "domain_suffix": [
+        "bilibili.tv",
+        "biliintl.com"
+      ]
+    },
+    {
+      "process_name": [
+        "com.bstar.intl"
+      ]
+    }
+  ]
+}

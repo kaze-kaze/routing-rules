@@ -1,0 +1,8 @@
+# name: upstream/v2fly/udn
+# origin: v2fly:data/udn
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,udn.com
+DOMAIN-SUFFIX,udn.com.tw
+DOMAIN-SUFFIX,udndata.com
+DOMAIN-SUFFIX,udnfunlife.com

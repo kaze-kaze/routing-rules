@@ -1,0 +1,7 @@
+# name: upstream/v2fly/oschina
+# origin: v2fly:data/oschina
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,gitee.com
+DOMAIN-SUFFIX,gitee.io
+DOMAIN-SUFFIX,oschina.net

@@ -1,0 +1,9 @@
+# name: upstream/v2fly/le@ads
+# layer: upstream
+# origin: v2fly:data/le@ads
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,apple.www.letv.com
+DOMAIN-SUFFIX,ark.letv.com
+DOMAIN-SUFFIX,dc.letv.com
+DOMAIN-SUFFIX,g3.letv.com

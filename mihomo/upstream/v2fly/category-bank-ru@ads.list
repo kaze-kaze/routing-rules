@@ -1,0 +1,7 @@
+# name: upstream/v2fly/category-bank-ru@ads
+# origin: v2fly:data/category-bank-ru@ads
+# license: MIT
+# rules: 3
+DOMAIN,visor.sberbank.ru
+DOMAIN-SUFFIX,ads.sber.ru
+DOMAIN-SUFFIX,clickstream.sberbank.ru

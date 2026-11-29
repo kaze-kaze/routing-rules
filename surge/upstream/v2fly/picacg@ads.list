@@ -1,0 +1,6 @@
+# name: upstream/v2fly/picacg@ads
+# origin: v2fly:data/picacg@ads
+# license: MIT
+# rules: 2
+DOMAIN,ad-channel.diwodiwo.xyz
+DOMAIN,ad-display.diwodiwo.xyz

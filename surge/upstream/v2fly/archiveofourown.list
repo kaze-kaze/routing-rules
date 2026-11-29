@@ -1,0 +1,8 @@
+# name: upstream/v2fly/archiveofourown
+# origin: v2fly:data/archiveofourown
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,ao3.org
+DOMAIN-SUFFIX,archiveofourown.com
+DOMAIN-SUFFIX,archiveofourown.net
+DOMAIN-SUFFIX,archiveofourown.org

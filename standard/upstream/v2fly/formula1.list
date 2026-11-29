@@ -1,0 +1,8 @@
+# name: upstream/v2fly/formula1
+# layer: upstream
+# origin: v2fly:data/formula1
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,f1.com
+DOMAIN-SUFFIX,f1tv.com
+DOMAIN-SUFFIX,formula1.com

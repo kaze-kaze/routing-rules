@@ -1,0 +1,9 @@
+# name: upstream/v2fly/hinet-eca
+# origin: v2fly:data/hinet-eca
+# license: MIT
+# rules: 5
+DOMAIN-SUFFIX,eca.hinet.net
+DOMAIN-SUFFIX,gtlsca.nat.gov.tw
+DOMAIN-SUFFIX,pki.hinet.net
+DOMAIN-SUFFIX,publicca.hinet.net
+DOMAIN-SUFFIX,tls.hinet.net

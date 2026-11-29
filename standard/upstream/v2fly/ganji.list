@@ -1,0 +1,9 @@
+# name: upstream/v2fly/ganji
+# layer: upstream
+# origin: v2fly:data/ganji
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,58ganji-corp.com
+DOMAIN-SUFFIX,58ganji.com
+DOMAIN-SUFFIX,ganji.com
+DOMAIN-SUFFIX,ganjistatic1.com

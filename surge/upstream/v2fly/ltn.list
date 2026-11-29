@@ -1,0 +1,6 @@
+# name: upstream/v2fly/ltn
+# origin: v2fly:data/ltn
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,ltn.com.tw
+DOMAIN-SUFFIX,yes123.com.tw

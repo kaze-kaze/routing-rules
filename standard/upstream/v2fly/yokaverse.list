@@ -1,0 +1,12 @@
+# name: upstream/v2fly/yokaverse
+# layer: upstream
+# origin: v2fly:data/yokaverse
+# license: MIT
+# rules: 7
+DOMAIN-SUFFIX,dobest.com
+DOMAIN-SUFFIX,langrenclub.com
+DOMAIN-SUFFIX,sanguosha.com
+DOMAIN-SUFFIX,xhlsgs.com
+DOMAIN-SUFFIX,xinwuji.com
+DOMAIN-SUFFIX,yokaverse.com
+DOMAIN-SUFFIX,zhuoyou.com

@@ -1,0 +1,10 @@
+# name: upstream/v2fly/wildberries@telemetry
+# layer: upstream
+# origin: v2fly:data/wildberries@telemetry
+# license: MIT
+# rules: 5
+DOMAIN,analytics-stage.wildberries.ru
+DOMAIN,analytics.wildberries.ru
+DOMAIN,marketplace-sentry.wb.ru
+DOMAIN,sentry.wb.ru
+DOMAIN,web-analytics.wildberries.ru

@@ -1,0 +1,7 @@
+# name: upstream/v2fly/kuaishou@telemetry
+# origin: v2fly:data/kuaishou@telemetry
+# license: MIT
+# rules: 3
+DOMAIN,apilog-web.acfun.cn
+DOMAIN,log-sdk.gifshow.com
+DOMAIN,wlog.kuaishou.com

@@ -1,0 +1,6 @@
+# name: upstream/v2fly/symantec
+# origin: v2fly:data/symantec
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,symantec.com
+DOMAIN-SUFFIX,symantecliveupdate.com

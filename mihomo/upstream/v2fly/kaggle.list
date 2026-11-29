@@ -1,0 +1,8 @@
+# name: upstream/v2fly/kaggle
+# origin: v2fly:data/kaggle
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,kaggle.com
+DOMAIN-SUFFIX,kaggle.io
+DOMAIN-SUFFIX,kaggle.net
+DOMAIN-SUFFIX,kaggleusercontent.com

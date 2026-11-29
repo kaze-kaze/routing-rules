@@ -1,0 +1,7 @@
+# name: upstream/v2fly/javbus
+# origin: v2fly:data/javbus
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,javbus.com
+DOMAIN-SUFFIX,javbus22.com
+DOMAIN-SUFFIX,javcdn.cc

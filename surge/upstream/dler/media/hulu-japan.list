@@ -1,0 +1,9 @@
+# name: upstream/dler/media/hulu-japan
+# origin: dler:Surge/Surge 3/Provider/Media/Hulu Japan.list
+# license: NONE
+# rules: 5
+DOMAIN-SUFFIX,happyon.jp
+DOMAIN-SUFFIX,hulu.jp
+DOMAIN-SUFFIX,prod.hjholdings.tv
+DOMAIN-SUFFIX,streaks.jp
+DOMAIN-SUFFIX,yb.uncn.jp

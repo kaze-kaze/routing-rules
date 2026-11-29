@@ -1,0 +1,7 @@
+# name: upstream/v2fly/geetest
+# layer: upstream
+# origin: v2fly:data/geetest
+# license: MIT
+# rules: 2
+DOMAIN,geetest.datasink.sensorsdata.cn
+DOMAIN-SUFFIX,geetest.com

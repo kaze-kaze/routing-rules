@@ -1,0 +1,11 @@
+# name: upstream/v2fly/sina@telemetry
+# layer: upstream
+# origin: v2fly:data/sina@telemetry
+# license: MIT
+# rules: 6
+DOMAIN-SUFFIX,beacon.sina.com.cn
+DOMAIN-SUFFIX,log.sina.cn
+DOMAIN-SUFFIX,log2.sina.cn
+DOMAIN-SUFFIX,sbeacon.sina.com.cn
+DOMAIN-SUFFIX,slog.sina.cn
+DOMAIN-SUFFIX,slog.sina.com.cn

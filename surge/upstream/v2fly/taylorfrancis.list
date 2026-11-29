@@ -1,0 +1,8 @@
+# name: upstream/v2fly/taylorfrancis
+# origin: v2fly:data/taylorfrancis
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,tandf.co.uk
+DOMAIN-SUFFIX,tandfonline.com
+DOMAIN-SUFFIX,taylorandfrancis.com
+DOMAIN-SUFFIX,taylorfrancis.com

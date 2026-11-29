@@ -1,0 +1,8 @@
+# name: upstream/v2fly/category-food-cn@telemetry
+# origin: v2fly:data/category-food-cn@telemetry
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,logger.qmai.cn
+DOMAIN-SUFFIX,tracking.mcdonalds.com.cn
+DOMAIN-SUFFIX,trackingprd.hwwt8.com
+DOMAIN-SUFFIX,trackserver.shuxinyc.com

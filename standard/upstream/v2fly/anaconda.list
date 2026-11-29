@@ -1,0 +1,9 @@
+# name: upstream/v2fly/anaconda
+# layer: upstream
+# origin: v2fly:data/anaconda
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,anaconda.cloud
+DOMAIN-SUFFIX,anaconda.com
+DOMAIN-SUFFIX,anaconda.org
+DOMAIN-SUFFIX,conda.io

@@ -1,0 +1,8 @@
+# name: upstream/v2fly/okko
+# origin: v2fly:data/okko
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,okko.sport
+DOMAIN-SUFFIX,okko.tv
+DOMAIN-SUFFIX,okkoapi.tv
+DOMAIN-SUFFIX,playfamily.ru

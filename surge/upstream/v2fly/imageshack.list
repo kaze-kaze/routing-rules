@@ -1,0 +1,6 @@
+# name: upstream/v2fly/imageshack
+# origin: v2fly:data/imageshack
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,imageshack.com
+DOMAIN-SUFFIX,imageshack.us

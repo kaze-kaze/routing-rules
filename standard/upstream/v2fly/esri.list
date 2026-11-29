@@ -1,0 +1,8 @@
+# name: upstream/v2fly/esri
+# layer: upstream
+# origin: v2fly:data/esri
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,arcgis.com
+DOMAIN-SUFFIX,arcgisonline.com
+DOMAIN-SUFFIX,esri.com

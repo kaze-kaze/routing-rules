@@ -1,0 +1,7 @@
+# name: upstream/v2fly/lighter
+# origin: v2fly:data/lighter
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,lighter.exchange
+DOMAIN-SUFFIX,lighter.xyz
+DOMAIN-SUFFIX,zklighter.elliot.ai

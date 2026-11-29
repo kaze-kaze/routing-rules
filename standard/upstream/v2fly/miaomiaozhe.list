@@ -1,0 +1,7 @@
+# name: upstream/v2fly/miaomiaozhe
+# layer: upstream
+# origin: v2fly:data/miaomiaozhe
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,miaomiaoz.com
+DOMAIN-SUFFIX,miaomiaozhe.com

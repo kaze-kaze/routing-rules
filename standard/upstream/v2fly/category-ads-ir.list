@@ -1,0 +1,12 @@
+# name: upstream/v2fly/category-ads-ir
+# layer: upstream
+# origin: v2fly:data/category-ads-ir
+# license: MIT
+# rules: 7
+DOMAIN-SUFFIX,adivery.com
+DOMAIN-SUFFIX,adivery.ir
+DOMAIN-SUFFIX,kaprila.com
+DOMAIN-SUFFIX,najva.com
+DOMAIN-SUFFIX,sabavision.com
+DOMAIN-SUFFIX,tapsell.ir
+DOMAIN-SUFFIX,yektanet.com

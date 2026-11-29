@@ -1,0 +1,7 @@
+# name: upstream/v2fly/apa
+# layer: upstream
+# origin: v2fly:data/apa
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,apa.org
+DOMAIN-SUFFIX,psyccareers.com

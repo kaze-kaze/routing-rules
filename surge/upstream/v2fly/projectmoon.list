@@ -1,0 +1,8 @@
+# name: upstream/v2fly/projectmoon
+# origin: v2fly:data/projectmoon
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,limbuscompany.global
+DOMAIN-SUFFIX,limbuscompanyapi.com
+DOMAIN-SUFFIX,limbuscompanycdn.org
+DOMAIN-SUFFIX,projectmoon.studio

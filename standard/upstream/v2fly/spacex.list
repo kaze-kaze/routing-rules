@@ -1,0 +1,7 @@
+# name: upstream/v2fly/spacex
+# layer: upstream
+# origin: v2fly:data/spacex
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,spacex.com
+DOMAIN-SUFFIX,starlink.com

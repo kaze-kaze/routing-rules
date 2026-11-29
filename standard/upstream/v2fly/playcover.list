@@ -1,0 +1,7 @@
+# name: upstream/v2fly/playcover
+# layer: upstream
+# origin: v2fly:data/playcover
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,playcover.io
+DOMAIN-SUFFIX,playcover.workers.dev

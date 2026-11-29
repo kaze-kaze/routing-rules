@@ -1,0 +1,5 @@
+# name: upstream/v2fly/fanfiction
+# origin: v2fly:data/fanfiction
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,fanfiction.net

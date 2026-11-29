@@ -1,0 +1,12 @@
+# name: upstream/v2fly/missav
+# layer: upstream
+# origin: v2fly:data/missav
+# license: MIT
+# rules: 7
+DOMAIN-SUFFIX,missav.ai
+DOMAIN-SUFFIX,missav.com
+DOMAIN-SUFFIX,missav.live
+DOMAIN-SUFFIX,missav.uno
+DOMAIN-SUFFIX,missav.vip
+DOMAIN-SUFFIX,missav.ws
+DOMAIN-SUFFIX,missav123.com

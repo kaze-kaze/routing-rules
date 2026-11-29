@@ -1,0 +1,8 @@
+# name: upstream/v2fly/kuwo
+# layer: upstream
+# origin: v2fly:data/kuwo
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,koowo.cn
+DOMAIN-SUFFIX,koowo.com
+DOMAIN-SUFFIX,kuwo.cn

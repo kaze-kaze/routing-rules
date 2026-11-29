@@ -1,0 +1,7 @@
+# name: upstream/v2fly/myfonts
+# layer: upstream
+# origin: v2fly:data/myfonts
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,myfonts.com
+DOMAIN-SUFFIX,myfonts.net

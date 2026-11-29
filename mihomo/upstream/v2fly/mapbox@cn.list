@@ -1,0 +1,5 @@
+# name: upstream/v2fly/mapbox@cn
+# origin: v2fly:data/mapbox@cn
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,mapbox.cn

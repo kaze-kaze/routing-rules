@@ -1,0 +1,5 @@
+# name: upstream/v2fly/acfun@telemetry
+# origin: v2fly:data/acfun@telemetry
+# license: MIT
+# rules: 1
+DOMAIN,apilog-web.acfun.cn

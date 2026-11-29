@@ -1,0 +1,7 @@
+# name: upstream/v2fly/truyen-hentai
+# origin: v2fly:data/truyen-hentai
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,truyen-hentai.com
+DOMAIN-SUFFIX,truyen-hentai.fr
+DOMAIN-SUFFIX,truyen-hentai.ru

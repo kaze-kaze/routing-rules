@@ -1,0 +1,8 @@
+# name: upstream/v2fly/tesla@cn
+# origin: v2fly:data/tesla@cn
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,tesla.cn
+DOMAIN-SUFFIX,tesla.com.cn
+DOMAIN-SUFFIX,teslamotors.cn
+DOMAIN-SUFFIX,teslamotors.com.cn

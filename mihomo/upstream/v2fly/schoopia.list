@@ -1,0 +1,6 @@
+# name: upstream/v2fly/schoopia
+# origin: v2fly:data/schoopia
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,schoopia.com
+DOMAIN-SUFFIX,tongxuepie.com

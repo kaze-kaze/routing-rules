@@ -1,0 +1,6 @@
+# name: upstream/v2fly/disney@cn
+# layer: upstream
+# origin: v2fly:data/disney@cn
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,shanghaidisneyresort.com

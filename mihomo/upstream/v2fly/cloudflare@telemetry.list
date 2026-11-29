@@ -1,0 +1,6 @@
+# name: upstream/v2fly/cloudflare@telemetry
+# origin: v2fly:data/cloudflare@telemetry
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,cloudflareinsights-cn.com
+DOMAIN-SUFFIX,cloudflareinsights.com

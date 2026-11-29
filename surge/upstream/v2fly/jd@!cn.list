@@ -1,0 +1,8 @@
+# name: upstream/v2fly/jd@!cn
+# origin: v2fly:data/jd@!cn
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,jd.co.th
+DOMAIN-SUFFIX,jd.hk
+DOMAIN-SUFFIX,jd.id
+DOMAIN-SUFFIX,jd.ru

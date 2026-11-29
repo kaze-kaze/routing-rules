@@ -1,0 +1,9 @@
+# name: upstream/v2fly/zb
+# layer: upstream
+# origin: v2fly:data/zb
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,zb.app
+DOMAIN-SUFFIX,zb.com
+DOMAIN-SUFFIX,zb.io
+DOMAIN-SUFFIX,zb.live

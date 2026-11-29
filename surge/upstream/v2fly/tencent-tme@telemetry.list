@@ -1,0 +1,7 @@
+# name: upstream/v2fly/tencent-tme@telemetry
+# origin: v2fly:data/tencent-tme@telemetry
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,monitor.music.qq.com
+DOMAIN-SUFFIX,report.tencentmusic.com
+DOMAIN-SUFFIX,stat.y.qq.com

@@ -1,0 +1,7 @@
+# name: upstream/v2fly/haskell
+# origin: v2fly:data/haskell
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,haskell.org
+DOMAIN-SUFFIX,haskellstack.org
+DOMAIN-SUFFIX,stackage.org

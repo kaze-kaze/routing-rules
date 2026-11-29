@@ -1,0 +1,8 @@
+# name: upstream/v2fly/economist
+# origin: v2fly:data/economist
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,economist.com
+DOMAIN-SUFFIX,economistgroup.com
+DOMAIN-SUFFIX,economistgroupcareers.com
+DOMAIN-SUFFIX,eiu.com

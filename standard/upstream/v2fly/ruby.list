@@ -1,0 +1,7 @@
+# name: upstream/v2fly/ruby
+# layer: upstream
+# origin: v2fly:data/ruby
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,ruby-lang.org
+DOMAIN-SUFFIX,rubygems.org

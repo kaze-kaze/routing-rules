@@ -1,0 +1,8 @@
+# name: upstream/v2fly/dola
+# origin: v2fly:data/dola
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,cici.com
+DOMAIN-SUFFIX,ciciai.com
+DOMAIN-SUFFIX,ciciaicdn.com
+DOMAIN-SUFFIX,dola.com

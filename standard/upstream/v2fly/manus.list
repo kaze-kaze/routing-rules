@@ -1,0 +1,7 @@
+# name: upstream/v2fly/manus
+# layer: upstream
+# origin: v2fly:data/manus
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,manus.im
+DOMAIN-SUFFIX,manuscdn.com

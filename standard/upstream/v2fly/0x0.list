@@ -1,0 +1,6 @@
+# name: upstream/v2fly/0x0
+# layer: upstream
+# origin: v2fly:data/0x0
+# license: MIT
+# rules: 1
+DOMAIN-SUFFIX,0x0.st

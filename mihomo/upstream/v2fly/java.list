@@ -1,0 +1,7 @@
+# name: upstream/v2fly/java
+# origin: v2fly:data/java
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,java
+DOMAIN-SUFFIX,java.com
+DOMAIN-SUFFIX,java.net

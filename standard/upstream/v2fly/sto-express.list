@@ -1,0 +1,11 @@
+# name: upstream/v2fly/sto-express
+# layer: upstream
+# origin: v2fly:data/sto-express
+# license: MIT
+# rules: 6
+DOMAIN-SUFFIX,sto-express.cn
+DOMAIN-SUFFIX,sto-express.com
+DOMAIN-SUFFIX,sto-express.com.cn
+DOMAIN-SUFFIX,sto.cn
+DOMAIN-SUFFIX,stointl.com
+DOMAIN-SUFFIX,stosolution.com

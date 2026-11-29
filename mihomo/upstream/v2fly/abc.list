@@ -1,0 +1,8 @@
+# name: upstream/v2fly/abc
+# origin: v2fly:data/abc
+# license: MIT
+# rules: 4
+DOMAIN-SUFFIX,abc-studios.com
+DOMAIN-SUFFIX,abc.com
+DOMAIN-SUFFIX,abcnews.com
+DOMAIN-SUFFIX,edgedatg.com

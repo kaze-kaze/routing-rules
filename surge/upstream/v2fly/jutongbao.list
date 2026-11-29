@@ -1,0 +1,7 @@
+# name: upstream/v2fly/jutongbao
+# origin: v2fly:data/jutongbao
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,guanggaotongapp.cn
+DOMAIN-SUFFIX,jutongbao.online
+DOMAIN-SUFFIX,jutongbao.top
