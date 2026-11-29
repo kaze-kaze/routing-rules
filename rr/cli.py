@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import functools
 import os
 import sys
 import urllib.request
@@ -14,6 +15,8 @@ from rr.fetch import FetchError, update_source
 from rr.model import ParseError
 from rr.rawlayer import BuildError
 from rr.sources import dump_lock, load_lock, load_sources
+from rr.tools import ToolError, compile_srs, ensure_tools
+from rr.verify import verify
 
 
 def _cmd_fetch(args: argparse.Namespace) -> int:
@@ -51,8 +54,26 @@ def _cmd_fetch(args: argparse.Namespace) -> int:
 
 
 def _cmd_build(args: argparse.Namespace) -> int:
-    catalog = build(Path.cwd(), Path(args.out), main_commit=args.main_commit)
+    root = Path.cwd()
+    extra = {}
+    if args.with_binaries:
+        tools = ensure_tools(root)
+        # One .srs after another; the official compiler is fast enough that parallelism is not worth it.
+        extra = {"compile_srs": functools.partial(compile_srs, tools.sing_box),
+                 "tool_versions": tools.versions}
+    catalog = build(root, Path(args.out), main_commit=args.main_commit, **extra)
     print(f"built {len(catalog['rulesets'])} rulesets ({len(catalog['empty'])} empty) -> {args.out}")
+    return 0
+
+
+def _cmd_verify(args: argparse.Namespace) -> int:
+    root = Path.cwd()
+    problems = verify(Path(args.out), ensure_tools(root), work_dir=root / ".cache" / "verify")
+    for problem in problems:
+        print(problem)
+    if problems:
+        return 1
+    print("verify: OK")
     return 0
 
 
@@ -67,11 +88,17 @@ def main(argv: Sequence[str] | None = None) -> int:
     build_cmd = commands.add_parser("build", help="build every product from the snapshots (offline)")
     build_cmd.add_argument("--out", default="dist", metavar="DIR", help="output directory (default: dist)")
     build_cmd.add_argument("--main-commit", metavar="SHA", help="commit of this repository, for manifest.json")
+    build_cmd.add_argument("--with-binaries", action="store_true",
+                           help="also compile sing-box .srs files with the pinned official sing-box")
     build_cmd.set_defaults(run=_cmd_build)
+
+    verify_cmd = commands.add_parser("verify", help="check the products with the official sing-box and xray")
+    verify_cmd.add_argument("--out", default="dist", metavar="DIR", help="directory to check (default: dist)")
+    verify_cmd.set_defaults(run=_cmd_verify)
 
     args = parser.parse_args(argv)
     try:
         return args.run(args)
-    except (ValueError, ParseError, BuildError) as exc:  # bad configuration, bad upstream line, bad build
+    except (ValueError, ParseError, BuildError, ToolError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
