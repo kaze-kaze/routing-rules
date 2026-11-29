@@ -165,6 +165,25 @@ class BuildTest(unittest.TestCase):
                      "| surge | — | 0 |", "- upstream/t/empty"]:
             with self.subTest(line=line):
                 self.assertIn(line, overview)
+        for line in ["- 规则集：4 份（原料 2、合成 1、全集 1）", "- 规则：10 条", "| t | 2 | 4 |"]:
+            with self.subTest(line=line):
+                self.assertIn(line, overview)
+        taxonomy = (out / "taxonomy.md").read_text()
+        for line in ["# 分类总表",
+                     "| misc | 还没归类 | 1 | 0 | 1 | 0 | misc/all |",
+                     "### misc/all", "规则 3 条；来源：t（MIT）", "- misc/mix",
+                     "| upstream/t/mix | misc/mix | 同名 |",
+                     "| upstream/t/asn | — | 只留在原料层：test |",
+                     "| test | 2 |",
+                     "共 1 个：国内 0、国外 1、未定 0"]:
+            with self.subTest(line=line):
+                self.assertIn(line, taxonomy)
+        # Nothing to report: every such section says so instead of being left out.
+        self.assertIn("## 排除了但全集里还命中的\n\n（无）\n", overview)
+        self.assertIn("- 去掉了标记规则的合成版和全集：0 份（", overview)
+        for title in ["待归位的", "标记还没定的服务", "没起作用的排除", "排除了但全集里还命中的"]:
+            with self.subTest(title=title):
+                self.assertIn(f"## {title}\n\n（无）\n", taxonomy)
 
     def test_build_is_deterministic(self):
         build(self.repo, self.repo / "d1", main_commit="abc")
@@ -321,3 +340,67 @@ license = "CC-BY-SA-2.0"
             {"ruleset": "misc/mix", "line": "DOMAIN-SUFFIX,example.com", "bundle": "misc/all"}])
         self.assertNotIn("DOMAIN-SUFFIX,example.com\n", (self.repo / "dist/standard/misc/mix.list").read_text())
         self.assertIn("DOMAIN-SUFFIX,example.com\n", (self.repo / "dist/standard/misc/all.list").read_text())
+
+    def test_taxonomy_and_overview_show_where_lists_went_and_what_needs_attention(self):
+        (self.repo / "upstream/t/Mix Plus.list").write_text("DOMAIN-SUFFIX,plus.example\n")
+        (self.repo / "upstream/t/Other.list").write_text("DOMAIN,other.example\n")
+        (self.repo / "upstream/t/Later.list").write_text("DOMAIN,later.example\n")
+        (self.repo / "rules/upstream.toml").write_text(
+            RULES_UPSTREAM.replace('"upstream/t/asn", ', "")
+            + '\n[aliases]\nmixplus = "mix"\n\n[markers]\ndrop = ["USER-AGENT,Naver TV*"]\n'
+              '\n[[pending]]\nlist = "upstream/t/later"\nwhy = "generic name; place it by hand"\n')
+        (self.repo / "rules/misc.toml").write_text('''[folder]
+title = "还没归类"
+
+[bundle.all]
+members = ["misc/mix", "upstream/t/asn", "upstream/t/mix-plus"]
+
+[bundle.abroad]
+services = "global"
+members = ["upstream/t/asn"]
+without = ["upstream/t/other"]
+
+[service.mix]
+region = "global"
+sources = ["upstream/t/mix", "upstream/t/mix-plus"]
+
+[service.odd]
+region = "none"
+sources = ["upstream/t/other"]
+''')
+        (self.repo / "custom/exclude/misc").mkdir(parents=True)
+        (self.repo / "custom/exclude/misc/mix.list").write_text("DOMAIN-SUFFIX,plus.example\nDOMAIN,absent.example\n")
+        out = self.repo / "dist"
+        build(self.repo, out)
+        taxonomy = (out / "taxonomy.md").read_text()
+        for line in ["| misc | 还没归类 | 2 | 0 | 1 | 1 | misc/abroad、misc/all |",
+                     "### misc/abroad", "- 本大类全部国外服务，共 1 个",
+                     "- 去掉和这些清单相同的规则：upstream/t/other",
+                     "- upstream/t/mix-plus",
+                     "| upstream/t/mix | misc/mix | 同名 |",
+                     "| upstream/t/mix-plus | misc/mix | 别名 |",
+                     "| upstream/t/mix-plus | misc/all | 全集 |",
+                     "| upstream/t/other | misc/odd | 指定 |",
+                     "| upstream/t/asn | misc/abroad | 全集 |",
+                     "| upstream/t/empty | — | 只留在原料层：test |",
+                     "| upstream/t/later | — | 待归位：generic name; place it by hand |",
+                     "| test | 1 |",
+                     "- upstream/t/later：generic name; place it by hand",
+                     "共 2 个：国内 0、国外 1、未定 1\n\nmix odd\n",
+                     "- misc（1 个）：odd",
+                     "- misc/mix：`DOMAIN,absent.example`",
+                     "| misc/mix | `DOMAIN-SUFFIX,plus.example` | misc/all |"]:
+            with self.subTest(line=line):
+                self.assertIn(line, taxonomy)
+        overview = (out / "overview.md").read_text()
+        for line in ["- 规则集：9 份（原料 5、合成 2、全集 2）",
+                     "- 去掉了标记规则的合成版和全集：3 份",
+                     "| misc/mix | `DOMAIN-SUFFIX,plus.example` | misc/all |"]:
+            with self.subTest(line=line):
+                self.assertIn(line, overview)
+
+    def test_a_pipe_in_a_reported_line_does_not_break_the_table(self):
+        from rr.catalog import render_overview
+        catalog = {"rulesets": [], "empty": [], "report": {"marker_rules_dropped": 0, "unused_excludes": [], "leaks": [
+            {"ruleset": "misc/mix", "line": "DOMAIN-REGEX,(^|\\.)a\\.example$", "bundle": "misc/all"}]}}
+        self.assertIn("| misc/mix | `DOMAIN-REGEX,(^\\|\\.)a\\.example$` | misc/all |", render_overview(catalog, []))

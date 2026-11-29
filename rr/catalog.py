@@ -1,18 +1,23 @@
 """Everything a build says about itself: catalog.json, manifest.json,
-SOURCES.md and overview.md."""
+SOURCES.md, overview.md and taxonomy.md."""
 
 from __future__ import annotations
 
+import fnmatch
 from collections.abc import Mapping, Sequence
 
 from rr.adapters import AdapterOutput
 from rr.layers import Built, Layers
 from rr.model import Kind, RuleSet
+from rr.names import match_key
 from rr.rawlayer import RawLayer
 from rr.recipes import Recipes
 from rr.sources import Source
 
 SOFTWARE = ("surge", "mihomo", "sing-box", "xray")  # fixed order, after "standard"
+LAYER_LABELS = (("upstream", "原料"), ("merged", "合成"), ("bundle", "全集"))
+REGION_LABELS = (("cn", "国内"), ("global", "国外"), ("none", "未定"))
+NOTHING = "（无）"
 
 # Friendlier wording for the counters parsers keep about lines they did not take in.
 _NOTE_LABELS = {
@@ -126,18 +131,42 @@ def _has_file(entry: dict) -> bool:
     return any(key != "omitted" for key in entry)
 
 
+def _code(text: str) -> str:
+    """A rule line as inline code that is safe inside a table cell."""
+    return "`" + text.replace("|", "\\|") + "`"
+
+
+def _leaks_section(leaks: Sequence[tuple[str, str, str]]) -> list[str]:
+    """The table of exclusions that did not carry over to a bundle; shown in overview.md and taxonomy.md."""
+    lines = ["", "## 排除了但全集里还命中的", ""]
+    if not leaks:
+        return [*lines, NOTHING]
+    lines += ["每份排除清单只管它自己那份规则集。下面这些行在服务上排除了，但包含这个服务的全集还会命中它，",
+              "因为全集还直接放了上游的总表。想让它从全集里也消失，就在那个全集的排除清单里再写一行。", "",
+              "| 规则集 | 排除的行 | 还命中它的全集 |", "|---|---|---|"]
+    lines.extend(f"| {name} | {_code(line)} | {bundle} |" for name, line, bundle in leaks)
+    return lines
+
+
 def render_overview(catalog: dict, sources: Sequence[Source]) -> str:
     rulesets = catalog["rulesets"]
+    report = catalog.get("report", {})
     software = [name for name in SOFTWARE if any(name in entry["formats"] for entry in rulesets)] \
         or list(SOFTWARE)
+    layers = "、".join(f"{label} {sum(1 for entry in rulesets if entry.get('layer') == layer)}"
+                      for layer, label in LAYER_LABELS)
     lines = [
         "# 规则库概览",
         "",
-        f"- 规则集：{len(rulesets)} 份",
+        f"- 规则集：{len(rulesets)} 份（{layers}）",
         f"- 规则：{sum(entry['total'] for entry in rulesets)} 条",
         f"- 空清单：{len(catalog['empty'])} 份",
+        f"- 去掉了标记规则的合成版和全集：{report.get('marker_rules_dropped', 0)} 份"
+        "（上游作者写在每个文件里的记号，只留在原料层；清单见 `rules/upstream.toml` 的 `[markers]`）",
         "",
         "## 各来源",
+        "",
+        "只统计原料层。",
         "",
         "| 来源 | 规则集 | 规则 |",
         "|---|---|---|",
@@ -175,7 +204,7 @@ def render_overview(catalog: dict, sources: Sequence[Source]) -> str:
         label = f"（{_NOTE_LABELS[key]}）" if key in _NOTE_LABELS else ""
         lines.append(f"- {key}{label}：{notes[key]} 行")
     if not notes:
-        lines.append("（无）")
+        lines.append(NOTHING)
 
     lines += ["", "## 规则最多的 10 份", "", "| 规则集 | 规则 |", "|---|---|"]
     largest = sorted(rulesets, key=lambda entry: (-entry["total"], entry["name"]))[:10]
@@ -184,9 +213,96 @@ def render_overview(catalog: dict, sources: Sequence[Source]) -> str:
     lines += ["", "## 空清单", "", "上游文件里没有任何规则，所以没有生成规则集。", ""]
     lines.extend(f"- {name}" for name in catalog["empty"])
     if not catalog["empty"]:
-        lines.append("（无）")
+        lines.append(NOTHING)
+    lines += _leaks_section([(leak["ruleset"], leak["line"], leak["bundle"]) for leak in report.get("leaks", [])])
     return "\n".join(lines) + "\n"
 
 
+def _placements(recipes: Recipes, raw_names: Sequence[str]) -> list[tuple[str, str, str]]:
+    """(upstream list, where it went, how) for every list of the sources that are not the v2fly one."""
+    v2fly = recipes.draft.region_cn.split("/")[1]
+    rows = []
+    for name in raw_names:
+        if name.split("/")[1] == v2fly:
+            continue
+        key = match_key(name)
+        found = []
+        for service in recipes.services():
+            if name in service.sources:
+                if key == match_key(service.key):
+                    how = "同名"
+                else:
+                    how = "别名" if recipes.aliases.get(key) == service.key else "指定"
+                found.append((service.name, how))
+        found.extend((bundle.name, "全集") for bundle in recipes.bundles() if name in bundle.members)
+        found.extend(("—", f"只留在原料层：{why}") for patterns, why in recipes.keep
+                     if any(fnmatch.fnmatchcase(name, pattern) for pattern in patterns))
+        found.extend(("—", f"待归位：{why}") for pending, why in recipes.pending if pending == name)
+        rows.extend((name, where, how) for where, how in found)
+    return rows
+
+
 def render_taxonomy(recipes: Recipes, layers: Layers, raw: RawLayer) -> str:
-    return "# 分类总表\n"
+    """taxonomy.md: what every folder holds, what every bundle is made of, and where every list went."""
+    built = {item.ruleset.name: item for item in layers.built}
+    raw_names = sorted([*(rs.name for rs in raw.rulesets), *raw.empty])
+
+    lines = ["# 分类总表", "", "## 各大类", "",
+             "| 大类 | 含义 | 服务 | 国内 | 国外 | 未定 | 全集 |", "|---|---|---|---|---|---|---|"]
+    for folder in recipes.folders:
+        regions = " | ".join(str(sum(1 for service in folder.services if service.region == region))
+                             for region, _label in REGION_LABELS)
+        bundles = "、".join(bundle.name for bundle in folder.bundles) or "—"
+        lines.append(f"| {folder.id} | {folder.title} | {len(folder.services)} | {regions} | {bundles} |")
+
+    lines += ["", "## 每个全集由什么组成", "", "全集可以直接写进配置。它是下面列出的清单、服务和全集的并集。"]
+    for bundle in recipes.bundles():
+        rs = built[bundle.name].ruleset
+        credits = "、".join(f"{source}（{license}）" for source, license in rs.credits)
+        lines += ["", f"### {bundle.name}", "", f"规则 {len(rs.rules)} 条；来源：{credits}", ""]
+        lines.extend(f"- {member}" for member in bundle.members)
+        if bundle.services:
+            count = sum(1 for service in recipes.services()
+                        if service.folder == bundle.folder and service.region == bundle.services)
+            lines.append(f"- 本大类全部{dict(REGION_LABELS)[bundle.services]}服务，共 {count} 个")
+        if bundle.without:
+            lines.append(f"- 去掉和这些清单相同的规则：{'、'.join(bundle.without)}")
+
+    v2fly = recipes.draft.region_cn.split("/")[1]
+    lines += ["", "## 每份原料去了哪里", "",
+              f"只列 `{v2fly}` 以外的来源：`{v2fly}` 的清单绝大多数是自己成为一个同名的服务。", "",
+              "| 原料 | 去向 | 方式 |", "|---|---|---|"]
+    lines.extend(f"| {name} | {where} | {how} |" for name, where, how in _placements(recipes, raw_names))
+
+    lines += ["", "## 只留在原料层的", "", "| 原因 | 原料份数 |", "|---|---|"]
+    for patterns, why in recipes.keep:
+        covered = sum(1 for name in raw_names if any(fnmatch.fnmatchcase(name, pattern) for pattern in patterns))
+        lines.append(f"| {why} | {covered} |")
+
+    lines += ["", "## 待归位的", ""]
+    lines.extend(f"- {name}：{why}" for name, why in recipes.pending)
+    if not recipes.pending:
+        lines.append(NOTHING)
+
+    misc = [service for service in recipes.services() if service.folder == "misc"]
+    counts = "、".join(f"{label} {sum(1 for service in misc if service.region == region)}"
+                      for region, label in REGION_LABELS)
+    lines += ["", "## 还在 misc 里的", "", f"共 {len(misc)} 个：{counts}", "",
+              " ".join(service.key for service in misc)]
+
+    lines += ["", "## 标记还没定的服务", ""]
+    undecided = [(folder.id, [service.key for service in folder.services if service.region == "none"])
+                 for folder in recipes.folders]
+    if any(keys for _folder, keys in undecided):
+        lines += ["这些服务照常生成，但不进本大类的国内、国外两个全集。", ""]
+    lines.extend(f"- {folder}（{len(keys)} 个）：{' '.join(keys)}" for folder, keys in undecided if keys)
+    if not any(keys for _folder, keys in undecided):
+        lines.append(NOTHING)
+
+    lines += ["", "## 没起作用的排除", ""]
+    lines.extend(f"- {name}：{_code(line)}" for name, line in layers.unused_excludes)
+    if not layers.unused_excludes:
+        lines.append(NOTHING)
+
+    lines += _leaks_section(layers.leaks)
+    return "\n".join(lines) + "\n"
