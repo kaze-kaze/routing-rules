@@ -1,6 +1,9 @@
 import hashlib
 import json
+import os
 import pathlib
+import subprocess
+import sys
 import tempfile
 import unittest
 from rr.build import COMPLETE, MARKER, build
@@ -21,6 +24,22 @@ strip_suffix = ".list"
 '''
 LOCK = {"t": {"repo": "o/r", "branch": "main", "commit": "1" * 40,
               "committed_at": "2026-11-24T14:55:41Z", "files": 3}}
+
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+V2FLY_SOURCE = '''
+[sources.v]
+repo = "o/v"
+branch = "master"
+license = "MIT"
+license_files = []
+[[sources.v.lists]]
+root = "data"
+include = ["*"]
+exclude = []
+parser = "v2fly"
+strip_suffix = ""
+'''
 
 
 def tree(root):
@@ -157,3 +176,23 @@ license = "CC-BY-SA-2.0"
                 self.assertIn("# license: CC-BY-SA-2.0\n", (out / rel).read_text())
         self.assertIn("# license: MIT\n", (out / "standard/upstream/t/mix.list").read_text())
         self.assertIn("| t | `Asn.list` | CC-BY-SA-2.0 |", (out / "SOURCES.md").read_text())
+
+    def test_output_does_not_depend_on_the_hash_seed(self):
+        # Sets of strings iterate in an order that changes with PYTHONHASHSEED; none of it may reach a file.
+        (self.repo / "sources.toml").write_text(SOURCES_TOML + V2FLY_SOURCE)
+        (self.repo / "sources.lock.json").write_text(json.dumps({**LOCK, "v": {**LOCK["t"], "repo": "o/v"}}))
+        (self.repo / "upstream/v/data").mkdir(parents=True)
+        domains = [f"site{n}.example.{tld}" for n in range(20) for tld in ("com", "net", "org")]
+        (self.repo / "upstream/t/Many.list").write_text("".join(f"DOMAIN-SUFFIX,{d}\n" for d in domains))
+        (self.repo / "upstream/v/data/base").write_text("".join(
+            f"{d} @{attr}\n" for d, attr in zip(domains, ["ads", "cn", "!cn", "tracker"] * 15)))
+        (self.repo / "upstream/v/data/wrapper").write_text("include:base\ninclude:other @-ads\nfull:w.example.io\n")
+        (self.repo / "upstream/v/data/other").write_text("keyword:exam @ads\no.example.io &target @cn\n")
+        script = ("import pathlib, sys\nfrom rr.build import build\n"
+                  "build(pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]), main_commit='abc')\n")
+        for seed in ("1", "2"):
+            subprocess.run([sys.executable, "-c", script, str(self.repo), str(self.repo / f"seed{seed}")],
+                           check=True, cwd=ROOT, env={**os.environ, "PYTHONHASHSEED": seed})
+        first, second = tree(self.repo / "seed1"), tree(self.repo / "seed2")
+        self.assertGreater(len(first), 40)
+        self.assertEqual(first, second)
