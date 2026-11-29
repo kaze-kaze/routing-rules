@@ -29,8 +29,9 @@ class MakeRuleTest(unittest.TestCase):
     def test_keyword_and_wildcard(self):
         self.assertEqual(make_rule(K, "OpenAI").value, "openai")
         self.assertEqual(make_rule(W, "CDN-msp?.18comic.VIP").value, "cdn-msp?.18comic.vip")
+        self.assertEqual(make_rule(W, "Video-Thumbnail2.FC2.com").value, "video-thumbnail2.fc2.com")
         with self.assertRaises(RuleError):
-            make_rule(W, "no-wildcard.example.com")
+            make_rule(W, "bad pattern*.example.com")
         with self.assertRaises(RuleError):
             make_rule(K, "has space")
 

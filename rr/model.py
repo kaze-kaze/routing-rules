@@ -83,11 +83,10 @@ def _keyword(raw: str) -> str:
 
 
 def _wildcard(raw: str) -> str:
+    # A pattern without '*' or '?' is accepted as it is: upstream lists do contain such lines.
     value = raw.strip().lower()
     if not _WILDCARD.fullmatch(value):
         raise RuleError(f"invalid wildcard {raw!r}")
-    if "*" not in value and "?" not in value:
-        raise RuleError(f"invalid wildcard {raw!r}: no '*' or '?'")
     return value
 
 
