@@ -13,7 +13,7 @@ import sys
 import tempfile
 import unittest
 from rr import publish
-from rr.sync import PENDING_BRANCH, STAGES
+from rr.sync import ABNORMAL, PASS, PENDING_BRANCH, SHOWN_CHANGES, STAGES, Limits
 from tests.test_sync import BASE, C1, C2, RULES_UPSTREAM, catalog, lock, manifest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -614,3 +614,26 @@ class BashTest(unittest.TestCase):
             with self.subTest(step=step_id):
                 checked = subprocess.run(["bash", "-n"], input=script, capture_output=True, text=True)
                 self.assertEqual((checked.returncode, checked.stderr), (0, ""))
+
+
+class ReadmeTest(unittest.TestCase):
+    """What the README promises about the daily sync is what the workflow and the comparison do."""
+
+    def test_the_time_the_limits_and_the_names_are_the_real_ones(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        section = readme[readme.index("\n## 每日同步\n"):readme.index("\n## 本地怎么跑\n")]
+        (minute, hour), = re.findall(r'- cron: "(\d+) (\d+) \* \* \*"', TEXT)
+        self.assertIn(f"每天 UTC {hour}:{minute}（北京时间 {(int(hour) + 8) % 24}:{minute}）", section)
+        limits = Limits()
+        self.assertEqual(section.count(f"少了 {limits.max_drop:g}% 以上"), 2)    # a source, and a bundle
+        self.assertEqual(section.count(f"多了 {limits.max_growth:g}% 以上"), 2)
+        self.assertIn(f"变化不到 {limits.min_change} 条的不算", section)
+        self.assertIn(f"规则数变化最大的 {SHOWN_CHANGES} 份", section)
+        self.assertIn(f"`{PENDING_BRANCH}`", section)
+        self.assertIn(f"“{ENV['TITLE']}”", section)
+        self.assertIn("gh workflow run sync.yml", section)
+        local = readme[readme.index("\n## 本地怎么跑\n"):]
+        self.assertIn("python3 -m rr sync-check --baseline DIR", local)
+        self.assertIn(f"`--max-drop {limits.max_drop:g}`、`--max-growth {limits.max_growth:g}`", local)
+        self.assertIn(f"`--min-change {limits.min_change}`", local)
+        self.assertIn(f"退出码 {PASS} 是放行，{ABNORMAL} 是有异常", local)
