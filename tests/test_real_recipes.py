@@ -110,5 +110,13 @@ class RealRecipesTest(unittest.TestCase):
             with self.subTest(words=words):
                 self.assertIn(words, readme)
 
+    def test_the_front_page_links_to_every_folder_of_rule_files(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        tree = "https://github.com/kaze-kaze/routing-rules/tree/release"
+        for folder in [*FOLDERS, "upstream"]:
+            for program in ("surge", "mihomo"):
+                with self.subTest(folder=folder, program=program):
+                    self.assertIn(f"({tree}/{program}/{folder})", readme)
+
     def test_what_a_mac_leaves_behind_is_not_committed_by_accident(self):
         self.assertIn(".DS_Store", (ROOT / ".gitignore").read_text(encoding="utf-8").split())

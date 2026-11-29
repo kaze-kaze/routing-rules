@@ -1,100 +1,69 @@
 # routing-rules
 
-自用的分流规则库：把选定的上游各自锁在一个版本上，先合成一份统一写法的“标准版”，再从标准版转成各个软件能直接用的规则文件。
+自用的分流规则库。规则按大类、小类分好，一份规则集一个 `.list` 文件，Surge 和 Clash 可以直接引用它的远程地址；另有 sing-box 和 Xray 用的格式。每天自动和上游同步一次，见[每日同步](#每日同步)。
 
-成品都是构建出来的，不手改。上游有更新时，要先更新这个仓库里的快照并合并，才会进到成品里。
+规则文件都在 [`release` 分支](https://github.com/kaze-kaze/routing-rules/tree/release)。你现在看到的 `main` 分支放的是生成它们的程序和配方，成品都是构建出来的，不手改。
 
-## 现在有什么
+## 规则目录
 
-规则集分三层，写法完全一样，哪一层都可以直接引用：
+点“Surge”或“Clash”进到那个大类的文件夹，里面一个 `.list` 文件就是一份规则集。
 
-| 层 | 是什么 | 名字的写法 | 例子 |
-|---|---|---|---|
-| 原料层 | 上游的每一份清单，原样转成一份规则集，不做合并 | `upstream/<来源>/<名字>` | `upstream/v2fly/openai`、`upstream/dler/media/netflix` |
-| 合成层 | 同一个服务在各家的清单取并集，合成一份 | `<大类>/<服务>` | `ai/openai`、`streaming/netflix`、`social/telegram` |
-| 大类层 | 可以直接写进配置的“全集”，由清单、服务和别的全集组成 | `<大类>/<全集>` | `ai/ai`、`cn/cn`、`proxy/proxy`、`streaming/streaming-us` |
-
-合成的原则是**只取并集**：参与合成的任何一家收了这条规则，它就在合成版里。同一个服务在各家名字写法不同时（比如 `Disney Plus` 和 `disney`），靠一张别名表对上。
-
-合成层和大类层按 18 个大类文件夹组织，名字就是路径：
-
-| 大类 | 里面是什么 |
-|---|---|
-| `gfw/` | 被墙域名（GFW list）|
-| `cn/` | 国内域名：`cn/cn` 是总表，另有 `apple-cn`、`google-cn`、`tld-cn` |
-| `proxy/` | 国外常用：`proxy/proxy` 是总表，另有 `tld-!cn` |
-| `direct/` | 直连、局域网和私有地址 |
-| `geoip/` | IP 网段：`geoip/cn` 是国内 IP，`geoip/isp/` 下是国内各运营商 |
-| `ai/` | AI 服务：`ai/ai` 是海外的，`ai/ai-cn` 是国内的 |
-| `streaming/` | 流媒体与影音，另有按解锁地区分的全集，如 `streaming/streaming-us` |
-| `social/` | 社交、通讯、论坛 |
-| `games/` | 游戏和游戏下载 |
-| `dev/` | 开发与技术 |
-| `companies/` | 大厂全家桶，一家公司一份，没有全集 |
-| `finance/` | 金融、支付、加密货币、银行 |
-| `life/` | 购物与生活 |
-| `news/` | 新闻与资讯 |
-| `scholar/` | 学术与教育 |
-| `network/` | 网络基础设施：CDN、下载、测速、网盘、VPN、DoH、时间服务器、PT 站等，各有一个全集 |
-| `adult/` | 成人内容 |
-| `misc/` | 还没归类的服务 |
-
-每个服务只住在一个大类里。带大类名的全集里，不带后缀的是国外的服务（如 `social/social`），带 `-cn` 的是国内的（如 `social/social-cn`）。`cn/cn` 和 `proxy/proxy` 只由各家整理好的总表组成，不把服务整份扫进去。
-
-原料层的名字是上游原名规整来的：转小写，空格换成连字符，比如 `upstream/sukka/non_ip/ai`、`upstream/gaoyifan/china`。
-
-每份规则集有五种文件：
-
-| 给谁用 | 文件 | 在哪个分支 |
+| 大类 | 里面是什么 | 打开文件夹 |
 |---|---|---|
-| 标准版（一行一条 `类型,值`） | `standard/<名字>.list` | `release` |
-| Surge | `surge/<名字>.list` | `release` |
-| mihomo（Clash.Meta） | `mihomo/<名字>.list` | `release` |
-| sing-box 规则集源文件 | `sing-box/<名字>.json` | `release` |
-| sing-box 二进制规则集 | `sing-box/<名字>.srs` | `release-bin` |
+| `gfw/` 被墙域名 | `gfw` 就是 GFW list | [Surge](https://github.com/kaze-kaze/routing-rules/tree/release/surge/gfw) · [Clash](https://github.com/kaze-kaze/routing-rules/tree/release/mihomo/gfw) |
+| `cn/` 国内域名 | `cn` 是总表，另有 `apple-cn`、`google-cn`、`tld-cn` | [Surge](https://github.com/kaze-kaze/routing-rules/tree/release/surge/cn) · [Clash](https://github.com/kaze-kaze/routing-rules/tree/release/mihomo/cn) |
+| `proxy/` 国外常用 | `proxy` 是总表，另有 `tld-!cn` | [Surge](https://github.com/kaze-kaze/routing-rules/tree/release/surge/proxy) · [Clash](https://github.com/kaze-kaze/routing-rules/tree/release/mihomo/proxy) |
+| `direct/` 直连与局域网 | `direct` 是要直连的地址，`lan` 是局域网和私有地址 | [Surge](https://github.com/kaze-kaze/routing-rules/tree/release/surge/direct) · [Clash](https://github.com/kaze-kaze/routing-rules/tree/release/mihomo/direct) |
+| `geoip/` IP 网段 | `cn` 是国内 IP，`isp/` 下是国内各运营商 | [Surge](https://github.com/kaze-kaze/routing-rules/tree/release/surge/geoip) · [Clash](https://github.com/kaze-kaze/routing-rules/tree/release/mihomo/geoip) |
+| `ai/` AI 服务 | `ai` 是海外的全集，`ai-cn` 是国内的；其余一个服务一份，如 `openai`、`anthropic` | [Surge](https://github.com/kaze-kaze/routing-rules/tree/release/surge/ai) · [Clash](https://github.com/kaze-kaze/routing-rules/tree/release/mihomo/ai) |
+| `streaming/` 流媒体与影音 | `streaming`、`streaming-cn` 是全集，`streaming-us` 这类按解锁地区分；其余如 `netflix`、`disney`、`spotify` | [Surge](https://github.com/kaze-kaze/routing-rules/tree/release/surge/streaming) · [Clash](https://github.com/kaze-kaze/routing-rules/tree/release/mihomo/streaming) |
+| `social/` 社交与通讯 | `social`、`social-cn` 是全集；其余如 `telegram`、`discord` | [Surge](https://github.com/kaze-kaze/routing-rules/tree/release/surge/social) · [Clash](https://github.com/kaze-kaze/routing-rules/tree/release/mihomo/social) |
+| `games/` 游戏 | `games`、`games-cn`、`game-download` 是全集；其余如 `steam`、`epicgames` | [Surge](https://github.com/kaze-kaze/routing-rules/tree/release/surge/games) · [Clash](https://github.com/kaze-kaze/routing-rules/tree/release/mihomo/games) |
+| `dev/` 开发与技术 | `dev`、`dev-cn` 是全集；其余如 `github`、`docker` | [Surge](https://github.com/kaze-kaze/routing-rules/tree/release/surge/dev) · [Clash](https://github.com/kaze-kaze/routing-rules/tree/release/mihomo/dev) |
+| `companies/` 大厂全家桶 | 一家公司一份，如 `google`、`apple`、`microsoft`、`tencent`；没有全集 | [Surge](https://github.com/kaze-kaze/routing-rules/tree/release/surge/companies) · [Clash](https://github.com/kaze-kaze/routing-rules/tree/release/mihomo/companies) |
+| `finance/` 金融与支付 | `finance`、`crypto`、`bank-cn` 是全集；其余如 `paypal`、`binance` | [Surge](https://github.com/kaze-kaze/routing-rules/tree/release/surge/finance) · [Clash](https://github.com/kaze-kaze/routing-rules/tree/release/mihomo/finance) |
+| `life/` 购物与生活 | `shopping` 是全集；其余如 `ebay`、`airbnb`、`meituan` | [Surge](https://github.com/kaze-kaze/routing-rules/tree/release/surge/life) · [Clash](https://github.com/kaze-kaze/routing-rules/tree/release/mihomo/life) |
+| `news/` 新闻与资讯 | `news`、`news-cn` 是全集；其余如 `bbc`、`nytimes` | [Surge](https://github.com/kaze-kaze/routing-rules/tree/release/surge/news) · [Clash](https://github.com/kaze-kaze/routing-rules/tree/release/mihomo/news) |
+| `scholar/` 学术与教育 | `scholar`、`scholar-cn` 是全集；其余如 `wikimedia`、`coursera` | [Surge](https://github.com/kaze-kaze/routing-rules/tree/release/surge/scholar) · [Clash](https://github.com/kaze-kaze/routing-rules/tree/release/mihomo/scholar) |
+| `network/` 网络基础设施 | 全集有 `cdn`、`cdn-cn`、`download`、`speedtest`、`netdisk`、`netdisk-cn`、`vpn`、`doh`、`ntp`、`pt`；其余如 `cloudflare` | [Surge](https://github.com/kaze-kaze/routing-rules/tree/release/surge/network) · [Clash](https://github.com/kaze-kaze/routing-rules/tree/release/mihomo/network) |
+| `adult/` 成人内容 | `adult` 是全集；其余一个站点一份 | [Surge](https://github.com/kaze-kaze/routing-rules/tree/release/surge/adult) · [Clash](https://github.com/kaze-kaze/routing-rules/tree/release/mihomo/adult) |
+| `misc/` 还没归类 | 还没有归进上面各类的服务 | [Surge](https://github.com/kaze-kaze/routing-rules/tree/release/surge/misc) · [Clash](https://github.com/kaze-kaze/routing-rules/tree/release/mihomo/misc) |
+| `upstream/` 上游原样 | 每家上游的每份清单各一份，不合并，按来源分文件夹，如 `upstream/v2fly/openai` | [Surge](https://github.com/kaze-kaze/routing-rules/tree/release/surge/upstream) · [Clash](https://github.com/kaze-kaze/routing-rules/tree/release/mihomo/upstream) |
 
-Xray 用的不是一份规则集一个文件，而是两个大文件，每份规则集是里面的一个分类：
+全部规则集的清单、每个全集由什么组成，看 [`taxonomy.md`](https://github.com/kaze-kaze/routing-rules/blob/release/taxonomy.md)。
 
-| 文件 | 内容 | 在哪个分支 |
-|---|---|---|
-| `xray/rr-site.dat` | 全部域名类规则 | `release-bin` |
-| `xray/rr-ip.dat` | 全部网段 | `release-bin` |
+## 怎么引用
 
-## 怎么找
-
-都在 `release` 分支：
-
-- 每个大类有什么、每个全集由什么组成、每份上游清单去了哪里：看 [`taxonomy.md`](https://github.com/kaze-kaze/routing-rules/blob/release/taxonomy.md)。
-- 总共多少份、每个上游贡献多少、每个软件少了哪些类型：看 [`overview.md`](https://github.com/kaze-kaze/routing-rules/blob/release/overview.md)。
-- 每份规则集有多少条、由什么合成、每个软件怎么引用：看 [`catalog.json`](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/catalog.json)。
-- 合成版和全集里每条规则出自哪份上游清单：看 `provenance/<名字>.tsv`，一行一条规则，写着 `类型`、`值`、`出处`。
-
-## 地址怎么写
-
-文本文件：
-
-```
-https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/<软件>/<名字>.<后缀>
-```
-
-`<软件>` 是 `standard`、`surge`、`mihomo`、`sing-box` 之一；后缀见上面的表。
-
-二进制文件：
+规则集的名字就是它的路径，比如 `ai/openai`、`streaming/netflix`、`cn/cn`。地址的规律：
 
 ```
-https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/<名字>.srs
-https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/xray/rr-site.dat
-https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/xray/rr-ip.dat
+https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/<软件>/<名字>.list
 ```
 
-这些地址始终指向最新一次发布。
+`<软件>` 填 `surge` 或 `mihomo`，Clash 用 `mihomo`（它是现在各种 Clash 客户端的内核）。这些地址始终指向最新一次发布。
 
-## 引用示例
+下面都用海外 AI 的全集 `ai/ai` 举例，策略名（`PROXY`、`proxy`）换成你自己配置里的。
 
-下面都用海外 AI 的全集 `ai/ai` 举例，策略名（`proxy`、`PROXY`）换成你自己配置里的。换成别的规则集时，把地址里的 `ai/ai` 换成它的名字就行，三层的写法一样，比如原料层的 `upstream/v2fly/openai`：
+### Surge
 
 ```
-https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/upstream/v2fly/openai.srs
+[Rule]
+RULE-SET,https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/ai/ai.list,PROXY
+```
+
+### Clash（mihomo）
+
+```yaml
+rule-providers:
+  ai:
+    type: http
+    behavior: classical
+    format: text
+    url: "https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/ai/ai.list"
+    interval: 86400
+
+rules:
+  - RULE-SET,ai,PROXY
 ```
 
 ### sing-box
@@ -142,27 +111,55 @@ https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/u
 
 分类名就是规则集的名字。域名在 `rr-site.dat` 里，网段在 `rr-ip.dat` 里；一份规则集没有网段时，`rr-ip.dat` 里就没有它这个分类，以 `catalog.json` 为准。
 
-### mihomo
+## 规则集分三层
 
-```yaml
-rule-providers:
-  ai:
-    type: http
-    behavior: classical
-    format: text
-    url: "https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/ai/ai.list"
-    interval: 86400
+规则集分三层，写法完全一样，哪一层都可以直接引用：
 
-rules:
-  - RULE-SET,ai,PROXY
+| 层 | 是什么 | 名字的写法 | 例子 |
+|---|---|---|---|
+| 原料层 | 上游的每一份清单，原样转成一份规则集，不做合并 | `upstream/<来源>/<名字>` | `upstream/v2fly/openai`、`upstream/dler/media/netflix` |
+| 合成层 | 同一个服务在各家的清单取并集，合成一份 | `<大类>/<服务>` | `ai/openai`、`streaming/netflix`、`social/telegram` |
+| 大类层 | 可以直接写进配置的“全集”，由清单、服务和别的全集组成 | `<大类>/<全集>` | `ai/ai`、`cn/cn`、`proxy/proxy`、`streaming/streaming-us` |
+
+合成的原则是**只取并集**：参与合成的任何一家收了这条规则，它就在合成版里。同一个服务在各家名字写法不同时（比如 `Disney Plus` 和 `disney`），靠一张别名表对上。
+
+大类见上面的[规则目录](#规则目录)。每个服务只住在一个大类里。带大类名的全集里，不带后缀的是国外的服务（如 `social/social`），带 `-cn` 的是国内的（如 `social/social-cn`）。`cn/cn` 和 `proxy/proxy` 只由各家整理好的总表组成，不把服务整份扫进去。
+
+原料层的名字是上游原名规整来的：转小写，空格换成连字符，比如 `upstream/sukka/non_ip/ai`、`upstream/gaoyifan/china`。
+
+每份规则集有五种文件：
+
+| 给谁用 | 文件 | 在哪个分支 |
+|---|---|---|
+| 标准版（一行一条 `类型,值`） | `standard/<名字>.list` | `release` |
+| Surge | `surge/<名字>.list` | `release` |
+| mihomo（Clash.Meta） | `mihomo/<名字>.list` | `release` |
+| sing-box 规则集源文件 | `sing-box/<名字>.json` | `release` |
+| sing-box 二进制规则集 | `sing-box/<名字>.srs` | `release-bin` |
+
+Xray 用的不是一份规则集一个文件，而是两个大文件，每份规则集是里面的一个分类：
+
+| 文件 | 内容 | 在哪个分支 |
+|---|---|---|
+| `xray/rr-site.dat` | 全部域名类规则 | `release-bin` |
+| `xray/rr-ip.dat` | 全部网段 | `release-bin` |
+
+二进制文件的地址：
+
+```
+https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/<名字>.srs
+https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/xray/rr-site.dat
+https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/xray/rr-ip.dat
 ```
 
-### Surge
+## 怎么找
 
-```
-[Rule]
-RULE-SET,https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/ai/ai.list,PROXY
-```
+都在 `release` 分支：
+
+- 每个大类有什么、每个全集由什么组成、每份上游清单去了哪里：看 [`taxonomy.md`](https://github.com/kaze-kaze/routing-rules/blob/release/taxonomy.md)。
+- 总共多少份、每个上游贡献多少、每个软件少了哪些类型：看 [`overview.md`](https://github.com/kaze-kaze/routing-rules/blob/release/overview.md)。
+- 每份规则集有多少条、由什么合成、每个软件怎么引用：看 [`catalog.json`](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/catalog.json)。
+- 合成版和全集里每条规则出自哪份上游清单：看 `provenance/<名字>.tsv`，一行一条规则，写着 `类型`、`值`、`出处`。
 
 ## 自己加减规则
 
@@ -196,6 +193,43 @@ RULE-SET,https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge
 - 其中 `dler-io/Rules` 上游没有声明许可证，这里保留出处标注，对方有异议就移除。
 - 合成版和全集是几家上游的并集，同一份里可能有不同许可证的内容。每份的文件头部（`# sources:` 一行）和 `catalog.json` 里都列出了它的全部来源和各自的许可证；每条规则出自哪家，见 `provenance/<名字>.tsv`。
 
+## 每日同步
+
+上游的快照每天自动更新一次，不用手工跑。[`sync`](.github/workflows/sync.yml) 这个工作流每天 UTC 11:37（北京时间 19:37）运行；GitHub 的定时任务常会晚几分钟到几十分钟。
+
+它做的事：
+
+1. 取各个上游的最新提交。都没有变化就到此结束。
+2. 给新出现的清单找位置（就是 `rr draft`），跑全部测试，构建，再用官方 sing-box 和 Xray 核对成品。
+3. 把这一版和线上正在发布的那一版比较。
+4. 没有异常：把新快照提交到 `main`，由 [`build`](.github/workflows/build.yml) 发布到 `release` 和 `release-bin`。全程不需要人。
+
+下面任何一种情况算异常，这一版**不会**自动发布：
+
+- 某个上游来源的原料规则总数，比线上少了 10% 以上，或者多了 30% 以上；
+- 某个全集的规则数，比线上少了 10% 以上，或者多了 30% 以上；
+- 线上有的规则集在这一版里不见了，不论哪一层；或者规则集还在，但给某个软件的文件不再生成了（比如它只剩下 sing-box 表达不了的规则）。已经发布的地址消失，引用它的配置就取不到文件了；
+- 找位置、测试、构建、核对里有一步失败。
+
+前两条里，变化不到 20 条的不算：小的全集只有几条规则，加减一个服务就会超过比例。
+
+**异常时去哪里看。** `main` 和线上都不动。新快照的提交放在 `sync/pending` 分支上，并开一个标题是“上游同步需要过目”的 PR，正文里是比较报告，或者失败的是哪一步和它输出的末尾；已经有这个 PR 时更新它的正文。这次运行在 Actions 页面上显示为失败。仓库没有允许 Actions 创建 PR 时，开的是一个同名的 issue，里面有从 `sync/pending` 创建 PR 的链接；第二天还异常，就在这个 issue 下面评论。看过之后：
+
+- 只是数字变了，觉得没问题：合并这个 PR，`main` 上的构建会照常发布。
+- 有一步失败了：光合并发布不出去，同一步在 `main` 的构建里也会失败，要先修。
+- 什么都不做也可以：每天都会重新比较一遍，恢复正常后会自动发布，并把 PR 或 issue 关掉。
+- 不要把提交推到 `sync/pending` 上，下一次同步会把这个分支整个覆盖。
+
+没有异常时也可以看：每次运行的摘要（Actions 页面 → `sync` → 某一次运行）里有完整的比较报告，写着每个来源从哪个提交到了哪个提交、新增和消失的规则集、规则数变化最大的 20 份、新进“待归位”的清单。新清单拿不准放哪时，会记进 `rules/upstream.toml` 的 `[[pending]]`；这不算异常，照常发布，但要有人来归位。
+
+另外两种情况这次运行会直接结束，不开 PR，下一次再来：取上游失败（网络、限流）时运行失败；同步期间 `main` 有了新提交时放弃这一次，不算失败。
+
+**手动触发一次。** Actions 页面 → `sync` → Run workflow，或者：
+
+```bash
+gh workflow run sync.yml
+```
+
 ## 本地怎么跑
 
 需要 Python 3.12 或更新的版本，只用标准库，不用装任何包。命令都在仓库根目录运行。
@@ -205,10 +239,13 @@ python3 -m rr fetch                    # 把上游快照更新到各自分支的
 python3 -m rr draft                    # 给还没归位的上游清单找位置，追加到 rules/ 下的文件末尾
 python3 -m rr build --with-binaries    # 构建全部成品到 dist/，并用官方 sing-box 编译 .srs
 python3 -m rr verify                   # 用官方 sing-box 和 Xray 检查成品读得进去、匹配得上
+python3 -m rr sync-check --baseline DIR  # 拿 dist/ 和线上那一版比较，看能不能不经人看就发布
 ```
 
 - `fetch` 要访问 GitHub 接口，不带令牌容易被限流，可以这样跑：`GITHUB_TOKEN=$(gh auth token) python3 -m rr fetch`。某个上游取不到时，其余的照常更新，命令最后会列出失败的那几个。
 - `draft --check` 只看不写：有清单还没归位时返回 1。
 - `build` 不联网，同样的快照每次构建出来的文件一模一样。不加 `--with-binaries` 就只出文本文件和 Xray 的 `.dat`。配方里写的断言（某个域名必须命中、必须不命中）不满足时构建失败；`verify` 会再用官方 sing-box 把这些断言核对一遍。
 - `build --with-binaries` 和 `verify` 第一次运行会从官方 Release 下载 sing-box 和 Xray（版本和校验值锁在 [`tools.toml`](tools.toml)），放在 `.cache/` 下，只支持 Linux x86-64。
+- `sync-check` 就是每日同步里做比较的那一步，不联网。`--baseline` 指向一个目录，里面放线上那一版的 `catalog.json` 和 `manifest.json`，比如先 `git fetch origin release`，再把 `git show FETCH_HEAD:catalog.json` 和 `git show FETCH_HEAD:manifest.json` 各存成一个文件；两个文件都没有，表示还没有发布过，直接放行。报告默认打印出来，加 `--report FILE` 就写成文件。退出码 0 是放行，3 是有异常，其他是用法不对或文件读不了。三个阈值可以改：`--max-drop 10`、`--max-growth 30`（百分比）和 `--min-change 20`（条数）。
+- 另有 `sync-message` 和 `sync-note` 两个命令，是给每日同步的工作流用的：前者生成那次提交的提交信息，后者生成 PR 或 issue 的正文。
 - 跑测试：`python3 -m unittest discover -s tests -t . -v`

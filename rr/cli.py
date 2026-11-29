@@ -18,6 +18,8 @@ from rr.publish import PublishError, publish
 from rr.rawlayer import BuildError, build_raw_layer
 from rr.recipes import load_recipes
 from rr.sources import dump_lock, load_lock, load_sources
+from rr.sync import (ABNORMAL, OUTCOMES, PASS, STAGES, Limits, SyncError, commit_message, compare, load_snapshot,
+                     lock_changes, render_report, review_note)
 from rr.tools import ToolError, compile_srs, ensure_tools
 from rr.verify import verify
 
@@ -112,6 +114,76 @@ def _cmd_publish(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_sync_check(args: argparse.Namespace) -> int:
+    out = Path(args.out)
+    current = load_snapshot(out)
+    if current is None:
+        raise SyncError(f"{out} has no catalog.json and manifest.json; run `python3 -m rr build` first")
+    baseline = load_snapshot(Path(args.baseline))  # None: nothing is published yet
+    pending = load_recipes(Path.cwd() / "rules").pending
+    result = compare(baseline, current, pending=pending, limits=Limits(
+        max_drop=args.max_drop, max_growth=args.max_growth, min_change=args.min_change))
+    report = render_report(result)
+    if args.report:
+        Path(args.report).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.report).write_text(report, encoding="utf-8")
+    else:
+        print(report)
+    if result.passes:
+        print("sync-check: pass")
+        return PASS
+    print(f"sync-check: {len(result.problems)} problem(s)")
+    for problem in result.problems:
+        print(f"  {problem}")
+    return ABNORMAL
+
+
+def _cmd_sync_message(args: argparse.Namespace) -> int:
+    after = load_lock(Path.cwd() / "sources.lock.json")
+    print(commit_message(load_lock(Path(args.before)), after), end="")
+    return 0
+
+
+def _cmd_sync_note(args: argparse.Namespace) -> int:
+    logs = {}
+    for name, _label in STAGES:
+        path = Path(args.logs) / f"{name}.log" if args.logs else None
+        if path is not None and path.is_file():
+            # Whatever a failing tool printed: bytes that are not text must not stop the note.
+            logs[name] = path.read_text(encoding="utf-8", errors="replace")
+    report = Path(args.report) if args.report else None
+    updates = ()
+    if args.before:
+        updates = lock_changes(load_lock(Path(args.before)), load_lock(Path.cwd() / "sources.lock.json"))
+    print(review_note(outcomes=dict(args.stage or ()), logs=logs, updates=updates, run_url=args.run_url,
+                      pr_url=args.pr_url,
+                      report=report.read_text(encoding="utf-8") if report and report.is_file() else None), end="")
+    return 0
+
+
+def _stage(text: str) -> tuple[str, str]:
+    """'build=failure' -> ('build', 'failure'). A step that did not run may come with no outcome at all."""
+    name, separator, outcome = text.partition("=")
+    outcome = outcome or "skipped"
+    if not separator or name not in dict(STAGES) or outcome not in OUTCOMES:
+        raise ValueError(text)
+    return name, outcome
+
+
+def _percent(text: str) -> float:
+    value = float(text)
+    if not 0 <= value < float("inf"):
+        raise ValueError(text)
+    return value
+
+
+def _count(text: str) -> int:
+    value = int(text)
+    if value < 0:
+        raise ValueError(text)
+    return value
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python3 -m rr", description="Build the routing rule library.")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -142,9 +214,44 @@ def main(argv: Sequence[str] | None = None) -> int:
     publish_cmd.add_argument("--out", default="dist", metavar="DIR", help="directory to publish (default: dist)")
     publish_cmd.set_defaults(run=_cmd_publish)
 
+    defaults = Limits()
+    check = commands.add_parser(
+        "sync-check", help="compare a build with the published one: may it be published unseen?",
+        description="Exit code 0: nothing a person has to look at. 3: a person has to look, the report says at "
+                    "what. Anything else: the comparison could not be made.")
+    check.add_argument("--baseline", required=True, metavar="DIR",
+                       help="directory with catalog.json and manifest.json of the published build; "
+                            "when neither is there, nothing is published yet and the build passes")
+    check.add_argument("--out", default="dist", metavar="DIR", help="the build to check (default: dist)")
+    check.add_argument("--report", metavar="FILE", help="write the report here as Markdown instead of printing it")
+    check.add_argument("--max-drop", type=_percent, default=defaults.max_drop, metavar="PERCENT",
+                       help="a source or a bundle may lose this share of its rules (default: %(default)g)")
+    check.add_argument("--max-growth", type=_percent, default=defaults.max_growth, metavar="PERCENT",
+                       help="a source or a bundle may grow by this share (default: %(default)g)")
+    check.add_argument("--min-change", type=_count, default=defaults.min_change, metavar="RULES",
+                       help="a change of fewer rules than this never counts (default: %(default)s)")
+    check.set_defaults(run=_cmd_sync_check)
+
+    message = commands.add_parser("sync-message", help="print the message of the commit a sync makes")
+    message.add_argument("--before", required=True, metavar="FILE",
+                         help="sources.lock.json as it was before the fetch")
+    message.set_defaults(run=_cmd_sync_message)
+
+    note = commands.add_parser("sync-note", help="print the text that asks a person to look at a sync")
+    note.add_argument("--stage", action="append", type=_stage, metavar="NAME=OUTCOME",
+                      help=f"outcome of a workflow step; NAME is one of {', '.join(name for name, _ in STAGES)}")
+    note.add_argument("--logs", metavar="DIR", help="directory with the output of each stage as <NAME>.log")
+    note.add_argument("--report", metavar="FILE", help="the report of sync-check; it may be missing")
+    note.add_argument("--before", metavar="FILE", help="sources.lock.json as it was before the fetch")
+    note.add_argument("--run-url", metavar="URL", help="the workflow run")
+    note.add_argument("--pr-url", metavar="URL",
+                      help="where a pull request can be opened from the pending branch; "
+                           "for a note that goes into an issue")
+    note.set_defaults(run=_cmd_sync_note)
+
     args = parser.parse_args(argv)
     try:
         return args.run(args)
-    except (ValueError, ParseError, BuildError, ToolError, PublishError) as exc:
+    except (ValueError, ParseError, BuildError, ToolError, PublishError, SyncError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
