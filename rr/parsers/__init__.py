@@ -26,11 +26,12 @@ def numbered_lines(text: str) -> Iterator[tuple[int, str]]:
 
 
 # ParseResult and numbered_lines must be defined before the submodules are imported.
-from rr.parsers import cidr, dnsmasq, domainset, surge  # noqa: E402
+from rr.parsers import cidr, dnsmasq, domainset, gfwlist, surge  # noqa: E402
 
 FILE_PARSERS: dict[str, Callable[[str, str], ParseResult]] = {
     "surge": surge.parse,
     "domainset": domainset.parse,
     "dnsmasq": dnsmasq.parse,
     "cidr": cidr.parse,
+    "gfwlist": gfwlist.parse,
 }
