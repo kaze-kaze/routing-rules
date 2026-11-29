@@ -1,0 +1,59 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - run: python3 -m unittest discover -s tests -t . -v
+      - run: python3 -m rr build --with-binaries --main-commit "$GITHUB_SHA"
+      - run: python3 -m rr verify
+      - run: cat dist/overview.md >> "$GITHUB_STEP_SUMMARY"
+
+  publish:
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - run: python3 -m rr build --with-binaries --main-commit "$GITHUB_SHA"
+      - run: python3 -m rr verify
+      - name: Publish branches and a dated binary package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          result=$(python3 -m rr publish \
+            --remote "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
+            --main-commit "$GITHUB_SHA" | tail -n 1)
+          echo "publish: $result"
+          [ "$result" = "published" ] || exit 0
+          tag="pkg-$(date -u +%Y%m%d-%H%M%S)"
+          (cd dist && find . \( -name '*.srs' -o -name '*.dat' \) -print0 \
+            | tar --null -czf "$RUNNER_TEMP/$tag.tar.gz" --files-from=-)
+          gh release create "$tag" "$RUNNER_TEMP/$tag.tar.gz" \
+            --title "$tag" --notes "Binary rule files built from $GITHUB_SHA" --target "$GITHUB_SHA"
+          gh release list --limit 200 --json tagName --jq '.[].tagName | select(startswith("pkg-"))' \
+            | sort -r | tail -n +31 \
+            | while read -r old; do gh release delete "$old" --yes --cleanup-tag; done
