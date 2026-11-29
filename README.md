@@ -1,6 +1,6 @@
 # routing-rules
 
-自用的分流规则库。规则按大类、小类分好，一份规则集一个 `.list` 文件，Surge 和 Clash 可以直接引用它的远程地址；另有 sing-box 和 Xray 用的格式。
+自用的分流规则库。规则按大类、小类分好，一份规则集一个 `.list` 文件，Surge 和 Clash 可以直接引用它的远程地址；另有 sing-box 和 Xray 用的格式。每天自动和上游同步一次，见[每日同步](#每日同步)。
 
 规则文件都在 [`release` 分支](https://github.com/kaze-kaze/routing-rules/tree/release)。你现在看到的 `main` 分支放的是生成它们的程序和配方，成品都是构建出来的，不手改。
 
