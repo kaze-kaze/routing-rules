@@ -1,0 +1,290 @@
+# Academia and education.
+
+[folder]
+title = "学术与教育"
+
+[draft]
+# A new v2fly list that one of these lists includes becomes a service of this folder.
+v2fly = [
+    "category-scholar-!cn",
+    "category-scholar-cn",
+    "category-scholar-hk",
+    "category-scholar-uk",
+    "category-education-cn",
+    "category-mooc-cn",
+    "category-olympiad-in-informatics",
+]
+# A new list with one of these match keys becomes a service of this folder as well:
+# services upstream has not sorted into any of its categories.
+names = [
+    "coursera",
+    "edx",
+    "khanacademy",
+    "udacity",
+    "udemy",
+    "codecademy",
+    "brilliant",
+    "masterclass",
+    "skillshare",
+    "libgen",
+    "annasarchive",
+    "zotero",
+    "cern",
+    "embl",
+    "hkedcity",
+    "pearson",
+    "wikimedia",
+]
+
+[bundle.scholar]
+services = "global"
+members = [
+    "upstream/v2fly/category-scholar-!cn",
+    "upstream/v2fly/category-scholar-hk",
+    "upstream/v2fly/category-scholar-uk",
+    "upstream/v2fly/category-olympiad-in-informatics",
+    "upstream/dler/scholar",
+]
+match = ["scholar.google.com"]
+
+[bundle.scholar-cn]
+services = "cn"
+members = [
+    "upstream/v2fly/category-scholar-cn",
+    "upstream/v2fly/category-education-cn",
+    "upstream/v2fly/category-mooc-cn",
+]
+match = ["www.cnki.net"]
+no_match = ["scholar.google.com"]
+
+# Below this line: appended by `python3 -m rr draft`. Edit or move it freely;
+# the tool only ever appends and never rewrites what is here.
+
+[service.17zuoye]
+region = "cn"
+sources = ["upstream/v2fly/17zuoye"]
+
+[service.annas-archive]
+region = "global"
+sources = ["upstream/v2fly/annas-archive"]
+
+[service.apa]
+region = "global"
+sources = ["upstream/v2fly/apa"]
+
+[service.applysquare]
+region = "cn"
+sources = ["upstream/v2fly/applysquare"]
+
+[service.brilliant]
+region = "global"
+sources = ["upstream/v2fly/brilliant"]
+
+[service.cambridge]
+region = "global"
+sources = ["upstream/v2fly/cambridge"]
+
+[service.cas]
+region = "cn"
+sources = ["upstream/v2fly/cas"]
+
+[service.cern]
+region = "global"
+sources = ["upstream/v2fly/cern"]
+
+[service.chaoxing]
+region = "cn"
+sources = ["upstream/v2fly/chaoxing"]
+
+[service.cityu-hk]
+region = "global"
+sources = ["upstream/v2fly/cityu-hk"]
+
+[service.clarivate]
+region = "global"
+sources = ["upstream/v2fly/clarivate"]
+
+[service.cnki]
+region = "cn"
+sources = ["upstream/v2fly/cnki"]
+
+[service.codecademy]
+region = "global"
+sources = ["upstream/v2fly/codecademy"]
+
+[service.coursera]
+region = "global"
+sources = ["upstream/v2fly/coursera"]
+
+[service.cuhk]
+region = "global"
+sources = ["upstream/v2fly/cuhk"]
+
+[service.doi]
+region = "global"
+sources = ["upstream/v2fly/doi"]
+
+[service.eduhk]
+region = "global"
+sources = ["upstream/v2fly/eduhk"]
+
+[service.edx]
+region = "global"
+sources = ["upstream/v2fly/edx"]
+
+[service.elsevier]
+region = "global"
+sources = ["upstream/v2fly/elsevier"]
+
+[service.embl]
+region = "global"
+sources = ["upstream/v2fly/embl"]
+
+[service.google-scholar]
+region = "global"
+sources = ["upstream/v2fly/google-scholar"]
+
+[service.hkbu]
+region = "global"
+sources = ["upstream/v2fly/hkbu"]
+
+[service.hkedcity]
+region = "global"
+sources = ["upstream/v2fly/hkedcity"]
+
+[service.hku]
+region = "global"
+sources = ["upstream/v2fly/hku"]
+
+[service.hkust]
+region = "global"
+sources = ["upstream/v2fly/hkust"]
+
+[service.hugecore]
+region = "cn"
+sources = ["upstream/v2fly/hugecore"]
+
+[service.hujiang]
+region = "cn"
+sources = ["upstream/v2fly/hujiang"]
+
+[service.ieee]
+region = "global"
+sources = ["upstream/v2fly/ieee"]
+
+[service.imperialcollege]
+region = "global"
+sources = ["upstream/v2fly/imperialcollege"]
+
+[service.khanacademy]
+region = "global"
+sources = ["upstream/v2fly/khanacademy"]
+
+[service.koolearn]
+region = "cn"
+sources = ["upstream/v2fly/koolearn"]
+
+[service.libgen]
+region = "global"
+sources = ["upstream/v2fly/libgen"]
+
+[service.masterclass]
+region = "global"
+sources = ["upstream/v2fly/masterclass"]
+
+[service.mit]
+region = "global"
+sources = ["upstream/v2fly/mit"]
+
+[service.oup]
+region = "global"
+sources = ["upstream/v2fly/oup"]
+
+[service.pearson]
+region = "global"
+sources = ["upstream/v2fly/pearson"]
+
+[service.polyu]
+region = "global"
+sources = ["upstream/v2fly/polyu"]
+
+[service.proquest]
+region = "global"
+sources = ["upstream/v2fly/proquest"]
+
+[service.schoopia]
+region = "cn"
+sources = ["upstream/v2fly/schoopia"]
+
+[service.sci]
+region = "global"
+sources = ["upstream/v2fly/sci"]
+
+[service.sci-hub]
+region = "global"
+sources = ["upstream/v2fly/sci-hub"]
+
+[service.sciencedirect]
+region = "global"
+sources = ["upstream/v2fly/sciencedirect"]
+
+[service.shanbay]
+region = "cn"
+sources = ["upstream/v2fly/shanbay"]
+
+[service.skillshare]
+region = "global"
+sources = ["upstream/v2fly/skillshare"]
+
+[service.springer]
+region = "global"
+sources = ["upstream/v2fly/springer"]
+
+[service.taylorfrancis]
+region = "global"
+sources = ["upstream/v2fly/taylorfrancis"]
+
+[service.udacity]
+region = "global"
+sources = ["upstream/v2fly/udacity"]
+
+[service.udemy]
+region = "global"
+sources = ["upstream/v2fly/udemy"]
+
+[service.uoliv]
+region = "global"
+sources = ["upstream/v2fly/uoliv"]
+
+[service.wanfang]
+region = "cn"
+sources = ["upstream/v2fly/wanfang"]
+
+[service.xueersi]
+region = "cn"
+sources = ["upstream/v2fly/xueersi"]
+
+[service.yuanfudao]
+region = "cn"
+sources = ["upstream/v2fly/yuanfudao"]
+
+[service.yuketang]
+region = "cn"
+sources = ["upstream/v2fly/yuketang"]
+
+[service.z-library]
+region = "global"
+sources = ["upstream/v2fly/z-library"]
+
+[service.zotero]
+region = "global"
+sources = ["upstream/v2fly/zotero"]
+
+[service.zuoyebang]
+region = "cn"
+sources = ["upstream/v2fly/zuoyebang"]
+
+# Wikipedia and its sister projects. Moved here from misc by hand.
+[service.wikimedia]
+region = "global"
+sources = ["upstream/v2fly/wikimedia"]

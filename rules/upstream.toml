@@ -1,0 +1,197 @@
+# How upstream lists find their place. People write this file; `python3 -m rr draft`
+# only ever appends to its end.
+
+[draft]
+# The order in which a new v2fly list looks for its folder: the first folder whose
+# [draft] v2fly lists lead to it becomes its home. What no folder claims goes to misc.
+folder_priority = [
+    "ai", "games", "streaming", "social", "dev", "finance",
+    "scholar", "news", "life", "network", "adult", "companies",
+]
+# Names that mean something different in every upstream. A list with one of these
+# names is never merged by name; a person places it.
+generic = ["proxy", "direct", "global", "china", "domestic", "lan", "reject", "final", "private"]
+# v2fly lists that are not one service (matched against the list's own name).
+groups = ["category-*", "geolocation-*", "tld-*", "cn"]
+# A v2fly list one of these includes without an attribute filter, and that no
+# folder claims, is ads or telemetry as a whole: it stays in the raw layer.
+ads = ["category-ads-all"]
+# A new service is marked "cn" or "global" by counting how many of its rules
+# are in each of these two lists.
+region_cn = "upstream/v2fly/geolocation-cn"
+region_global = "upstream/v2fly/geolocation-!cn"
+
+[markers]
+# Rules an upstream author puts into each of his files as a signature. They stay
+# in the raw layer and are dropped from every merged and bundle rule set.
+# Only the exact rule is dropped, never a pattern: a real domain that looks
+# alike (sukkaw.com is in the China list) must stay.
+drop = [
+    "DOMAIN,7h15.ru1353t.1s.m4d3.by.5ukk4w.skk.moe",                  # sukka, today's spelling
+    # Older spellings that some of sukka's files still carry.
+    "DOMAIN,7h15_ru1353t_1s_m4d3_by_5ukk4w.skk.moe",
+    "DOMAIN,7h1s_rul35et_i5_mad3_by_5ukk4w-ruleset.skk.moe",
+    "DOMAIN,th1s_rule5et_1s_m4d3_by_5ukk4w_ruleset.skk.moe",
+    "DOMAIN,this_ruleset_is_made_by_sukkaw.ruleset.skk.moe",
+]
+
+# Lists whose name differs from the service they belong to: match key = "service key".
+# The match key is the last part of the list name with only letters and digits kept.
+[aliases]
+# dler
+abematv = "abema"
+applenews = "apple"
+applepush = "apple"
+appletv = "apple-tvplus"
+bbciplayer = "bbc"
+disneyplus = "disney"
+encoretvb = "tvb"
+f1tv = "formula1"
+foxnow = "fox"
+foxplus = "fox"
+letv = "le"
+linetv = "line"
+max = "hbo"
+tencentvideo = "tencent"
+viutv = "viu"
+youtubemusic = "youtube"
+# sukka
+appleservices = "apple"
+sogouinput = "sogou"
+telegramasn = "telegram"
+teleproto = "telegram"
+# Registered ahead for upstreams that are not in the repository yet (acl4ssr, geoip).
+360 = "qihoo360"
+58 = "58tongcheng"
+amazonip = "amazon"
+claude = "anthropic"
+claudeai = "anthropic"
+ehgallery = "ehentai"
+epic = "epicgames"
+f1 = "formula1"
+gemini = "google-gemini"
+hbogohkg = "hbo"
+heytap = "oppo"
+kakaotalk = "kakao"
+mgtvtv = "hunantv"
+mi = "xiaomi"
+netflixip = "netflix"
+nivodtv = "mudvod"
+pdd = "pinduoduo"
+pptvpplive = "pptv"
+wikipedia = "wikimedia"
+
+# Lists that stay in the raw layer on purpose.
+[[keep]]
+match = ["upstream/v2fly/*@*"]
+why = "attribute variants of v2fly lists"
+
+[[keep]]
+match = ["upstream/sukka/non_ip/my_*"]
+why = "the author's personal lists"
+
+[[keep]]
+match = [
+    "upstream/v2fly/adjust",
+    "upstream/v2fly/clearbit",
+    "upstream/v2fly/growingio",
+    "upstream/v2fly/ogury",
+    "upstream/v2fly/openx",
+    "upstream/v2fly/pubmatic",
+    "upstream/v2fly/segment",
+    "upstream/v2fly/supersonic",
+    "upstream/v2fly/taboola",
+    "upstream/v2fly/category-ads",
+    "upstream/v2fly/category-ads-all",
+    "upstream/v2fly/category-ads-and-telemetry",
+    "upstream/v2fly/category-ads-ir",
+    "upstream/v2fly/category-telemetry",
+]
+why = "ads and telemetry: out of scope"
+
+[[keep]]
+match = ["upstream/dler/common-port", "upstream/sukka/non_ip/cloudmounter"]
+why = "logical rules for one setup, not the list of a service"
+
+# v2fly lists that group other lists and that no bundle uses. They are named one by
+# one on purpose: a category upstream adds later shows up as [[pending]] instead of
+# being kept without anyone noticing.
+[[keep]]
+match = [
+    "upstream/v2fly/category-ai-ru",
+    "upstream/v2fly/category-android-app-download",
+    "upstream/v2fly/category-anticensorship",
+    "upstream/v2fly/category-antivirus",
+    "upstream/v2fly/category-automobile-cn",
+    "upstream/v2fly/category-bank-ir",
+    "upstream/v2fly/category-bank-ru",
+    "upstream/v2fly/category-betting-ru",
+    "upstream/v2fly/category-bourse-ir",
+    "upstream/v2fly/category-browser-!cn",
+    "upstream/v2fly/category-cas",
+    "upstream/v2fly/category-collaborate-cn",
+    "upstream/v2fly/category-companies",
+    "upstream/v2fly/category-consent-management",
+    "upstream/v2fly/category-ddns",
+    "upstream/v2fly/category-documents-cn",
+    "upstream/v2fly/category-ecommerce-ru",
+    "upstream/v2fly/category-education-ir",
+    "upstream/v2fly/category-education-ru",
+    "upstream/v2fly/category-electronic-cn",
+    "upstream/v2fly/category-enterprise-query-platform-cn",
+    "upstream/v2fly/category-entertainment-ru",
+    "upstream/v2fly/category-food-cn",
+    "upstream/v2fly/category-forums-ir",
+    "upstream/v2fly/category-forums-ru",
+    "upstream/v2fly/category-games",
+    "upstream/v2fly/category-gov-ir",
+    "upstream/v2fly/category-gov-ru",
+    "upstream/v2fly/category-hospital-cn",
+    "upstream/v2fly/category-insurance-ir",
+    "upstream/v2fly/category-ip-geo-detect",
+    "upstream/v2fly/category-ipfs",
+    "upstream/v2fly/category-ir",
+    "upstream/v2fly/category-logistics-cn",
+    "upstream/v2fly/category-media-ir",
+    "upstream/v2fly/category-media-ru",
+    "upstream/v2fly/category-media-ru-blocked",
+    "upstream/v2fly/category-medicine-ru",
+    "upstream/v2fly/category-mobile-repair",
+    "upstream/v2fly/category-network-security-cn",
+    "upstream/v2fly/category-news-ir",
+    "upstream/v2fly/category-ntp-cn",
+    "upstream/v2fly/category-ntp-jp",
+    "upstream/v2fly/category-number-verification-cn",
+    "upstream/v2fly/category-orgs",
+    "upstream/v2fly/category-outsource-cn",
+    "upstream/v2fly/category-password-management",
+    "upstream/v2fly/category-payment-ir",
+    "upstream/v2fly/category-proxy-tunnels",
+    "upstream/v2fly/category-public-tracker",
+    "upstream/v2fly/category-remote-control",
+    "upstream/v2fly/category-retail-ru",
+    "upstream/v2fly/category-ru",
+    "upstream/v2fly/category-scholar-ir",
+    "upstream/v2fly/category-securities-cn",
+    "upstream/v2fly/category-shopping-ir",
+    "upstream/v2fly/category-social-media-ir",
+    "upstream/v2fly/category-stun",
+    "upstream/v2fly/category-tech-ir",
+    "upstream/v2fly/category-tech-media-ru",
+    "upstream/v2fly/category-tm",
+    "upstream/v2fly/category-travel-ir",
+    "upstream/v2fly/category-travel-ru",
+    "upstream/v2fly/category-urlshortner",
+    "upstream/v2fly/cn",
+    "upstream/v2fly/tld-opennic",
+    "upstream/v2fly/tld-ru",
+]
+why = "v2fly group lists that no bundle uses"
+
+# Kept upstream "for compatibility only": its one line includes category-web-archive.
+[[keep]]
+match = ["upstream/v2fly/archive"]
+why = "the same rules as category-web-archive, which is in news/news"
+
+# Below this line: appended by `python3 -m rr draft`. Edit or move it freely;
+# the tool only ever appends and never rewrites what is here.

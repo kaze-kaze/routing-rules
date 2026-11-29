@@ -3,7 +3,7 @@ from rr.adapters import xray
 from rr.model import Kind, Rule, RuleSet
 from rr.rawlayer import BuildError
 from tests.test_adapter_singbox import ASN_ONLY
-from tests.test_adapters_text import MIX, REGEX
+from tests.test_adapters_text import MERGED, MIX, REGEX
 
 
 def varint(data, i):
@@ -82,3 +82,8 @@ class XrayTest(unittest.TestCase):
 
     def test_no_entries_means_no_file(self):
         self.assertEqual(xray.emit_all([ASN_ONLY], {"t": "MIT"}).files, {})
+
+    def test_merged_rule_set_tags(self):
+        out = xray.emit_all([MERGED], {})
+        self.assertEqual(out.refs["streaming/netflix"], {"site": {"file": "rr-site.dat", "tag": "streaming/netflix"},
+                                                         "ip": {"file": "rr-ip.dat", "tag": "streaming/netflix"}})

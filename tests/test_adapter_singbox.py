@@ -2,7 +2,7 @@ import json
 import unittest
 from rr.adapters import singbox
 from rr.model import Kind, Rule, RuleSet, sort_rules
-from tests.test_adapters_text import MIX, REGEX
+from tests.test_adapters_text import MERGED, MIX, REGEX
 
 ASN_ONLY = RuleSet(name="upstream/t/asn", source="t", origin="asn.list", rules=(Rule(Kind.IP_ASN, "13335"),))
 PORTS = RuleSet(name="upstream/t/ports", source="t", origin="ports.list", rules=sort_rules([
@@ -54,3 +54,8 @@ class SingboxTest(unittest.TestCase):
         out = singbox.emit_all([only], {"t": "MIT"})
         self.assertEqual((out.files, out.refs), ({}, {}))
         self.assertEqual(out.omitted, {"upstream/t/only": {"PROCESS-NAME": 1}})
+
+    def test_merged_rule_set_paths(self):
+        out = singbox.emit_all([MERGED], {})
+        self.assertEqual(out.refs["streaming/netflix"], {"path": "sing-box/streaming/netflix.json",
+                                                         "binary": "sing-box/streaming/netflix.srs"})

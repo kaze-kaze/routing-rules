@@ -32,3 +32,22 @@ class StandardTest(unittest.TestCase):
             load_standard("DOMAIN-SUFFIX,exa mple.com\n", "std:x")
         with self.assertRaises(ParseError):
             load_standard("DOMAIN-SUFFIX\n", "std:x")
+
+
+MERGED = RuleSet(name="streaming/netflix", source="", origin="", layer="merged",
+                 credits=(("dler", "NONE"), ("v2fly", "MIT")),
+                 rules=sort_rules([Rule(Kind.DOMAIN_SUFFIX, "netflix.com"), Rule(Kind.IP_CIDR, "45.57.0.0/17")]))
+
+
+class MultiSourceTest(unittest.TestCase):
+    def test_license_of_a_merged_rule_set(self):
+        self.assertEqual(MERGED.license_in({}), "MIT + NONE")
+
+    def test_header_lists_every_source_with_its_license(self):
+        self.assertEqual(dump_standard(MERGED, license=MERGED.license_in({})),
+                         "# name: streaming/netflix\n"
+                         "# layer: merged\n"
+                         "# sources: dler (NONE), v2fly (MIT)\n"
+                         "# rules: 2\n"
+                         "DOMAIN-SUFFIX,netflix.com\n"
+                         "IP-CIDR,45.57.0.0/17\n")

@@ -1,0 +1,39 @@
+# Domains to reach directly from mainland China.
+# cn/cn is made of the curated lists only. Services are not swept in: a service is merged
+# as a whole, and upstream lists of Chinese companies carry their overseas products too.
+
+[folder]
+title = "国内域名"
+
+[bundle.cn]
+members = [
+    "upstream/chinalist/accelerated-domains.china",
+    "upstream/v2fly/geolocation-cn",
+    "upstream/sukka/non_ip/domestic",
+    "upstream/sukka/ip/domestic",
+    "upstream/dler/domestic",
+]
+match = ["www.baidu.com"]
+no_match = ["www.google.com", "www.tiktok.com"]
+
+# Apple domains served from inside China. sukka/non_ip/apple_cdn is empty today.
+[bundle.apple-cn]
+members = [
+    "upstream/chinalist/apple.china",
+    "upstream/sukka/non_ip/apple_cn",
+    "upstream/sukka/domainset/apple_cdn",
+    "upstream/sukka/non_ip/apple_cdn",
+    "upstream/v2fly/apple@cn",
+]
+
+# Google domains reachable from inside China.
+[bundle.google-cn]
+members = ["upstream/chinalist/google.china", "upstream/v2fly/google@cn"]
+
+[bundle.tld-cn]
+members = ["upstream/v2fly/tld-cn"]
+match = ["www.gov.cn"]
+no_match = ["www.google.com"]
+
+# Below this line: appended by `python3 -m rr draft`. Edit or move it freely;
+# the tool only ever appends and never rewrites what is here.

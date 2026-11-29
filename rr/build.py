@@ -10,8 +10,12 @@ from collections.abc import Callable, Mapping
 from pathlib import Path
 
 from rr.adapters import mihomo, singbox, surge, xray
-from rr.catalog import build_catalog, build_manifest, render_overview, render_sources_md
+from rr.catalog import (build_catalog, build_manifest, provenance_path, render_overview, render_sources_md,
+                        render_taxonomy)
+from rr.custom import load_custom
+from rr.layers import Built, build_layers
 from rr.rawlayer import BuildError, build_raw_layer
+from rr.recipes import load_recipes
 from rr.sources import load_lock, load_sources
 from rr.standard import dump_standard
 
@@ -52,6 +56,17 @@ def _binary_checksums(out_dir: Path) -> bytes:
                    for rel in paths).encode()
 
 
+def _provenance(built: Built) -> bytes:
+    """One 'TYPE<TAB>value<TAB>origin[,origin...]' line per rule, in the order of the standard file."""
+    lines = []
+    for rule in built.ruleset.rules:
+        if "\t" in rule.value:
+            raise BuildError(f"{built.ruleset.name}: {rule.kind.value},{rule.value!r} has a tab in it, "
+                             "so it cannot be written to a provenance file")
+        lines.append(f"{rule.kind.value}\t{rule.value}\t{','.join(built.origins[rule])}\n")
+    return "".join(lines).encode()
+
+
 def _json(obj: object) -> bytes:
     return (json.dumps(obj, ensure_ascii=False, indent=2) + "\n").encode()
 
@@ -72,27 +87,34 @@ def build(repo_root: Path, out_dir: Path, *, main_commit: str | None = None,
         raise BuildError(f"no lock entry for: {', '.join(unlocked)}; run `python3 -m rr fetch` first")
     raw = build_raw_layer(sources, repo_root / "upstream")
     licenses = {source.id: source.license for source in sources}
+    recipes = load_recipes(repo_root / "rules")
+    layers = build_layers(raw, recipes, load_custom(repo_root / "custom"), licenses)
+    # The three layers are the same kind of thing from here on.
+    rulesets = sorted((*raw.rulesets, *(built.ruleset for built in layers.built)), key=lambda rs: rs.name)
 
-    for rs in raw.rulesets:
+    for rs in rulesets:
         _write(out_dir, f"standard/{rs.name}.list", dump_standard(rs, license=rs.license_in(licenses)).encode())
+    for built in layers.built:
+        _write(out_dir, provenance_path(built.ruleset.name), _provenance(built))
     outputs = {}
-    for adapter in ADAPTERS:  # adapters see rule sets only, never the upstream files
-        outputs[adapter.NAME] = adapter.emit_all(raw.rulesets, licenses)
+    for adapter in ADAPTERS:  # adapters see rule sets only, never upstream/, rules/ or custom/
+        outputs[adapter.NAME] = adapter.emit_all(rulesets, licenses)
         for rel, data in outputs[adapter.NAME].files.items():
             _write(out_dir, rel, data)
     if compile_srs is not None:
         refs = outputs[singbox.NAME].refs
-        for rs in raw.rulesets:
+        for rs in rulesets:
             if rs.name in refs:
                 compile_srs(out_dir / refs[rs.name]["path"], out_dir / refs[rs.name]["binary"])
 
-    catalog = build_catalog(raw, outputs, licenses)
+    catalog = build_catalog(raw, layers, recipes, outputs, licenses)
     manifest = build_manifest(sources, lock, catalog, main_commit=main_commit,
                               tool_versions=tool_versions or {})
     _write(out_dir, "catalog.json", _json(catalog))
     _write(out_dir, "manifest.json", _json(manifest))
     _write(out_dir, "SOURCES.md", render_sources_md(sources, lock).encode())
     _write(out_dir, "overview.md", render_overview(catalog, sources).encode())
+    _write(out_dir, "taxonomy.md", render_taxonomy(recipes, layers, raw).encode())
     _write(out_dir, "binaries.sha256", _binary_checksums(out_dir))
     # Last of all: a directory without this file is a build that did not finish.
     _write(out_dir, COMPLETE, b"binaries\n" if compile_srs is not None else b"text-only\n")

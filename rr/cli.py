@@ -11,10 +11,12 @@ from collections.abc import Sequence
 from pathlib import Path
 
 from rr.build import build
+from rr.draft import draft, load_graphs, write_draft
 from rr.fetch import FetchError, update_source
 from rr.model import ParseError
 from rr.publish import PublishError, publish
-from rr.rawlayer import BuildError
+from rr.rawlayer import BuildError, build_raw_layer
+from rr.recipes import load_recipes
 from rr.sources import dump_lock, load_lock, load_sources
 from rr.tools import ToolError, compile_srs, ensure_tools
 from rr.verify import verify
@@ -64,6 +66,31 @@ def _cmd_build(args: argparse.Namespace) -> int:
                  "tool_versions": tools.versions}
     catalog = build(root, Path(args.out), main_commit=args.main_commit, **extra)
     print(f"built {len(catalog['rulesets'])} rulesets ({len(catalog['empty'])} empty) -> {args.out}")
+    leaks = catalog["report"]["leaks"]
+    if leaks:
+        # An exclusion list only governs its own rule set: say so where nobody can miss it.
+        print(f"note: {len(leaks)} exclusion line(s) did not carry over to a bundle, which still matches them; "
+              f"see {args.out}/overview.md")
+    unverified = {item["ruleset"] for item in catalog["report"]["unverified"]}
+    if unverified:
+        print(f"note: {len(unverified)} rule set(s) have exclusions that could not be checked against some of "
+              f"the rules left in them; see {args.out}/overview.md")
+    return 0
+
+
+def _cmd_draft(args: argparse.Namespace) -> int:
+    root = Path.cwd()
+    sources = load_sources(root / "sources.toml")
+    raw = build_raw_layer(sources, root / "upstream")
+    # An alias may name a service this very run is about to create.
+    recipes = load_recipes(root / "rules", check_aliases=False)
+    result = draft(recipes, raw, load_graphs(sources, root / "upstream"))
+    for action in result.actions:
+        print(action)
+    print(f"draft: {len(result.actions)} change(s)")
+    if args.check:
+        return 1 if result.actions else 0
+    write_draft(root / "rules", result)
     return 0
 
 
@@ -99,6 +126,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     build_cmd.add_argument("--with-binaries", action="store_true",
                            help="also compile sing-box .srs files with the pinned official sing-box")
     build_cmd.set_defaults(run=_cmd_build)
+
+    draft_cmd = commands.add_parser("draft", help="place upstream lists no recipe mentions yet (appends to rules/)")
+    draft_cmd.add_argument("--check", action="store_true",
+                           help="write nothing; exit with 1 when there is something to place")
+    draft_cmd.set_defaults(run=_cmd_draft)
 
     verify_cmd = commands.add_parser("verify", help="check the products with the official sing-box and xray")
     verify_cmd.add_argument("--out", default="dist", metavar="DIR", help="directory to check (default: dist)")

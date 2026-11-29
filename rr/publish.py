@@ -77,6 +77,8 @@ def _referenced(catalog: dict) -> list[str]:
     """Every file the catalog tells users to fetch, relative to dist."""
     files = set()
     for entry in catalog["rulesets"]:
+        if "provenance" in entry:
+            files.add(entry["provenance"])
         for fmt in entry["formats"].values():
             files.update(fmt[key] for key in ("path", "binary") if key in fmt)
             files.update(f"xray/{fmt[key]['file']}" for key in ("site", "ip") if key in fmt)

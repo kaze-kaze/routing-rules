@@ -45,11 +45,37 @@ strip_suffix = ".list"
 '''
 LOCK = {"t": {"repo": "o/r", "branch": "main", "commit": "1" * 40,
               "committed_at": "2026-11-24T14:55:41Z", "files": 2}}
+RULES_UPSTREAM = '''[draft]
+folder_priority = []
+generic = []
+groups = []
+ads = []
+region_cn = "upstream/v/none-cn"
+region_global = "upstream/v/none-global"
+
+[[keep]]
+match = ["upstream/t/re"]
+why = "test"
+'''
+RULES_MISC = '''[folder]
+title = "还没归类"
+
+[bundle.all]
+members = ["upstream/t/plain"]
+match = ["www.example.com"]
+no_match = ["other.example"]
+'''
 # Stand-ins for the official programs: `sing-box rule-set match --format binary <srs> <probe>`
 # prints "match rules..." when the probe matches, and `xray run -test` prints "Configuration OK.".
 GOOD_SING_BOX = '#!/bin/sh\n[ "$6" = rr-load-check.invalid ] && exit 0\necho "match rules.[0]" >&2\n'
 BAD_REGEX_SING_BOX = ('#!/bin/sh\ncase "$5" in */re.srs) echo "FATAL: error parsing regexp" >&2; exit 1;; esac\n'
-                      '[ "$6" = rr-load-check.invalid ] && exit 0\necho "match rules.[0]" >&2\n')
+                      'case "$6" in other.example|rr-load-check.invalid) exit 0;; esac\n'
+                      'echo "match rules.[0]" >&2\n')
+# The healthy stand-in: matches everything except what the recipe says must not match.
+PICKY_SING_BOX = ('#!/bin/sh\ncase "$6" in other.example|rr-load-check.invalid) exit 0;; esac\n'
+                  'echo "match rules.[0]" >&2\n')
+DEAF_SING_BOX = '#!/bin/sh\nexit 0\n'
+BROKEN_SING_BOX = '#!/bin/sh\necho "FATAL: cannot read the rule set" >&2\nexit 1\n'
 GOOD_XRAY = '#!/bin/sh\necho "Configuration OK."\n'
 NOISY_XRAY = '#!/bin/sh\necho "{} app/router: ignore invalid geosite entry"\necho "Configuration OK."\n'
 
@@ -66,6 +92,9 @@ class VerifyRunTest(unittest.TestCase):
         (repo / "upstream/t/Plain.list").write_text("DOMAIN-SUFFIX,example.com\n")
         # No domain or network to probe with, and not picked by the one-in-ten sample either.
         (repo / "upstream/t/Re.list").write_text("DOMAIN-REGEX,^re[0-9]+\\.example\\.net$\n")
+        (repo / "rules").mkdir()
+        (repo / "rules/upstream.toml").write_text(RULES_UPSTREAM)
+        (repo / "rules/misc.toml").write_text(RULES_MISC)
         self.dist = self.tmp / "dist"
         build(repo, self.dist, compile_srs=lambda json_path, srs_path: srs_path.write_bytes(b"SRS"))
 
@@ -77,7 +106,7 @@ class VerifyRunTest(unittest.TestCase):
             paths[name].chmod(0o755)
         return ToolPaths(sing_box=paths["sing-box"], xray=paths["xray"], versions={})
 
-    def run_verify(self, sing_box=GOOD_SING_BOX, xray=GOOD_XRAY):
+    def run_verify(self, sing_box=PICKY_SING_BOX, xray=GOOD_XRAY):
         return verify(self.dist, self.tools(sing_box, xray), work_dir=self.tmp / "work")
 
     def test_healthy_programs_report_nothing(self):
@@ -95,3 +124,16 @@ class VerifyRunTest(unittest.TestCase):
         problems = self.run_verify(sing_box=BAD_REGEX_SING_BOX)
         self.assertEqual(len(problems), 1)
         self.assertIn("upstream/t/re", problems[0])
+
+    def test_assertions_are_checked_against_the_real_program(self):
+        self.assertEqual(self.run_verify(sing_box=PICKY_SING_BOX), [])
+        too_eager = self.run_verify(sing_box=GOOD_SING_BOX)       # matches everything, also what it must not
+        self.assertEqual([p for p in too_eager if "must not" in p],
+                         ["misc/all: sing-box matches 'other.example' although the recipe says it must not"])
+        deaf = self.run_verify(sing_box=DEAF_SING_BOX)
+        self.assertIn("misc/all: sing-box does not match 'www.example.com' although the recipe says it must", deaf)
+
+    def test_a_must_not_match_assertion_does_not_pass_because_the_program_failed(self):
+        broken = self.run_verify(sing_box=BROKEN_SING_BOX)
+        self.assertIn("misc/all: sing-box could not check 'other.example' against sing-box/misc/all.srs "
+                      "(exit 1): FATAL: cannot read the rule set", broken)

@@ -1,0 +1,793 @@
+# Big companies with everything they run. There is no bundle here: a company is used on its own.
+
+[folder]
+title = "大厂全家桶"
+
+[draft]
+# A new v2fly list that one of these lists includes becomes a service of this folder.
+v2fly = ["category-companies"]
+# A new list with one of these match keys becomes a service of this folder as well:
+# services upstream has not sorted into any of its categories.
+names = [
+    "alibaba",
+    "baidu",
+    "bytedance",
+    "huawei",
+    "netease",
+    "jd",
+    "tencent",
+    "xiaomi",
+    "xiaomiiot",
+    "pinduoduo",
+    "qihoo360",
+    "lenovo",
+    "oppo",
+    "vivo",
+    "honor",
+    "meizu",
+    "oneplus",
+    "zte",
+    "dji",
+    "haier",
+    "hisense",
+    "tcl",
+    "gree",
+    "midea",
+    "hikvision",
+    "iflytek",
+    "kingsoft",
+    "sogou",
+    "anker",
+    "tesla",
+    "softbank",
+    "aliyun",
+    "huaweicloud",
+    "qcloud",
+    "ucloud",
+    "qingcloud",
+    "ctyun",
+    "volcengine",
+    "chinamobile",
+    "chinatelecom",
+    "chinaunicom",
+    "chinabroadnet",
+    "chinatower",
+    "x",
+]
+
+# Microsoft download domains that are served from inside China.
+[service.microsoft-cdn]
+region = "cn"
+sources = ["upstream/sukka/non_ip/microsoft_cdn"]
+
+# Below this line: appended by `python3 -m rr draft`. Edit or move it freely;
+# the tool only ever appends and never rewrites what is here.
+
+[service.2gis]
+region = "global"
+sources = ["upstream/v2fly/2gis"]
+
+[service.acer]
+region = "global"
+sources = ["upstream/v2fly/acer"]
+
+[service.addthis]
+region = "global"
+sources = ["upstream/v2fly/addthis"]
+
+[service.adobe]
+region = "global"
+sources = ["upstream/v2fly/adobe"]
+
+[service.adobe-activation]
+region = "global"
+sources = ["upstream/v2fly/adobe-activation"]
+
+[service.alibaba]
+region = "cn"
+sources = ["upstream/v2fly/alibaba"]
+
+[service.alibabacloud]
+region = "global"
+sources = ["upstream/v2fly/alibabacloud"]
+
+[service.aliyun]
+region = "cn"
+sources = ["upstream/v2fly/aliyun"]
+
+[service.alphabet]
+region = "global"
+sources = ["upstream/v2fly/alphabet"]
+
+[service.amazon]
+region = "global"
+sources = ["upstream/dler/media/amazon", "upstream/v2fly/amazon"]
+
+[service.amd]
+region = "global"
+sources = ["upstream/v2fly/amd"]
+
+[service.anexia]
+region = "global"
+sources = ["upstream/v2fly/anexia"]
+
+[service.anker]
+region = "cn"
+sources = ["upstream/v2fly/anker"]
+
+[service.apple]
+region = "global"
+sources = ["upstream/dler/apple", "upstream/dler/apple-push", "upstream/dler/media/apple-news", "upstream/sukka/ip/apple_services", "upstream/sukka/non_ip/apple_services", "upstream/v2fly/apple"]
+
+[service.apple-update]
+region = "global"
+sources = ["upstream/v2fly/apple-update"]
+
+[service.asus]
+region = "global"
+sources = ["upstream/v2fly/asus"]
+
+[service.atlassian]
+region = "global"
+sources = ["upstream/v2fly/atlassian"]
+
+[service.att]
+region = "global"
+sources = ["upstream/v2fly/att"]
+
+[service.autodesk]
+region = "global"
+sources = ["upstream/v2fly/autodesk"]
+
+[service.aws]
+region = "global"
+sources = ["upstream/v2fly/aws"]
+
+[service.aws-cn]
+region = "cn"
+sources = ["upstream/v2fly/aws-cn"]
+
+[service.azure]
+region = "global"
+sources = ["upstream/v2fly/azure"]
+
+[service.baidu]
+region = "cn"
+sources = ["upstream/v2fly/baidu"]
+
+[service.bandwagonhost]
+region = "global"
+sources = ["upstream/v2fly/bandwagonhost"]
+
+[service.beats]
+region = "global"
+sources = ["upstream/v2fly/beats"]
+
+[service.beget]
+region = "global"
+sources = ["upstream/v2fly/beget"]
+
+[service.bing]
+region = "global"
+sources = ["upstream/v2fly/bing"]
+
+[service.blogspot]
+region = "global"
+sources = ["upstream/v2fly/blogspot"]
+
+[service.blurams]
+region = "global"
+sources = ["upstream/v2fly/blurams"]
+
+[service.broadcom]
+region = "global"
+sources = ["upstream/v2fly/broadcom"]
+
+[service.bytedance]
+region = "cn"
+sources = ["upstream/v2fly/bytedance"]
+
+[service.canon]
+region = "global"
+sources = ["upstream/v2fly/canon"]
+
+[service.canva]
+region = "global"
+sources = ["upstream/v2fly/canva"]
+
+[service.carrotquest]
+region = "global"
+sources = ["upstream/v2fly/carrotquest"]
+
+[service.chegg]
+region = "global"
+sources = ["upstream/v2fly/chegg"]
+
+[service.chinabroadnet]
+region = "cn"
+sources = ["upstream/v2fly/chinabroadnet"]
+
+[service.chinamobile]
+region = "cn"
+sources = ["upstream/v2fly/chinamobile"]
+
+[service.chinatelecom]
+region = "cn"
+sources = ["upstream/v2fly/chinatelecom"]
+
+[service.chinatower]
+region = "cn"
+sources = ["upstream/v2fly/chinatower"]
+
+[service.chinaunicom]
+region = "cn"
+sources = ["upstream/v2fly/chinaunicom"]
+
+[service.cisco]
+region = "global"
+sources = ["upstream/v2fly/cisco"]
+
+[service.cloudcone]
+region = "global"
+sources = ["upstream/v2fly/cloudcone"]
+
+[service.collabora]
+region = "global"
+sources = ["upstream/v2fly/collabora"]
+
+[service.corel]
+region = "global"
+sources = ["upstream/v2fly/corel"]
+
+[service.ctyun]
+region = "cn"
+sources = ["upstream/v2fly/ctyun"]
+
+[service.dell]
+region = "global"
+sources = ["upstream/v2fly/dell"]
+
+[service.digitalocean]
+region = "global"
+sources = ["upstream/v2fly/digitalocean"]
+
+[service.dji]
+region = "cn"
+sources = ["upstream/v2fly/dji"]
+
+[service.dmit]
+region = "global"
+sources = ["upstream/v2fly/dmit"]
+
+[service.duolingo]
+region = "global"
+sources = ["upstream/v2fly/duolingo"]
+
+[service.envybox]
+region = "global"
+sources = ["upstream/v2fly/envybox"]
+
+[service.faronics]
+region = "global"
+sources = ["upstream/v2fly/faronics"]
+
+[service.flickr]
+region = "global"
+sources = ["upstream/v2fly/flickr"]
+
+[service.genotek-ru]
+region = "global"
+sources = ["upstream/v2fly/genotek-ru"]
+
+[service.giffgaff]
+region = "global"
+sources = ["upstream/v2fly/giffgaff"]
+
+[service.gigabyte]
+region = "global"
+sources = ["upstream/v2fly/gigabyte"]
+
+[service.gmo-internet]
+region = "global"
+sources = ["upstream/v2fly/gmo-internet"]
+
+[service.google]
+region = "global"
+sources = ["upstream/v2fly/google"]
+
+[service.google-play]
+region = "global"
+sources = ["upstream/v2fly/google-play"]
+
+[service.google-registry]
+region = "global"
+sources = ["upstream/v2fly/google-registry"]
+
+[service.googlefcm]
+region = "global"
+sources = ["upstream/dler/google-fcm", "upstream/v2fly/googlefcm"]
+
+[service.gree]
+region = "cn"
+sources = ["upstream/v2fly/gree"]
+
+[service.group-ib]
+region = "global"
+sources = ["upstream/v2fly/group-ib"]
+
+[service.haier]
+region = "cn"
+sources = ["upstream/v2fly/haier"]
+
+[service.headhunter]
+region = "global"
+sources = ["upstream/v2fly/headhunter"]
+
+[service.hetzner]
+region = "global"
+sources = ["upstream/v2fly/hetzner"]
+
+[service.hikvision]
+region = "cn"
+sources = ["upstream/v2fly/hikvision"]
+
+[service.hinet]
+region = "global"
+sources = ["upstream/v2fly/hinet"]
+
+[service.hisense]
+region = "cn"
+sources = ["upstream/v2fly/hisense"]
+
+[service.hkbn]
+region = "global"
+sources = ["upstream/v2fly/hkbn"]
+
+[service.hkt]
+region = "global"
+sources = ["upstream/v2fly/hkt"]
+
+[service.honor]
+region = "cn"
+sources = ["upstream/v2fly/honor"]
+
+[service.hp]
+region = "global"
+sources = ["upstream/v2fly/hp"]
+
+[service.hpe]
+region = "global"
+sources = ["upstream/v2fly/hpe"]
+
+[service.huawei]
+region = "cn"
+sources = ["upstream/v2fly/huawei"]
+
+[service.huaweicloud]
+region = "cn"
+sources = ["upstream/v2fly/huaweicloud"]
+
+[service.hubblephone]
+region = "global"
+sources = ["upstream/v2fly/hubblephone"]
+
+[service.ibm]
+region = "global"
+sources = ["upstream/v2fly/ibm"]
+
+[service.icloud]
+region = "global"
+sources = ["upstream/v2fly/icloud"]
+
+[service.icloudprivaterelay]
+region = "global"
+sources = ["upstream/sukka/domainset/icloud_private_relay", "upstream/v2fly/icloudprivaterelay"]
+
+[service.ideco-ru]
+region = "global"
+sources = ["upstream/v2fly/ideco-ru"]
+
+[service.iflytek]
+region = "cn"
+sources = ["upstream/v2fly/iflytek"]
+
+[service.inshot]
+region = "global"
+sources = ["upstream/v2fly/inshot"]
+
+[service.intel]
+region = "global"
+sources = ["upstream/v2fly/intel"]
+
+[service.intuit]
+region = "global"
+sources = ["upstream/v2fly/intuit"]
+
+[service.ixsystems]
+region = "global"
+sources = ["upstream/v2fly/ixsystems"]
+
+[service.jd]
+region = "cn"
+sources = ["upstream/v2fly/jd"]
+
+[service.kaggle]
+region = "global"
+sources = ["upstream/v2fly/kaggle"]
+
+[service.kakao]
+region = "global"
+sources = ["upstream/v2fly/kakao"]
+
+[service.kindle]
+region = "global"
+sources = ["upstream/v2fly/kindle"]
+
+[service.kingsoft]
+region = "cn"
+sources = ["upstream/v2fly/kingsoft"]
+
+[service.lenovo]
+region = "cn"
+sources = ["upstream/v2fly/lenovo"]
+
+[service.lg]
+region = "global"
+sources = ["upstream/v2fly/lg"]
+
+[service.logitech]
+region = "global"
+sources = ["upstream/v2fly/logitech"]
+
+[service.louisvuitton]
+region = "global"
+sources = ["upstream/v2fly/louisvuitton"]
+
+[service.mailru-group]
+region = "global"
+sources = ["upstream/v2fly/mailru-group"]
+
+[service.mdn]
+region = "global"
+sources = ["upstream/v2fly/mdn"]
+
+[service.megafon]
+region = "global"
+sources = ["upstream/v2fly/megafon"]
+
+[service.meizu]
+region = "cn"
+sources = ["upstream/v2fly/meizu"]
+
+[service.meta]
+region = "global"
+sources = ["upstream/v2fly/meta"]
+
+[service.microsoft]
+region = "global"
+sources = ["upstream/dler/microsoft", "upstream/sukka/non_ip/microsoft", "upstream/v2fly/microsoft"]
+
+[service.midea]
+region = "cn"
+sources = ["upstream/v2fly/midea"]
+
+[service.mikrotik]
+region = "global"
+sources = ["upstream/v2fly/mikrotik"]
+
+[service.mindbox]
+region = "global"
+sources = ["upstream/v2fly/mindbox"]
+
+[service.mindgeek]
+region = "global"
+sources = ["upstream/v2fly/mindgeek"]
+
+[service.motorola]
+region = "global"
+sources = ["upstream/v2fly/motorola"]
+
+[service.mozilla]
+region = "global"
+sources = ["upstream/v2fly/mozilla"]
+
+[service.msi]
+region = "global"
+sources = ["upstream/v2fly/msi"]
+
+[service.msn]
+region = "global"
+sources = ["upstream/v2fly/msn"]
+
+[service.mts-ru]
+region = "global"
+sources = ["upstream/v2fly/mts-ru"]
+
+[service.musixmatch]
+region = "global"
+sources = ["upstream/v2fly/musixmatch"]
+
+[service.mxroute]
+region = "global"
+sources = ["upstream/v2fly/mxroute"]
+
+[service.naver]
+region = "global"
+sources = ["upstream/v2fly/naver"]
+
+[service.netcup]
+region = "global"
+sources = ["upstream/v2fly/netcup"]
+
+[service.netease]
+region = "cn"
+sources = ["upstream/v2fly/netease"]
+
+[service.neuralink]
+region = "global"
+sources = ["upstream/v2fly/neuralink"]
+
+[service.nic-ru]
+region = "global"
+sources = ["upstream/v2fly/nic-ru"]
+
+[service.nvidia]
+region = "global"
+sources = ["upstream/v2fly/nvidia"]
+
+[service.oculus]
+region = "global"
+sources = ["upstream/v2fly/oculus"]
+
+[service.oneplus]
+region = "cn"
+sources = ["upstream/v2fly/oneplus"]
+
+[service.opensourceinsights]
+region = "global"
+sources = ["upstream/v2fly/opensourceinsights"]
+
+[service.openweather]
+region = "global"
+sources = ["upstream/v2fly/openweather"]
+
+[service.oppo]
+region = "cn"
+sources = ["upstream/v2fly/oppo"]
+
+[service.oracle]
+region = "global"
+sources = ["upstream/v2fly/oracle"]
+
+[service.panasonic]
+region = "global"
+sources = ["upstream/v2fly/panasonic"]
+
+[service.pccw]
+region = "global"
+sources = ["upstream/v2fly/pccw"]
+
+[service.pinduoduo]
+region = "cn"
+sources = ["upstream/v2fly/pinduoduo"]
+
+[service.plex]
+region = "global"
+sources = ["upstream/v2fly/plex"]
+
+[service.progress]
+region = "global"
+sources = ["upstream/v2fly/progress"]
+
+[service.qcloud]
+region = "cn"
+sources = ["upstream/v2fly/qcloud"]
+
+[service.qihoo360]
+region = "cn"
+sources = ["upstream/v2fly/qihoo360"]
+
+[service.qingcloud]
+region = "cn"
+sources = ["upstream/v2fly/qingcloud"]
+
+[service.qnap]
+region = "global"
+sources = ["upstream/v2fly/qnap"]
+
+[service.qualcomm]
+region = "global"
+sources = ["upstream/v2fly/qualcomm"]
+
+[service.qwant]
+region = "global"
+sources = ["upstream/v2fly/qwant"]
+
+[service.razer]
+region = "global"
+sources = ["upstream/v2fly/razer"]
+
+[service.regru]
+region = "global"
+sources = ["upstream/v2fly/regru"]
+
+[service.rostelecom]
+region = "global"
+sources = ["upstream/v2fly/rostelecom"]
+
+[service.salesforce]
+region = "global"
+sources = ["upstream/v2fly/salesforce"]
+
+[service.samsung]
+region = "global"
+sources = ["upstream/v2fly/samsung"]
+
+[service.selectel]
+region = "global"
+sources = ["upstream/v2fly/selectel"]
+
+[service.skyperfect]
+region = "global"
+sources = ["upstream/v2fly/skyperfect"]
+
+[service.smartone]
+region = "global"
+sources = ["upstream/v2fly/smartone"]
+
+[service.snap]
+region = "global"
+sources = ["upstream/v2fly/snap"]
+
+[service.softbank]
+region = "global"
+sources = ["upstream/v2fly/softbank"]
+
+[service.sogou]
+region = "cn"
+sources = ["upstream/sukka/non_ip/sogouinput", "upstream/v2fly/sogou"]
+
+[service.sony]
+region = "global"
+sources = ["upstream/v2fly/sony"]
+
+[service.spacemail]
+region = "global"
+sources = ["upstream/v2fly/spacemail"]
+
+[service.spaceship]
+region = "global"
+sources = ["upstream/v2fly/spaceship"]
+
+[service.spacex]
+region = "global"
+sources = ["upstream/v2fly/spacex"]
+
+[service.st]
+region = "global"
+sources = ["upstream/v2fly/st"]
+
+[service.synology]
+region = "global"
+sources = ["upstream/v2fly/synology"]
+
+[service.t2-ru]
+region = "global"
+sources = ["upstream/v2fly/t2-ru"]
+
+[service.tcl]
+region = "cn"
+sources = ["upstream/v2fly/tcl"]
+
+[service.tencent]
+region = "cn"
+sources = ["upstream/dler/media/tencent-video", "upstream/v2fly/tencent"]
+
+[service.tesla]
+region = "global"
+sources = ["upstream/v2fly/tesla"]
+
+[service.theboringcompany]
+region = "global"
+sources = ["upstream/v2fly/theboringcompany"]
+
+[service.timeweb]
+region = "global"
+sources = ["upstream/v2fly/timeweb"]
+
+[service.tonec]
+region = "global"
+sources = ["upstream/v2fly/tonec"]
+
+[service.trello]
+region = "global"
+sources = ["upstream/v2fly/trello"]
+
+[service.typekit]
+region = "global"
+sources = ["upstream/v2fly/typekit"]
+
+[service.uber]
+region = "global"
+sources = ["upstream/v2fly/uber"]
+
+[service.ubiquiti]
+region = "global"
+sources = ["upstream/v2fly/ubiquiti"]
+
+[service.ucloud]
+region = "cn"
+sources = ["upstream/v2fly/ucloud"]
+
+[service.ucoz]
+region = "global"
+sources = ["upstream/v2fly/ucoz"]
+
+[service.verisign]
+region = "global"
+sources = ["upstream/v2fly/verisign"]
+
+[service.verizon]
+region = "global"
+sources = ["upstream/v2fly/verizon"]
+
+[service.vivo]
+region = "cn"
+sources = ["upstream/v2fly/vivo"]
+
+[service.vmware]
+region = "global"
+sources = ["upstream/v2fly/vmware"]
+
+[service.volcengine]
+region = "cn"
+sources = ["upstream/v2fly/volcengine"]
+
+[service.vultr]
+region = "global"
+sources = ["upstream/v2fly/vultr"]
+
+[service.webex]
+region = "global"
+sources = ["upstream/v2fly/webex"]
+
+[service.westerndigital]
+region = "global"
+sources = ["upstream/v2fly/westerndigital"]
+
+[service.wholefoodsmarket]
+region = "global"
+sources = ["upstream/v2fly/wholefoodsmarket"]
+
+[service.xiaomi]
+region = "cn"
+sources = ["upstream/v2fly/xiaomi"]
+
+[service.xiaomi-iot]
+region = "cn"
+sources = ["upstream/v2fly/xiaomi-iot"]
+
+[service.xtom]
+region = "global"
+sources = ["upstream/v2fly/xtom"]
+
+[service.yahoo]
+region = "global"
+sources = ["upstream/v2fly/yahoo"]
+
+[service.yandex]
+region = "global"
+sources = ["upstream/v2fly/yandex"]
+
+[service.zscaler]
+region = "global"
+sources = ["upstream/v2fly/zscaler"]
+
+[service.zte]
+region = "cn"
+sources = ["upstream/v2fly/zte"]
+
+# X Corp: upstream's `x` list is its `twitter` and `xai` lists together. Moved here from misc by hand.
+[service.x]
+region = "global"
+sources = ["upstream/v2fly/x"]

@@ -1,0 +1,274 @@
+# Finance, payment, cryptocurrency and banks.
+
+[folder]
+title = "金融与支付"
+
+[draft]
+# A new v2fly list that one of these lists includes becomes a service of this folder.
+v2fly = [
+    "category-finance",
+    "category-cryptocurrency",
+    "category-bank-cn",
+    "category-bank-jp",
+    "category-bank-mm",
+    "category-securities-cn",
+]
+# A new list with one of these match keys becomes a service of this folder as well:
+# services upstream has not sorted into any of its categories.
+names = [
+    "paypal",
+    "mastercard",
+    "visa",
+    "squareup",
+    "eastmoney",
+    "pingan",
+    "everbright",
+    "taikang",
+    "otpbank",
+    "raiffeisenbank",
+]
+
+[bundle.finance]
+services = "global"
+members = [
+    "upstream/v2fly/category-finance",
+    "upstream/v2fly/category-cryptocurrency",
+    "upstream/v2fly/category-bank-jp",
+    "upstream/v2fly/category-bank-mm",
+]
+match = ["www.paypal.com"]
+
+[bundle.crypto]
+members = ["upstream/v2fly/category-cryptocurrency", "upstream/dler/crypto"]
+match = ["www.binance.com"]
+
+[bundle.bank-cn]
+members = ["upstream/v2fly/category-bank-cn"]
+match = ["www.icbc.com.cn"]
+
+# Below this line: appended by `python3 -m rr draft`. Edit or move it freely;
+# the tool only ever appends and never rewrites what is here.
+
+[service.asproex]
+region = "global"
+sources = ["upstream/v2fly/asproex"]
+
+[service.bestchange]
+region = "global"
+sources = ["upstream/v2fly/bestchange"]
+
+[service.binance]
+region = "global"
+sources = ["upstream/v2fly/binance"]
+
+[service.bitflyer]
+region = "global"
+sources = ["upstream/v2fly/bitflyer"]
+
+[service.bitsquare]
+region = "global"
+sources = ["upstream/v2fly/bitsquare"]
+
+[service.boc]
+region = "cn"
+sources = ["upstream/v2fly/boc"]
+
+[service.bybit]
+region = "global"
+sources = ["upstream/v2fly/bybit"]
+
+[service.ccb]
+region = "cn"
+sources = ["upstream/v2fly/ccb"]
+
+[service.citic]
+region = "cn"
+sources = ["upstream/v2fly/citic"]
+
+[service.cmb]
+region = "cn"
+sources = ["upstream/v2fly/cmb"]
+
+[service.coinone]
+region = "global"
+sources = ["upstream/v2fly/coinone"]
+
+[service.deribit]
+region = "global"
+sources = ["upstream/v2fly/deribit"]
+
+[service.eastmoney]
+region = "cn"
+sources = ["upstream/v2fly/eastmoney"]
+
+[service.ethereum]
+region = "global"
+sources = ["upstream/v2fly/ethereum"]
+
+[service.everbright]
+region = "cn"
+sources = ["upstream/v2fly/everbright"]
+
+[service.fibank]
+region = "global"
+sources = ["upstream/v2fly/fibank"]
+
+[service.futu]
+region = "global"
+sources = ["upstream/v2fly/futu"]
+
+[service.gateio]
+region = "global"
+sources = ["upstream/v2fly/gateio"]
+
+[service.hsbc]
+region = "global"
+sources = ["upstream/v2fly/hsbc"]
+
+[service.hsbc-cn]
+region = "cn"
+sources = ["upstream/v2fly/hsbc-cn"]
+
+[service.huobi]
+region = "global"
+sources = ["upstream/v2fly/huobi"]
+
+[service.ibkr]
+region = "global"
+sources = ["upstream/v2fly/ibkr"]
+
+[service.icbc]
+region = "cn"
+sources = ["upstream/v2fly/icbc"]
+
+[service.ifast]
+region = "global"
+sources = ["upstream/v2fly/ifast"]
+
+[service.itiger]
+region = "global"
+sources = ["upstream/v2fly/itiger"]
+
+[service.kraken]
+region = "global"
+sources = ["upstream/v2fly/kraken"]
+
+[service.kucoin]
+region = "global"
+sources = ["upstream/v2fly/kucoin"]
+
+[service.lighter]
+region = "global"
+sources = ["upstream/v2fly/lighter"]
+
+[service.localbitcoins]
+region = "global"
+sources = ["upstream/v2fly/localbitcoins"]
+
+[service.longbridge]
+region = "global"
+sources = ["upstream/v2fly/longbridge"]
+
+[service.mastercard]
+region = "global"
+sources = ["upstream/v2fly/mastercard"]
+
+[service.n26]
+region = "global"
+sources = ["upstream/v2fly/n26"]
+
+[service.nexo]
+region = "global"
+sources = ["upstream/v2fly/nexo"]
+
+[service.okx]
+region = "global"
+sources = ["upstream/v2fly/okx"]
+
+[service.onekey]
+region = "global"
+sources = ["upstream/v2fly/onekey"]
+
+[service.otpbank]
+region = "global"
+sources = ["upstream/v2fly/otpbank"]
+
+[service.paypal]
+region = "global"
+sources = ["upstream/dler/paypal", "upstream/v2fly/paypal"]
+
+[service.pingan]
+region = "cn"
+sources = ["upstream/v2fly/pingan"]
+
+[service.raiffeisenbank]
+region = "global"
+sources = ["upstream/v2fly/raiffeisenbank"]
+
+[service.redotpay]
+region = "global"
+sources = ["upstream/v2fly/redotpay"]
+
+[service.safepal]
+region = "global"
+sources = ["upstream/v2fly/safepal"]
+
+[service.sberbank]
+region = "global"
+sources = ["upstream/v2fly/sberbank"]
+
+[service.schwab]
+region = "global"
+sources = ["upstream/v2fly/schwab"]
+
+[service.squareup]
+region = "global"
+sources = ["upstream/v2fly/squareup"]
+
+[service.standardchartered]
+region = "global"
+sources = ["upstream/v2fly/standardchartered"]
+
+[service.straitsx]
+region = "global"
+sources = ["upstream/v2fly/straitsx"]
+
+[service.stripe]
+region = "global"
+sources = ["upstream/v2fly/stripe"]
+
+[service.taikang]
+region = "cn"
+sources = ["upstream/v2fly/taikang"]
+
+[service.tbank-ru]
+region = "global"
+sources = ["upstream/v2fly/tbank-ru"]
+
+[service.trustwallet]
+region = "global"
+sources = ["upstream/v2fly/trustwallet"]
+
+[service.unionpay]
+region = "cn"
+sources = ["upstream/v2fly/unionpay"]
+
+[service.visa]
+region = "global"
+sources = ["upstream/v2fly/visa"]
+
+[service.wise]
+region = "global"
+sources = ["upstream/v2fly/wise"]
+
+[service.wisekey]
+region = "global"
+sources = ["upstream/v2fly/wisekey"]
+
+[service.wynd]
+region = "global"
+sources = ["upstream/v2fly/wynd"]
+
+[service.zb]
+region = "global"
+sources = ["upstream/v2fly/zb"]

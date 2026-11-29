@@ -6,13 +6,42 @@
 
 ## 现在有什么
 
-目前建好的是**原料层**：上游的每一份清单，原样转成一份规则集，不做合并。名字的写法是：
+规则集分三层，写法完全一样，哪一层都可以直接引用：
 
-```
-upstream/<来源>/<名字>
-```
+| 层 | 是什么 | 名字的写法 | 例子 |
+|---|---|---|---|
+| 原料层 | 上游的每一份清单，原样转成一份规则集，不做合并 | `upstream/<来源>/<名字>` | `upstream/v2fly/openai`、`upstream/dler/media/netflix` |
+| 合成层 | 同一个服务在各家的清单取并集，合成一份 | `<大类>/<服务>` | `ai/openai`、`streaming/netflix`、`social/telegram` |
+| 大类层 | 可以直接写进配置的“全集”，由清单、服务和别的全集组成 | `<大类>/<全集>` | `ai/ai`、`cn/cn`、`proxy/proxy`、`streaming/streaming-us` |
 
-比如 `upstream/v2fly/openai`、`upstream/dler/media/netflix`、`upstream/sukka/non_ip/ai`、`upstream/gaoyifan/china`。名字是上游原名规整来的：转小写，空格换成连字符。
+合成的原则是**只取并集**：参与合成的任何一家收了这条规则，它就在合成版里。同一个服务在各家名字写法不同时（比如 `Disney Plus` 和 `disney`），靠一张别名表对上。
+
+合成层和大类层按 18 个大类文件夹组织，名字就是路径：
+
+| 大类 | 里面是什么 |
+|---|---|
+| `gfw/` | 被墙域名（GFW list）|
+| `cn/` | 国内域名：`cn/cn` 是总表，另有 `apple-cn`、`google-cn`、`tld-cn` |
+| `proxy/` | 国外常用：`proxy/proxy` 是总表，另有 `tld-!cn` |
+| `direct/` | 直连、局域网和私有地址 |
+| `geoip/` | IP 网段：`geoip/cn` 是国内 IP，`geoip/isp/` 下是国内各运营商 |
+| `ai/` | AI 服务：`ai/ai` 是海外的，`ai/ai-cn` 是国内的 |
+| `streaming/` | 流媒体与影音，另有按解锁地区分的全集，如 `streaming/streaming-us` |
+| `social/` | 社交、通讯、论坛 |
+| `games/` | 游戏和游戏下载 |
+| `dev/` | 开发与技术 |
+| `companies/` | 大厂全家桶，一家公司一份，没有全集 |
+| `finance/` | 金融、支付、加密货币、银行 |
+| `life/` | 购物与生活 |
+| `news/` | 新闻与资讯 |
+| `scholar/` | 学术与教育 |
+| `network/` | 网络基础设施：CDN、下载、测速、网盘、VPN、DoH、时间服务器、PT 站等，各有一个全集 |
+| `adult/` | 成人内容 |
+| `misc/` | 还没归类的服务 |
+
+每个服务只住在一个大类里。带大类名的全集里，不带后缀的是国外的服务（如 `social/social`），带 `-cn` 的是国内的（如 `social/social-cn`）。`cn/cn` 和 `proxy/proxy` 只由各家整理好的总表组成，不把服务整份扫进去。
+
+原料层的名字是上游原名规整来的：转小写，空格换成连字符，比如 `upstream/sukka/non_ip/ai`、`upstream/gaoyifan/china`。
 
 每份规则集有五种文件：
 
@@ -31,12 +60,14 @@ Xray 用的不是一份规则集一个文件，而是两个大文件，每份规
 | `xray/rr-site.dat` | 全部域名类规则 | `release-bin` |
 | `xray/rr-ip.dat` | 全部网段 | `release-bin` |
 
-把同一个服务在各家的清单合成一份（比如 `spotify`、`ai`），以及可以直接写进配置的大类（比如 `proxy`、`cn`），会在后续步骤加上。
-
 ## 怎么找
 
-- 有哪些规则集、每份有多少条、每个软件怎么引用：看 `release` 分支的 [`catalog.json`](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/catalog.json)。
-- 总共多少份、每个上游贡献多少、每个软件少了哪些类型：看 `release` 分支的 [`overview.md`](https://github.com/kaze-kaze/routing-rules/blob/release/overview.md)。
+都在 `release` 分支：
+
+- 每个大类有什么、每个全集由什么组成、每份上游清单去了哪里：看 [`taxonomy.md`](https://github.com/kaze-kaze/routing-rules/blob/release/taxonomy.md)。
+- 总共多少份、每个上游贡献多少、每个软件少了哪些类型：看 [`overview.md`](https://github.com/kaze-kaze/routing-rules/blob/release/overview.md)。
+- 每份规则集有多少条、由什么合成、每个软件怎么引用：看 [`catalog.json`](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/catalog.json)。
+- 合成版和全集里每条规则出自哪份上游清单：看 `provenance/<名字>.tsv`，一行一条规则，写着 `类型`、`值`、`出处`。
 
 ## 地址怎么写
 
@@ -60,7 +91,11 @@ https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/xray/rr-ip
 
 ## 引用示例
 
-下面都用 `upstream/v2fly/openai` 举例，策略名（`proxy`、`PROXY`）换成你自己配置里的。
+下面都用海外 AI 的全集 `ai/ai` 举例，策略名（`proxy`、`PROXY`）换成你自己配置里的。换成别的规则集时，把地址里的 `ai/ai` 换成它的名字就行，三层的写法一样，比如原料层的 `upstream/v2fly/openai`：
+
+```
+https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/upstream/v2fly/openai.srs
+```
 
 ### sing-box
 
@@ -70,13 +105,13 @@ https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/xray/rr-ip
     "rule_set": [
       {
         "type": "remote",
-        "tag": "openai",
+        "tag": "ai",
         "format": "binary",
-        "url": "https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/upstream/v2fly/openai.srs"
+        "url": "https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/ai/ai.srs"
       }
     ],
     "rules": [
-      { "rule_set": "openai", "action": "route", "outbound": "proxy" }
+      { "rule_set": "ai", "action": "route", "outbound": "proxy" }
     ]
   }
 }
@@ -92,7 +127,12 @@ https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/xray/rr-ip
     "rules": [
       {
         "type": "field",
-        "domain": ["ext:rr-site.dat:upstream/v2fly/openai"],
+        "domain": ["ext:rr-site.dat:ai/ai"],
+        "outboundTag": "proxy"
+      },
+      {
+        "type": "field",
+        "ip": ["ext:rr-ip.dat:ai/ai"],
         "outboundTag": "proxy"
       }
     ]
@@ -100,31 +140,48 @@ https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/xray/rr-ip
 }
 ```
 
-网段写成 `"ip": ["ext:rr-ip.dat:<分类名>"]`。
+分类名就是规则集的名字。域名在 `rr-site.dat` 里，网段在 `rr-ip.dat` 里；一份规则集没有网段时，`rr-ip.dat` 里就没有它这个分类，以 `catalog.json` 为准。
 
 ### mihomo
 
 ```yaml
 rule-providers:
-  openai:
+  ai:
     type: http
     behavior: classical
     format: text
-    url: "https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/upstream/v2fly/openai.list"
+    url: "https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/ai/ai.list"
     interval: 86400
 
 rules:
-  - RULE-SET,openai,PROXY
+  - RULE-SET,ai,PROXY
 ```
 
 ### Surge
 
 ```
 [Rule]
-RULE-SET,https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/upstream/v2fly/openai.list,PROXY
+RULE-SET,https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/ai/ai.list,PROXY
 ```
 
-## 两件要留意的事
+## 自己加减规则
+
+想给某份合成版或全集多加几条、或者去掉几条，不要改成品，写在 `custom/` 下：加的写在 `custom/add/<名字>.list`，去掉的写在 `custom/exclude/<名字>.list`。排除是按效果算的：排除之后这份规则集必须真的不再命中它，否则构建失败并指出是哪条规则还盖着。写法和注意事项见 [`custom/README.md`](custom/README.md)。
+
+原料层永远是上游的原样，不受这两种清单影响。
+
+## 归并关系在哪
+
+哪些上游清单合成哪个服务、每个全集由什么组成，都写在 [`rules/`](rules) 下，不在代码里：
+
+- `rules/<大类>.toml`：每个大类一个文件，里面是这个大类的全集（`[bundle.…]`）和服务（`[service.…]`）。可以手改：给服务换个大类，就把它那一段剪到另一个文件里；想改某个服务算国内还是国外，改它的 `region`。
+- `rules/upstream.toml`：别名表（`[aliases]`）、故意只留在原料层的清单（`[[keep]]`）、等人处理的清单（`[[pending]]`）。
+
+`rules/` 下只认这 19 个文件，写法从严：多出别的文件、不认识的键，构建都会报错。名字以 `.` 开头的文件除外（比如 Mac 上的 `.DS_Store`、编辑器的临时文件），它们会被忽略。
+
+上游多了新清单时，跑 `python3 -m rr draft`。它按名字把新清单并进已有的服务，或者起草成一个新服务，**只往这些文件的末尾追加**，不改动已经写在里面的内容。有清单没有归位时，构建会失败并提示跑这条命令。
+
+## 几件要留意的事
 
 **名字里带 `@` 的规则集，在 Xray 里的分类名不一样。** Xray 会把 `@` 后面的内容当成属性筛选，所以分类名里的 `@` 都换成了 `_at_`。比如 `upstream/v2fly/apple@cn`，在 Xray 里要写 `ext:rr-site.dat:upstream/v2fly/apple_at_cn`。拿不准就以 `catalog.json` 里这份规则集的 `xray` → `tag` 为准。其他软件的文件名不受影响。
 
@@ -134,9 +191,10 @@ RULE-SET,https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge
 
 用了哪些上游、各自锁在哪个提交、是什么许可证，见 `release` 分支的 [`SOURCES.md`](https://github.com/kaze-kaze/routing-rules/blob/release/SOURCES.md)。
 
-- 这个仓库自己的代码是 AGPL-3.0，见 [`LICENSE`](LICENSE)。
+- 这个仓库自己的代码、配方和 `custom/` 下自己写的规则是 AGPL-3.0，见 [`LICENSE`](LICENSE)。
 - `upstream/` 下是上游文件的原样快照，沿用各自上游的许可证；上游带许可证文件的，一起保存在对应目录里。
 - 其中 `dler-io/Rules` 上游没有声明许可证，这里保留出处标注，对方有异议就移除。
+- 合成版和全集是几家上游的并集，同一份里可能有不同许可证的内容。每份的文件头部（`# sources:` 一行）和 `catalog.json` 里都列出了它的全部来源和各自的许可证；每条规则出自哪家，见 `provenance/<名字>.tsv`。
 
 ## 本地怎么跑
 
@@ -144,11 +202,13 @@ RULE-SET,https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge
 
 ```bash
 python3 -m rr fetch                    # 把上游快照更新到各自分支的最新提交
+python3 -m rr draft                    # 给还没归位的上游清单找位置，追加到 rules/ 下的文件末尾
 python3 -m rr build --with-binaries    # 构建全部成品到 dist/，并用官方 sing-box 编译 .srs
 python3 -m rr verify                   # 用官方 sing-box 和 Xray 检查成品读得进去、匹配得上
 ```
 
 - `fetch` 要访问 GitHub 接口，不带令牌容易被限流，可以这样跑：`GITHUB_TOKEN=$(gh auth token) python3 -m rr fetch`。某个上游取不到时，其余的照常更新，命令最后会列出失败的那几个。
-- `build` 不联网，同样的快照每次构建出来的文件一模一样。不加 `--with-binaries` 就只出文本文件和 Xray 的 `.dat`。
+- `draft --check` 只看不写：有清单还没归位时返回 1。
+- `build` 不联网，同样的快照每次构建出来的文件一模一样。不加 `--with-binaries` 就只出文本文件和 Xray 的 `.dat`。配方里写的断言（某个域名必须命中、必须不命中）不满足时构建失败；`verify` 会再用官方 sing-box 把这些断言核对一遍。
 - `build --with-binaries` 和 `verify` 第一次运行会从官方 Release 下载 sing-box 和 Xray（版本和校验值锁在 [`tools.toml`](tools.toml)），放在 `.cache/` 下，只支持 Linux x86-64。
 - 跑测试：`python3 -m unittest discover -s tests -t . -v`

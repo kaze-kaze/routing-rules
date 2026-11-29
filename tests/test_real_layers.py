@@ -1,0 +1,153 @@
+import pathlib
+import re
+import unittest
+from rr.custom import load_custom
+from rr.draft import draft
+from rr.layers import build_layers
+from rr.model import Kind, Rule
+from rr.parsers.v2fly import include_graph
+from rr.rawlayer import build_raw_layer
+from rr.recipes import load_recipes
+from rr.sources import list_files, load_sources
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+S = Kind.DOMAIN_SUFFIX
+U = "upstream/"
+
+
+class RealLayersTest(unittest.TestCase):
+    """The recipes against today's snapshot.
+
+    These tests must fail when a rule of ours is wrong, and only then: not
+    because upstream added or dropped a few lines, or grew another list with
+    the name of a service. So they ask for "at least these" and for orders
+    of magnitude, never for an exact count taken from one day's snapshot.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        cls.sources = load_sources(ROOT / "sources.toml")
+        cls.raw = build_raw_layer(cls.sources, ROOT / "upstream")
+        cls.recipes = load_recipes(ROOT / "rules")
+        licenses = {source.id: source.license for source in cls.sources}
+        cls.layers = build_layers(cls.raw, cls.recipes, load_custom(ROOT / "custom"), licenses)
+        cls.by = {built.ruleset.name: built for built in cls.layers.built}
+
+    def test_scale(self):
+        layers = [built.ruleset.layer for built in self.layers.built]
+        self.assertGreaterEqual(layers.count("bundle"), 40)
+        self.assertGreater(layers.count("merged"), 1000)
+
+    def test_nothing_is_left_for_the_draft_tool(self):
+        graphs = {}
+        for source in self.sources:
+            for spec in source.lists:
+                if spec.parser == "v2fly":
+                    root = ROOT / "upstream" / source.id / spec.root
+                    files = {rel: (root / rel).read_text(encoding="utf-8")
+                             for rel in list_files(ROOT / "upstream" / source.id, spec)}
+                    graphs[source.id] = include_graph(files, f"{source.id}:{spec.root}")
+        self.assertEqual(dict(draft(self.recipes, self.raw, graphs).appends), {})
+
+    def test_lists_with_the_same_name_are_one_service(self):
+        self.assertLessEqual({U + "dler/media/netflix", U + "v2fly/netflix"},
+                             set(self.by["streaming/netflix"].members))
+        self.assertLessEqual({U + "dler/telegram", U + "sukka/ip/telegram", U + "sukka/ip/telegram_asn",
+                              U + "sukka/ip/teleproto", U + "sukka/non_ip/telegram", U + "v2fly/telegram"},
+                             set(self.by["social/telegram"].members))
+        self.assertLessEqual({("dler", "NONE"), ("sukka", "AGPL-3.0"), ("v2fly", "MIT")},
+                             set(self.by["social/telegram"].ruleset.credits))
+
+    def test_aliases_bring_differently_spelled_lists_home(self):
+        for service, member in [("streaming/disney", "dler/media/disney-plus"),
+                                ("streaming/apple-tvplus", "dler/media/apple-tv"),
+                                ("streaming/abema", "dler/media/abema-tv"),
+                                ("streaming/hbo", "dler/media/max")]:
+            with self.subTest(service=service):
+                self.assertIn(U + member, self.by[service].members)
+
+    def test_well_known_services_are_not_left_in_misc(self):
+        for name in ["finance/paypal", "companies/alibaba", "companies/baidu", "companies/bytedance",
+                     "companies/huawei", "companies/netease", "companies/jd", "games/mihoyo",
+                     "ai/google-gemini", "ai/apple-intelligence"]:
+            with self.subTest(name=name):
+                self.assertIn(name, self.by)
+        misc = [name for name in self.by if name.startswith("misc/")]
+        self.assertLess(len(misc), 410)
+
+    def test_regions(self):
+        expected = {"streaming/netflix": "global", "streaming/tiktok": "global", "streaming/bilibili": "cn",
+                    "companies/bytedance": "cn", "companies/aws-cn": "cn", "network/cloudflare-cn": "cn",
+                    "finance/hsbc-cn": "cn", "ai/deepseek": "cn", "ai/openai": "global",
+                    "geoip/isp/chinanet": "cn", "streaming/biliintl": "global"}
+        self.assertEqual({name: self.by[name].region for name in expected}, expected)
+
+    def test_bundles(self):
+        ai = self.by["ai/ai"]
+        self.assertIn(U + "viewer12/overseasai", ai.origins[Rule(S, "openai.com")])
+        self.assertIn("ai/openai", ai.members)
+        self.assertNotIn("ai/deepseek", ai.members)
+        self.assertIn("ai/deepseek", self.by["ai/ai-cn"].members)
+        self.assertNotIn(Rule(S, "steampowered.com"), self.by["streaming/streaming"].ruleset.rules)
+        self.assertIn(Rule(S, "netflix.com"), self.by["streaming/streaming"].ruleset.rules)
+        cn_ip = self.by["geoip/cn"]
+        raw = {rs.name: rs.rules for rs in self.raw.rulesets}
+        went_in = {rule for member in cn_ip.members for rule in raw.get(member, ()) if rule.kind is Kind.IP_CIDR}
+        collapsed = cn_ip.ruleset.counts()["IP-CIDR"]
+        self.assertGreater(collapsed, 3000)
+        self.assertLess(collapsed, len(went_in))            # adjacent and overlapping networks must have been merged
+        self.assertGreater(self.by["cn/cn"].ruleset.counts()["DOMAIN-SUFFIX"], 50000)
+        self.assertLessEqual({f"geoip/isp/{name}" for name in ("cernet", "chinanet", "cmcc", "cstnet", "drpeng",
+                                                               "googlecn", "unicom")}, set(self.by))
+
+    def test_no_marker_of_an_upstream_author_is_left_above_the_raw_layer(self):
+        # Markers are dropped by exact value. This looks for their shape instead, so that
+        # a spelling upstream starts to use tomorrow is noticed here and not in a rule set.
+        marker = re.compile(r"m[a4]d[e3][._]by[._](5ukk4w|sukkaw)")
+        left = sorted({f"{built.ruleset.name}: {rule.kind.value},{rule.value}"
+                       for built in self.layers.built for rule in built.ruleset.rules if marker.search(rule.value)})
+        self.assertEqual(left, [])
+        raw = [rs.name for rs in self.raw.rulesets if any(marker.search(rule.value) for rule in rs.rules)]
+        self.assertGreater(len(raw), 50)                   # the raw layer keeps them all
+        # A real domain that merely looks related is not a marker: chinalist lists it.
+        self.assertIn(Rule(S, "sukkaw.com"), self.by["cn/cn"].ruleset.rules)
+
+    def test_a_cn_edition_plus_its_overseas_edition_joins_neither_regional_bundle(self):
+        # v2fly's `mihoyo` is `mihoyo-cn` and `hoyoverse` in one list. Each of the two is a service
+        # of its own; the list of both must not carry HoYoverse's domains into games-cn.
+        self.assertEqual(self.by["games/mihoyo"].region, "none")
+        cn, abroad = self.by["games/games-cn"], self.by["games/games"]
+        self.assertNotIn("games/mihoyo", cn.members + abroad.members)
+        self.assertIn("games/mihoyo-cn", cn.members)
+        self.assertIn("games/hoyoverse", abroad.members)
+        self.assertNotIn(Rule(S, "hoyoverse.com"), cn.ruleset.rules)
+        self.assertIn(Rule(S, "hoyoverse.com"), abroad.ruleset.rules)
+
+    def test_on_demand_products_that_live_with_their_brand_are_part_of_streaming(self):
+        # BBC iPlayer, FOX NOW, Fox+ and encoreTVB were merged into news/bbc, news/fox and news/tvb
+        # through the alias table; the streaming bundle only sweeps in the services of streaming/.
+        streaming = self.by["streaming/streaming"]
+        raw = {rs.name: rs.rules for rs in self.raw.rulesets}
+        for service, product in [("news/bbc", "bbc-iplayer"), ("news/fox", "fox-now"), ("news/fox", "fox-plus"),
+                                 ("news/tvb", "encoretvb")]:
+            with self.subTest(product=product):
+                self.assertIn(service, streaming.members)
+                self.assertLessEqual(set(raw[f"{U}dler/media/{product}"]), set(streaming.origins))
+
+    def test_a_list_that_only_repeats_a_category_is_not_a_service(self):
+        # v2fly's `archive` is one line, `include:category-web-archive`, and that category is in news/news.
+        self.assertNotIn("misc/archive", self.by)
+        self.assertTrue(self.recipes.is_kept(U + "v2fly/archive"))
+        self.assertIn(U + "v2fly/category-web-archive", self.by["news/news"].members)
+
+    def test_services_placed_by_hand_after_the_review(self):
+        for name in ("companies/x", "scholar/wikimedia"):
+            with self.subTest(name=name):
+                self.assertIn(name, self.by)
+                self.assertNotIn("misc/" + name.split("/")[1], self.by)
+        self.assertEqual(self.recipes.service_keys()["wikipedia"].name, "scholar/wikimedia")   # the alias follows
+        self.assertIn("scholar/wikimedia", self.by["scholar/scholar"].members)
+        # The hints say the same, so a draft from scratch would put them in the same place.
+        names = {folder.id: folder.names for folder in self.recipes.folders}
+        self.assertIn("x", names["companies"])
+        self.assertIn("wikimedia", names["scholar"])

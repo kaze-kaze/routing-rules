@@ -1,0 +1,674 @@
+# Network infrastructure: CDNs, downloads, speed tests, net disks, DNS and time, certificate
+# authorities, VPN and anti-censorship tools.
+
+[folder]
+title = "网络基础设施"
+
+[draft]
+# A new v2fly list that one of these lists includes becomes a service of this folder.
+v2fly = [
+    "category-cdn-!cn",
+    "category-cdn-cn",
+    "category-netdisk-!cn",
+    "category-netdisk-cn",
+    "category-speedtest",
+    "category-doh",
+    "category-ntp",
+    "category-ntp-cn",
+    "category-ntp-jp",
+    "category-stun",
+    "category-httpdns-cn",
+    "category-ddns",
+    "category-cas",
+    "category-vpnservices",
+    "category-anticensorship",
+    "category-proxy-tunnels",
+    "category-remote-control",
+    "category-password-management",
+    "category-antivirus",
+    "category-ip-geo-detect",
+    "category-browser-!cn",
+    "category-urlshortner",
+    "category-public-tracker",
+    "category-pt",
+    "category-android-app-download",
+    "category-ipfs",
+    "category-network-security-cn",
+    "category-consent-management",
+    "category-orgs",
+    "category-tm",
+]
+# A new list with one of these match keys becomes a service of this folder as well:
+# services upstream has not sorted into any of its categories.
+names = [
+    "connectivitycheck",
+    "tor",
+    "dnspod",
+    "zdns",
+    "xunlei",
+    "yunfanjiasu",
+    "trustasia",
+    "hurricaneelectric",
+    "cuttly",
+    "isgd",
+    "rebrandly",
+    "reurl",
+    "picsee",
+]
+
+[bundle.cdn]
+members = [
+    "upstream/v2fly/category-cdn-!cn",
+    "upstream/sukka/domainset/cdn",
+    "upstream/sukka/non_ip/cdn",
+    "upstream/sukka/ip/cdn",
+]
+match = ["cdn.jsdelivr.net"]
+
+[bundle.cdn-cn]
+members = ["upstream/v2fly/category-cdn-cn", "upstream/sukka/non_ip/domestic_cdn"]
+
+[bundle.download]
+members = [
+    "upstream/sukka/domainset/download",
+    "upstream/sukka/non_ip/download",
+    "upstream/sukka/ip/download",
+]
+
+# v2fly/speedtest is only another name for its ookla-speedtest list.
+[bundle.speedtest]
+members = [
+    "upstream/v2fly/category-speedtest",
+    "upstream/v2fly/speedtest",
+    "upstream/dler/speedtest",
+    "upstream/sukka/domainset/speedtest",
+]
+match = ["www.speedtest.net"]
+
+# Each of the six bundles below is one v2fly category as it is: the services that
+# category includes, and the domains it lists itself.
+[bundle.netdisk]
+members = ["upstream/v2fly/category-netdisk-!cn"]
+match = ["www.dropbox.com"]
+no_match = ["www.aliyundrive.com"]
+
+[bundle.netdisk-cn]
+members = ["upstream/v2fly/category-netdisk-cn"]
+match = ["www.aliyundrive.com"]
+no_match = ["www.dropbox.com"]
+
+# VPN providers and proxy subscription services.
+[bundle.vpn]
+members = ["upstream/v2fly/category-vpnservices"]
+match = ["nordvpn.com"]
+
+# DNS-over-HTTPS resolvers, the Chinese ones included.
+[bundle.doh]
+members = ["upstream/v2fly/category-doh"]
+match = ["dns.google", "cloudflare-dns.com"]
+
+# Time servers. category-ntp includes category-ntp-cn and category-ntp-jp.
+[bundle.ntp]
+members = ["upstream/v2fly/category-ntp"]
+match = ["pool.ntp.org", "time.apple.com"]
+
+# Private BitTorrent trackers.
+[bundle.pt]
+members = ["upstream/v2fly/category-pt"]
+match = ["hdbits.org"]
+
+# HTTP DNS endpoints of Chinese apps.
+[service.httpdns]
+region = "none"
+sources = ["upstream/v2fly/category-httpdns-cn", "upstream/dler/httpdns"]
+
+# Below this line: appended by `python3 -m rr draft`. Edit or move it freely;
+# the tool only ever appends and never rewrites what is here.
+
+[service.115]
+region = "cn"
+sources = ["upstream/v2fly/115"]
+
+[service.928plus]
+region = "global"
+sources = ["upstream/v2fly/928plus"]
+
+[service.actalis]
+region = "global"
+sources = ["upstream/v2fly/actalis"]
+
+[service.agilebits]
+region = "global"
+sources = ["upstream/v2fly/agilebits"]
+
+[service.akamai]
+region = "global"
+sources = ["upstream/v2fly/akamai"]
+
+[service.aliyun-drive]
+region = "cn"
+sources = ["upstream/v2fly/aliyun-drive"]
+
+[service.amazontrust]
+region = "global"
+sources = ["upstream/v2fly/amazontrust"]
+
+[service.apkcombo]
+region = "global"
+sources = ["upstream/v2fly/apkcombo"]
+
+[service.apkmirror]
+region = "global"
+sources = ["upstream/v2fly/apkmirror"]
+
+[service.apkpure]
+region = "global"
+sources = ["upstream/v2fly/apkpure"]
+
+[service.apple-pki]
+region = "global"
+sources = ["upstream/v2fly/apple-pki"]
+
+[service.baishancloud]
+region = "cn"
+sources = ["upstream/v2fly/baishancloud"]
+
+[service.bitly]
+region = "global"
+sources = ["upstream/v2fly/bitly"]
+
+[service.bitwarden]
+region = "global"
+sources = ["upstream/v2fly/bitwarden"]
+
+[service.bootcdn]
+region = "cn"
+sources = ["upstream/v2fly/bootcdn"]
+
+[service.boslife]
+region = "global"
+sources = ["upstream/v2fly/boslife"]
+
+[service.buypass]
+region = "global"
+sources = ["upstream/v2fly/buypass"]
+
+[service.cdn77]
+region = "global"
+sources = ["upstream/v2fly/cdn77"]
+
+[service.ceno]
+region = "global"
+sources = ["upstream/v2fly/ceno"]
+
+[service.certinomis]
+region = "global"
+sources = ["upstream/v2fly/certinomis"]
+
+[service.certum]
+region = "global"
+sources = ["upstream/v2fly/certum"]
+
+[service.citizenlab]
+region = "global"
+sources = ["upstream/v2fly/citizenlab"]
+
+[service.cloudflare]
+region = "global"
+sources = ["upstream/v2fly/cloudflare"]
+
+[service.cloudflare-cn]
+region = "cn"
+sources = ["upstream/v2fly/cloudflare-cn"]
+
+[service.cloudflare-ipfs]
+region = "global"
+sources = ["upstream/v2fly/cloudflare-ipfs"]
+
+[service.cloudns]
+region = "global"
+sources = ["upstream/v2fly/cloudns"]
+
+[service.comodo]
+region = "global"
+sources = ["upstream/v2fly/comodo"]
+
+[service.connectivity-check]
+region = "global"
+sources = ["upstream/v2fly/connectivity-check"]
+
+[service.cowtransfer]
+region = "cn"
+sources = ["upstream/v2fly/cowtransfer"]
+
+[service.creativecommons]
+region = "global"
+sources = ["upstream/v2fly/creativecommons"]
+
+[service.csis]
+region = "global"
+sources = ["upstream/v2fly/csis"]
+
+[service.cuttly]
+region = "global"
+sources = ["upstream/v2fly/cuttly"]
+
+[service.cybertrust]
+region = "global"
+sources = ["upstream/v2fly/cybertrust"]
+
+[service.cylink]
+region = "global"
+sources = ["upstream/v2fly/cylink"]
+
+[service.digicert]
+region = "global"
+sources = ["upstream/v2fly/digicert"]
+
+[service.dlercloud]
+region = "global"
+sources = ["upstream/v2fly/dlercloud"]
+
+[service.dnspod]
+region = "cn"
+sources = ["upstream/v2fly/dnspod"]
+
+[service.dropbox]
+region = "global"
+sources = ["upstream/v2fly/dropbox"]
+
+[service.drweb]
+region = "global"
+sources = ["upstream/v2fly/drweb"]
+
+[service.duyaoss]
+region = "global"
+sources = ["upstream/v2fly/duyaoss"]
+
+[service.dwion]
+region = "cn"
+sources = ["upstream/v2fly/dwion"]
+
+[service.dynu]
+region = "global"
+sources = ["upstream/v2fly/dynu"]
+
+[service.emojipedia]
+region = "global"
+sources = ["upstream/v2fly/emojipedia"]
+
+[service.entrust]
+region = "global"
+sources = ["upstream/v2fly/entrust"]
+
+[service.epicbrowser]
+region = "global"
+sources = ["upstream/v2fly/epicbrowser"]
+
+[service.eset]
+region = "global"
+sources = ["upstream/v2fly/eset"]
+
+[service.f-droid]
+region = "global"
+sources = ["upstream/v2fly/f-droid"]
+
+[service.fastly]
+region = "global"
+sources = ["upstream/v2fly/fastly"]
+
+[service.firefox]
+region = "global"
+sources = ["upstream/v2fly/firefox"]
+
+[service.gandi]
+region = "global"
+sources = ["upstream/v2fly/gandi"]
+
+[service.globalsign]
+region = "global"
+sources = ["upstream/v2fly/globalsign"]
+
+[service.godaddy]
+region = "global"
+sources = ["upstream/v2fly/godaddy"]
+
+[service.google-trust-services]
+region = "global"
+sources = ["upstream/v2fly/google-trust-services"]
+
+[service.grapheneos]
+region = "global"
+sources = ["upstream/v2fly/grapheneos"]
+
+[service.greatfire]
+region = "global"
+sources = ["upstream/v2fly/greatfire"]
+
+[service.haveibeenpwned]
+region = "global"
+sources = ["upstream/v2fly/haveibeenpwned"]
+
+[service.hinet-eca]
+region = "global"
+sources = ["upstream/v2fly/hinet-eca"]
+
+[service.hitun]
+region = "global"
+sources = ["upstream/v2fly/hitun"]
+
+[service.hongkongpost]
+region = "global"
+sources = ["upstream/v2fly/hongkongpost"]
+
+[service.hurricaneelectric]
+region = "global"
+sources = ["upstream/v2fly/hurricaneelectric"]
+
+[service.identrust]
+region = "global"
+sources = ["upstream/v2fly/identrust"]
+
+[service.imgix]
+region = "global"
+sources = ["upstream/v2fly/imgix"]
+
+[service.ipip]
+region = "cn"
+sources = ["upstream/v2fly/ipip"]
+
+[service.isgd]
+region = "global"
+sources = ["upstream/v2fly/isgd"]
+
+[service.jsdelivr]
+region = "global"
+sources = ["upstream/v2fly/jsdelivr"]
+
+[service.justmysocks]
+region = "global"
+sources = ["upstream/v2fly/justmysocks"]
+
+[service.kaspersky]
+region = "global"
+sources = ["upstream/v2fly/kaspersky"]
+
+[service.lantern]
+region = "global"
+sources = ["upstream/v2fly/lantern"]
+
+[service.lanzou]
+region = "cn"
+sources = ["upstream/v2fly/lanzou"]
+
+[service.lastpass]
+region = "global"
+sources = ["upstream/v2fly/lastpass"]
+
+[service.letsencrypt]
+region = "global"
+sources = ["upstream/v2fly/letsencrypt"]
+
+[service.librewolf]
+region = "global"
+sources = ["upstream/v2fly/librewolf"]
+
+[service.limelight]
+region = "global"
+sources = ["upstream/v2fly/limelight"]
+
+[service.mega]
+region = "global"
+sources = ["upstream/v2fly/mega"]
+
+[service.metabrainz]
+region = "global"
+sources = ["upstream/v2fly/metabrainz"]
+
+[service.microsoft-pki]
+region = "global"
+sources = ["upstream/v2fly/microsoft-pki"]
+
+[service.n3ro]
+region = "global"
+sources = ["upstream/v2fly/n3ro"]
+
+[service.nexitally]
+region = "global"
+sources = ["upstream/v2fly/nexitally"]
+
+[service.ngrok]
+region = "global"
+sources = ["upstream/v2fly/ngrok"]
+
+[service.nist]
+region = "global"
+sources = ["upstream/v2fly/nist"]
+
+[service.noip]
+region = "global"
+sources = ["upstream/v2fly/noip"]
+
+[service.nordvpn]
+region = "global"
+sources = ["upstream/v2fly/nordvpn"]
+
+[service.onedrive]
+region = "global"
+sources = ["upstream/v2fly/onedrive"]
+
+[service.ookla-speedtest]
+region = "global"
+sources = ["upstream/v2fly/ookla-speedtest"]
+
+[service.openspeedtest]
+region = "global"
+sources = ["upstream/v2fly/openspeedtest"]
+
+[service.openstreetmap]
+region = "global"
+sources = ["upstream/v2fly/openstreetmap"]
+
+[service.pagecdn]
+region = "global"
+sources = ["upstream/v2fly/pagecdn"]
+
+[service.paofuyun]
+region = "global"
+sources = ["upstream/v2fly/paofuyun"]
+
+[service.paskoocheh]
+region = "global"
+sources = ["upstream/v2fly/paskoocheh"]
+
+[service.peppy]
+region = "global"
+sources = ["upstream/v2fly/peppy"]
+
+[service.picsee]
+region = "global"
+sources = ["upstream/v2fly/picsee"]
+
+[service.pikpak]
+region = "global"
+sources = ["upstream/v2fly/pikpak"]
+
+[service.pinggy]
+region = "global"
+sources = ["upstream/v2fly/pinggy"]
+
+[service.qiniu]
+region = "cn"
+sources = ["upstream/v2fly/qiniu"]
+
+[service.quantil]
+region = "global"
+sources = ["upstream/v2fly/quantil"]
+
+[service.rebrandly]
+region = "global"
+sources = ["upstream/v2fly/rebrandly"]
+
+[service.remnawave]
+region = "global"
+sources = ["upstream/v2fly/remnawave"]
+
+[service.reurl]
+region = "global"
+sources = ["upstream/v2fly/reurl"]
+
+[service.secom]
+region = "global"
+sources = ["upstream/v2fly/secom"]
+
+[service.sectigo]
+region = "global"
+sources = ["upstream/v2fly/sectigo"]
+
+[service.shadowsockscom]
+region = "global"
+sources = ["upstream/v2fly/shadowsockscom"]
+
+[service.shorturl]
+region = "global"
+sources = ["upstream/v2fly/shorturl"]
+
+[service.softether]
+region = "global"
+sources = ["upstream/v2fly/softether"]
+
+[service.squirrelvpn]
+region = "global"
+sources = ["upstream/v2fly/squirrelvpn"]
+
+[service.sslcom]
+region = "global"
+sources = ["upstream/v2fly/sslcom"]
+
+[service.ssrcloud]
+region = "global"
+sources = ["upstream/v2fly/ssrcloud"]
+
+[service.stackpath]
+region = "global"
+sources = ["upstream/v2fly/stackpath"]
+
+[service.starfieldtech]
+region = "global"
+sources = ["upstream/v2fly/starfieldtech"]
+
+[service.staticfile]
+region = "cn"
+sources = ["upstream/v2fly/staticfile"]
+
+[service.surflite]
+region = "global"
+sources = ["upstream/v2fly/surflite"]
+
+[service.swisssign]
+region = "global"
+sources = ["upstream/v2fly/swisssign"]
+
+[service.symantec]
+region = "global"
+sources = ["upstream/v2fly/symantec"]
+
+[service.symantec-pki]
+region = "global"
+sources = ["upstream/v2fly/symantec-pki"]
+
+[service.tailscale]
+region = "global"
+sources = ["upstream/v2fly/tailscale"]
+
+[service.teamviewer]
+region = "global"
+sources = ["upstream/v2fly/teamviewer"]
+
+[service.telekom]
+region = "global"
+sources = ["upstream/v2fly/telekom"]
+
+[service.terabox]
+region = "global"
+sources = ["upstream/v2fly/terabox"]
+
+[service.test-ipv6]
+region = "global"
+sources = ["upstream/v2fly/test-ipv6"]
+
+[service.tinyurl]
+region = "global"
+sources = ["upstream/v2fly/tinyurl"]
+
+[service.tor]
+region = "global"
+sources = ["upstream/v2fly/tor"]
+
+[service.torproject]
+region = "global"
+sources = ["upstream/v2fly/torproject"]
+
+[service.trustasia]
+region = "cn"
+sources = ["upstream/v2fly/trustasia"]
+
+[service.trustwave]
+region = "global"
+sources = ["upstream/v2fly/trustwave"]
+
+[service.twca]
+region = "global"
+sources = ["upstream/v2fly/twca"]
+
+[service.upai]
+region = "cn"
+sources = ["upstream/v2fly/upai"]
+
+[service.usersdrive]
+region = "global"
+sources = ["upstream/v2fly/usersdrive"]
+
+[service.v2ray]
+region = "global"
+sources = ["upstream/v2fly/v2ray"]
+
+[service.verisign-pki]
+region = "global"
+sources = ["upstream/v2fly/verisign-pki"]
+
+[service.vilavpn]
+region = "global"
+sources = ["upstream/v2fly/vilavpn"]
+
+[service.vodafone]
+region = "global"
+sources = ["upstream/v2fly/vodafone"]
+
+[service.vpngate]
+region = "global"
+sources = ["upstream/v2fly/vpngate"]
+
+[service.vrcdn]
+region = "global"
+sources = ["upstream/v2fly/vrcdn"]
+
+[service.wangsu]
+region = "cn"
+sources = ["upstream/v2fly/wangsu"]
+
+[service.wenshushu]
+region = "cn"
+sources = ["upstream/v2fly/wenshushu"]
+
+[service.xunlei]
+region = "cn"
+sources = ["upstream/v2fly/xunlei"]
+
+[service.yunfanjiasu]
+region = "cn"
+sources = ["upstream/v2fly/yunfanjiasu"]
+
+[service.zdns]
+region = "cn"
+sources = ["upstream/v2fly/zdns"]

@@ -14,6 +14,9 @@ MIX = RuleSet(name="upstream/t/mix", source="t", origin="mix.list", rules=sort_r
 REGEX_ONLY = RuleSet(name="upstream/t/re", source="t", origin="re.list",
                      rules=(Rule(Kind.DOMAIN_REGEX, REGEX),))
 HEAD = "# name: upstream/t/mix\n# origin: t:mix.list\n# license: MIT\n"
+MERGED = RuleSet(name="streaming/netflix", source="", origin="", layer="merged",
+                 credits=(("dler", "NONE"), ("v2fly", "MIT")),
+                 rules=sort_rules([Rule(Kind.DOMAIN_SUFFIX, "netflix.com"), Rule(Kind.IP_CIDR, "45.57.0.0/17")]))
 
 
 class TextAdaptersTest(unittest.TestCase):
@@ -79,3 +82,13 @@ class TextAdaptersTest(unittest.TestCase):
         out = surge.emit_all([procs], {"t": "MIT"})         # Surge takes patterns in PROCESS-NAME itself
         self.assertEqual(out.files["surge/upstream/t/procs.list"].decode(), body + (
             "PROCESS-NAME,Telegram\nPROCESS-NAME,foo?bar\nPROCESS-NAME,qbittorrent*\n"))
+
+    def test_merged_rule_sets_get_a_sources_line_and_a_folder_path(self):
+        out = surge.emit_all([MERGED], {})
+        self.assertEqual(out.refs, {"streaming/netflix": {"path": "surge/streaming/netflix.list"}})
+        self.assertEqual(out.files["surge/streaming/netflix.list"].decode(),
+                         "# name: streaming/netflix\n"
+                         "# sources: dler (NONE), v2fly (MIT)\n"
+                         "# rules: 2\n"
+                         "DOMAIN-SUFFIX,netflix.com\n"
+                         "IP-CIDR,45.57.0.0/17,no-resolve\n")

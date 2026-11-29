@@ -1,5 +1,5 @@
 import unittest
-from rr.names import normalize_segment, raw_name
+from rr.names import match_key, normalize_segment, raw_name
 
 
 class NamesTest(unittest.TestCase):
@@ -22,3 +22,15 @@ class NamesTest(unittest.TestCase):
         self.assertEqual(raw_name("dler", "Media/Disney Plus"), "upstream/dler/media/disney-plus")
         self.assertEqual(raw_name("sukka", "non_ip/ai"), "upstream/sukka/non_ip/ai")
         self.assertEqual(raw_name("v2fly", "category-ai-!cn"), "upstream/v2fly/category-ai-!cn")
+
+    def test_match_key(self):
+        cases = {"upstream/dler/media/disney-plus": "disneyplus", "upstream/v2fly/disney": "disney",
+                 "upstream/sukka/non_ip/apple_intelligence": "appleintelligence",
+                 "upstream/v2fly/apple-intelligence": "appleintelligence",
+                 "upstream/v2fly/bytedance-ai-!cn": "bytedanceaicn", "isp/chinanet": "chinanet",
+                 "upstream/chinalist/accelerated-domains.china": "accelerateddomainschina"}
+        for name, want in cases.items():
+            with self.subTest(name=name):
+                self.assertEqual(match_key(name), want)
+        with self.assertRaises(ValueError):
+            match_key("upstream/x/---")

@@ -53,6 +53,8 @@ def count_omitted(omitted: Mapping[str, int], kind: Kind, count: int) -> dict[st
 
 def text_header(rs: RuleSet, license: str, count: int) -> str:
     """Comment header of a text rule file; count is the number of rules written to this file."""
+    if rs.credits:
+        return f"# name: {rs.name}\n# sources: {rs.sources_line()}\n# rules: {count}\n"
     return (f"# name: {rs.name}\n# origin: {rs.source}:{rs.origin}\n"
             f"# license: {license}\n# rules: {count}\n")
 
