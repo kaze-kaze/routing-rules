@@ -13,6 +13,7 @@ from pathlib import Path
 from rr.build import build
 from rr.fetch import FetchError, update_source
 from rr.model import ParseError
+from rr.publish import PublishError, publish
 from rr.rawlayer import BuildError
 from rr.sources import dump_lock, load_lock, load_sources
 from rr.tools import ToolError, compile_srs, ensure_tools
@@ -77,6 +78,13 @@ def _cmd_verify(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_publish(args: argparse.Namespace) -> int:
+    # The remote may carry an access token: it is never printed.
+    published = publish(Path(args.out), args.remote, main_commit=args.main_commit)
+    print("published" if published else "unchanged")
+    return 0
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python3 -m rr", description="Build the routing rule library.")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -96,9 +104,15 @@ def main(argv: Sequence[str] | None = None) -> int:
     verify_cmd.add_argument("--out", default="dist", metavar="DIR", help="directory to check (default: dist)")
     verify_cmd.set_defaults(run=_cmd_verify)
 
+    publish_cmd = commands.add_parser("publish", help="push the products to the release and release-bin branches")
+    publish_cmd.add_argument("--remote", required=True, metavar="URL", help="repository to push to")
+    publish_cmd.add_argument("--main-commit", required=True, metavar="SHA", help="commit the products were built from")
+    publish_cmd.add_argument("--out", default="dist", metavar="DIR", help="directory to publish (default: dist)")
+    publish_cmd.set_defaults(run=_cmd_publish)
+
     args = parser.parse_args(argv)
     try:
         return args.run(args)
-    except (ValueError, ParseError, BuildError, ToolError) as exc:
+    except (ValueError, ParseError, BuildError, ToolError, PublishError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
