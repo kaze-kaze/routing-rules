@@ -675,6 +675,12 @@ class ReviewNoteTest(unittest.TestCase):
         self.assertIn("报告太长", note)
         self.assertIn("### 接下来", note)
 
+    def test_a_report_that_is_one_endless_line_is_cut_as_well(self):
+        note = review_note(outcomes=OK, logs={}, report="x" * 200_000)
+        self.assertLess(len(note), 60_000)
+        self.assertIn("报告太长", note)
+        self.assertIn("### 接下来", note)
+
     def note_command(self, root, *args):
         out, err = io.StringIO(), io.StringIO()
         with contextlib.chdir(root), contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):

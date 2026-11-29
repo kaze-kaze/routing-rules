@@ -480,7 +480,9 @@ def review_note(*, outcomes: Mapping[str, str], logs: Mapping[str, str], report:
         text = report.strip()
         room = NOTE_LIMIT - sum(len(part) + 2 for part in parts)
         if len(text) > room:
-            text = (text[:text.rfind("\n", 0, room - 100)].rstrip()
+            room -= 100  # for the sentence that says so
+            line_end = text.rfind("\n", 0, room)
+            text = (text[:line_end if line_end > 0 else room].rstrip()
                     + "\n\n（报告太长，这里截断了；完整的在这次运行的摘要里。）")
         parts.insert(1, text)
     return "\n\n".join(parts) + "\n"
