@@ -1,0 +1,8 @@
+# name: games/forza
+# sources: v2fly (MIT)
+# rules: 5
+DOMAIN,prodforza.blob.core.windows.net
+DOMAIN-SUFFIX,forza.net
+DOMAIN-SUFFIX,forzamotorsport.net
+DOMAIN-SUFFIX,forzaracingchampionship.com
+DOMAIN-SUFFIX,forzarc.com

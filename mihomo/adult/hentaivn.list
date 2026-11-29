@@ -1,0 +1,7 @@
+# name: adult/hentaivn
+# sources: v2fly (MIT)
+# rules: 4
+DOMAIN-SUFFIX,hentaivn.de
+DOMAIN-SUFFIX,hentaivn.la
+DOMAIN-SUFFIX,hentaivn.net
+DOMAIN-SUFFIX,htvncdn.net

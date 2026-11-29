@@ -1,0 +1,3 @@
+DOMAIN-SUFFIX	joox.com	upstream/dler/media/joox
+USER-AGENT	JOOX*	upstream/dler/media/joox
+USER-AGENT	WeMusic*	upstream/dler/media/joox

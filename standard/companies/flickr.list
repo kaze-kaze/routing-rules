@@ -1,0 +1,9 @@
+# name: companies/flickr
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 5
+DOMAIN-SUFFIX,flic.kr
+DOMAIN-SUFFIX,flickr
+DOMAIN-SUFFIX,flickr.com
+DOMAIN-SUFFIX,flickr.net
+DOMAIN-SUFFIX,staticflickr.com

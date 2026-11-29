@@ -1,0 +1,8 @@
+# name: misc/patreon
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 4
+DOMAIN,live-patreon-marketing.pantheonsite.io
+DOMAIN-SUFFIX,patreon.com
+DOMAIN-SUFFIX,patreoncommunity.com
+DOMAIN-SUFFIX,patreonusercontent.com

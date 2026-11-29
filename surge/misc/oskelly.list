@@ -1,0 +1,5 @@
+# name: misc/oskelly
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,oskelly.co
+DOMAIN-SUFFIX,oskelly.ru

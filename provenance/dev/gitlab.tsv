@@ -1,0 +1,5 @@
+DOMAIN	gitlab-assets.oss-cn-hongkong.aliyuncs.com	upstream/v2fly/gitlab
+DOMAIN-SUFFIX	gitlab-static.net	upstream/v2fly/gitlab
+DOMAIN-SUFFIX	gitlab.com	upstream/sukka/non_ip/gitlab,upstream/v2fly/gitlab
+DOMAIN-SUFFIX	gitlab.io	upstream/v2fly/gitlab
+DOMAIN-SUFFIX	gitlab.net	upstream/v2fly/gitlab

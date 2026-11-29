@@ -1,0 +1,5 @@
+# name: network/softether
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,softether-download.com
+DOMAIN-SUFFIX,softether.org

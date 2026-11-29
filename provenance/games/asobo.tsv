@@ -1,0 +1,3 @@
+DOMAIN	flightsimulator.azureedge.net	upstream/v2fly/asobo
+DOMAIN-SUFFIX	asobostudio.com	upstream/v2fly/asobo
+DOMAIN-SUFFIX	flightsimulator.com	upstream/v2fly/asobo

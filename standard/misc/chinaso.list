@@ -1,0 +1,6 @@
+# name: misc/chinaso
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,chinaso.com
+DOMAIN-SUFFIX,pg0.cn

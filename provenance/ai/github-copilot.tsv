@@ -1,0 +1,7 @@
+DOMAIN	copilot-proxy.githubusercontent.com	upstream/v2fly/github-copilot
+DOMAIN	copilot-telemetry-service.githubusercontent.com	upstream/v2fly/github-copilot
+DOMAIN	copilot-telemetry.githubusercontent.com	upstream/v2fly/github-copilot
+DOMAIN	copilot-workspace.githubnext.com	upstream/v2fly/github-copilot
+DOMAIN	copilotprodattachments.blob.core.windows.net	upstream/v2fly/github-copilot
+DOMAIN	production-copilot-host-westus.webpubsub.azure.com	upstream/v2fly/github-copilot
+DOMAIN-SUFFIX	githubcopilot.com	upstream/v2fly/github-copilot

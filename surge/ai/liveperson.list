@@ -1,0 +1,5 @@
+# name: ai/liveperson
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,liveperson.net
+DOMAIN-SUFFIX,lpsnmedia.net

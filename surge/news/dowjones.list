@@ -1,0 +1,7 @@
+# name: news/dowjones
+# sources: v2fly (MIT)
+# rules: 4
+DOMAIN-SUFFIX,djreprints.com
+DOMAIN-SUFFIX,dowjones.com
+DOMAIN-SUFFIX,dowjones.io
+DOMAIN-SUFFIX,dowjoneson.com

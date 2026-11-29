@@ -1,0 +1,6 @@
+# name: dev/coding
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,coding.me
+DOMAIN-SUFFIX,coding.net

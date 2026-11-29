@@ -1,0 +1,7 @@
+# name: news/zaobao
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,zaobao.com
+DOMAIN-SUFFIX,zaobao.com.sg
+DOMAIN-SUFFIX,zaobao.sg

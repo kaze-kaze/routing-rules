@@ -1,0 +1,7 @@
+# name: life/costco
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,costco-static.com
+DOMAIN-SUFFIX,costco.com
+DOMAIN-SUFFIX,costcobusinessdelivery.com

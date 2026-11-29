@@ -1,0 +1,3 @@
+DOMAIN	mvideo.edna.io	upstream/v2fly/mvideo
+DOMAIN-SUFFIX	acmvid.com	upstream/v2fly/mvideo
+DOMAIN-SUFFIX	mvideo.ru	upstream/v2fly/mvideo

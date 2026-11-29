@@ -1,0 +1,6 @@
+# name: finance/fibank
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,fibank.bg
+DOMAIN-SUFFIX,meawallet.app
+DOMAIN-SUFFIX,myfin.bg

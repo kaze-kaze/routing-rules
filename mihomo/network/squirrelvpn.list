@@ -1,0 +1,5 @@
+# name: network/squirrelvpn
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,squirrelgroup.net
+DOMAIN-SUFFIX,squirrelvpn.com

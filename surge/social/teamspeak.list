@@ -1,0 +1,6 @@
+# name: social/teamspeak
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,myteamspeak.com
+DOMAIN-SUFFIX,teamspeak-services.com
+DOMAIN-SUFFIX,teamspeak.com

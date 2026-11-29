@@ -1,0 +1,7 @@
+# name: streaming/bangumi
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,bangumi.tv
+DOMAIN-SUFFIX,bgm.tv
+DOMAIN-SUFFIX,chii.in

@@ -1,0 +1,3 @@
+DOMAIN-SUFFIX	certum.pl	upstream/v2fly/certum
+DOMAIN-SUFFIX	ocsp-certum.com	upstream/v2fly/certum
+DOMAIN-SUFFIX	ocsp-responder.com	upstream/v2fly/certum

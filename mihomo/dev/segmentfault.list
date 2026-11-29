@@ -1,0 +1,5 @@
+# name: dev/segmentfault
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,segmentfault.com
+DOMAIN-SUFFIX,sifou.com

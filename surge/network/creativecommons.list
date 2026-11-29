@@ -1,0 +1,7 @@
+# name: network/creativecommons
+# sources: v2fly (MIT)
+# rules: 4
+DOMAIN-SUFFIX,ccstatic.org
+DOMAIN-SUFFIX,creativecommons.engineering
+DOMAIN-SUFFIX,creativecommons.org
+DOMAIN-SUFFIX,licensebuttons.net

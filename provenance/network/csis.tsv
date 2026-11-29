@@ -1,0 +1,2 @@
+DOMAIN	csis-prod.s3.amazonaws.com	upstream/v2fly/csis
+DOMAIN-SUFFIX	csis.org	upstream/v2fly/csis

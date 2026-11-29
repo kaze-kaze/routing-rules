@@ -1,0 +1,6 @@
+# name: misc/flowus
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,allflow.cn
+DOMAIN-SUFFIX,flowus.cn

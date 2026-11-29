@@ -1,0 +1,9 @@
+# name: streaming/yy
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 5
+DOMAIN-SUFFIX,duowan.com
+DOMAIN-SUFFIX,dwstatic.com
+DOMAIN-SUFFIX,yy.com
+DOMAIN-SUFFIX,yyeshop.cn
+DOMAIN-SUFFIX,yystatic.com

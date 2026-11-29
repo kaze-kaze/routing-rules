@@ -1,0 +1,7 @@
+# name: misc/madshi
+# sources: v2fly (MIT)
+# rules: 4
+DOMAIN-SUFFIX,madshi.net
+DOMAIN-SUFFIX,madvr.com
+DOMAIN-SUFFIX,madvr.net
+DOMAIN-SUFFIX,madvrlabs.llc

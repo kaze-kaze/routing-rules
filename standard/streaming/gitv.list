@@ -1,0 +1,6 @@
+# name: streaming/gitv
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,gitv.cn
+DOMAIN-SUFFIX,gitv.tv

@@ -1,0 +1,4 @@
+DOMAIN-SUFFIX	bili2.cc	upstream/v2fly/bilibili2
+DOMAIN-SUFFIX	bili888.com	upstream/v2fly/bilibili2
+DOMAIN-SUFFIX	bili999.com	upstream/v2fly/bilibili2
+DOMAIN-REGEX	(^|\.)bilibili3(0[1-9]|1[0-2])\.xyz$	upstream/v2fly/bilibili2

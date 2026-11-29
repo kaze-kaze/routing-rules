@@ -1,0 +1,6 @@
+# name: social/keybase
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,keybase.io
+DOMAIN-SUFFIX,keybaseapi.com

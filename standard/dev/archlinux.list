@@ -1,0 +1,10 @@
+# name: dev/archlinux
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 6
+DOMAIN-SUFFIX,archlinux.de
+DOMAIN-SUFFIX,archlinux.org
+DOMAIN-SUFFIX,archlinux.page
+DOMAIN-SUFFIX,archlinuxarm.org
+DOMAIN-SUFFIX,archlinuxcn.org
+DOMAIN-SUFFIX,pkgbuild.com

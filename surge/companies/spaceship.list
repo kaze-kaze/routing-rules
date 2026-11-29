@@ -1,0 +1,5 @@
+# name: companies/spaceship
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,spacemail.com
+DOMAIN-SUFFIX,spaceship.com

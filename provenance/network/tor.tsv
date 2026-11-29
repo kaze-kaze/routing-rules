@@ -1,0 +1,3 @@
+DOMAIN-SUFFIX	exit	upstream/v2fly/tor
+DOMAIN-SUFFIX	onion	upstream/v2fly/tor
+DOMAIN-SUFFIX	tor	upstream/v2fly/tor

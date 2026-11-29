@@ -1,0 +1,5 @@
+# name: dev/nginx
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,nginx.com
+DOMAIN-SUFFIX,nginx.org

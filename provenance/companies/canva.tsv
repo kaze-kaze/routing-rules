@@ -1,0 +1,6 @@
+DOMAIN-SUFFIX	affinity-beta.s3.amazonaws.com	upstream/v2fly/canva
+DOMAIN-SUFFIX	affinity-lessons.s3.amazonaws.com	upstream/v2fly/canva
+DOMAIN-SUFFIX	affinity.api.serifservices.com	upstream/v2fly/canva
+DOMAIN-SUFFIX	affinity.studio	upstream/v2fly/canva
+DOMAIN-SUFFIX	canva.com	upstream/v2fly/canva
+DOMAIN-SUFFIX	canvastatus.com	upstream/v2fly/canva

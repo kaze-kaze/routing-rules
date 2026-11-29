@@ -1,0 +1,5 @@
+# name: misc/contentful
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,contentful.com
+DOMAIN-SUFFIX,ctfassets.net

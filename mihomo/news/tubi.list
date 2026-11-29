@@ -1,0 +1,7 @@
+# name: news/tubi
+# sources: v2fly (MIT)
+# rules: 4
+DOMAIN-SUFFIX,tubi.io
+DOMAIN-SUFFIX,tubi.tv
+DOMAIN-SUFFIX,tubi.video
+DOMAIN-SUFFIX,tubitv.com

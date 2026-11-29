@@ -1,0 +1,6 @@
+# name: life/eneba
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,eneba.com
+DOMAIN-SUFFIX,eneba.games

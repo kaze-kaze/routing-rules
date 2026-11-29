@@ -1,0 +1,8 @@
+# name: ai/dola
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 4
+DOMAIN-SUFFIX,cici.com
+DOMAIN-SUFFIX,ciciai.com
+DOMAIN-SUFFIX,ciciaicdn.com
+DOMAIN-SUFFIX,dola.com

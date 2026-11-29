@@ -1,0 +1,8 @@
+DOMAIN-SUFFIX	myshopify.com	upstream/v2fly/shopify
+DOMAIN-SUFFIX	shop.app	upstream/v2fly/shopify
+DOMAIN-SUFFIX	shopify.com	upstream/v2fly/shopify
+DOMAIN-SUFFIX	shopify.dev	upstream/v2fly/shopify
+DOMAIN-SUFFIX	shopifycdn.com	upstream/v2fly/shopify
+DOMAIN-SUFFIX	shopifycloud.com	upstream/v2fly/shopify
+DOMAIN-SUFFIX	shopifystatus.com	upstream/v2fly/shopify
+DOMAIN-SUFFIX	shopifysvc.com	upstream/v2fly/shopify

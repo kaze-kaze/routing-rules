@@ -1,0 +1,6 @@
+# name: adult/fans66
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,fans66.tw
+DOMAIN-SUFFIX,fansking.tw

@@ -1,0 +1,8 @@
+# name: life/ganji
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 4
+DOMAIN-SUFFIX,58ganji-corp.com
+DOMAIN-SUFFIX,58ganji.com
+DOMAIN-SUFFIX,ganji.com
+DOMAIN-SUFFIX,ganjistatic1.com

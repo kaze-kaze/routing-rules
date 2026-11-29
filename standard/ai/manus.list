@@ -1,0 +1,6 @@
+# name: ai/manus
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,manus.im
+DOMAIN-SUFFIX,manuscdn.com

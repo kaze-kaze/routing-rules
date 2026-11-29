@@ -1,0 +1,6 @@
+# name: games/fflogs
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,fflogs.com
+DOMAIN-SUFFIX,rpglogs.cn
+DOMAIN-SUFFIX,rpglogs.com

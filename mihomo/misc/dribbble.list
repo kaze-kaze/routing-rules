@@ -1,0 +1,5 @@
+# name: misc/dribbble
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,drbl.in
+DOMAIN-SUFFIX,dribbble.com

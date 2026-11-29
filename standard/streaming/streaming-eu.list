@@ -1,0 +1,14 @@
+# name: streaming/streaming-eu
+# layer: bundle
+# sources: sukka (AGPL-3.0)
+# rules: 10
+DOMAIN,bbc.mp-pxcdn.com
+DOMAIN,itvpnpmobile-a.akamaihd.net
+DOMAIN-SUFFIX,bbc.co.uk
+DOMAIN-SUFFIX,bbci.co.uk
+DOMAIN-SUFFIX,itv.com
+DOMAIN-SUFFIX,tvlicensing.co.uk
+DOMAIN-KEYWORD,bbcfmt
+DOMAIN-KEYWORD,uk-live
+USER-AGENT,BBCiPlayer*
+USER-AGENT,ITV_Player*

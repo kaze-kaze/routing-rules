@@ -1,0 +1,5 @@
+# name: adult/anon-v
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,anon-v.com
+DOMAIN-SUFFIX,anon-v.lol

@@ -1,0 +1,5 @@
+# name: network/cylink
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,cylink.pro
+DOMAIN-SUFFIX,cylink0122.icu

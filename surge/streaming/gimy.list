@@ -1,0 +1,7 @@
+# name: streaming/gimy
+# sources: v2fly (MIT)
+# rules: 4
+DOMAIN-SUFFIX,gimy.cc
+DOMAIN-SUFFIX,gimy.co
+DOMAIN-SUFFIX,gimy.to
+DOMAIN-SUFFIX,gimy.tv

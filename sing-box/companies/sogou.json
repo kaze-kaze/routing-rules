@@ -1,0 +1,67 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain": [
+        "oth.str.mdt.qq.com"
+      ],
+      "domain_suffix": [
+        "account.sogou.com",
+        "beacon.qq.com",
+        "binglianhuajianzhan.com",
+        "get.sogou.com",
+        "ggoplay.com",
+        "ggowan.com",
+        "go2map.com",
+        "ime.sogou.com",
+        "inte.sogou.com",
+        "inte.sogoucdn.com",
+        "lu.sogou.com",
+        "lu.sogoucdn.com",
+        "macime.sogou.com",
+        "pb.i.sogou.com",
+        "pinyin.cn",
+        "pinyin.sogou.com",
+        "qd.ink",
+        "sg.cn",
+        "sginput.qq.com",
+        "sgtmos.com",
+        "sgyeyou.com",
+        "sgyouxi.com",
+        "shouji.sogou.com",
+        "sogo.com",
+        "sogou-inc.com",
+        "sogou-op.org",
+        "sogou.cn",
+        "sogou.com",
+        "sogou.com.cn",
+        "sogou.net",
+        "sogoucdn.com",
+        "sogoucdndl.com",
+        "sogouimecdn.com",
+        "soso.com",
+        "soso.com.cn",
+        "sososnap.com",
+        "teemo.cn",
+        "theta.sogoucdn.com",
+        "uranus.sogou.com",
+        "wannianqingjianzhan.com",
+        "wuliao.epro.sogou.com",
+        "xiangrikuijianzhan.com",
+        "xiangrikuisite.com",
+        "xinyan.cn",
+        "yeyousg.com",
+        "yidianliulan.cn",
+        "yidianliulan.com",
+        "yuweikuijianzhan.com"
+      ]
+    },
+    {
+      "process_name": [
+        "SogouInput",
+        "SogouServices",
+        "SogouTaskManager"
+      ]
+    }
+  ]
+}

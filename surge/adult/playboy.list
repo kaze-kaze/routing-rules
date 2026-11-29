@@ -1,0 +1,6 @@
+# name: adult/playboy
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,playboy.com
+DOMAIN-SUFFIX,playboy.com.uk
+DOMAIN-SUFFIX,playboyplus.com

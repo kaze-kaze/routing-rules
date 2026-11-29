@@ -1,0 +1,10 @@
+# name: misc/oreilly
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 6
+DOMAIN-SUFFIX,oreil.ly
+DOMAIN-SUFFIX,oreilly.com
+DOMAIN-SUFFIX,oreilly.com.cn
+DOMAIN-SUFFIX,oreilly.review
+DOMAIN-SUFFIX,oreillystatic.com
+DOMAIN-SUFFIX,orl.ly

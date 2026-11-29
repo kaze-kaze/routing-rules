@@ -1,0 +1,7 @@
+# name: misc/wolai
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,wol.tv
+DOMAIN-SUFFIX,wolai.com
+DOMAIN-SUFFIX,wostatic.cn

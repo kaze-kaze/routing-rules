@@ -1,0 +1,5 @@
+# name: network/928plus
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,928.plus
+DOMAIN-SUFFIX,zind.cloud

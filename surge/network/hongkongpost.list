@@ -1,0 +1,5 @@
+# name: network/hongkongpost
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,ecert.gov.hk
+DOMAIN-SUFFIX,hongkongpost.gov.hk

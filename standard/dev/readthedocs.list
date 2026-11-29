@@ -1,0 +1,8 @@
+# name: dev/readthedocs
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 4
+DOMAIN-SUFFIX,readthedocs-hosted.com
+DOMAIN-SUFFIX,readthedocs.com
+DOMAIN-SUFFIX,readthedocs.io
+DOMAIN-SUFFIX,readthedocs.org

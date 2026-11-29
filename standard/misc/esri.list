@@ -1,0 +1,7 @@
+# name: misc/esri
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,arcgis.com
+DOMAIN-SUFFIX,arcgisonline.com
+DOMAIN-SUFFIX,esri.com

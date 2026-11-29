@@ -1,0 +1,8 @@
+# name: streaming/hulu-japan
+# sources: dler (NONE)
+# rules: 5
+DOMAIN-SUFFIX,happyon.jp
+DOMAIN-SUFFIX,hulu.jp
+DOMAIN-SUFFIX,prod.hjholdings.tv
+DOMAIN-SUFFIX,streaks.jp
+DOMAIN-SUFFIX,yb.uncn.jp

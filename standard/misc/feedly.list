@@ -1,0 +1,5 @@
+# name: misc/feedly
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 1
+DOMAIN-SUFFIX,feedly.com

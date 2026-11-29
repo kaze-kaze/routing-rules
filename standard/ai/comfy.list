@@ -1,0 +1,8 @@
+# name: ai/comfy
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 4
+DOMAIN-SUFFIX,comfy.org
+DOMAIN-SUFFIX,comfyci.org
+DOMAIN-SUFFIX,comfyregistry.org
+DOMAIN-SUFFIX,oystermercury.top

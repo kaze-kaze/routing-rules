@@ -1,0 +1,10 @@
+DOMAIN	api.viu.now.com	upstream/v2fly/viu
+DOMAIN	d1k2us671qcoau.cloudfront.net	upstream/v2fly/viu
+DOMAIN	d2anahhhmp1ffz.cloudfront.net	upstream/v2fly/viu
+DOMAIN	dfp6rglgjqszk.cloudfront.net	upstream/v2fly/viu
+DOMAIN-SUFFIX	nowe.com	upstream/dler/media/viutv
+DOMAIN-SUFFIX	viu.com	upstream/dler/media/viutv,upstream/v2fly/viu
+DOMAIN-SUFFIX	viu.now.com	upstream/dler/media/viutv
+DOMAIN-SUFFIX	viu.tv	upstream/dler/media/viutv,upstream/v2fly/viu
+DOMAIN-REGEX	^ewcdn[0-9]+\.nowe\.com$	upstream/v2fly/viu
+USER-AGENT	ViuTV*	upstream/dler/media/viutv

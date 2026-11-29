@@ -1,0 +1,6 @@
+# name: network/lastpass
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,lastpass.com
+DOMAIN-SUFFIX,lastpass.eu
+DOMAIN-SUFFIX,lputil.com

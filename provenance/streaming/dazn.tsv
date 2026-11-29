@@ -1,0 +1,16 @@
+DOMAIN-SUFFIX	dazn-api.com	upstream/dler/media/dazn,upstream/v2fly/dazn
+DOMAIN-SUFFIX	dazn.com	upstream/dler/media/dazn,upstream/v2fly/dazn
+DOMAIN-SUFFIX	dazndn.com	upstream/dler/media/dazn,upstream/v2fly/dazn
+DOMAIN-SUFFIX	daznfeeds.com	upstream/v2fly/dazn
+DOMAIN-SUFFIX	daznplayer.com	upstream/v2fly/dazn
+DOMAIN-SUFFIX	daznservices.com	upstream/v2fly/dazn
+DOMAIN-SUFFIX	dc1-lm-live2dazn.secure.footprint.net	upstream/dler/media/dazn
+DOMAIN-SUFFIX	dc1live2lindazn.akamaized.net	upstream/dler/media/dazn
+DOMAIN-SUFFIX	dc1voddazn.akamaized.net	upstream/dler/media/dazn
+DOMAIN-SUFFIX	dc2voddazn.akamaized.net	upstream/dler/media/dazn
+DOMAIN-SUFFIX	dcalivedazn.akamaized.net	upstream/dler/media/dazn
+DOMAIN-SUFFIX	dcblivedazn.akamaized.net	upstream/dler/media/dazn
+DOMAIN-SUFFIX	indazn.com	upstream/dler/media/dazn,upstream/v2fly/dazn
+DOMAIN-SUFFIX	indaznlab.com	upstream/dler/media/dazn,upstream/v2fly/dazn
+PROCESS-NAME	com.dazn	upstream/dler/media/dazn
+USER-AGENT	DAZN*	upstream/dler/media/dazn

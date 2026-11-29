@@ -1,0 +1,17 @@
+DOMAIN	amp.akamaized.net	upstream/v2fly/thelinuxfoundation
+DOMAIN	cdn.ampproject.org	upstream/v2fly/thelinuxfoundation
+DOMAIN-SUFFIX	amp.dev	upstream/v2fly/thelinuxfoundation
+DOMAIN-SUFFIX	ampproject.com	upstream/v2fly/thelinuxfoundation
+DOMAIN-SUFFIX	ampproject.net	upstream/v2fly/thelinuxfoundation
+DOMAIN-SUFFIX	ampproject.org	upstream/v2fly/thelinuxfoundation
+DOMAIN-SUFFIX	electronjs.org	upstream/v2fly/thelinuxfoundation
+DOMAIN-SUFFIX	jquery.com	upstream/v2fly/thelinuxfoundation
+DOMAIN-SUFFIX	jquerymobile.com	upstream/v2fly/thelinuxfoundation
+DOMAIN-SUFFIX	jqueryui.com	upstream/v2fly/thelinuxfoundation
+DOMAIN-SUFFIX	kernel.org	upstream/v2fly/thelinuxfoundation
+DOMAIN-SUFFIX	lfai.foundation	upstream/v2fly/thelinuxfoundation
+DOMAIN-SUFFIX	linux.org	upstream/v2fly/thelinuxfoundation
+DOMAIN-SUFFIX	linuxfoundation.org	upstream/v2fly/thelinuxfoundation
+DOMAIN-SUFFIX	mochajs.org	upstream/v2fly/thelinuxfoundation
+DOMAIN-SUFFIX	nodejs.org	upstream/v2fly/thelinuxfoundation
+DOMAIN-SUFFIX	openjsf.org	upstream/v2fly/thelinuxfoundation

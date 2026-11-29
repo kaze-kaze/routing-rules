@@ -1,0 +1,9 @@
+# name: adult/javdb
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 5
+DOMAIN-SUFFIX,jav.app
+DOMAIN-SUFFIX,javdb.com
+DOMAIN-SUFFIX,jdbimgs.com
+DOMAIN-SUFFIX,jdbstatic.com
+DOMAIN-REGEX,(^|\.)javdb\d+\.com$

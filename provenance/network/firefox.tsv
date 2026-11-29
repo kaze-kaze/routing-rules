@@ -1,0 +1,8 @@
+DOMAIN	mozilla-ohttp.fastly-edge.com	upstream/v2fly/firefox
+DOMAIN	mozilla.map.fastly.net	upstream/v2fly/firefox
+DOMAIN-SUFFIX	extendfirefox.com	upstream/v2fly/firefox
+DOMAIN-SUFFIX	firefox-portal-detection.com	upstream/v2fly/firefox
+DOMAIN-SUFFIX	firefox.com	upstream/v2fly/firefox
+DOMAIN-SUFFIX	firefox.hu	upstream/v2fly/firefox
+DOMAIN-SUFFIX	firefoxtweetmachine.com	upstream/v2fly/firefox
+DOMAIN-SUFFIX	firefoxusercontent.com	upstream/v2fly/firefox

@@ -1,0 +1,7 @@
+# name: social/mailcom
+# sources: v2fly (MIT)
+# rules: 4
+DOMAIN-SUFFIX,mail.com
+DOMAIN-SUFFIX,ui-portal.de
+DOMAIN-SUFFIX,uicdn.com
+DOMAIN-SUFFIX,uimserv.net

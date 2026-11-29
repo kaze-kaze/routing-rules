@@ -1,0 +1,6 @@
+# name: ai/huggingface
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,hf.co
+DOMAIN-SUFFIX,hf.space
+DOMAIN-SUFFIX,huggingface.co

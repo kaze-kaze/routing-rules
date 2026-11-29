@@ -1,0 +1,7 @@
+# name: news/weiphone
+# sources: v2fly (MIT)
+# rules: 4
+DOMAIN-SUFFIX,feng.com
+DOMAIN-SUFFIX,fengimg.com
+DOMAIN-SUFFIX,weiphone.net
+DOMAIN-SUFFIX,wfdata.club

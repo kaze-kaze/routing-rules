@@ -1,0 +1,6 @@
+# name: life/aiqicha
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,aiqicha.baidu.com
+DOMAIN-SUFFIX,aiqicha.cn
+DOMAIN-SUFFIX,aiqicha.com

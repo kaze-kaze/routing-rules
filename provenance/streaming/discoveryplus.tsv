@@ -1,0 +1,9 @@
+DOMAIN-SUFFIX	content-ause1-ur-discovery1.uplynk.com	upstream/v2fly/discoveryplus
+DOMAIN-SUFFIX	disco-api.com	upstream/dler/media/discovery-plus,upstream/v2fly/discoveryplus
+DOMAIN-SUFFIX	discoveryplus.com	upstream/dler/media/discovery-plus,upstream/v2fly/discoveryplus
+DOMAIN-SUFFIX	fwmrm.net	upstream/dler/media/discovery-plus
+DOMAIN-SUFFIX	getblueshift.com	upstream/dler/media/discovery-plus
+DOMAIN-SUFFIX	litix.io	upstream/dler/media/discovery-plus
+DOMAIN-SUFFIX	mobile-collector.newrelic.com	upstream/dler/media/discovery-plus
+DOMAIN-SUFFIX	uplynk.com	upstream/dler/media/discovery-plus
+USER-AGENT	DPlus*	upstream/dler/media/discovery-plus

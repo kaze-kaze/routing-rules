@@ -1,0 +1,6 @@
+# name: games/itchio
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,itch.io
+DOMAIN-SUFFIX,itch.zone

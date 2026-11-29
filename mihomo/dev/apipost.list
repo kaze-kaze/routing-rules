@@ -1,0 +1,5 @@
+# name: dev/apipost
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,apipost.cn
+DOMAIN-SUFFIX,apipost.net

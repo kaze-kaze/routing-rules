@@ -1,0 +1,6 @@
+# name: scholar/khanacademy
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,kastatic.org
+DOMAIN-SUFFIX,khanacademy.org

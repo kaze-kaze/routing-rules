@@ -1,0 +1,6 @@
+# name: social/bluesky
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,bsky.app
+DOMAIN-SUFFIX,bsky.network
+DOMAIN-SUFFIX,bsky.social

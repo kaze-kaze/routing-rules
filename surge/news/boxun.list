@@ -1,0 +1,5 @@
+# name: news/boxun
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,bowenpress.com
+DOMAIN-SUFFIX,boxun.com

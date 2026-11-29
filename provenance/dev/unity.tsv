@@ -1,0 +1,11 @@
+DOMAIN-SUFFIX	analytics.cloud.unity3d.com	upstream/v2fly/unity
+DOMAIN-SUFFIX	cdp.cloud.unity3d.com	upstream/v2fly/unity
+DOMAIN-SUFFIX	config.uca.cloud.unity3d.com	upstream/v2fly/unity
+DOMAIN-SUFFIX	iads.unity3d.com	upstream/v2fly/unity
+DOMAIN-SUFFIX	perf-events.cloud.unity3d.com	upstream/v2fly/unity
+DOMAIN-SUFFIX	perf.cloud.unity3d.com	upstream/v2fly/unity
+DOMAIN-SUFFIX	prd-lender.cdp.internal.unity3d.com	upstream/v2fly/unity
+DOMAIN-SUFFIX	unity.com	upstream/v2fly/unity
+DOMAIN-SUFFIX	unity3d.com	upstream/v2fly/unity
+DOMAIN-SUFFIX	unityads.unity3d.com	upstream/v2fly/unity
+DOMAIN-SUFFIX	vivox.com	upstream/v2fly/unity

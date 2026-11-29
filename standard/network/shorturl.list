@@ -1,0 +1,5 @@
+# name: network/shorturl
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 1
+DOMAIN-SUFFIX,shorturl.at

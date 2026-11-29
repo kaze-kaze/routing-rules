@@ -1,0 +1,4 @@
+DOMAIN	pubg1.battleye.com	upstream/v2fly/pubg
+DOMAIN-SUFFIX	kraftonde.com	upstream/v2fly/pubg
+DOMAIN-SUFFIX	playbattlegrounds.com	upstream/v2fly/pubg
+DOMAIN-SUFFIX	pubg.com	upstream/v2fly/pubg

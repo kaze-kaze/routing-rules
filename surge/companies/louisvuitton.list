@@ -1,0 +1,6 @@
+# name: companies/louisvuitton
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,louisvuitton.cn
+DOMAIN-SUFFIX,louisvuitton.com
+DOMAIN-SUFFIX,lvcampaign.com

@@ -1,0 +1,14 @@
+DOMAIN-SUFFIX	api.mob.app.letv.com	upstream/dler/media/letv
+DOMAIN-SUFFIX	apple.www.letv.com	upstream/v2fly/le
+DOMAIN-SUFFIX	ark.letv.com	upstream/v2fly/le
+DOMAIN-SUFFIX	dc.letv.com	upstream/v2fly/le
+DOMAIN-SUFFIX	g3.letv.com	upstream/v2fly/le
+DOMAIN-SUFFIX	le.com	upstream/v2fly/le
+DOMAIN-SUFFIX	leautolink.com	upstream/v2fly/le
+DOMAIN-SUFFIX	lecloud.com	upstream/v2fly/le
+DOMAIN-SUFFIX	lecloudapi.com	upstream/v2fly/le
+DOMAIN-SUFFIX	lemall.com	upstream/v2fly/le
+DOMAIN-SUFFIX	leso.cn	upstream/v2fly/le
+DOMAIN-SUFFIX	letv.com	upstream/v2fly/le
+DOMAIN-SUFFIX	letvcdn.com	upstream/v2fly/le
+DOMAIN-SUFFIX	letvimg.com	upstream/v2fly/le

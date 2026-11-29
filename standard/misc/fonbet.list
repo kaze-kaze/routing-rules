@@ -1,0 +1,8 @@
+# name: misc/fonbet
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 4
+DOMAIN-SUFFIX,bk6bba-resources.com
+DOMAIN-SUFFIX,bk6bba-resources.ru
+DOMAIN-SUFFIX,fon.bet
+DOMAIN-SUFFIX,fon.promo

@@ -1,0 +1,5 @@
+# name: network/surflite
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,surflite.co
+DOMAIN-SUFFIX,surflite.net

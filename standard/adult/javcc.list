@@ -1,0 +1,6 @@
+# name: adult/javcc
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,javcc.cc
+DOMAIN-SUFFIX,javcc.com

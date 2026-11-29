@@ -1,0 +1,6 @@
+# name: companies/uber
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,uber-assets.com
+DOMAIN-SUFFIX,uber.com
+DOMAIN-SUFFIX,ubereats.com

@@ -1,0 +1,4 @@
+DOMAIN-SUFFIX	account.xiaomi.com	upstream/v2fly/xiaomi-iot
+DOMAIN-SUFFIX	cn-ha.mqtt.io.mi.com	upstream/v2fly/xiaomi-iot
+DOMAIN-SUFFIX	ha.api.io.mi.com	upstream/v2fly/xiaomi-iot
+DOMAIN-SUFFIX	miot-spec.org	upstream/v2fly/xiaomi-iot

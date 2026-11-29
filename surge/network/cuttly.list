@@ -1,0 +1,4 @@
+# name: network/cuttly
+# sources: v2fly (MIT)
+# rules: 1
+DOMAIN-SUFFIX,cutt.ly

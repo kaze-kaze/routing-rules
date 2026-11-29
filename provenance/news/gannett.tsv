@@ -1,0 +1,5 @@
+DOMAIN-SUFFIX	gannett-cdn.com	upstream/v2fly/gannett
+DOMAIN-SUFFIX	gannett.com	upstream/v2fly/gannett
+DOMAIN-SUFFIX	gannettdigital.com	upstream/v2fly/gannett
+DOMAIN-SUFFIX	usatoday.com	upstream/v2fly/gannett
+DOMAIN-SUFFIX	usatodaynetworkservice.com	upstream/v2fly/gannett

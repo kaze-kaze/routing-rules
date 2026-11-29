@@ -1,0 +1,11 @@
+DOMAIN-SUFFIX	atl-paas.net	upstream/v2fly/atlassian
+DOMAIN-SUFFIX	atlassian-dev.net	upstream/v2fly/atlassian
+DOMAIN-SUFFIX	atlassian.com	upstream/v2fly/atlassian
+DOMAIN-SUFFIX	atlassian.net	upstream/v2fly/atlassian
+DOMAIN-SUFFIX	bitbucket.io	upstream/v2fly/atlassian
+DOMAIN-SUFFIX	bitbucket.org	upstream/v2fly/atlassian
+DOMAIN-SUFFIX	jira.com	upstream/v2fly/atlassian
+DOMAIN-SUFFIX	ss-inf.net	upstream/v2fly/atlassian
+DOMAIN-SUFFIX	statuspage.io	upstream/v2fly/atlassian
+DOMAIN-SUFFIX	trello.com	upstream/v2fly/atlassian
+DOMAIN-SUFFIX	trellocdn.com	upstream/v2fly/atlassian

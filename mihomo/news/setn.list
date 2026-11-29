@@ -1,0 +1,5 @@
+# name: news/setn
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,setn.com
+DOMAIN-SUFFIX,settv.com.tw

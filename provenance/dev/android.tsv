@@ -1,0 +1,4 @@
+DOMAIN	android.googlesource.com	upstream/v2fly/android
+DOMAIN-SUFFIX	android	upstream/v2fly/android
+DOMAIN-SUFFIX	android.com	upstream/v2fly/android
+DOMAIN-SUFFIX	androidify.com	upstream/v2fly/android

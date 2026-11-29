@@ -1,0 +1,31 @@
+# name: streaming/streaming-jp
+# layer: bundle
+# sources: sukka (AGPL-3.0)
+# rules: 27
+DOMAIN,ds-linear-abematv.akamaized.net
+DOMAIN-SUFFIX,abema-tv.com
+DOMAIN-SUFFIX,abema.io
+DOMAIN-SUFFIX,abema.tv
+DOMAIN-SUFFIX,ameba.jp
+DOMAIN-SUFFIX,amebame.com
+DOMAIN-SUFFIX,amebaownd.com
+DOMAIN-SUFFIX,amebaowndme.com
+DOMAIN-SUFFIX,ameblo.jp
+DOMAIN-SUFFIX,dmc.nico
+DOMAIN-SUFFIX,dmm-extension.com
+DOMAIN-SUFFIX,dmm.co.jp
+DOMAIN-SUFFIX,dmm.com
+DOMAIN-SUFFIX,dokusho-ojikan.jp
+DOMAIN-SUFFIX,happyon.jp
+DOMAIN-SUFFIX,hayabusa.dev
+DOMAIN-SUFFIX,hayabusa.io
+DOMAIN-SUFFIX,hayabusa.media
+DOMAIN-SUFFIX,hjholdings.jp
+DOMAIN-SUFFIX,hulu.jp
+DOMAIN-SUFFIX,location-plus.nhk.jp
+DOMAIN-SUFFIX,nicovideo.jp
+DOMAIN-SUFFIX,socdm.com
+DOMAIN-SUFFIX,tver.jp
+DOMAIN-SUFFIX,winticket.jp
+USER-AGENT,AbemaTV*
+USER-AGENT,Niconico*

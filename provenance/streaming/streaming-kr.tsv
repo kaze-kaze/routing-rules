@@ -1,0 +1,3 @@
+DOMAIN-SUFFIX	smartmediarep.com	upstream/sukka/non_ip/stream_kr
+DOMAIN-SUFFIX	tv.naver.com	upstream/sukka/non_ip/stream_kr
+USER-AGENT	Naver TV*	upstream/sukka/non_ip/stream_kr

@@ -1,0 +1,11 @@
+# name: streaming/streaming-eu
+# sources: sukka (AGPL-3.0)
+# rules: 8
+DOMAIN,bbc.mp-pxcdn.com
+DOMAIN,itvpnpmobile-a.akamaihd.net
+DOMAIN-SUFFIX,bbc.co.uk
+DOMAIN-SUFFIX,bbci.co.uk
+DOMAIN-SUFFIX,itv.com
+DOMAIN-SUFFIX,tvlicensing.co.uk
+DOMAIN-KEYWORD,bbcfmt
+DOMAIN-KEYWORD,uk-live

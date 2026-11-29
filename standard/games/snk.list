@@ -1,0 +1,8 @@
+# name: games/snk
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 4
+DOMAIN-SUFFIX,snk-corp.co.jp
+DOMAIN-SUFFIX,snk-corp.info
+DOMAIN-SUFFIX,snkesports.com
+DOMAIN-SUFFIX,snkplaymore.info

@@ -1,0 +1,8 @@
+# name: misc/hupun
+# sources: v2fly (MIT)
+# rules: 5
+DOMAIN-SUFFIX,hupun.com
+DOMAIN-SUFFIX,hupun.com.cn
+DOMAIN-SUFFIX,kata.com.cn
+DOMAIN-SUFFIX,newniu.com
+DOMAIN-SUFFIX,wanliniu.com

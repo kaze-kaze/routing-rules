@@ -1,0 +1,5 @@
+# name: games/pandanet
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,joyjoy.net
+DOMAIN-SUFFIX,pandanet-igs.com

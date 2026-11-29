@@ -1,0 +1,15 @@
+DOMAIN	sentry.hetzner.company	upstream/v2fly/hetzner
+DOMAIN-SUFFIX	first-ns.de	upstream/v2fly/hetzner
+DOMAIN-SUFFIX	hetzner-cloud.de	upstream/v2fly/hetzner
+DOMAIN-SUFFIX	hetzner.cloud	upstream/v2fly/hetzner
+DOMAIN-SUFFIX	hetzner.com	upstream/v2fly/hetzner
+DOMAIN-SUFFIX	hetzner.company	upstream/v2fly/hetzner
+DOMAIN-SUFFIX	hetzner.de	upstream/v2fly/hetzner
+DOMAIN-SUFFIX	hetzner.social	upstream/v2fly/hetzner
+DOMAIN-SUFFIX	htznr.li	upstream/v2fly/hetzner
+DOMAIN-SUFFIX	second-ns.com	upstream/v2fly/hetzner
+DOMAIN-SUFFIX	second-ns.de	upstream/v2fly/hetzner
+DOMAIN-SUFFIX	your-objectstorage.com	upstream/v2fly/hetzner
+DOMAIN-SUFFIX	your-server.de	upstream/v2fly/hetzner
+DOMAIN-SUFFIX	your-storagebox.de	upstream/v2fly/hetzner
+DOMAIN-SUFFIX	your-storageshare.de	upstream/v2fly/hetzner

@@ -1,0 +1,5 @@
+# name: streaming/deezer
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,deezer.com
+DOMAIN-SUFFIX,dzcdn.net

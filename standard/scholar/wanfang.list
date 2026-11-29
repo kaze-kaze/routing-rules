@@ -1,0 +1,6 @@
+# name: scholar/wanfang
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,wanfangdata.com.cn
+DOMAIN-SUFFIX,wf.pub

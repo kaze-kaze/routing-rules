@@ -1,0 +1,5 @@
+# name: adult/javcc
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,javcc.cc
+DOMAIN-SUFFIX,javcc.com

@@ -1,0 +1,6 @@
+# name: adult/realitykings
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,realitykings.com
+DOMAIN-SUFFIX,rk.com

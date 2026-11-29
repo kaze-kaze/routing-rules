@@ -1,0 +1,13 @@
+DOMAIN-SUFFIX	careerjournal.com	upstream/v2fly/wsj
+DOMAIN-SUFFIX	collegejournal.com	upstream/v2fly/wsj
+DOMAIN-SUFFIX	getwsj.com	upstream/v2fly/wsj
+DOMAIN-SUFFIX	opinionjournal.com	upstream/v2fly/wsj
+DOMAIN-SUFFIX	realestatejournal.com	upstream/v2fly/wsj
+DOMAIN-SUFFIX	startupjournal.com	upstream/v2fly/wsj
+DOMAIN-SUFFIX	wsj.com	upstream/v2fly/wsj
+DOMAIN-SUFFIX	wsj.jobs	upstream/v2fly/wsj
+DOMAIN-SUFFIX	wsj.net	upstream/v2fly/wsj
+DOMAIN-SUFFIX	wsjmediakit.com	upstream/v2fly/wsj
+DOMAIN-SUFFIX	wsjplus.com	upstream/v2fly/wsj
+DOMAIN-SUFFIX	wsjshop.com	upstream/v2fly/wsj
+DOMAIN-SUFFIX	wsjwine.com	upstream/v2fly/wsj

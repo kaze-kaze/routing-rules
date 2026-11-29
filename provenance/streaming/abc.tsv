@@ -1,0 +1,5 @@
+DOMAIN-SUFFIX	abc-studios.com	upstream/v2fly/abc
+DOMAIN-SUFFIX	abc.com	upstream/v2fly/abc
+DOMAIN-SUFFIX	abcnews.com	upstream/v2fly/abc
+DOMAIN-SUFFIX	edgedatg.com	upstream/dler/media/abc,upstream/v2fly/abc
+DOMAIN-SUFFIX	go.com	upstream/dler/media/abc

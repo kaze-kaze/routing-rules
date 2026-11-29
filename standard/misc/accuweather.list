@@ -1,0 +1,6 @@
+# name: misc/accuweather
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,accuweather.com
+DOMAIN-SUFFIX,awxcdn.com

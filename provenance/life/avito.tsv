@@ -1,0 +1,5 @@
+DOMAIN	stats.avito.ru	upstream/v2fly/avito
+DOMAIN-SUFFIX	avito.com	upstream/v2fly/avito
+DOMAIN-SUFFIX	avito.ru	upstream/v2fly/avito
+DOMAIN-SUFFIX	avito.st	upstream/v2fly/avito
+DOMAIN-SUFFIX	avito.tech	upstream/v2fly/avito

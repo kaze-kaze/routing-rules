@@ -1,0 +1,5 @@
+# name: scholar/udemy
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,udemy.com
+DOMAIN-SUFFIX,udemycdn.com

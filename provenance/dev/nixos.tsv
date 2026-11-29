@@ -1,0 +1,13 @@
+DOMAIN	nix-community.github.io	upstream/v2fly/nixos
+DOMAIN-SUFFIX	builtwithnix.org	upstream/v2fly/nixos
+DOMAIN-SUFFIX	cachix.org	upstream/v2fly/nixos
+DOMAIN-SUFFIX	mynixos.com	upstream/v2fly/nixos
+DOMAIN-SUFFIX	nix-community.org	upstream/v2fly/nixos
+DOMAIN-SUFFIX	nix.dev	upstream/v2fly/nixos
+DOMAIN-SUFFIX	nix.store	upstream/v2fly/nixos
+DOMAIN-SUFFIX	nixcon.org	upstream/v2fly/nixos
+DOMAIN-SUFFIX	nixcon2017.org	upstream/v2fly/nixos
+DOMAIN-SUFFIX	nixlang.com	upstream/v2fly/nixos
+DOMAIN-SUFFIX	nixos.org	upstream/v2fly/nixos
+DOMAIN-SUFFIX	nixos.wiki	upstream/v2fly/nixos
+DOMAIN-SUFFIX	nixpkgs.org	upstream/v2fly/nixos

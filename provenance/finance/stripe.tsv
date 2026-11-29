@@ -1,0 +1,8 @@
+DOMAIN-SUFFIX	link.com	upstream/v2fly/stripe
+DOMAIN-SUFFIX	stripe-terminal-local-reader.net	upstream/v2fly/stripe
+DOMAIN-SUFFIX	stripe.com	upstream/v2fly/stripe
+DOMAIN-SUFFIX	stripe.dev	upstream/v2fly/stripe
+DOMAIN-SUFFIX	stripe.events	upstream/v2fly/stripe
+DOMAIN-SUFFIX	stripe.global	upstream/v2fly/stripe
+DOMAIN-SUFFIX	stripe.network	upstream/v2fly/stripe
+DOMAIN-SUFFIX	stripecdn.com	upstream/v2fly/stripe

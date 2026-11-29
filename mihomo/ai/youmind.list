@@ -1,0 +1,6 @@
+# name: ai/youmind
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,youmind.ai
+DOMAIN-SUFFIX,youmind.com
+DOMAIN-SUFFIX,youmind.site

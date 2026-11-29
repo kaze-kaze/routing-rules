@@ -1,0 +1,5 @@
+DOMAIN-SUFFIX	apress.com	upstream/v2fly/springer
+DOMAIN-SUFFIX	springer.com	upstream/v2fly/springer
+DOMAIN-SUFFIX	springerlink.com	upstream/v2fly/springer
+DOMAIN-SUFFIX	springernature.com	upstream/v2fly/springer
+DOMAIN-SUFFIX	wkap.nl	upstream/v2fly/springer

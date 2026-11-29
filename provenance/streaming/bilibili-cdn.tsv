@@ -1,0 +1,14 @@
+DOMAIN	upos-hz-mirrorakam.akamaized.net	upstream/v2fly/bilibili-cdn
+DOMAIN-SUFFIX	bilicdn1.com	upstream/v2fly/bilibili-cdn
+DOMAIN-SUFFIX	bilicdn2.com	upstream/v2fly/bilibili-cdn
+DOMAIN-SUFFIX	bilicdn3.com	upstream/v2fly/bilibili-cdn
+DOMAIN-SUFFIX	bilicdn4.com	upstream/v2fly/bilibili-cdn
+DOMAIN-SUFFIX	bilicdn5.com	upstream/v2fly/bilibili-cdn
+DOMAIN-SUFFIX	biliimg.com	upstream/v2fly/bilibili-cdn
+DOMAIN-SUFFIX	bilivideo.cn	upstream/v2fly/bilibili-cdn
+DOMAIN-SUFFIX	bilivideo.com	upstream/v2fly/bilibili-cdn
+DOMAIN-SUFFIX	bilivideo.net	upstream/v2fly/bilibili-cdn
+DOMAIN-SUFFIX	hdslb.com	upstream/v2fly/bilibili-cdn
+DOMAIN-SUFFIX	hdslb.org	upstream/v2fly/bilibili-cdn
+DOMAIN-SUFFIX	maoercdn.com	upstream/v2fly/bilibili-cdn
+DOMAIN-SUFFIX	mincdn.com	upstream/v2fly/bilibili-cdn

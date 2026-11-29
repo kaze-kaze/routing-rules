@@ -1,0 +1,4 @@
+DOMAIN	amp-api.podcasts.apple.com	upstream/v2fly/apple-podcasts
+DOMAIN	podcasts.apple.com	upstream/v2fly/apple-podcasts
+DOMAIN-SUFFIX	applepodcasts.com	upstream/v2fly/apple-podcasts
+DOMAIN-SUFFIX	podcasts.apple.com	upstream/v2fly/apple-podcasts

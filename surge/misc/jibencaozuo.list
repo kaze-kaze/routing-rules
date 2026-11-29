@@ -1,0 +1,6 @@
+# name: misc/jibencaozuo
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,jbcz.tv
+DOMAIN-SUFFIX,jibencaozuo.com
+DOMAIN-SUFFIX,media.paperclipclub.net

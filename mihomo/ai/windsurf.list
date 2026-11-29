@@ -1,0 +1,7 @@
+# name: ai/windsurf
+# sources: v2fly (MIT)
+# rules: 4
+DOMAIN-SUFFIX,codeium.com
+DOMAIN-SUFFIX,codeiumdata.com
+DOMAIN-SUFFIX,windsurf.build
+DOMAIN-SUFFIX,windsurf.com

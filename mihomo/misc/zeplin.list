@@ -1,0 +1,5 @@
+# name: misc/zeplin
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,zeplin.dev
+DOMAIN-SUFFIX,zeplin.io

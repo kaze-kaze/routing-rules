@@ -1,10 +1,13 @@
 # 规则库概览
 
-- 规则集：2179 份
-- 规则：315733 条
+- 规则集：3660 份（原料 2179、合成 1435、全集 46）
+- 规则：544775 条
 - 空清单：3 份
+- 去掉了标记规则的合成版和全集：32 份（上游作者写在每个文件里的记号，只留在原料层；清单见 `rules/upstream.toml` 的 `[markers]`）
 
 ## 各来源
+
+只统计原料层。
 
 | 来源 | 规则集 | 规则 |
 |---|---|---|
@@ -23,19 +26,19 @@
 
 | 软件 | 类型 | 条数 |
 |---|---|---|
-| surge | DOMAIN-REGEX | 424 |
-| mihomo | USER-AGENT | 127 |
-| mihomo | URL-REGEX | 4 |
+| surge | DOMAIN-REGEX | 777 |
+| mihomo | USER-AGENT | 276 |
+| mihomo | URL-REGEX | 8 |
 | mihomo | AND | 53 |
-| sing-box | IP-ASN | 10 |
-| sing-box | PROCESS-NAME | 1 |
-| sing-box | USER-AGENT | 127 |
-| sing-box | URL-REGEX | 4 |
+| sing-box | IP-ASN | 23 |
+| sing-box | PROCESS-NAME | 2 |
+| sing-box | USER-AGENT | 276 |
+| sing-box | URL-REGEX | 8 |
 | sing-box | AND | 53 |
-| xray | IP-ASN | 10 |
-| xray | PROCESS-NAME | 92 |
-| xray | USER-AGENT | 127 |
-| xray | URL-REGEX | 4 |
+| xray | IP-ASN | 23 |
+| xray | PROCESS-NAME | 169 |
+| xray | USER-AGENT | 276 |
+| xray | URL-REGEX | 8 |
 | xray | AND | 53 |
 
 ## 各软件没有对应文件的规则集数
@@ -45,9 +48,9 @@
 | 软件 | 规则集数 |
 |---|---|
 | surge | 9 |
-| mihomo | 3 |
-| sing-box | 3 |
-| xray | 3 |
+| mihomo | 4 |
+| sing-box | 4 |
+| xray | 4 |
 
 ## 解析时没并入的行
 
@@ -59,16 +62,16 @@
 
 | 规则集 | 规则 |
 |---|---|
+| cn/cn | 112875 |
 | upstream/chinalist/accelerated-domains.china | 109506 |
+| proxy/proxy | 27053 |
 | upstream/v2fly/geolocation-!cn | 26060 |
 | upstream/gaoyifan/china46 | 9677 |
+| geoip/cn | 9284 |
 | upstream/v2fly/category-companies | 8676 |
 | upstream/v2fly/cn | 8571 |
 | upstream/v2fly/geolocation-cn | 8540 |
-| upstream/v2fly/category-porn | 6665 |
-| upstream/gaoyifan/china | 6226 |
-| upstream/dler/domestic-ips | 5517 |
-| upstream/sukka/domainset/cdn | 4697 |
+| adult/adult | 6673 |
 
 ## 空清单
 
@@ -77,3 +80,11 @@
 - upstream/gaoyifan/drpeng6
 - upstream/sukka/non_ip/apple_cdn
 - upstream/sukka/non_ip/global_plus
+
+## 排除了但全集里还命中的
+
+（无）
+
+## 排除后核对不了的
+
+（无）

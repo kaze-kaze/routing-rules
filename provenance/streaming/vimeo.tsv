@@ -1,0 +1,17 @@
+DOMAIN-SUFFIX	livestream.com	upstream/v2fly/vimeo
+DOMAIN-SUFFIX	vhx.tv	upstream/v2fly/vimeo
+DOMAIN-SUFFIX	vhxqa1.com	upstream/v2fly/vimeo
+DOMAIN-SUFFIX	vhxqa2.com	upstream/v2fly/vimeo
+DOMAIN-SUFFIX	vhxqa3.com	upstream/v2fly/vimeo
+DOMAIN-SUFFIX	vhxqa4.com	upstream/v2fly/vimeo
+DOMAIN-SUFFIX	vhxqa6.com	upstream/v2fly/vimeo
+DOMAIN-SUFFIX	vimeo-staging.com	upstream/v2fly/vimeo
+DOMAIN-SUFFIX	vimeo-staging2.com	upstream/v2fly/vimeo
+DOMAIN-SUFFIX	vimeo.com	upstream/v2fly/vimeo
+DOMAIN-SUFFIX	vimeo.fr	upstream/v2fly/vimeo
+DOMAIN-SUFFIX	vimeobusiness.com	upstream/v2fly/vimeo
+DOMAIN-SUFFIX	vimeocdn.com	upstream/v2fly/vimeo
+DOMAIN-SUFFIX	vimeogoods.com	upstream/v2fly/vimeo
+DOMAIN-SUFFIX	vimeoondemand.com	upstream/v2fly/vimeo
+DOMAIN-SUFFIX	vimeostatus.com	upstream/v2fly/vimeo
+DOMAIN-REGEX	^[0-9]+vod-adaptive\.akamaized\.net$	upstream/v2fly/vimeo

@@ -1,0 +1,5 @@
+# name: dev/v8
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,v8.dev
+DOMAIN-SUFFIX,v8project.org

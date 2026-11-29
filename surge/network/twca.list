@@ -1,0 +1,4 @@
+# name: network/twca
+# sources: v2fly (MIT)
+# rules: 1
+DOMAIN-SUFFIX,twca.com.tw

@@ -1,0 +1,9 @@
+# name: misc/intsig
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 5
+DOMAIN-SUFFIX,camcard.com
+DOMAIN-SUFFIX,camscanner.com
+DOMAIN-SUFFIX,intsig.com
+DOMAIN-SUFFIX,intsig.net
+DOMAIN-SUFFIX,qixin.com

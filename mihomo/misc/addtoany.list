@@ -1,0 +1,4 @@
+# name: misc/addtoany
+# sources: v2fly (MIT)
+# rules: 1
+DOMAIN-SUFFIX,addtoany.com

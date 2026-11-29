@@ -1,0 +1,6 @@
+# name: misc/positive-technologies
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,ptcloud.ru
+DOMAIN-SUFFIX,ptsecurity.com
+DOMAIN-SUFFIX,standoff365.com

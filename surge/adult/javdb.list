@@ -1,0 +1,7 @@
+# name: adult/javdb
+# sources: v2fly (MIT)
+# rules: 4
+DOMAIN-SUFFIX,jav.app
+DOMAIN-SUFFIX,javdb.com
+DOMAIN-SUFFIX,jdbimgs.com
+DOMAIN-SUFFIX,jdbstatic.com

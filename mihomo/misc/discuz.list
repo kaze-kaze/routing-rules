@@ -1,0 +1,6 @@
+# name: misc/discuz
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,comsenz.com
+DOMAIN-SUFFIX,discuz.net
+DOMAIN-SUFFIX,discuz.org

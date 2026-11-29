@@ -1,0 +1,8 @@
+DOMAIN	certs-lb.apple.com.akadns.net	upstream/v2fly/apple-pki
+DOMAIN	certs.apple.com	upstream/v2fly/apple-pki
+DOMAIN	crl-lb.apple.com.akadns.net	upstream/v2fly/apple-pki
+DOMAIN	crl.apple.com	upstream/v2fly/apple-pki
+DOMAIN	ocsp.apple.com	upstream/v2fly/apple-pki
+DOMAIN	ocsp2.apple.com	upstream/v2fly/apple-pki
+DOMAIN	valid.apple.com	upstream/v2fly/apple-pki
+DOMAIN	valid.origin-apple.com.akadns.net	upstream/v2fly/apple-pki

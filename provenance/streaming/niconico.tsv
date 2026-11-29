@@ -1,0 +1,12 @@
+DOMAIN-SUFFIX	dmc.nico	upstream/dler/media/niconico
+DOMAIN-SUFFIX	nico	upstream/v2fly/niconico
+DOMAIN-SUFFIX	nico.ms	upstream/v2fly/niconico
+DOMAIN-SUFFIX	nicochannel.jp	upstream/v2fly/niconico
+DOMAIN-SUFFIX	nicodic.jp	upstream/dler/media/niconico,upstream/v2fly/niconico
+DOMAIN-SUFFIX	nicomanga.jp	upstream/dler/media/niconico,upstream/v2fly/niconico
+DOMAIN-SUFFIX	niconico.com	upstream/dler/media/niconico,upstream/v2fly/niconico
+DOMAIN-SUFFIX	nicoseiga.jp	upstream/dler/media/niconico,upstream/v2fly/niconico
+DOMAIN-SUFFIX	nicovideo.jp	upstream/dler/media/niconico,upstream/v2fly/niconico
+DOMAIN-SUFFIX	nimg.jp	upstream/dler/media/niconico,upstream/v2fly/niconico
+DOMAIN-SUFFIX	simg.jp	upstream/dler/media/niconico,upstream/v2fly/niconico
+DOMAIN-SUFFIX	socdm.com	upstream/dler/media/niconico

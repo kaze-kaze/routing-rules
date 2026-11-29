@@ -1,0 +1,8 @@
+# name: adult/bttzyw
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 4
+DOMAIN-SUFFIX,btt804.com
+DOMAIN-SUFFIX,btt904.com
+DOMAIN-SUFFIX,bttzyw.com
+DOMAIN-SUFFIX,bttzyw.net

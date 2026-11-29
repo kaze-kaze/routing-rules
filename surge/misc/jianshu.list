@@ -1,0 +1,6 @@
+# name: misc/jianshu
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,jianshu.com
+DOMAIN-SUFFIX,jianshu.io
+DOMAIN-SUFFIX,jianshuapi.com

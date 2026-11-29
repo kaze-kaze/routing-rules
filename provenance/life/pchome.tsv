@@ -1,0 +1,13 @@
+DOMAIN	ecapi-pchome.cdn.hinet.net	upstream/v2fly/pchome
+DOMAIN	pchomeonline.com.tw	upstream/v2fly/pchome
+DOMAIN-SUFFIX	ecimg.tw	upstream/v2fly/pchome
+DOMAIN-SUFFIX	pchome.com.tw	upstream/v2fly/pchome
+DOMAIN-SUFFIX	pchomeec.tw	upstream/v2fly/pchome
+DOMAIN-SUFFIX	pchomeonline.com.tw	upstream/v2fly/pchome
+DOMAIN-SUFFIX	pchomepay.com.tw	upstream/v2fly/pchome
+DOMAIN-SUFFIX	pcloud.tw	upstream/v2fly/pchome
+DOMAIN-SUFFIX	pcstore.com.tw	upstream/v2fly/pchome
+DOMAIN-SUFFIX	piapp.com.tw	upstream/v2fly/pchome
+DOMAIN-SUFFIX	rakuya.com.tw	upstream/v2fly/pchome
+DOMAIN-SUFFIX	tagapie.com.tw	upstream/v2fly/pchome
+DOMAIN-SUFFIX	toget.com.tw	upstream/v2fly/pchome

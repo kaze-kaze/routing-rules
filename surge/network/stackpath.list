@@ -1,0 +1,5 @@
+# name: network/stackpath
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,stackpath.com
+DOMAIN-SUFFIX,stackpath.dev

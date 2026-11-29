@@ -1,0 +1,10 @@
+DOMAIN	www.entrust.cn	upstream/v2fly/entrust
+DOMAIN-SUFFIX	affirmtrust.com	upstream/v2fly/entrust
+DOMAIN-SUFFIX	atos.net	upstream/v2fly/entrust
+DOMAIN-SUFFIX	certificat2.com	upstream/v2fly/entrust
+DOMAIN-SUFFIX	entrust.cn	upstream/v2fly/entrust
+DOMAIN-SUFFIX	entrust.com	upstream/v2fly/entrust
+DOMAIN-SUFFIX	entrust.net	upstream/v2fly/entrust
+DOMAIN-SUFFIX	entrustdatacard.com	upstream/v2fly/entrust
+DOMAIN-SUFFIX	myatos.net	upstream/v2fly/entrust
+DOMAIN-SUFFIX	trendmicro.com	upstream/v2fly/entrust

@@ -1,0 +1,6 @@
+# name: life/ymtc
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,ymtc.cn
+DOMAIN-SUFFIX,ymtc.com
+DOMAIN-SUFFIX,ymtc.com.cn

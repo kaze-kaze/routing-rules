@@ -1,0 +1,6 @@
+# name: social/4chan
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,4cdn.org
+DOMAIN-SUFFIX,4chan.org
+DOMAIN-SUFFIX,4channel.org

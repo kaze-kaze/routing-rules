@@ -1,0 +1,16 @@
+DOMAIN	avatargarenanow-a.akamaihd.net	upstream/v2fly/garena
+DOMAIN	cdngarenanow-a.akamaihd.net	upstream/v2fly/garena
+DOMAIN	dlgarenanow-a.akamaihd.net	upstream/v2fly/garena
+DOMAIN	dlmobilegarena-a.akamaihd.net	upstream/v2fly/garena
+DOMAIN-SUFFIX	garena.co.id	upstream/v2fly/garena
+DOMAIN-SUFFIX	garena.co.th	upstream/v2fly/garena
+DOMAIN-SUFFIX	garena.com	upstream/v2fly/garena
+DOMAIN-SUFFIX	garena.live	upstream/v2fly/garena
+DOMAIN-SUFFIX	garena.my	upstream/v2fly/garena
+DOMAIN-SUFFIX	garena.ph	upstream/v2fly/garena
+DOMAIN-SUFFIX	garena.sg	upstream/v2fly/garena
+DOMAIN-SUFFIX	garena.tv	upstream/v2fly/garena
+DOMAIN-SUFFIX	garena.tw	upstream/v2fly/garena
+DOMAIN-SUFFIX	garena.vn	upstream/v2fly/garena
+DOMAIN-SUFFIX	garenanow.com	upstream/v2fly/garena
+DOMAIN-SUFFIX	seagroup.com	upstream/v2fly/garena

@@ -1,0 +1,4 @@
+DOMAIN	lastfm-img.freetls.fastly.net	upstream/v2fly/lastfm
+DOMAIN	lastfm.freetls.fastly.net	upstream/v2fly/lastfm
+DOMAIN	ws.audioscrobbler.com	upstream/v2fly/lastfm
+DOMAIN-SUFFIX	last.fm	upstream/v2fly/lastfm

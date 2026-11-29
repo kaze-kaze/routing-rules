@@ -1,0 +1,5 @@
+# name: companies/hubblephone
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,hubblephone.com
+DOMAIN-SUFFIX,tsi.ai

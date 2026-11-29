@@ -1,0 +1,6 @@
+# name: misc/quip
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,quip-cdn.com
+DOMAIN-SUFFIX,quip.com
+DOMAIN-SUFFIX,quipelements.com

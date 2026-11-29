@@ -1,0 +1,6 @@
+# name: news/theinitium
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,init.shop
+DOMAIN-SUFFIX,theinitium.com

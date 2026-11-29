@@ -1,0 +1,6 @@
+# name: network/lantern
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,getlantern.org
+DOMAIN-SUFFIX,lantern.io

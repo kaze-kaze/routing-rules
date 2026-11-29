@@ -1,0 +1,6 @@
+# name: social/lihkg
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,lih.kg
+DOMAIN-SUFFIX,lihkg.com

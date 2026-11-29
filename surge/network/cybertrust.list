@@ -1,0 +1,5 @@
+# name: network/cybertrust
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,cybertrust.co.jp
+DOMAIN-SUFFIX,cybertrust.ne.jp

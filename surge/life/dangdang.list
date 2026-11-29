@@ -1,0 +1,5 @@
+# name: life/dangdang
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,dangdang.com
+DOMAIN-SUFFIX,ddimg.cn

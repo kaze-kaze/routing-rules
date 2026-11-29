@@ -1,0 +1,5 @@
+# name: adult/javwide
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,javwide.com
+DOMAIN-SUFFIX,javwide.tv

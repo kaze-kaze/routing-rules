@@ -1,0 +1,11 @@
+# name: games/rockstar
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 7
+DOMAIN,gamedownloads-rockstargames-com.akamaized.net
+DOMAIN,media-rockstargames-com.akamaized.net
+DOMAIN,videos-rockstargames-com.akamaized.net
+DOMAIN-SUFFIX,rockstargames.com
+DOMAIN-SUFFIX,rockstarnorth.com
+DOMAIN-SUFFIX,rsg.ms
+DOMAIN-SUFFIX,rsg.sc

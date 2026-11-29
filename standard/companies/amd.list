@@ -1,0 +1,10 @@
+# name: companies/amd
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 6
+DOMAIN,drivers.amd.com
+DOMAIN-SUFFIX,amd.com
+DOMAIN-SUFFIX,amd.com.cn
+DOMAIN-SUFFIX,amdfanstore.com
+DOMAIN-SUFFIX,amdgaming.com
+DOMAIN-SUFFIX,radeon.com

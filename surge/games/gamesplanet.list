@@ -1,0 +1,6 @@
+# name: games/gamesplanet
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,gamesplanet.com
+DOMAIN-SUFFIX,gametap.com
+DOMAIN-SUFFIX,gpstatic.com

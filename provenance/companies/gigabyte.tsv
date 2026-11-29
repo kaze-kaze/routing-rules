@@ -1,0 +1,7 @@
+DOMAIN	gigabyte2.azureedge.net	upstream/v2fly/gigabyte
+DOMAIN	sa78gs.wpc.edgecastcdn.net	upstream/v2fly/gigabyte
+DOMAIN	sni1dcb6gl.wpc.edgecastcdn.net	upstream/v2fly/gigabyte
+DOMAIN-SUFFIX	aorus.com	upstream/v2fly/gigabyte
+DOMAIN-SUFFIX	aoruszone.cn	upstream/v2fly/gigabyte
+DOMAIN-SUFFIX	gigabyte.cn	upstream/v2fly/gigabyte
+DOMAIN-SUFFIX	gigabyte.com	upstream/v2fly/gigabyte

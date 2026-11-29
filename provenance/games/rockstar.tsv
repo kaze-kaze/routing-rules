@@ -1,0 +1,7 @@
+DOMAIN	gamedownloads-rockstargames-com.akamaized.net	upstream/v2fly/rockstar
+DOMAIN	media-rockstargames-com.akamaized.net	upstream/v2fly/rockstar
+DOMAIN	videos-rockstargames-com.akamaized.net	upstream/v2fly/rockstar
+DOMAIN-SUFFIX	rockstargames.com	upstream/v2fly/rockstar
+DOMAIN-SUFFIX	rockstarnorth.com	upstream/v2fly/rockstar
+DOMAIN-SUFFIX	rsg.ms	upstream/v2fly/rockstar
+DOMAIN-SUFFIX	rsg.sc	upstream/v2fly/rockstar

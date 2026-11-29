@@ -1,0 +1,6 @@
+# name: adult/mydirtyhobby
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,mdhcdn.com
+DOMAIN-SUFFIX,mydirtyhobby.com

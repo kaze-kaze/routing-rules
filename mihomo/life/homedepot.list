@@ -1,0 +1,5 @@
+# name: life/homedepot
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,homedepot-static.com
+DOMAIN-SUFFIX,homedepot.com

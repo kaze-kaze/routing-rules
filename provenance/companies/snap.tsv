@@ -1,0 +1,9 @@
+DOMAIN	impala-media-production.s3.amazonaws.com	upstream/v2fly/snap
+DOMAIN-SUFFIX	sc-cdn.net	upstream/v2fly/snap
+DOMAIN-SUFFIX	sc-gw.com	upstream/v2fly/snap
+DOMAIN-SUFFIX	sc-static.net	upstream/v2fly/snap
+DOMAIN-SUFFIX	snap-dev.net	upstream/v2fly/snap
+DOMAIN-SUFFIX	snap.com	upstream/v2fly/snap
+DOMAIN-SUFFIX	snapads.com	upstream/v2fly/snap
+DOMAIN-SUFFIX	snapchat.com	upstream/v2fly/snap
+DOMAIN-SUFFIX	snapkit.co	upstream/v2fly/snap

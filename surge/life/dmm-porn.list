@@ -1,0 +1,6 @@
+# name: life/dmm-porn
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,dmm.co.jp
+DOMAIN-SUFFIX,dmmrex.com
+DOMAIN-SUFFIX,fanza.jp

@@ -1,0 +1,5 @@
+# name: network/isgd
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,is.gd
+DOMAIN-SUFFIX,v.gd

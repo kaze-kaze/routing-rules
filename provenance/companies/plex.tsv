@@ -1,0 +1,4 @@
+DOMAIN-SUFFIX	plex.com	upstream/v2fly/plex
+DOMAIN-SUFFIX	plex.services	upstream/v2fly/plex
+DOMAIN-SUFFIX	plex.tv	upstream/v2fly/plex
+DOMAIN-SUFFIX	plexapp.com	upstream/v2fly/plex

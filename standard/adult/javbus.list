@@ -1,0 +1,7 @@
+# name: adult/javbus
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,javbus.com
+DOMAIN-SUFFIX,javbus22.com
+DOMAIN-SUFFIX,javcdn.cc

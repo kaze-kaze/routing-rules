@@ -1,0 +1,6 @@
+# name: adult/heyzo
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,heydoga.com
+DOMAIN-SUFFIX,heyzo.com

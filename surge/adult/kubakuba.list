@@ -1,0 +1,5 @@
+# name: adult/kubakuba
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,kubakuba.global
+DOMAIN-SUFFIX,kubakuba1996.com

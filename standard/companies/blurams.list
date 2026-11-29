@@ -1,0 +1,6 @@
+# name: companies/blurams
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,blurams.app
+DOMAIN-SUFFIX,blurams.com

@@ -1,0 +1,11 @@
+DOMAIN-SUFFIX	slack-core.com	upstream/v2fly/slack
+DOMAIN-SUFFIX	slack-edge.com	upstream/v2fly/slack
+DOMAIN-SUFFIX	slack-files.com	upstream/v2fly/slack
+DOMAIN-SUFFIX	slack-imgs.com	upstream/v2fly/slack
+DOMAIN-SUFFIX	slack-msgs.com	upstream/v2fly/slack
+DOMAIN-SUFFIX	slack-redir.net	upstream/v2fly/slack
+DOMAIN-SUFFIX	slack.com	upstream/v2fly/slack
+DOMAIN-SUFFIX	slackb.com	upstream/v2fly/slack
+DOMAIN-SUFFIX	slackcertified.com	upstream/v2fly/slack
+DOMAIN-SUFFIX	slackdemo.com	upstream/v2fly/slack
+DOMAIN-SUFFIX	slackhq.com	upstream/v2fly/slack

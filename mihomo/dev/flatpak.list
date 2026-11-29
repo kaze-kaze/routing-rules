@@ -1,0 +1,5 @@
+# name: dev/flatpak
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,flathub.org
+DOMAIN-SUFFIX,flatpak.org

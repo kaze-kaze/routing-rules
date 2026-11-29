@@ -1,0 +1,5 @@
+# name: companies/musixmatch
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,musixmatch.com
+DOMAIN-SUFFIX,mxmcdn.net

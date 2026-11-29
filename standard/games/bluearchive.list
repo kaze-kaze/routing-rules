@@ -1,0 +1,7 @@
+# name: games/bluearchive
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,bluearchive-cn.com
+DOMAIN-SUFFIX,bluearchive.jp
+DOMAIN-SUFFIX,bluearchive.nexon.com

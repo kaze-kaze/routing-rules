@@ -1,0 +1,3 @@
+DOMAIN-SUFFIX	discourse-cdn.com	upstream/v2fly/discourse
+DOMAIN-SUFFIX	discourse.group	upstream/v2fly/discourse
+DOMAIN-SUFFIX	discourse.org	upstream/v2fly/discourse

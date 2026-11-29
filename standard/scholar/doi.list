@@ -1,0 +1,6 @@
+# name: scholar/doi
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,doi.info
+DOMAIN-SUFFIX,doi.org

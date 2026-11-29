@@ -1,0 +1,5 @@
+DOMAIN-SUFFIX	jav.app	upstream/v2fly/javdb
+DOMAIN-SUFFIX	javdb.com	upstream/v2fly/javdb
+DOMAIN-SUFFIX	jdbimgs.com	upstream/v2fly/javdb
+DOMAIN-SUFFIX	jdbstatic.com	upstream/v2fly/javdb
+DOMAIN-REGEX	(^|\.)javdb\d+\.com$	upstream/v2fly/javdb

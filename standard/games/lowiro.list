@@ -1,0 +1,5 @@
+# name: games/lowiro
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 1
+DOMAIN-SUFFIX,lowiro.com

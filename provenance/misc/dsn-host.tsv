@@ -1,0 +1,3 @@
+DOMAIN-SUFFIX	ds-servers.com	upstream/v2fly/dsn-host
+DOMAIN-SUFFIX	dsn.host	upstream/v2fly/dsn-host
+DOMAIN-SUFFIX	dsncdn.net	upstream/v2fly/dsn-host

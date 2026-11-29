@@ -1,0 +1,6 @@
+# name: misc/ihuman
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,hongen.com
+DOMAIN-SUFFIX,ihuman.com

@@ -1,0 +1,6 @@
+# name: news/ynet
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,ynet.cn
+DOMAIN-SUFFIX,ynet.com
+DOMAIN-SUFFIX,ynet.com.cn

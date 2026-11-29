@@ -1,0 +1,5 @@
+# name: misc/buymeacoffee
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,buymeacoff.ee
+DOMAIN-SUFFIX,buymeacoffee.com

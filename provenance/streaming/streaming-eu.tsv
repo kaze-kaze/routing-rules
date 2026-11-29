@@ -1,0 +1,10 @@
+DOMAIN	bbc.mp-pxcdn.com	upstream/sukka/non_ip/stream_eu
+DOMAIN	itvpnpmobile-a.akamaihd.net	upstream/sukka/non_ip/stream_eu
+DOMAIN-SUFFIX	bbc.co.uk	upstream/sukka/non_ip/stream_eu
+DOMAIN-SUFFIX	bbci.co.uk	upstream/sukka/non_ip/stream_eu
+DOMAIN-SUFFIX	itv.com	upstream/sukka/non_ip/stream_eu
+DOMAIN-SUFFIX	tvlicensing.co.uk	upstream/sukka/non_ip/stream_eu
+DOMAIN-KEYWORD	bbcfmt	upstream/sukka/non_ip/stream_eu
+DOMAIN-KEYWORD	uk-live	upstream/sukka/non_ip/stream_eu
+USER-AGENT	BBCiPlayer*	upstream/sukka/non_ip/stream_eu
+USER-AGENT	ITV_Player*	upstream/sukka/non_ip/stream_eu

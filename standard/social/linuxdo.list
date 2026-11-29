@@ -1,0 +1,6 @@
+# name: social/linuxdo
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,ldstatic.com
+DOMAIN-SUFFIX,linux.do

@@ -1,0 +1,5 @@
+# name: network/librewolf
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,librewolf.dev
+DOMAIN-SUFFIX,librewolf.net

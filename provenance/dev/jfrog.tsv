@@ -1,0 +1,4 @@
+DOMAIN	d29vzk4ow07wi7.cloudfront.net	upstream/v2fly/jfrog
+DOMAIN-SUFFIX	bintray.com	upstream/v2fly/jfrog
+DOMAIN-SUFFIX	jfrog.com	upstream/v2fly/jfrog
+DOMAIN-SUFFIX	jfrog.org	upstream/v2fly/jfrog

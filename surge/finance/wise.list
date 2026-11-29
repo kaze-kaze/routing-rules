@@ -1,0 +1,5 @@
+# name: finance/wise
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,transferwise.com
+DOMAIN-SUFFIX,wise.com

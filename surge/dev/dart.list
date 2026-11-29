@@ -1,0 +1,6 @@
+# name: dev/dart
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,dart.dev
+DOMAIN-SUFFIX,dartlang.org
+DOMAIN-SUFFIX,dartpad.dev

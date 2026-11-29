@@ -1,0 +1,6 @@
+# name: misc/jinshuju
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,jinshuju.net
+DOMAIN-SUFFIX,jinshujucdn.com
+DOMAIN-SUFFIX,jsj.top

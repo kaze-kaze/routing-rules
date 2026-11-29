@@ -1,0 +1,9 @@
+DOMAIN-SUFFIX	dev-guardianapis.com	upstream/v2fly/theguardian
+DOMAIN-SUFFIX	dev-theguardian.com	upstream/v2fly/theguardian
+DOMAIN-SUFFIX	gu-web.net	upstream/v2fly/theguardian
+DOMAIN-SUFFIX	guardianapis.com	upstream/v2fly/theguardian
+DOMAIN-SUFFIX	guardianapps.co.uk	upstream/v2fly/theguardian
+DOMAIN-SUFFIX	guim.co.uk	upstream/v2fly/theguardian
+DOMAIN-SUFFIX	guimcode.co.uk	upstream/v2fly/theguardian
+DOMAIN-SUFFIX	theguardian.com	upstream/v2fly/theguardian
+DOMAIN-SUFFIX	theguardiandns.com	upstream/v2fly/theguardian

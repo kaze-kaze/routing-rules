@@ -1,0 +1,10 @@
+# name: adult/yunlaopo
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 6
+DOMAIN-SUFFIX,doure.net
+DOMAIN-SUFFIX,kuaipa.net
+DOMAIN-SUFFIX,miaopa.net
+DOMAIN-SUFFIX,yunlaopo.cc
+DOMAIN-SUFFIX,yunlaopo.com
+DOMAIN-SUFFIX,yunlaopo.net

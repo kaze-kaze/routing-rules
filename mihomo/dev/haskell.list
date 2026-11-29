@@ -1,0 +1,6 @@
+# name: dev/haskell
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,haskell.org
+DOMAIN-SUFFIX,haskellstack.org
+DOMAIN-SUFFIX,stackage.org

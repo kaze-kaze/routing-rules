@@ -1,0 +1,6 @@
+# name: streaming/fzdm
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,fffdm.com
+DOMAIN-SUFFIX,fzdm.com

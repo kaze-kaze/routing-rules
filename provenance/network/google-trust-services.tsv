@@ -1,0 +1,12 @@
+DOMAIN	c.pki.goog	upstream/v2fly/google-trust-services
+DOMAIN	clients1.google.com	upstream/v2fly/google-trust-services
+DOMAIN	crl.pki.goog	upstream/v2fly/google-trust-services
+DOMAIN	crls.pki.goog	upstream/v2fly/google-trust-services
+DOMAIN	i.pki.goog	upstream/v2fly/google-trust-services
+DOMAIN	o.pki.goog	upstream/v2fly/google-trust-services
+DOMAIN	ocsp.pki.goog	upstream/v2fly/google-trust-services
+DOMAIN	pki-goog.l.google.com	upstream/v2fly/google-trust-services
+DOMAIN	pki.google.com	upstream/v2fly/google-trust-services
+DOMAIN	preprod-publicca.googleapis.com	upstream/v2fly/google-trust-services
+DOMAIN	publicca.googleapis.com	upstream/v2fly/google-trust-services
+DOMAIN-SUFFIX	pki.goog	upstream/v2fly/google-trust-services

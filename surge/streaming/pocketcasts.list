@@ -1,0 +1,5 @@
+# name: streaming/pocketcasts
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,pca.st
+DOMAIN-SUFFIX,pocketcasts.com

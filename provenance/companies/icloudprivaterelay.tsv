@@ -1,0 +1,9 @@
+DOMAIN	canary.mask.apple-dns.net	upstream/sukka/domainset/icloud_private_relay
+DOMAIN	mask-api.icloud.com	upstream/sukka/domainset/icloud_private_relay
+DOMAIN	mask-canary.icloud.com	upstream/sukka/domainset/icloud_private_relay
+DOMAIN	mask-h2.icloud.com	upstream/sukka/domainset/icloud_private_relay
+DOMAIN	mask.apple-dns.net	upstream/sukka/domainset/icloud_private_relay
+DOMAIN	mask.icloud.com	upstream/sukka/domainset/icloud_private_relay
+DOMAIN-SUFFIX	mask-api.icloud.com	upstream/v2fly/icloudprivaterelay
+DOMAIN-SUFFIX	mask-h2.icloud.com	upstream/v2fly/icloudprivaterelay
+DOMAIN-SUFFIX	mask.icloud.com	upstream/v2fly/icloudprivaterelay

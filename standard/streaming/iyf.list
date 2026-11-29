@@ -1,0 +1,6 @@
+# name: streaming/iyf
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,iyf.tv
+DOMAIN-SUFFIX,yfsp.tv

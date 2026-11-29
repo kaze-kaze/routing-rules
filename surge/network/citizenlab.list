@@ -1,0 +1,5 @@
+# name: network/citizenlab
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,citizenlab.ca
+DOMAIN-SUFFIX,citizenlab.org

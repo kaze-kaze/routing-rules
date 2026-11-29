@@ -1,0 +1,7 @@
+# name: adult/kemono
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,kemono.cr
+DOMAIN-SUFFIX,kemono.party
+DOMAIN-SUFFIX,kemono.su

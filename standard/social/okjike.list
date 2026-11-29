@@ -1,0 +1,9 @@
+# name: social/okjike
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 5
+DOMAIN-SUFFIX,jike.city
+DOMAIN-SUFFIX,jikecdn.com
+DOMAIN-SUFFIX,okjike.com
+DOMAIN-SUFFIX,okjk.co
+DOMAIN-SUFFIX,ruguoapp.com

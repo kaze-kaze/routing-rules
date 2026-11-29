@@ -1,0 +1,7 @@
+# name: misc/tex
+# sources: v2fly (MIT)
+# rules: 4
+DOMAIN-SUFFIX,ctan.org
+DOMAIN-SUFFIX,latex-project.org
+DOMAIN-SUFFIX,miktex.org
+DOMAIN-SUFFIX,tug.org

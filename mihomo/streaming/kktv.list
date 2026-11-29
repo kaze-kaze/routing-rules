@@ -1,0 +1,7 @@
+# name: streaming/kktv
+# sources: dler (NONE), v2fly (MIT)
+# rules: 4
+DOMAIN,kktv-theater.kk.stream
+DOMAIN-SUFFIX,kktv.com.tw
+DOMAIN-SUFFIX,kktv.me
+DOMAIN-SUFFIX,theater-kktv.cdn.hinet.net

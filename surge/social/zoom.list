@@ -1,0 +1,6 @@
+# name: social/zoom
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,zoom.com
+DOMAIN-SUFFIX,zoom.com.cn
+DOMAIN-SUFFIX,zoom.us

@@ -1,0 +1,5 @@
+# name: network/paofuyun
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,paofu.cloud
+DOMAIN-SUFFIX,paofuyun.me

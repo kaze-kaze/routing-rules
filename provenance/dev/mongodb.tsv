@@ -1,0 +1,2 @@
+DOMAIN-SUFFIX	mongodb.com	upstream/v2fly/mongodb
+DOMAIN-SUFFIX	mongodb.org	upstream/v2fly/mongodb

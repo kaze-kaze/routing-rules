@@ -1,0 +1,6 @@
+# name: social/ptt
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,ptt.cc
+DOMAIN-SUFFIX,ptt2.cc
+DOMAIN-SUFFIX,ptt3.cc

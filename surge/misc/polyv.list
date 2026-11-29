@@ -1,0 +1,5 @@
+# name: misc/polyv
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,polyv.net
+DOMAIN-SUFFIX,videocc.net

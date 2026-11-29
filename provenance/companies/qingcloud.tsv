@@ -1,0 +1,6 @@
+DOMAIN-SUFFIX	frontwize.com	upstream/v2fly/qingcloud
+DOMAIN-SUFFIX	qingcache.com	upstream/v2fly/qingcloud
+DOMAIN-SUFFIX	qingcloud.com	upstream/v2fly/qingcloud
+DOMAIN-SUFFIX	qingstor.com	upstream/v2fly/qingcloud
+DOMAIN-SUFFIX	routewize.com	upstream/v2fly/qingcloud
+DOMAIN-SUFFIX	yunify.com	upstream/v2fly/qingcloud

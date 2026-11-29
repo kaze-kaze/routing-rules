@@ -1,0 +1,6 @@
+# name: adult/tube8
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,tube8.com
+DOMAIN-SUFFIX,tube8.fr

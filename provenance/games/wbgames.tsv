@@ -1,0 +1,6 @@
+DOMAIN	datarouter.apps.netherrealm.com	upstream/v2fly/wbgames
+DOMAIN	wb-agora-hydra-file-storage-k1.s3.amazonaws.com	upstream/v2fly/wbgames
+DOMAIN-SUFFIX	warnerbrosgames.com	upstream/v2fly/wbgames
+DOMAIN-SUFFIX	wbagora.com	upstream/v2fly/wbgames
+DOMAIN-SUFFIX	wbgames.com	upstream/v2fly/wbgames
+DOMAIN-SUFFIX	wbinsights.com	upstream/v2fly/wbgames

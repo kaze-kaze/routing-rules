@@ -1,0 +1,11 @@
+DOMAIN	ntdfreemobile-tgc.cdn.hinet.net	upstream/v2fly/litv
+DOMAIN	ntdfreepc-tgc.cdn.hinet.net	upstream/v2fly/litv
+DOMAIN	ntdfreetv-tgc.cdn.hinet.net	upstream/v2fly/litv
+DOMAIN	ntdfreevcpc-tgc.cdn.hinet.net	upstream/v2fly/litv
+DOMAIN	ntdofifreemobile-tgc.cdn.hinet.net	upstream/v2fly/litv
+DOMAIN	ntdofifreepc-tgc.cdn.hinet.net	upstream/v2fly/litv
+DOMAIN	ntdofifreetv-tgc.cdn.hinet.net	upstream/v2fly/litv
+DOMAIN	ntdofifreevcpc-tgc.cdn.hinet.net	upstream/v2fly/litv
+DOMAIN-SUFFIX	litv.tv	upstream/v2fly/litv
+DOMAIN-SUFFIX	litvfreepc.akamaized.net	upstream/v2fly/litv
+DOMAIN-SUFFIX	ofiii.com	upstream/v2fly/litv

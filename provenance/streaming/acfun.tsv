@@ -1,0 +1,8 @@
+DOMAIN	apilog-web.acfun.cn	upstream/v2fly/acfun
+DOMAIN-SUFFIX	ac.fun	upstream/v2fly/acfun
+DOMAIN-SUFFIX	acfun.cn	upstream/v2fly/acfun
+DOMAIN-SUFFIX	acfun.net	upstream/v2fly/acfun
+DOMAIN-SUFFIX	acfunchina.cn	upstream/v2fly/acfun
+DOMAIN-SUFFIX	acfunchina.com	upstream/v2fly/acfun
+DOMAIN-SUFFIX	acfunchina.net	upstream/v2fly/acfun
+DOMAIN-SUFFIX	aixifan.com	upstream/v2fly/acfun

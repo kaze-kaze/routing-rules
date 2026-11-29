@@ -1,0 +1,5 @@
+# name: streaming/pandora
+# layer: merged
+# sources: dler (NONE)
+# rules: 1
+DOMAIN-SUFFIX,pandora.com

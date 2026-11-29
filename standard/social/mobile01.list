@@ -1,0 +1,6 @@
+# name: social/mobile01
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,5i01.com
+DOMAIN-SUFFIX,mobile01.com

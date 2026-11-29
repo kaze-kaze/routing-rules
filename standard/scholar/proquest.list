@@ -1,0 +1,6 @@
+# name: scholar/proquest
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,proquest.com
+DOMAIN-SUFFIX,serialssolutions.com

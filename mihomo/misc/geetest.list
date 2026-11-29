@@ -1,0 +1,5 @@
+# name: misc/geetest
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN,geetest.datasink.sensorsdata.cn
+DOMAIN-SUFFIX,geetest.com

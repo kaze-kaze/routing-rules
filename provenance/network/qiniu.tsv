@@ -1,0 +1,10 @@
+DOMAIN-SUFFIX	qbox.me	upstream/v2fly/qiniu
+DOMAIN-SUFFIX	qiniu.com	upstream/v2fly/qiniu
+DOMAIN-SUFFIX	qiniucdn.com	upstream/v2fly/qiniu
+DOMAIN-SUFFIX	qiniudn.com	upstream/v2fly/qiniu
+DOMAIN-SUFFIX	qiniudns.com	upstream/v2fly/qiniu
+DOMAIN-SUFFIX	qiniup.com	upstream/v2fly/qiniu
+DOMAIN-SUFFIX	qnsdk.com	upstream/v2fly/qiniu
+DOMAIN-SUFFIX	qnssl.com	upstream/v2fly/qiniu
+DOMAIN-SUFFIX	staticfile.net	upstream/v2fly/qiniu
+DOMAIN-SUFFIX	staticfile.org	upstream/v2fly/qiniu

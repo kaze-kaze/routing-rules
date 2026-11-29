@@ -1,0 +1,9 @@
+# name: misc/agora
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 5
+DOMAIN-SUFFIX,agora.io
+DOMAIN-SUFFIX,agoraio.cn
+DOMAIN-SUFFIX,agoralab.co
+DOMAIN-SUFFIX,easemob.com
+DOMAIN-SUFFIX,shengwang.cn

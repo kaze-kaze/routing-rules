@@ -1,0 +1,4 @@
+DOMAIN-SUFFIX	fbmessenger.com	upstream/v2fly/messenger
+DOMAIN-SUFFIX	m.me	upstream/v2fly/messenger
+DOMAIN-SUFFIX	messenger.com	upstream/v2fly/messenger
+DOMAIN-SUFFIX	nbabot.net	upstream/v2fly/messenger

@@ -1,0 +1,5 @@
+# name: network/nist
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,nist.gov
+DOMAIN-SUFFIX,time.gov

@@ -1,0 +1,12 @@
+DOMAIN	fandom.zendesk.com	upstream/v2fly/fandom
+DOMAIN-SUFFIX	cortexrpg.com	upstream/v2fly/fandom
+DOMAIN-SUFFIX	cursecdn.com	upstream/v2fly/fandom
+DOMAIN-SUFFIX	dndbeyond.com	upstream/v2fly/fandom
+DOMAIN-SUFFIX	fanatical.com	upstream/v2fly/fandom
+DOMAIN-SUFFIX	fandom.com	upstream/v2fly/fandom
+DOMAIN-SUFFIX	futhead.com	upstream/v2fly/fandom
+DOMAIN-SUFFIX	gamepedia.com	upstream/v2fly/fandom
+DOMAIN-SUFFIX	muthead.com	upstream/v2fly/fandom
+DOMAIN-SUFFIX	wikia.com	upstream/v2fly/fandom
+DOMAIN-SUFFIX	wikia.nocookie.net	upstream/v2fly/fandom
+DOMAIN-SUFFIX	wikia.org	upstream/v2fly/fandom

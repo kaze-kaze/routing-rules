@@ -1,0 +1,6 @@
+# name: misc/ted
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,ted.com
+DOMAIN-SUFFIX,tedcdn.com

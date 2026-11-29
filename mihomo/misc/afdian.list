@@ -1,0 +1,7 @@
+# name: misc/afdian
+# sources: v2fly (MIT)
+# rules: 4
+DOMAIN-SUFFIX,afdian.com
+DOMAIN-SUFFIX,afdian.net
+DOMAIN-SUFFIX,afdiancdn.com
+DOMAIN-SUFFIX,ifdian.net

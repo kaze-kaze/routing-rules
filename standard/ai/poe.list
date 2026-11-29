@@ -1,0 +1,6 @@
+# name: ai/poe
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,poe.com
+DOMAIN-SUFFIX,poecdn.net

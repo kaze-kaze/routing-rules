@@ -1,0 +1,16 @@
+DOMAIN-SUFFIX	attestation.app	upstream/v2fly/grapheneos
+DOMAIN-SUFFIX	grapheneos.app	upstream/v2fly/grapheneos
+DOMAIN-SUFFIX	grapheneos.ca	upstream/v2fly/grapheneos
+DOMAIN-SUFFIX	grapheneos.com	upstream/v2fly/grapheneos
+DOMAIN-SUFFIX	grapheneos.dev	upstream/v2fly/grapheneos
+DOMAIN-SUFFIX	grapheneos.foundation	upstream/v2fly/grapheneos
+DOMAIN-SUFFIX	grapheneos.info	upstream/v2fly/grapheneos
+DOMAIN-SUFFIX	grapheneos.net	upstream/v2fly/grapheneos
+DOMAIN-SUFFIX	grapheneos.network	upstream/v2fly/grapheneos
+DOMAIN-SUFFIX	grapheneos.online	upstream/v2fly/grapheneos
+DOMAIN-SUFFIX	grapheneos.org	upstream/v2fly/grapheneos
+DOMAIN-SUFFIX	grapheneos.ovh	upstream/v2fly/grapheneos
+DOMAIN-SUFFIX	grapheneos.page	upstream/v2fly/grapheneos
+DOMAIN-SUFFIX	grapheneos.social	upstream/v2fly/grapheneos
+DOMAIN-SUFFIX	seamlessupdate.app	upstream/v2fly/grapheneos
+DOMAIN-SUFFIX	vanadium.app	upstream/v2fly/grapheneos

@@ -1,0 +1,6 @@
+# name: misc/meduza
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,meduza-flutter.firebaseapp.com
+DOMAIN-SUFFIX,meduza.io

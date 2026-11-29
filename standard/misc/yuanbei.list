@@ -1,0 +1,9 @@
+# name: misc/yuanbei
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 5
+DOMAIN-SUFFIX,i2oo.cn
+DOMAIN-SUFFIX,laoban100.com
+DOMAIN-SUFFIX,shengyi.ai
+DOMAIN-SUFFIX,shengyizhuanjia.com
+DOMAIN-SUFFIX,yuanbei.biz

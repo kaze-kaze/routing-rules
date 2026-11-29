@@ -1,0 +1,7 @@
+# name: streaming/wetv
+# layer: merged
+# sources: dler (NONE)
+# rules: 3
+DOMAIN-SUFFIX,wetv.vip
+DOMAIN-SUFFIX,wetvinfo.com
+USER-AGENT,WeTV*

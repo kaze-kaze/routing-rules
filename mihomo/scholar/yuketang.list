@@ -1,0 +1,5 @@
+# name: scholar/yuketang
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,rainclassroom.com
+DOMAIN-SUFFIX,yuketang.cn

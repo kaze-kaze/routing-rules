@@ -1,0 +1,6 @@
+# name: streaming/joox
+# sources: dler (NONE)
+# rules: 3
+DOMAIN-SUFFIX,joox.com
+USER-AGENT,JOOX*
+USER-AGENT,WeMusic*

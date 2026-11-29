@@ -1,0 +1,6 @@
+# name: streaming/wwe
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,wwe.com
+DOMAIN-SUFFIX,wwe9.com

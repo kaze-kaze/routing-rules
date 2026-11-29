@@ -1,0 +1,6 @@
+# name: misc/cdek
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,ad-cdek.ru
+DOMAIN-SUFFIX,cdek.ru
+DOMAIN-SUFFIX,cdek.shopping

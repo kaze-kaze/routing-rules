@@ -1,0 +1,7 @@
+# name: scholar/coursera
+# sources: v2fly (MIT)
+# rules: 4
+DOMAIN-SUFFIX,coursera-for-business.org
+DOMAIN-SUFFIX,coursera.community
+DOMAIN-SUFFIX,coursera.help
+DOMAIN-SUFFIX,coursera.org

@@ -1,0 +1,5 @@
+# name: finance/nexo
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,nexo.com
+DOMAIN-SUFFIX,nexo.io

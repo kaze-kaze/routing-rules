@@ -1,0 +1,6 @@
+# name: misc/easylist
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,easylist.to
+DOMAIN-SUFFIX,lanik.us

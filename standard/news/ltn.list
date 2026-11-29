@@ -1,0 +1,6 @@
+# name: news/ltn
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,ltn.com.tw
+DOMAIN-SUFFIX,yes123.com.tw

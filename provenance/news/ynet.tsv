@@ -1,0 +1,3 @@
+DOMAIN-SUFFIX	ynet.cn	upstream/v2fly/ynet
+DOMAIN-SUFFIX	ynet.com	upstream/v2fly/ynet
+DOMAIN-SUFFIX	ynet.com.cn	upstream/v2fly/ynet

@@ -1,0 +1,6 @@
+# name: streaming/pbs
+# layer: merged
+# sources: dler (NONE), v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,pbs.org
+USER-AGENT,PBS*

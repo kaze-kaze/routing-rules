@@ -1,0 +1,8 @@
+# name: companies/cloudcone
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 4
+DOMAIN-SUFFIX,clco.cc
+DOMAIN-SUFFIX,cloudc.one
+DOMAIN-SUFFIX,cloudcone.com
+DOMAIN-SUFFIX,cloudcone.net

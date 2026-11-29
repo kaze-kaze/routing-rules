@@ -1,0 +1,5 @@
+# name: ai/deepseek
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,deepseek.com
+DOMAIN-SUFFIX,deepseeksvc.com

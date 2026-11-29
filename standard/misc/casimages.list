@@ -1,0 +1,5 @@
+# name: misc/casimages
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 1
+DOMAIN-SUFFIX,casimages.com

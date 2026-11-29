@@ -1,0 +1,7 @@
+# name: adult/truyen-hentai
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,truyen-hentai.com
+DOMAIN-SUFFIX,truyen-hentai.fr
+DOMAIN-SUFFIX,truyen-hentai.ru

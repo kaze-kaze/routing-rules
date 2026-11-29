@@ -1,0 +1,7 @@
+# name: misc/tongfang
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,mechrevo.com
+DOMAIN-SUFFIX,thtf.com.cn
+DOMAIN-SUFFIX,tongfangpc.com

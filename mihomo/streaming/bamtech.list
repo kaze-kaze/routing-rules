@@ -1,0 +1,6 @@
+# name: streaming/bamtech
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,bamgrid.com
+DOMAIN-SUFFIX,bamtech.net
+DOMAIN-SUFFIX,dmed.technology

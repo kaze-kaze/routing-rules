@@ -1,0 +1,5 @@
+# name: streaming/manhuagui
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,manhuagui.com
+DOMAIN-SUFFIX,mhgui.com

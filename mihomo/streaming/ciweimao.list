@@ -1,0 +1,6 @@
+# name: streaming/ciweimao
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,ciweimao.com
+DOMAIN-SUFFIX,hbooker.com
+DOMAIN-SUFFIX,kuangxiangit.com

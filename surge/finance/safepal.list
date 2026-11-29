@@ -1,0 +1,5 @@
+# name: finance/safepal
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,isafepal.com
+DOMAIN-SUFFIX,safepal.com

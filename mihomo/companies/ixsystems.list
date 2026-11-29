@@ -1,0 +1,5 @@
+# name: companies/ixsystems
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,ixsystems.com
+DOMAIN-SUFFIX,truenas.com

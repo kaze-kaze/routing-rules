@@ -1,0 +1,2 @@
+DOMAIN-SUFFIX	okaapps.com	upstream/v2fly/okaapps
+DOMAIN-REGEX	^(.+\.)*zh\.okaapps\.com$	upstream/v2fly/okaapps

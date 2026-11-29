@@ -1,0 +1,3 @@
+DOMAIN-SUFFIX	dailymotion.com	upstream/v2fly/dailymotion
+DOMAIN-SUFFIX	dm-event.net	upstream/v2fly/dailymotion
+DOMAIN-SUFFIX	dmcdn.net	upstream/v2fly/dailymotion

@@ -1,0 +1,8 @@
+DOMAIN-SUFFIX	1234567.com.cn	upstream/v2fly/eastmoney
+DOMAIN-SUFFIX	18.cn	upstream/v2fly/eastmoney
+DOMAIN-SUFFIX	18.com.cn	upstream/v2fly/eastmoney
+DOMAIN-SUFFIX	dfcfw.com	upstream/v2fly/eastmoney
+DOMAIN-SUFFIX	eastmoney.com	upstream/v2fly/eastmoney
+DOMAIN-SUFFIX	eastmoneyfutures.com	upstream/v2fly/eastmoney
+DOMAIN-SUFFIX	emsec.hk	upstream/v2fly/eastmoney
+DOMAIN-SUFFIX	guba.com.cn	upstream/v2fly/eastmoney

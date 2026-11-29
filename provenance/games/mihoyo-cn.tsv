@@ -1,0 +1,17 @@
+DOMAIN-SUFFIX	benghuai.com	upstream/v2fly/mihoyo-cn
+DOMAIN-SUFFIX	bh3.com	upstream/v2fly/mihoyo-cn
+DOMAIN-SUFFIX	bhsr.com	upstream/v2fly/mihoyo-cn
+DOMAIN-SUFFIX	juequling.com	upstream/v2fly/mihoyo-cn
+DOMAIN-SUFFIX	log-upload.mihoyo.com	upstream/v2fly/mihoyo-cn
+DOMAIN-SUFFIX	mhystatic.com	upstream/v2fly/mihoyo-cn
+DOMAIN-SUFFIX	mhyurl.cn	upstream/v2fly/mihoyo-cn
+DOMAIN-SUFFIX	mihayo.com	upstream/v2fly/mihoyo-cn
+DOMAIN-SUFFIX	mihayou.com	upstream/v2fly/mihoyo-cn
+DOMAIN-SUFFIX	mihoyo.com	upstream/v2fly/mihoyo-cn
+DOMAIN-SUFFIX	mihoyocg.com	upstream/v2fly/mihoyo-cn
+DOMAIN-SUFFIX	mihoyogift.com	upstream/v2fly/mihoyo-cn
+DOMAIN-SUFFIX	mihoyomall.com	upstream/v2fly/mihoyo-cn
+DOMAIN-SUFFIX	miyoushe.com	upstream/v2fly/mihoyo-cn
+DOMAIN-SUFFIX	themisweeps.com	upstream/v2fly/mihoyo-cn
+DOMAIN-SUFFIX	yuanshen.com	upstream/v2fly/mihoyo-cn
+DOMAIN-REGEX	^.+-mihayo\.akamaized\.net$	upstream/v2fly/mihoyo-cn

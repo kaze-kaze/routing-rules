@@ -1,0 +1,5 @@
+# name: companies/st
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,st.com
+DOMAIN-SUFFIX,stmicroelectronics.com.cn

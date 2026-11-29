@@ -1,0 +1,6 @@
+# name: network/rebrandly
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,rb.gy
+DOMAIN-SUFFIX,rebrandly.com

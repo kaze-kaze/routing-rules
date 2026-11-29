@@ -1,0 +1,6 @@
+DOMAIN	amp.akamaized.net	upstream/v2fly/amp
+DOMAIN	cdn.ampproject.org	upstream/v2fly/amp
+DOMAIN-SUFFIX	amp.dev	upstream/v2fly/amp
+DOMAIN-SUFFIX	ampproject.com	upstream/v2fly/amp
+DOMAIN-SUFFIX	ampproject.net	upstream/v2fly/amp
+DOMAIN-SUFFIX	ampproject.org	upstream/v2fly/amp

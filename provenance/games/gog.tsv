@@ -1,0 +1,8 @@
+DOMAIN	gog-cdn-lumen.secure2.footprint.net	upstream/v2fly/gog
+DOMAIN	gog-cdn.akamaized.net	upstream/v2fly/gog
+DOMAIN	gog.qtlglb.com	upstream/v2fly/gog
+DOMAIN-SUFFIX	gog-services.com	upstream/v2fly/gog
+DOMAIN-SUFFIX	gog-statics.com	upstream/v2fly/gog
+DOMAIN-SUFFIX	gog.com	upstream/v2fly/gog
+DOMAIN-SUFFIX	gogalaxy.com	upstream/v2fly/gog
+DOMAIN-SUFFIX	insights-collector.gog.com	upstream/v2fly/gog

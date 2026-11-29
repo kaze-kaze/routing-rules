@@ -1,0 +1,5 @@
+# name: streaming/duowan
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,duowan.com
+DOMAIN-SUFFIX,dwstatic.com

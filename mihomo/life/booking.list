@@ -1,0 +1,6 @@
+# name: life/booking
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,booking.cn
+DOMAIN-SUFFIX,booking.com
+DOMAIN-SUFFIX,bstatic.com

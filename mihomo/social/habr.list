@@ -1,0 +1,5 @@
+# name: social/habr
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,habr.com
+DOMAIN-SUFFIX,habrastorage.org

@@ -1,0 +1,5 @@
+DOMAIN	kp-config-smart-tv.akamaized.net	upstream/v2fly/kinopoisk
+DOMAIN	kp-configs-smart-tv.s3.eu-central-1.amazonaws.com	upstream/v2fly/kinopoisk
+DOMAIN-SUFFIX	kinopoisk-ru.clstorage.net	upstream/v2fly/kinopoisk
+DOMAIN-SUFFIX	kinopoisk.ru	upstream/v2fly/kinopoisk
+DOMAIN-SUFFIX	kp.yandex.net	upstream/v2fly/kinopoisk

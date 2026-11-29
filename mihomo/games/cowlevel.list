@@ -1,0 +1,5 @@
+# name: games/cowlevel
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,cdncl.net
+DOMAIN-SUFFIX,cowlevel.net

@@ -1,0 +1,12 @@
+DOMAIN-SUFFIX	canonical.com	upstream/v2fly/canonical
+DOMAIN-SUFFIX	launchpad.net	upstream/v2fly/canonical
+DOMAIN-SUFFIX	launchpadcontent.net	upstream/v2fly/canonical
+DOMAIN-SUFFIX	launchpadlibrarian.com	upstream/v2fly/canonical
+DOMAIN-SUFFIX	launchpadlibrarian.net	upstream/v2fly/canonical
+DOMAIN-SUFFIX	launchpadlibrarian.org	upstream/v2fly/canonical
+DOMAIN-SUFFIX	snapcraft.io	upstream/v2fly/canonical
+DOMAIN-SUFFIX	snapstore.io	upstream/v2fly/canonical
+DOMAIN-SUFFIX	ubuntu-touch.io	upstream/v2fly/canonical
+DOMAIN-SUFFIX	ubuntu.com	upstream/v2fly/canonical
+DOMAIN-SUFFIX	ubuntu.net	upstream/v2fly/canonical
+DOMAIN-SUFFIX	ubuntuforums.org	upstream/v2fly/canonical

@@ -1,0 +1,7 @@
+# name: misc/linakesi
+# sources: v2fly (MIT)
+# rules: 4
+DOMAIN-SUFFIX,heiyu.space
+DOMAIN-SUFFIX,lazycat.cloud
+DOMAIN-SUFFIX,linakesi.cn
+DOMAIN-SUFFIX,linakesi.com

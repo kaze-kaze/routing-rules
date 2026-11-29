@@ -1,0 +1,5 @@
+# name: finance/bitflyer
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,bitflyer.com
+DOMAIN-SUFFIX,bitflyer.jp

@@ -1,0 +1,5 @@
+# name: network/ipip
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,ipip.net
+DOMAIN-SUFFIX,myip.la

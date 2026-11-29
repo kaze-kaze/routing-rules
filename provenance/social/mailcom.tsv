@@ -1,0 +1,4 @@
+DOMAIN-SUFFIX	mail.com	upstream/v2fly/mailcom
+DOMAIN-SUFFIX	ui-portal.de	upstream/v2fly/mailcom
+DOMAIN-SUFFIX	uicdn.com	upstream/v2fly/mailcom
+DOMAIN-SUFFIX	uimserv.net	upstream/v2fly/mailcom

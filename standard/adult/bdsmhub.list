@@ -1,0 +1,6 @@
+# name: adult/bdsmhub
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,bdsm123.xyz
+DOMAIN-SUFFIX,bondagesm.xyz

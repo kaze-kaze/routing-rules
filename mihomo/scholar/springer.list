@@ -1,0 +1,8 @@
+# name: scholar/springer
+# sources: v2fly (MIT)
+# rules: 5
+DOMAIN-SUFFIX,apress.com
+DOMAIN-SUFFIX,springer.com
+DOMAIN-SUFFIX,springerlink.com
+DOMAIN-SUFFIX,springernature.com
+DOMAIN-SUFFIX,wkap.nl

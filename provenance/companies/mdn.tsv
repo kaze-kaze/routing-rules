@@ -1,0 +1,9 @@
+DOMAIN	mdn.mozillademos.org	upstream/v2fly/mdn
+DOMAIN-SUFFIX	developer.allizom.org	upstream/v2fly/mdn
+DOMAIN-SUFFIX	developer.mozilla.org	upstream/v2fly/mdn
+DOMAIN-SUFFIX	mdn.allizom.net	upstream/v2fly/mdn
+DOMAIN-SUFFIX	mdn.dev	upstream/v2fly/mdn
+DOMAIN-SUFFIX	mdn.mozilla.net	upstream/v2fly/mdn
+DOMAIN-SUFFIX	mdn.mozit.cloud	upstream/v2fly/mdn
+DOMAIN-SUFFIX	mdnplay.dev	upstream/v2fly/mdn
+DOMAIN-SUFFIX	mdnyalp.dev	upstream/v2fly/mdn

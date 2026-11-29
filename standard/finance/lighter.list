@@ -1,0 +1,7 @@
+# name: finance/lighter
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,lighter.exchange
+DOMAIN-SUFFIX,lighter.xyz
+DOMAIN-SUFFIX,zklighter.elliot.ai

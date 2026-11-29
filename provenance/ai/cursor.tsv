@@ -1,0 +1,5 @@
+DOMAIN-SUFFIX	cursor-cdn.com	upstream/v2fly/cursor
+DOMAIN-SUFFIX	cursor.com	upstream/v2fly/cursor
+DOMAIN-SUFFIX	cursor.sh	upstream/v2fly/cursor
+DOMAIN-SUFFIX	cursorapi.com	upstream/v2fly/cursor
+DOMAIN-SUFFIX	cursorvm.com	upstream/v2fly/cursor

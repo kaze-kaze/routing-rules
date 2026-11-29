@@ -1,0 +1,7 @@
+# name: misc/scenesource
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,predb.me
+DOMAIN-SUFFIX,scenesource.me
+DOMAIN-SUFFIX,scnsrc.me

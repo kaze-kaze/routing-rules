@@ -1,0 +1,10 @@
+DOMAIN-SUFFIX	okex.com	upstream/v2fly/okx
+DOMAIN-SUFFIX	oklink.com	upstream/v2fly/okx
+DOMAIN-SUFFIX	okx-dns.com	upstream/v2fly/okx
+DOMAIN-SUFFIX	okx-dns1.com	upstream/v2fly/okx
+DOMAIN-SUFFIX	okx-dns2.com	upstream/v2fly/okx
+DOMAIN-SUFFIX	okx.ac	upstream/v2fly/okx
+DOMAIN-SUFFIX	okx.cab	upstream/v2fly/okx
+DOMAIN-SUFFIX	okx.com	upstream/v2fly/okx
+DOMAIN-SUFFIX	okx.com.cdn.cloudflare.net	upstream/v2fly/okx
+DOMAIN-SUFFIX	xlayer.tech	upstream/v2fly/okx

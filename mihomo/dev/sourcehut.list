@@ -1,0 +1,5 @@
+# name: dev/sourcehut
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,sourcehut.org
+DOMAIN-SUFFIX,sr.ht

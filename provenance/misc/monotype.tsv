@@ -1,0 +1,14 @@
+DOMAIN	fontshop-prod-responsive-images.s3.amazonaws.com	upstream/v2fly/monotype
+DOMAIN-SUFFIX	bitstream.com	upstream/v2fly/monotype
+DOMAIN-SUFFIX	fontbook.com	upstream/v2fly/monotype
+DOMAIN-SUFFIX	fontexplorerx.com	upstream/v2fly/monotype
+DOMAIN-SUFFIX	fonts.com	upstream/v2fly/monotype
+DOMAIN-SUFFIX	fonts.net	upstream/v2fly/monotype
+DOMAIN-SUFFIX	fontshop.com	upstream/v2fly/monotype
+DOMAIN-SUFFIX	fstopimages.com	upstream/v2fly/monotype
+DOMAIN-SUFFIX	itcfonts.com	upstream/v2fly/monotype
+DOMAIN-SUFFIX	linotype.com	upstream/v2fly/monotype
+DOMAIN-SUFFIX	monotype.com	upstream/v2fly/monotype
+DOMAIN-SUFFIX	monotypeimaging.com	upstream/v2fly/monotype
+DOMAIN-SUFFIX	myfonts.com	upstream/v2fly/monotype
+DOMAIN-SUFFIX	myfonts.net	upstream/v2fly/monotype

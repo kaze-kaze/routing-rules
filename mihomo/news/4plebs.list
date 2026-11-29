@@ -1,0 +1,5 @@
+# name: news/4plebs
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,4pcdn.org
+DOMAIN-SUFFIX,4plebs.org

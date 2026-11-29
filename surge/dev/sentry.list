@@ -1,0 +1,7 @@
+# name: dev/sentry
+# sources: v2fly (MIT)
+# rules: 4
+DOMAIN-SUFFIX,getsentry.com
+DOMAIN-SUFFIX,sentry-cdn.com
+DOMAIN-SUFFIX,sentry.dev
+DOMAIN-SUFFIX,sentry.io

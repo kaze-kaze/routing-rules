@@ -1,0 +1,5 @@
+# name: dev/freecodecamp
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 1
+DOMAIN-SUFFIX,freecodecamp.org

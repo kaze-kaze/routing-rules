@@ -1,0 +1,7 @@
+# name: misc/snodehome
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,snodehome.cn
+DOMAIN-SUFFIX,snodehome.com
+DOMAIN-SUFFIX,szbdyd.com

@@ -1,0 +1,6 @@
+DOMAIN-SUFFIX	digitalocean-ui.com	upstream/v2fly/digitalocean
+DOMAIN-SUFFIX	digitalocean.com	upstream/v2fly/digitalocean
+DOMAIN-SUFFIX	digitaloceanspaces.com	upstream/v2fly/digitalocean
+DOMAIN-SUFFIX	do.co	upstream/v2fly/digitalocean
+DOMAIN-SUFFIX	nginxconfig.io	upstream/v2fly/digitalocean
+DOMAIN-SUFFIX	ondigitalocean.com	upstream/v2fly/digitalocean

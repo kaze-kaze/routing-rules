@@ -1,0 +1,5 @@
+DOMAIN-SUFFIX	buypass-ssl.com	upstream/v2fly/buypass
+DOMAIN-SUFFIX	buypass.com	upstream/v2fly/buypass
+DOMAIN-SUFFIX	buypass.no	upstream/v2fly/buypass
+DOMAIN-SUFFIX	buypass.se	upstream/v2fly/buypass
+DOMAIN-SUFFIX	minid.no	upstream/v2fly/buypass

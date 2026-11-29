@@ -1,0 +1,7 @@
+# name: games/vrzwk
+# sources: v2fly (MIT)
+# rules: 4
+DOMAIN-SUFFIX,vrzwk.cn
+DOMAIN-SUFFIX,vrzwk.com
+DOMAIN-SUFFIX,vrzwk.net
+DOMAIN-SUFFIX,vrzwk.top

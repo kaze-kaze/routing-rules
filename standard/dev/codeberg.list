@@ -1,0 +1,6 @@
+# name: dev/codeberg
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,codeberg.org
+DOMAIN-SUFFIX,codeberg.page

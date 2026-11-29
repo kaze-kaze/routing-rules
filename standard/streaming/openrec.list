@@ -1,0 +1,6 @@
+# name: streaming/openrec
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN,dqd0jw5gvbchn.cloudfront.net
+DOMAIN-SUFFIX,openrec.tv

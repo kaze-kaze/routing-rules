@@ -1,0 +1,5 @@
+# name: news/huanghuagang
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 1
+DOMAIN-SUFFIX,huanghuagang.org

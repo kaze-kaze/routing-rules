@@ -1,0 +1,7 @@
+# name: scholar/mit
+# sources: v2fly (MIT)
+# rules: 4
+DOMAIN-SUFFIX,mit
+DOMAIN-SUFFIX,mit.edu
+DOMAIN-SUFFIX,mit.net
+DOMAIN-SUFFIX,mitpressjournals.org

@@ -1,0 +1,8 @@
+# name: streaming/aamgame
+# sources: v2fly (MIT)
+# rules: 5
+DOMAIN-SUFFIX,aamgame.com
+DOMAIN-SUFFIX,aamgame.mobi
+DOMAIN-SUFFIX,aamgame.net
+DOMAIN-SUFFIX,aamsmart.com
+DOMAIN-SUFFIX,singworld.net

@@ -1,0 +1,7 @@
+# name: companies/qwant
+# sources: v2fly (MIT)
+# rules: 4
+DOMAIN-SUFFIX,qwant.com
+DOMAIN-SUFFIX,qwant.de
+DOMAIN-SUFFIX,qwant.fr
+DOMAIN-SUFFIX,qwant.it

@@ -1,0 +1,5 @@
+# name: streaming/streamable
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,embed-cdn.com
+DOMAIN-SUFFIX,streamable.com

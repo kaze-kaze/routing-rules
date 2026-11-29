@@ -1,0 +1,5 @@
+# name: scholar/shanbay
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,baydn.com
+DOMAIN-SUFFIX,shanbay.com

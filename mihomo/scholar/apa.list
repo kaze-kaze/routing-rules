@@ -1,0 +1,5 @@
+# name: scholar/apa
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,apa.org
+DOMAIN-SUFFIX,psyccareers.com

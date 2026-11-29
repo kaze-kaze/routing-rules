@@ -1,0 +1,5 @@
+# name: news/watchout
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,waa.tw
+DOMAIN-SUFFIX,watchout.tw

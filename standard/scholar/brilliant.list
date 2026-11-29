@@ -1,0 +1,5 @@
+# name: scholar/brilliant
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 1
+DOMAIN-SUFFIX,brilliant.org

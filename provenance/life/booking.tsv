@@ -1,0 +1,3 @@
+DOMAIN-SUFFIX	booking.cn	upstream/v2fly/booking
+DOMAIN-SUFFIX	booking.com	upstream/v2fly/booking
+DOMAIN-SUFFIX	bstatic.com	upstream/v2fly/booking

@@ -1,0 +1,5 @@
+# name: news/manoto
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,manoto1.tv
+DOMAIN-SUFFIX,manototv.com

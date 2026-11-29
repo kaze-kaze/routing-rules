@@ -1,0 +1,7 @@
+# name: dev/strikingly
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,mystrikingly.com
+DOMAIN-SUFFIX,strikingly.com
+DOMAIN-SUFFIX,strikinglycdn.com

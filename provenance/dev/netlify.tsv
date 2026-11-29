@@ -1,0 +1,10 @@
+DOMAIN	acd89244c803f7181.awsglobalaccelerator.com	upstream/v2fly/netlify
+DOMAIN	afa7f374f51cc8991.awsglobalaccelerator.com	upstream/v2fly/netlify
+DOMAIN	d33wubrfki0l68.cloudfront.net	upstream/v2fly/netlify
+DOMAIN-SUFFIX	bitballoon.com	upstream/v2fly/netlify
+DOMAIN-SUFFIX	netlify.app	upstream/v2fly/netlify
+DOMAIN-SUFFIX	netlify.com	upstream/v2fly/netlify
+DOMAIN-SUFFIX	netlifydns.com	upstream/v2fly/netlify
+DOMAIN-SUFFIX	netlifystatus.com	upstream/v2fly/netlify
+DOMAIN-SUFFIX	netlifyusercontent.com	upstream/v2fly/netlify
+DOMAIN-SUFFIX	ntl.fyi	upstream/v2fly/netlify

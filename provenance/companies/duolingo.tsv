@@ -1,0 +1,5 @@
+DOMAIN-SUFFIX	ads-api.duolingo.com	upstream/v2fly/duolingo
+DOMAIN-SUFFIX	analytics.vpc.duolingo.com	upstream/v2fly/duolingo
+DOMAIN-SUFFIX	duolingo.cn	upstream/v2fly/duolingo
+DOMAIN-SUFFIX	duolingo.com	upstream/v2fly/duolingo
+DOMAIN-SUFFIX	metrics.duolingo.com	upstream/v2fly/duolingo

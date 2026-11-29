@@ -1,0 +1,5 @@
+# name: streaming/showtimeanytime
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,showtime.com
+DOMAIN-SUFFIX,showtimeanytime.com

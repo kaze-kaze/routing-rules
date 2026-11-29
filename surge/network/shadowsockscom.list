@@ -1,0 +1,5 @@
+# name: network/shadowsockscom
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,shadowsocks.com
+DOMAIN-SUFFIX,shadowsocks.nl

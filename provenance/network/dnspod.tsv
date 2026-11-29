@@ -1,0 +1,14 @@
+DOMAIN-SUFFIX	dns.pub	upstream/v2fly/dnspod
+DOMAIN-SUFFIX	dnsapi.cn	upstream/v2fly/dnspod
+DOMAIN-SUFFIX	dnspod.cn	upstream/v2fly/dnspod
+DOMAIN-SUFFIX	dnspod.com	upstream/v2fly/dnspod
+DOMAIN-SUFFIX	dnspod.com.cn	upstream/v2fly/dnspod
+DOMAIN-SUFFIX	dnspod.mobi	upstream/v2fly/dnspod
+DOMAIN-SUFFIX	dnspod.net	upstream/v2fly/dnspod
+DOMAIN-SUFFIX	dnspod.org	upstream/v2fly/dnspod
+DOMAIN-SUFFIX	dnsv2.com	upstream/v2fly/dnspod
+DOMAIN-SUFFIX	dnsv3.com	upstream/v2fly/dnspod
+DOMAIN-SUFFIX	dnsv4.com	upstream/v2fly/dnspod
+DOMAIN-SUFFIX	dnsv5.com	upstream/v2fly/dnspod
+DOMAIN-SUFFIX	doh.pub	upstream/v2fly/dnspod
+DOMAIN-SUFFIX	dot.pub	upstream/v2fly/dnspod

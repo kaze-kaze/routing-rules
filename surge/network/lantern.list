@@ -1,0 +1,5 @@
+# name: network/lantern
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,getlantern.org
+DOMAIN-SUFFIX,lantern.io

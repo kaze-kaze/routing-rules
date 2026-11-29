@@ -1,0 +1,7 @@
+# name: misc/liepin
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,liepin.com
+DOMAIN-SUFFIX,lietou-static.com
+DOMAIN-SUFFIX,lietou.com

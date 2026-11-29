@@ -1,0 +1,5 @@
+# name: social/mobile01
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,5i01.com
+DOMAIN-SUFFIX,mobile01.com

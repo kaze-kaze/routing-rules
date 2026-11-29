@@ -1,0 +1,6 @@
+# name: misc/okaapps
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,okaapps.com
+DOMAIN-REGEX,^(.+\.)*zh\.okaapps\.com$

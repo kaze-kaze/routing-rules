@@ -1,0 +1,6 @@
+# name: misc/myoffice-ru
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,myoffice.ru
+DOMAIN-SUFFIX,myoffice.team

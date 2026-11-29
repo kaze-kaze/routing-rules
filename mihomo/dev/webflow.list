@@ -1,0 +1,7 @@
+# name: dev/webflow
+# sources: v2fly (MIT)
+# rules: 4
+DOMAIN-SUFFIX,webflow-ext.com
+DOMAIN-SUFFIX,webflow.com
+DOMAIN-SUFFIX,webflow.io
+DOMAIN-SUFFIX,website-files.com

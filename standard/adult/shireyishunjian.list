@@ -1,0 +1,6 @@
+# name: adult/shireyishunjian
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,shireyishunjian.com
+DOMAIN-SUFFIX,yingpianqu.com

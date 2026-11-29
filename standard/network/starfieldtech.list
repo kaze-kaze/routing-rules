@@ -1,0 +1,5 @@
+# name: network/starfieldtech
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 1
+DOMAIN-SUFFIX,starfieldtech.com

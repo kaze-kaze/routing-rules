@@ -1,0 +1,8 @@
+DOMAIN-SUFFIX	go-lang.com	upstream/v2fly/golang
+DOMAIN-SUFFIX	go-lang.net	upstream/v2fly/golang
+DOMAIN-SUFFIX	go-lang.org	upstream/v2fly/golang
+DOMAIN-SUFFIX	go.dev	upstream/v2fly/golang
+DOMAIN-SUFFIX	godoc.org	upstream/v2fly/golang
+DOMAIN-SUFFIX	golang.com	upstream/v2fly/golang
+DOMAIN-SUFFIX	golang.net	upstream/v2fly/golang
+DOMAIN-SUFFIX	golang.org	upstream/v2fly/golang

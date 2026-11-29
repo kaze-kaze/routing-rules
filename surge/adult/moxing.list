@@ -1,0 +1,5 @@
+# name: adult/moxing
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,moxing.mobi
+DOMAIN-SUFFIX,moxing.news

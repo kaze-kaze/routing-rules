@@ -1,0 +1,4 @@
+DOMAIN-SUFFIX	open.cachefly.net	upstream/v2fly/openspeedtest
+DOMAIN-SUFFIX	openspeedtest.com	upstream/v2fly/openspeedtest
+DOMAIN-SUFFIX	openspeedtest.in	upstream/v2fly/openspeedtest
+DOMAIN-SUFFIX	openspeedtest.org	upstream/v2fly/openspeedtest

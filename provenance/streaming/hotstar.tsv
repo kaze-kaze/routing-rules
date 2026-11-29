@@ -1,0 +1,6 @@
+DOMAIN-SUFFIX	hotstar-cdn.net	upstream/v2fly/hotstar
+DOMAIN-SUFFIX	hotstar-labs.com	upstream/v2fly/hotstar
+DOMAIN-SUFFIX	hotstar.com	upstream/v2fly/hotstar
+DOMAIN-SUFFIX	hotstarext.com	upstream/v2fly/hotstar
+DOMAIN-SUFFIX	hsprepack.akamaized.net	upstream/v2fly/hotstar
+DOMAIN-REGEX	^hses[1-7]?\.akamaized\.net$	upstream/v2fly/hotstar

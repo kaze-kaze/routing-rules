@@ -1,0 +1,7 @@
+DOMAIN	bahamut.akamaized.net	upstream/dler/media/bahamut
+DOMAIN	gamer-cds.cdn.hinet.net	upstream/dler/media/bahamut,upstream/v2fly/bahamut
+DOMAIN	gamer2-cds.cdn.hinet.net	upstream/dler/media/bahamut,upstream/v2fly/bahamut
+DOMAIN-SUFFIX	bahamut.akamaized.net	upstream/v2fly/bahamut
+DOMAIN-SUFFIX	bahamut.com.tw	upstream/dler/media/bahamut,upstream/v2fly/bahamut
+DOMAIN-SUFFIX	gamer.com.tw	upstream/dler/media/bahamut,upstream/v2fly/bahamut
+USER-AGENT	Anime*	upstream/dler/media/bahamut

@@ -1,0 +1,6 @@
+# name: news/nypost
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,nypost.com
+DOMAIN-SUFFIX,nypost.help
+DOMAIN-SUFFIX,nypostreprints.com

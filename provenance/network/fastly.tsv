@@ -1,0 +1,9 @@
+DOMAIN-SUFFIX	fastly-edge.com	upstream/v2fly/fastly
+DOMAIN-SUFFIX	fastly-insights.com	upstream/v2fly/fastly
+DOMAIN-SUFFIX	fastly-terrarium.com	upstream/v2fly/fastly
+DOMAIN-SUFFIX	fastly.com	upstream/v2fly/fastly
+DOMAIN-SUFFIX	fastly.io	upstream/v2fly/fastly
+DOMAIN-SUFFIX	fastly.net	upstream/v2fly/fastly
+DOMAIN-SUFFIX	fastlydns.net	upstream/v2fly/fastly
+DOMAIN-SUFFIX	fastlylabs.com	upstream/v2fly/fastly
+DOMAIN-SUFFIX	fastlylb.net	upstream/v2fly/fastly

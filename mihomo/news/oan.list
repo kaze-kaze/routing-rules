@@ -1,0 +1,8 @@
+# name: news/oan
+# sources: v2fly (MIT)
+# rules: 5
+DOMAIN-SUFFIX,aweencore.com
+DOMAIN-SUFFIX,awetv.com
+DOMAIN-SUFFIX,herringnetwork.com
+DOMAIN-SUFFIX,oanencore.com
+DOMAIN-SUFFIX,oann.com

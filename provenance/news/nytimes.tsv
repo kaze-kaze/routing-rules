@@ -1,0 +1,9 @@
+DOMAIN-SUFFIX	nyt.com	upstream/v2fly/nytimes
+DOMAIN-SUFFIX	nyt.net	upstream/v2fly/nytimes
+DOMAIN-SUFFIX	nytchina.com	upstream/v2fly/nytimes
+DOMAIN-SUFFIX	nytcn.me	upstream/v2fly/nytimes
+DOMAIN-SUFFIX	nytco.com	upstream/v2fly/nytimes
+DOMAIN-SUFFIX	nyti.ms	upstream/v2fly/nytimes
+DOMAIN-SUFFIX	nytimes.com	upstream/v2fly/nytimes
+DOMAIN-SUFFIX	nytstyle.com	upstream/v2fly/nytimes
+DOMAIN-SUFFIX	timestalks.com	upstream/v2fly/nytimes

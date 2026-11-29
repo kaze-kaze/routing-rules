@@ -1,0 +1,13 @@
+DOMAIN-SUFFIX	cn-cdn1.skymansion.net	upstream/v2fly/sky
+DOMAIN-SUFFIX	sky	upstream/v2fly/sky
+DOMAIN-SUFFIX	sky.com	upstream/v2fly/sky
+DOMAIN-SUFFIX	skyassets.com	upstream/v2fly/sky
+DOMAIN-SUFFIX	skymansion.net	upstream/v2fly/sky
+DOMAIN-SUFFIX	skyoceanrescue.com	upstream/v2fly/sky
+DOMAIN-SUFFIX	skyoceanrescue.de	upstream/v2fly/sky
+DOMAIN-SUFFIX	skyoceanrescue.it	upstream/v2fly/sky
+DOMAIN-SUFFIX	skysports.com	upstream/v2fly/sky
+DOMAIN-SUFFIX	skysports.fr	upstream/v2fly/sky
+DOMAIN-SUFFIX	skysports.ie	upstream/v2fly/sky
+DOMAIN-SUFFIX	skysportsonline.com	upstream/v2fly/sky
+DOMAIN-SUFFIX	skysportsracing.com	upstream/v2fly/sky

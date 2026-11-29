@@ -1,0 +1,5 @@
+DOMAIN-SUFFIX	pki.symantec.com	upstream/v2fly/symantec-pki
+DOMAIN-SUFFIX	symauth.com	upstream/v2fly/symantec-pki
+DOMAIN-SUFFIX	symcb.com	upstream/v2fly/symantec-pki
+DOMAIN-SUFFIX	symcd.com	upstream/v2fly/symantec-pki
+DOMAIN-SUFFIX	ws.symantec.com	upstream/v2fly/symantec-pki

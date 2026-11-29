@@ -1,0 +1,9 @@
+DOMAIN	cloudsync-prod.s3.amazonaws.com	upstream/v2fly/origin
+DOMAIN	origin-a.akamaihd.net	upstream/v2fly/origin
+DOMAIN	rtm.tnt-ea.com	upstream/v2fly/origin
+DOMAIN	ssl-lvlt.cdn.ea.com	upstream/v2fly/origin
+DOMAIN-SUFFIX	dawngate.com	upstream/v2fly/origin
+DOMAIN-SUFFIX	eastore.com	upstream/v2fly/origin
+DOMAIN-SUFFIX	lordofultima.com	upstream/v2fly/origin
+DOMAIN-SUFFIX	origin.com	upstream/v2fly/origin
+DOMAIN-SUFFIX	origin.tv	upstream/v2fly/origin

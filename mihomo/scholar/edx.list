@@ -1,0 +1,5 @@
+# name: scholar/edx
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,edx-cdn.org
+DOMAIN-SUFFIX,edx.org

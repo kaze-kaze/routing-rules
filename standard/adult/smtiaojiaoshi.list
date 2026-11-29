@@ -1,0 +1,6 @@
+# name: adult/smtiaojiaoshi
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,jhxl.org
+DOMAIN-SUFFIX,xn--sgt856gbjl.cc

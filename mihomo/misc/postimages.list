@@ -1,0 +1,5 @@
+# name: misc/postimages
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,postimages.org
+DOMAIN-SUFFIX,postimg.cc

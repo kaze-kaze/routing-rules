@@ -1,0 +1,6 @@
+# name: misc/jutongbao
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,guanggaotongapp.cn
+DOMAIN-SUFFIX,jutongbao.online
+DOMAIN-SUFFIX,jutongbao.top

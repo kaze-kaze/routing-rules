@@ -1,0 +1,6 @@
+# name: misc/organicmaps
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,omaps.app
+DOMAIN-SUFFIX,organicmaps.app

@@ -1,0 +1,3 @@
+DOMAIN-SUFFIX	tailscale.com	upstream/v2fly/tailscale
+DOMAIN-SUFFIX	tailscale.io	upstream/v2fly/tailscale
+DOMAIN-SUFFIX	ts.net	upstream/v2fly/tailscale

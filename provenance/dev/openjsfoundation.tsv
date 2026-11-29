@@ -1,0 +1,13 @@
+DOMAIN	amp.akamaized.net	upstream/v2fly/openjsfoundation
+DOMAIN	cdn.ampproject.org	upstream/v2fly/openjsfoundation
+DOMAIN-SUFFIX	amp.dev	upstream/v2fly/openjsfoundation
+DOMAIN-SUFFIX	ampproject.com	upstream/v2fly/openjsfoundation
+DOMAIN-SUFFIX	ampproject.net	upstream/v2fly/openjsfoundation
+DOMAIN-SUFFIX	ampproject.org	upstream/v2fly/openjsfoundation
+DOMAIN-SUFFIX	electronjs.org	upstream/v2fly/openjsfoundation
+DOMAIN-SUFFIX	jquery.com	upstream/v2fly/openjsfoundation
+DOMAIN-SUFFIX	jquerymobile.com	upstream/v2fly/openjsfoundation
+DOMAIN-SUFFIX	jqueryui.com	upstream/v2fly/openjsfoundation
+DOMAIN-SUFFIX	mochajs.org	upstream/v2fly/openjsfoundation
+DOMAIN-SUFFIX	nodejs.org	upstream/v2fly/openjsfoundation
+DOMAIN-SUFFIX	openjsf.org	upstream/v2fly/openjsfoundation

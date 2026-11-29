@@ -1,0 +1,5 @@
+DOMAIN-SUFFIX	kfs.io	upstream/dler/media/kkbox,upstream/v2fly/kkbox
+DOMAIN-SUFFIX	kk.stream	upstream/v2fly/kkbox
+DOMAIN-SUFFIX	kkbox.com	upstream/dler/media/kkbox,upstream/v2fly/kkbox
+DOMAIN-SUFFIX	kkbox.com.tw	upstream/dler/media/kkbox,upstream/v2fly/kkbox
+DOMAIN-SUFFIX	kktix.com	upstream/v2fly/kkbox

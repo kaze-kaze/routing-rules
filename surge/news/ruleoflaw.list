@@ -1,0 +1,5 @@
+# name: news/ruleoflaw
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,rolfoundation.org
+DOMAIN-SUFFIX,rolsociety.org

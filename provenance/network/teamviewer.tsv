@@ -1,0 +1,5 @@
+DOMAIN	client-teamviewer-com.trafficmanager.net	upstream/v2fly/teamviewer
+DOMAIN	teamviewer.com.cdn.cloudflare.net	upstream/v2fly/teamviewer
+DOMAIN-SUFFIX	teamviewer.cn	upstream/v2fly/teamviewer
+DOMAIN-SUFFIX	teamviewer.com	upstream/v2fly/teamviewer
+DOMAIN-SUFFIX	teamviewer.us	upstream/v2fly/teamviewer

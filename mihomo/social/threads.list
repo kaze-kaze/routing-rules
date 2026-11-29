@@ -1,0 +1,5 @@
+# name: social/threads
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,threads.com
+DOMAIN-SUFFIX,threads.net

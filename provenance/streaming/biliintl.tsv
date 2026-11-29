@@ -1,0 +1,6 @@
+DOMAIN	apm-misaka.biliapi.net	upstream/sukka/non_ip/stream_biliintl
+DOMAIN	upos-bstar-mirrorakam.akamaized.net	upstream/sukka/non_ip/stream_biliintl
+DOMAIN	upos-bstar1-mirrorakam.akamaized.net	upstream/sukka/non_ip/stream_biliintl
+DOMAIN-SUFFIX	bilibili.tv	upstream/sukka/non_ip/stream_biliintl
+DOMAIN-SUFFIX	biliintl.com	upstream/sukka/non_ip/stream_biliintl
+PROCESS-NAME	com.bstar.intl	upstream/sukka/non_ip/stream_biliintl

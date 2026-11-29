@@ -1,0 +1,6 @@
+# name: streaming/mytvsuper
+# sources: dler (NONE), v2fly (MIT)
+# rules: 3
+DOMAIN,rthklive2-lh.akamaihd.net
+DOMAIN-SUFFIX,mytvsuper.com
+DOMAIN-SUFFIX,tvb.com

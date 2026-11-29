@@ -1,0 +1,9 @@
+DOMAIN	epc-de-agent-proxy.germanywestcentral.cloudapp.azure.com	upstream/v2fly/eset
+DOMAIN	eset-prod-ca48648d0ce7cadf.elb.eu-central-1.amazonaws.com	upstream/v2fly/eset
+DOMAIN-SUFFIX	cn.eset.com	upstream/v2fly/eset
+DOMAIN-SUFFIX	e5.sk	upstream/v2fly/eset
+DOMAIN-SUFFIX	eset.com	upstream/v2fly/eset
+DOMAIN-SUFFIX	eset.eu	upstream/v2fly/eset
+DOMAIN-SUFFIX	eset.sk	upstream/v2fly/eset
+DOMAIN-SUFFIX	eset.systems	upstream/v2fly/eset
+DOMAIN-SUFFIX	esetsoftware.com	upstream/v2fly/eset

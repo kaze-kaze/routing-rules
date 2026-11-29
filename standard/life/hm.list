@@ -1,0 +1,6 @@
+# name: life/hm
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,hm.com
+DOMAIN-SUFFIX,hm.com.cn

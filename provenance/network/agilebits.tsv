@@ -1,0 +1,15 @@
+DOMAIN	1password.drift.click	upstream/v2fly/agilebits
+DOMAIN-SUFFIX	1infra.net	upstream/v2fly/agilebits
+DOMAIN-SUFFIX	1password.ca	upstream/v2fly/agilebits
+DOMAIN-SUFFIX	1password.co	upstream/v2fly/agilebits
+DOMAIN-SUFFIX	1password.com	upstream/v2fly/agilebits
+DOMAIN-SUFFIX	1password.community	upstream/v2fly/agilebits
+DOMAIN-SUFFIX	1password.dev	upstream/v2fly/agilebits
+DOMAIN-SUFFIX	1password.eu	upstream/v2fly/agilebits
+DOMAIN-SUFFIX	1password.io	upstream/v2fly/agilebits
+DOMAIN-SUFFIX	1passwordservices.com	upstream/v2fly/agilebits
+DOMAIN-SUFFIX	1passwordusercontent.ca	upstream/v2fly/agilebits
+DOMAIN-SUFFIX	1passwordusercontent.com	upstream/v2fly/agilebits
+DOMAIN-SUFFIX	1passwordusercontent.eu	upstream/v2fly/agilebits
+DOMAIN-SUFFIX	agilebits.com	upstream/v2fly/agilebits
+DOMAIN-SUFFIX	passage.id	upstream/v2fly/agilebits

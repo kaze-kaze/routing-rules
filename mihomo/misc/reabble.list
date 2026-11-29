@@ -1,0 +1,5 @@
+# name: misc/reabble
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,reabble.cn
+DOMAIN-SUFFIX,reabble.com

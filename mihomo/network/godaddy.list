@@ -1,0 +1,8 @@
+# name: network/godaddy
+# sources: v2fly (MIT)
+# rules: 5
+DOMAIN-SUFFIX,godaddy
+DOMAIN-SUFFIX,godaddy.com
+DOMAIN-SUFFIX,godaddy.net
+DOMAIN-SUFFIX,wsimg.com
+DOMAIN-SUFFIX,x.co

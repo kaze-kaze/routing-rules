@@ -1,0 +1,6 @@
+# name: misc/fonts
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,fonts.com
+DOMAIN-SUFFIX,fonts.net

@@ -1,0 +1,6 @@
+# name: social/nicegram
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,adsgram.ai
+DOMAIN-SUFFIX,nicegram.app
+DOMAIN-SUFFIX,nicegram.cloud

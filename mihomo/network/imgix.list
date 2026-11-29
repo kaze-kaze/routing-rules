@@ -1,0 +1,5 @@
+# name: network/imgix
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,imgix.com
+DOMAIN-SUFFIX,imgix.net

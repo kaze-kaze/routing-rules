@@ -1,0 +1,7 @@
+# name: adult/boboporn
+# sources: v2fly (MIT)
+# rules: 4
+DOMAIN-SUFFIX,boboporn.com
+DOMAIN-SUFFIX,boboporn.net
+DOMAIN-SUFFIX,bobovip.cc
+DOMAIN-SUFFIX,sesez.com

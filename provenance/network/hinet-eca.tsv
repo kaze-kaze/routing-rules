@@ -1,0 +1,5 @@
+DOMAIN-SUFFIX	eca.hinet.net	upstream/v2fly/hinet-eca
+DOMAIN-SUFFIX	gtlsca.nat.gov.tw	upstream/v2fly/hinet-eca
+DOMAIN-SUFFIX	pki.hinet.net	upstream/v2fly/hinet-eca
+DOMAIN-SUFFIX	publicca.hinet.net	upstream/v2fly/hinet-eca
+DOMAIN-SUFFIX	tls.hinet.net	upstream/v2fly/hinet-eca

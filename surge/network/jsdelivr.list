@@ -1,0 +1,6 @@
+# name: network/jsdelivr
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,esm.run
+DOMAIN-SUFFIX,jsdelivr.com
+DOMAIN-SUFFIX,jsdelivr.net

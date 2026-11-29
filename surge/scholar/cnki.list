@@ -1,0 +1,6 @@
+# name: scholar/cnki
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,chndoi.org
+DOMAIN-SUFFIX,cnki.com.cn
+DOMAIN-SUFFIX,cnki.net

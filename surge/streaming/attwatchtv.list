@@ -1,0 +1,8 @@
+# name: streaming/attwatchtv
+# sources: v2fly (MIT)
+# rules: 5
+DOMAIN-SUFFIX,att.tv
+DOMAIN-SUFFIX,atttvnow.com
+DOMAIN-SUFFIX,attwatchtv.com
+DOMAIN-SUFFIX,dtvce.com
+DOMAIN-SUFFIX,nettyinternet.com

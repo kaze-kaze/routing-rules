@@ -1,0 +1,6 @@
+# name: streaming/kingkonglive
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,kingkong.com.tw
+DOMAIN-SUFFIX,kingkongapp.com

@@ -1,0 +1,4 @@
+DOMAIN	fontshop-prod-responsive-images.s3.amazonaws.com	upstream/v2fly/fontshop
+DOMAIN-SUFFIX	fontbook.com	upstream/v2fly/fontshop
+DOMAIN-SUFFIX	fontshop.com	upstream/v2fly/fontshop
+DOMAIN-SUFFIX	fstopimages.com	upstream/v2fly/fontshop

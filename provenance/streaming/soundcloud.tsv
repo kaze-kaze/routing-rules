@@ -1,0 +1,6 @@
+DOMAIN-SUFFIX	sndcdn.com	upstream/dler/media/soundcloud,upstream/v2fly/soundcloud
+DOMAIN-SUFFIX	soundcloud.app.goo.gl	upstream/dler/media/soundcloud
+DOMAIN-SUFFIX	soundcloud.cloud	upstream/v2fly/soundcloud
+DOMAIN-SUFFIX	soundcloud.com	upstream/dler/media/soundcloud,upstream/v2fly/soundcloud
+DOMAIN-SUFFIX	soundcloudmail.com	upstream/dler/media/soundcloud
+USER-AGENT	SoundCloud*	upstream/dler/media/soundcloud

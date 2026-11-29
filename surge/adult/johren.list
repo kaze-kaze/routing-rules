@@ -1,0 +1,5 @@
+# name: adult/johren
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,johren.games
+DOMAIN-SUFFIX,johren.net

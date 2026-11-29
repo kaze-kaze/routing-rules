@@ -1,0 +1,4 @@
+DOMAIN	onekey.zendesk.com	upstream/v2fly/onekey
+DOMAIN-SUFFIX	onekey-asset.com	upstream/v2fly/onekey
+DOMAIN-SUFFIX	onekey.so	upstream/v2fly/onekey
+DOMAIN-SUFFIX	onekeycn.com	upstream/v2fly/onekey

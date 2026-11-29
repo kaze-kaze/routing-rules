@@ -1,0 +1,6 @@
+# name: misc/aviasales
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,aviasales.com
+DOMAIN-SUFFIX,aviasales.ru
+DOMAIN-SUFFIX,avs.io

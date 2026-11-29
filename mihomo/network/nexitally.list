@@ -1,0 +1,6 @@
+# name: network/nexitally
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,nexitally.com
+DOMAIN-SUFFIX,nexitallysafe.com
+DOMAIN-SUFFIX,nexitcore.com

@@ -1,0 +1,5 @@
+# name: news/guokr
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,guokr.com
+DOMAIN-SUFFIX,guokr.net

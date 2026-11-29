@@ -1,0 +1,17 @@
+DOMAIN	content.jwplatform.com	upstream/dler/media/encoretvb
+DOMAIN	videos-f.jwpsrv.com	upstream/dler/media/encoretvb
+DOMAIN-SUFFIX	bigbigchannel.com.hk	upstream/v2fly/tvb
+DOMAIN-SUFFIX	bigbigshop.com	upstream/v2fly/tvb
+DOMAIN-SUFFIX	encoretvb.com	upstream/dler/media/encoretvb,upstream/v2fly/tvb
+DOMAIN-SUFFIX	mytvsuper.com	upstream/v2fly/tvb
+DOMAIN-SUFFIX	neigbuy.com	upstream/v2fly/tvb
+DOMAIN-SUFFIX	tvb.com	upstream/v2fly/tvb
+DOMAIN-SUFFIX	tvb.com.au	upstream/v2fly/tvb
+DOMAIN-SUFFIX	tvbanywhere.com	upstream/v2fly/tvb
+DOMAIN-SUFFIX	tvbanywhere.com.sg	upstream/v2fly/tvb
+DOMAIN-SUFFIX	tvbc.com.cn	upstream/v2fly/tvb
+DOMAIN-SUFFIX	tvbeventpower.com.hk	upstream/v2fly/tvb
+DOMAIN-SUFFIX	tvbusa.com	upstream/v2fly/tvb
+DOMAIN-SUFFIX	tvbweekly.com	upstream/v2fly/tvb
+DOMAIN-SUFFIX	tvmedia.net.au	upstream/v2fly/tvb
+USER-AGENT	encoreTVB*	upstream/dler/media/encoretvb

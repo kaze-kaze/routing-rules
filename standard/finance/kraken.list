@@ -1,0 +1,6 @@
+# name: finance/kraken
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,kraken.com
+DOMAIN-SUFFIX,kraken.onl

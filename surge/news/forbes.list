@@ -1,0 +1,5 @@
+# name: news/forbes
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,forbes.com
+DOMAIN-SUFFIX,forbesimg.com

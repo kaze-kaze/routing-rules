@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain": [
+        "canary.mask.apple-dns.net",
+        "mask-api.icloud.com",
+        "mask-canary.icloud.com",
+        "mask-h2.icloud.com",
+        "mask.apple-dns.net",
+        "mask.icloud.com"
+      ],
+      "domain_suffix": [
+        "mask-api.icloud.com",
+        "mask-h2.icloud.com",
+        "mask.icloud.com"
+      ]
+    }
+  ]
+}

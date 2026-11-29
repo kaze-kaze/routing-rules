@@ -1,0 +1,8 @@
+# name: companies/asus
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 4
+DOMAIN-SUFFIX,asus.com
+DOMAIN-SUFFIX,asus.com.cn
+DOMAIN-SUFFIX,asuscloud.com
+DOMAIN-SUFFIX,asuswebstorage.com

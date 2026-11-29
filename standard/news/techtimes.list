@@ -1,0 +1,5 @@
+# name: news/techtimes
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 1
+DOMAIN-SUFFIX,techtimes.com

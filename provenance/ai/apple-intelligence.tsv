@@ -1,0 +1,6 @@
+DOMAIN	apple-relay.apple.com	upstream/sukka/non_ip/apple_intelligence,upstream/v2fly/apple-intelligence
+DOMAIN	apple-relay.cloudflare.com	upstream/sukka/non_ip/apple_intelligence,upstream/v2fly/apple-intelligence
+DOMAIN	apple-relay.fastly-edge.com	upstream/sukka/non_ip/apple_intelligence,upstream/v2fly/apple-intelligence
+DOMAIN	apple-relay.mask.apple-dns.net	upstream/v2fly/apple-intelligence
+DOMAIN	cp4.cloudflare.com	upstream/sukka/non_ip/apple_intelligence
+DOMAIN	gspe1-ssl.ls.apple.com	upstream/sukka/non_ip/apple_intelligence,upstream/v2fly/apple-intelligence

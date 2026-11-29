@@ -1,0 +1,6 @@
+DOMAIN	crl.microsoft.com	upstream/v2fly/microsoft-pki
+DOMAIN	mscrl.microsoft.com	upstream/v2fly/microsoft-pki
+DOMAIN	ocsp.microsoft.com	upstream/v2fly/microsoft-pki
+DOMAIN	oneocsp.microsoft.com	upstream/v2fly/microsoft-pki
+DOMAIN	www.microsoft.com	upstream/v2fly/microsoft-pki
+DOMAIN-SUFFIX	msocsp.com	upstream/v2fly/microsoft-pki

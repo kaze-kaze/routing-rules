@@ -1,0 +1,6 @@
+# name: news/thetype
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,thetype.cloud
+DOMAIN-SUFFIX,thetype.com
+DOMAIN-SUFFIX,typeisbeautiful.com

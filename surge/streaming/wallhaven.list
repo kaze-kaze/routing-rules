@@ -1,0 +1,5 @@
+# name: streaming/wallhaven
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,wallhaven.cc
+DOMAIN-SUFFIX,whvn.cc

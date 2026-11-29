@@ -1,0 +1,11 @@
+DOMAIN-SUFFIX	51ssl.cn	upstream/v2fly/trustasia
+DOMAIN-SUFFIX	51ssl.com	upstream/v2fly/trustasia
+DOMAIN-SUFFIX	geossl.cn	upstream/v2fly/trustasia
+DOMAIN-SUFFIX	litessl.cn	upstream/v2fly/trustasia
+DOMAIN-SUFFIX	litessl.com	upstream/v2fly/trustasia
+DOMAIN-SUFFIX	myssl-uri.com	upstream/v2fly/trustasia
+DOMAIN-SUFFIX	myssl.com	upstream/v2fly/trustasia
+DOMAIN-SUFFIX	trustasia.cn	upstream/v2fly/trustasia
+DOMAIN-SUFFIX	trustasia.com	upstream/v2fly/trustasia
+DOMAIN-SUFFIX	trustasia.com.cn	upstream/v2fly/trustasia
+DOMAIN-SUFFIX	trustasia.net	upstream/v2fly/trustasia

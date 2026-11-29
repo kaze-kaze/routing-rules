@@ -1,0 +1,6 @@
+# name: dev/pgyer
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,frontjs.com
+DOMAIN-SUFFIX,pgyer.com
+DOMAIN-SUFFIX,tracup.com

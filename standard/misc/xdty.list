@@ -1,0 +1,5 @@
+# name: misc/xdty
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 1
+DOMAIN-SUFFIX,xdty.org

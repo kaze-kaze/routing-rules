@@ -1,0 +1,2 @@
+DOMAIN-SUFFIX	nginx.com	upstream/v2fly/nginx
+DOMAIN-SUFFIX	nginx.org	upstream/v2fly/nginx

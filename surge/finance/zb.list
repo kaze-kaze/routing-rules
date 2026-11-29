@@ -1,0 +1,7 @@
+# name: finance/zb
+# sources: v2fly (MIT)
+# rules: 4
+DOMAIN-SUFFIX,zb.app
+DOMAIN-SUFFIX,zb.com
+DOMAIN-SUFFIX,zb.io
+DOMAIN-SUFFIX,zb.live

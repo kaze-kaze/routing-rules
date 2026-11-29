@@ -1,0 +1,5 @@
+# name: companies/giffgaff
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,giffgaff.com
+DOMAIN-SUFFIX,giffgaff.design

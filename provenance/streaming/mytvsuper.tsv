@@ -1,0 +1,4 @@
+DOMAIN	rthklive2-lh.akamaihd.net	upstream/dler/media/mytv-super
+DOMAIN-SUFFIX	mytvsuper.com	upstream/dler/media/mytv-super,upstream/v2fly/mytvsuper
+DOMAIN-SUFFIX	tvb.com	upstream/dler/media/mytv-super
+USER-AGENT	mytv*	upstream/dler/media/mytv-super

@@ -1,0 +1,5 @@
+# name: life/ggsel
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,ggsel.com
+DOMAIN-SUFFIX,ggsel.net

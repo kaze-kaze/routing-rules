@@ -1,0 +1,14 @@
+# name: streaming/viu
+# layer: merged
+# sources: dler (NONE), v2fly (MIT)
+# rules: 10
+DOMAIN,api.viu.now.com
+DOMAIN,d1k2us671qcoau.cloudfront.net
+DOMAIN,d2anahhhmp1ffz.cloudfront.net
+DOMAIN,dfp6rglgjqszk.cloudfront.net
+DOMAIN-SUFFIX,nowe.com
+DOMAIN-SUFFIX,viu.com
+DOMAIN-SUFFIX,viu.now.com
+DOMAIN-SUFFIX,viu.tv
+DOMAIN-REGEX,^ewcdn[0-9]+\.nowe\.com$
+USER-AGENT,ViuTV*

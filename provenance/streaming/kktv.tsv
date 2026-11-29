@@ -1,0 +1,6 @@
+DOMAIN	kktv-theater.kk.stream	upstream/dler/media/kktv
+DOMAIN-SUFFIX	kktv.com.tw	upstream/dler/media/kktv,upstream/v2fly/kktv
+DOMAIN-SUFFIX	kktv.me	upstream/dler/media/kktv,upstream/v2fly/kktv
+DOMAIN-SUFFIX	theater-kktv.cdn.hinet.net	upstream/v2fly/kktv
+USER-AGENT	KKTV*	upstream/dler/media/kktv
+USER-AGENT	com.kktv*	upstream/dler/media/kktv

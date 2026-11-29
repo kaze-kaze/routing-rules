@@ -1,0 +1,5 @@
+DOMAIN-SUFFIX	mxlogin.com	upstream/v2fly/mxroute
+DOMAIN-SUFFIX	mxroute.com	upstream/v2fly/mxroute
+DOMAIN-SUFFIX	mxroutedocs.com	upstream/v2fly/mxroute
+DOMAIN-SUFFIX	mxroutehelp.com	upstream/v2fly/mxroute
+DOMAIN-SUFFIX	mxrouting.net	upstream/v2fly/mxroute

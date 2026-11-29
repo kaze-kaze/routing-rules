@@ -1,0 +1,6 @@
+DOMAIN	www.quora.com.cdn.cloudflare.net	upstream/v2fly/quora
+DOMAIN-SUFFIX	poe.com	upstream/v2fly/quora
+DOMAIN-SUFFIX	poecdn.net	upstream/v2fly/quora
+DOMAIN-SUFFIX	qr.ae	upstream/v2fly/quora
+DOMAIN-SUFFIX	quora.com	upstream/v2fly/quora
+DOMAIN-SUFFIX	quoracdn.net	upstream/v2fly/quora

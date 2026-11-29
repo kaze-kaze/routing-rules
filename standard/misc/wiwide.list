@@ -1,0 +1,6 @@
+# name: misc/wiwide
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,wamawama.com
+DOMAIN-SUFFIX,wiwide.com

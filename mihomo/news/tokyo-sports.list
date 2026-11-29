@@ -1,0 +1,5 @@
+# name: news/tokyo-sports
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,tokyo-sports.co.jp
+DOMAIN-SUFFIX,tospo-keiba.jp

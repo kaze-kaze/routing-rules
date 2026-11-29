@@ -1,0 +1,4 @@
+# name: games/lowiro
+# sources: v2fly (MIT)
+# rules: 1
+DOMAIN-SUFFIX,lowiro.com

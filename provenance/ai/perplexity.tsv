@@ -1,0 +1,5 @@
+DOMAIN	ppl-ai-file-upload.s3.amazonaws.com	upstream/v2fly/perplexity
+DOMAIN	pplx-res.cloudinary.com	upstream/v2fly/perplexity
+DOMAIN-SUFFIX	perplexity.ai	upstream/v2fly/perplexity
+DOMAIN-SUFFIX	perplexity.com	upstream/v2fly/perplexity
+DOMAIN-SUFFIX	pplx.ai	upstream/v2fly/perplexity

@@ -1,0 +1,7 @@
+# name: finance/taikang
+# sources: v2fly (MIT)
+# rules: 4
+DOMAIN-SUFFIX,taikang.com
+DOMAIN-SUFFIX,taikanglife.com
+DOMAIN-SUFFIX,taikangzhijia.com
+DOMAIN-SUFFIX,tkhealthcare.com

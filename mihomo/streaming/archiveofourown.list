@@ -1,0 +1,7 @@
+# name: streaming/archiveofourown
+# sources: v2fly (MIT)
+# rules: 4
+DOMAIN-SUFFIX,ao3.org
+DOMAIN-SUFFIX,archiveofourown.com
+DOMAIN-SUFFIX,archiveofourown.net
+DOMAIN-SUFFIX,archiveofourown.org

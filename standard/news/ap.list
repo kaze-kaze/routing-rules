@@ -1,0 +1,6 @@
+# name: news/ap
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,ap.org
+DOMAIN-SUFFIX,apnews.com

@@ -1,0 +1,7 @@
+# name: network/dlercloud
+# sources: v2fly (MIT)
+# rules: 4
+DOMAIN-SUFFIX,dlercloud.com
+DOMAIN-SUFFIX,dlercloud.me
+DOMAIN-SUFFIX,dlercloud.org
+DOMAIN-SUFFIX,dleris.best

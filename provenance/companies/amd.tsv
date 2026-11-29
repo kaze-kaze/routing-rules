@@ -1,0 +1,6 @@
+DOMAIN	drivers.amd.com	upstream/v2fly/amd
+DOMAIN-SUFFIX	amd.com	upstream/v2fly/amd
+DOMAIN-SUFFIX	amd.com.cn	upstream/v2fly/amd
+DOMAIN-SUFFIX	amdfanstore.com	upstream/v2fly/amd
+DOMAIN-SUFFIX	amdgaming.com	upstream/v2fly/amd
+DOMAIN-SUFFIX	radeon.com	upstream/v2fly/amd

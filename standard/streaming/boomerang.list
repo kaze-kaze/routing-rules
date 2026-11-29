@@ -1,0 +1,6 @@
+# name: streaming/boomerang
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,boomerang.com
+DOMAIN-SUFFIX,wbdnbo.net

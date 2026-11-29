@@ -1,0 +1,6 @@
+# name: misc/pugpig
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,pugpig-dev.com
+DOMAIN-SUFFIX,pugpig-stage.com
+DOMAIN-SUFFIX,pugpig.com

@@ -1,0 +1,5 @@
+# name: finance/trustwallet
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 1
+DOMAIN-SUFFIX,trustwallet.com

@@ -1,0 +1,4 @@
+# name: network/trustwave
+# sources: v2fly (MIT)
+# rules: 1
+DOMAIN-SUFFIX,trustwave.com

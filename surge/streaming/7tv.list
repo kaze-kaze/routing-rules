@@ -1,0 +1,5 @@
+# name: streaming/7tv
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,7tv.app
+DOMAIN-SUFFIX,7tv.io

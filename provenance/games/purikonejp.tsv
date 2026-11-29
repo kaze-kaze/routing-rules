@@ -1,0 +1,4 @@
+DOMAIN	prd-priconne-redive.akamaized.net	upstream/v2fly/purikonejp
+DOMAIN-SUFFIX	api-priconne-redive.cygames.jp	upstream/v2fly/purikonejp
+DOMAIN-SUFFIX	omotenashi.cygames.jp	upstream/v2fly/purikonejp
+DOMAIN-SUFFIX	priconne-redive.jp	upstream/v2fly/purikonejp

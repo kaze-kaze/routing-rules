@@ -1,0 +1,6 @@
+# name: companies/dmit
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,dmit.io
+DOMAIN-SUFFIX,dmit.sh

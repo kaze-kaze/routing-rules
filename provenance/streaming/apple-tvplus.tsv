@@ -1,0 +1,8 @@
+DOMAIN	apple-tv-plus-press.apple.com	upstream/v2fly/apple-tvplus
+DOMAIN	hls-amt.itunes.apple.com	upstream/v2fly/apple-tvplus
+DOMAIN	hls.itunes.apple.com	upstream/v2fly/apple-tvplus
+DOMAIN	np-edge.itunes.apple.com	upstream/dler/media/apple-tv,upstream/v2fly/apple-tvplus
+DOMAIN	play-edge.itunes.apple.com	upstream/dler/media/apple-tv,upstream/v2fly/apple-tvplus
+DOMAIN	tv.applemusic.com	upstream/v2fly/apple-tvplus
+DOMAIN	uts-api.itunes.apple.com	upstream/dler/media/apple-tv,upstream/v2fly/apple-tvplus
+DOMAIN-SUFFIX	tv.apple.com	upstream/dler/media/apple-tv,upstream/v2fly/apple-tvplus

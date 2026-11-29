@@ -1,0 +1,7 @@
+# name: news/cnbeta
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,cnbeta.com
+DOMAIN-SUFFIX,cnbeta.com.tw
+DOMAIN-SUFFIX,cnbetacdn.com

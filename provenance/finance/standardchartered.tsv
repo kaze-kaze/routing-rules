@@ -1,0 +1,4 @@
+DOMAIN	standchartbank.sc.omtrdc.net	upstream/v2fly/standardchartered
+DOMAIN	standchartbank.tt.omtrdc.net	upstream/v2fly/standardchartered
+DOMAIN-SUFFIX	sc.com	upstream/v2fly/standardchartered
+DOMAIN-SUFFIX	standardchartered.com	upstream/v2fly/standardchartered

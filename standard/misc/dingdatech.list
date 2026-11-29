@@ -1,0 +1,9 @@
+# name: misc/dingdatech
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 5
+DOMAIN-SUFFIX,diiing.cn
+DOMAIN-SUFFIX,dingdachuxing.com
+DOMAIN-SUFFIX,dingdatech.com
+DOMAIN-SUFFIX,jintdev.com
+DOMAIN-SUFFIX,xiangbababus.com

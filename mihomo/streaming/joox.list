@@ -1,0 +1,4 @@
+# name: streaming/joox
+# sources: dler (NONE)
+# rules: 1
+DOMAIN-SUFFIX,joox.com

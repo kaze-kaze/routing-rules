@@ -1,0 +1,6 @@
+# name: finance/hsbc-cn
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,hsbc.com.cn
+DOMAIN-SUFFIX,hsbcinsurance.com.cn
+DOMAIN-SUFFIX,hsbcqh.com.cn

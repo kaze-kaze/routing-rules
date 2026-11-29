@@ -1,0 +1,5 @@
+# name: life/flowwow
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,flowwow-images.com
+DOMAIN-SUFFIX,flowwow.com

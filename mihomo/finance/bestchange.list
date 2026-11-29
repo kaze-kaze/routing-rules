@@ -1,0 +1,6 @@
+# name: finance/bestchange
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,bestchange.com
+DOMAIN-SUFFIX,bestchange.net
+DOMAIN-SUFFIX,bestchange.ru

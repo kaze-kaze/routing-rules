@@ -1,0 +1,6 @@
+# name: dev/embedly
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,embed.ly
+DOMAIN-SUFFIX,embedly.com
+DOMAIN-SUFFIX,playerjs.io

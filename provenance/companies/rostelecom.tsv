@@ -1,0 +1,13 @@
+DOMAIN	sentry.iptv.rt.ru	upstream/v2fly/rostelecom
+DOMAIN-SUFFIX	azbukainterneta.ru	upstream/v2fly/rostelecom
+DOMAIN-SUFFIX	more.tv	upstream/v2fly/rostelecom
+DOMAIN-SUFFIX	o7.com	upstream/v2fly/rostelecom
+DOMAIN-SUFFIX	onlime.ru	upstream/v2fly/rostelecom
+DOMAIN-SUFFIX	restream-media.net	upstream/v2fly/rostelecom
+DOMAIN-SUFFIX	restream.ru	upstream/v2fly/rostelecom
+DOMAIN-SUFFIX	rostelecom-rb.ru	upstream/v2fly/rostelecom
+DOMAIN-SUFFIX	rostelecom.ru	upstream/v2fly/rostelecom
+DOMAIN-SUFFIX	rt.ru	upstream/v2fly/rostelecom
+DOMAIN-SUFFIX	wink.am	upstream/v2fly/rostelecom
+DOMAIN-SUFFIX	wink.ru	upstream/v2fly/rostelecom
+DOMAIN-SUFFIX	xn--e1aapchhekkk.xn--p1ai	upstream/v2fly/rostelecom

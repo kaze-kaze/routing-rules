@@ -1,0 +1,8 @@
+# name: streaming/tver
+# sources: v2fly (MIT)
+# rules: 5
+DOMAIN-SUFFIX,dogatch.jp
+DOMAIN-SUFFIX,gorin.jp
+DOMAIN-SUFFIX,screens-lab.jp
+DOMAIN-SUFFIX,tver.co.jp
+DOMAIN-SUFFIX,tver.jp

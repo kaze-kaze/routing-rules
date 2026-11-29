@@ -1,0 +1,6 @@
+# name: network/secom
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,managedpki.ne.jp
+DOMAIN-SUFFIX,secom.co.jp
+DOMAIN-SUFFIX,secomtrust.net

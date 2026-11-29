@@ -1,0 +1,5 @@
+# name: news/nikkan-gendai
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,gendai.net
+DOMAIN-SUFFIX,nikkan-gendai.com

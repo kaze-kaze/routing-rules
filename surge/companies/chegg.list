@@ -1,0 +1,5 @@
+# name: companies/chegg
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,chegg.com
+DOMAIN-SUFFIX,cheggcdn.com

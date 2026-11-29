@@ -1,0 +1,5 @@
+# name: companies/trello
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,trello.com
+DOMAIN-SUFFIX,trellocdn.com

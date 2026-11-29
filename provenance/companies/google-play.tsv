@@ -1,0 +1,10 @@
+DOMAIN	redirector.c.play.google.com	upstream/v2fly/google-play
+DOMAIN-SUFFIX	googleplay.com	upstream/v2fly/google-play
+DOMAIN-SUFFIX	play-fe.googleapis.com	upstream/v2fly/google-play
+DOMAIN-SUFFIX	play-games.googleusercontent.com	upstream/v2fly/google-play
+DOMAIN-SUFFIX	play-lh.googleusercontent.com	upstream/v2fly/google-play
+DOMAIN-SUFFIX	play.google.com	upstream/v2fly/google-play
+DOMAIN-SUFFIX	play.googleapis.com	upstream/v2fly/google-play
+DOMAIN-SUFFIX	xn--ngstr-lra8j.com	upstream/v2fly/google-play
+DOMAIN-REGEX	^r+[0-9]+(---|\.)sn-(2x3|ni5|j5o)\w{5}\.googlevideo\.com$	upstream/v2fly/google-play
+DOMAIN-REGEX	^r+[0-9]+(---|\.)sn-(2x3|ni5|j5o)\w{5}\.xn--ngstr-lra8j\.com$	upstream/v2fly/google-play

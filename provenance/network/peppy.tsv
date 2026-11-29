@@ -1,0 +1,10 @@
+DOMAIN	a.ppy.sh	upstream/v2fly/peppy
+DOMAIN	assets.ppy.sh	upstream/v2fly/peppy
+DOMAIN	c.ppy.sh	upstream/v2fly/peppy
+DOMAIN	lazer.ppy.sh	upstream/v2fly/peppy
+DOMAIN	m1.ppy.sh	upstream/v2fly/peppy
+DOMAIN	notify.ppy.sh	upstream/v2fly/peppy
+DOMAIN	osu.ppy.sh	upstream/v2fly/peppy
+DOMAIN	sentry.ppy.sh	upstream/v2fly/peppy
+DOMAIN	spectator.ppy.sh	upstream/v2fly/peppy
+DOMAIN-SUFFIX	ppy.sh	upstream/v2fly/peppy

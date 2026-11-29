@@ -1,0 +1,8 @@
+# name: streaming/apple-podcasts
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 4
+DOMAIN,amp-api.podcasts.apple.com
+DOMAIN,podcasts.apple.com
+DOMAIN-SUFFIX,applepodcasts.com
+DOMAIN-SUFFIX,podcasts.apple.com

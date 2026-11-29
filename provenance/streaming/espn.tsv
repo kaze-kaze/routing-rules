@@ -1,0 +1,11 @@
+DOMAIN	espn.api.edge.bamgrid.com	upstream/v2fly/espn
+DOMAIN	espn.hb.omtrdc.net	upstream/v2fly/espn
+DOMAIN	espndotcom.tt.omtrdc.net	upstream/v2fly/espn
+DOMAIN-SUFFIX	dtci.co	upstream/v2fly/espn
+DOMAIN-SUFFIX	dtci.technology	upstream/v2fly/espn
+DOMAIN-SUFFIX	espn.co.uk	upstream/v2fly/espn
+DOMAIN-SUFFIX	espn.com	upstream/v2fly/espn
+DOMAIN-SUFFIX	espn.net	upstream/v2fly/espn
+DOMAIN-SUFFIX	espncdn.com	upstream/v2fly/espn
+DOMAIN-SUFFIX	espnqa.com	upstream/v2fly/espn
+DOMAIN-SUFFIX	watchespn.com	upstream/v2fly/espn

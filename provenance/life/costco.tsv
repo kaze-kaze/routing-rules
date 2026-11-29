@@ -1,0 +1,3 @@
+DOMAIN-SUFFIX	costco-static.com	upstream/v2fly/costco
+DOMAIN-SUFFIX	costco.com	upstream/v2fly/costco
+DOMAIN-SUFFIX	costcobusinessdelivery.com	upstream/v2fly/costco

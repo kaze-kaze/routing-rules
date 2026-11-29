@@ -1,0 +1,6 @@
+# name: network/vrcdn
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,vrcdn.cloud
+DOMAIN-SUFFIX,vrcdn.live
+DOMAIN-SUFFIX,vrcdn.video

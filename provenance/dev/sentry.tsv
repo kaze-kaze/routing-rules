@@ -1,0 +1,4 @@
+DOMAIN-SUFFIX	getsentry.com	upstream/v2fly/sentry
+DOMAIN-SUFFIX	sentry-cdn.com	upstream/v2fly/sentry
+DOMAIN-SUFFIX	sentry.dev	upstream/v2fly/sentry
+DOMAIN-SUFFIX	sentry.io	upstream/v2fly/sentry

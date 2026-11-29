@@ -1,0 +1,5 @@
+DOMAIN-SUFFIX	boxofficemojo.com	upstream/v2fly/imdb
+DOMAIN-SUFFIX	imdb	upstream/v2fly/imdb
+DOMAIN-SUFFIX	imdb.com	upstream/v2fly/imdb
+DOMAIN-SUFFIX	imdb.to	upstream/v2fly/imdb
+DOMAIN-SUFFIX	media-imdb.com	upstream/v2fly/imdb

@@ -1,0 +1,17 @@
+DOMAIN	gamedownloads-rockstargames-com.akamaized.net	upstream/v2fly/take-two
+DOMAIN	media-rockstargames-com.akamaized.net	upstream/v2fly/take-two
+DOMAIN	videos-rockstargames-com.akamaized.net	upstream/v2fly/take-two
+DOMAIN-SUFFIX	2k.com	upstream/v2fly/take-two
+DOMAIN-SUFFIX	2kcoretech.online	upstream/v2fly/take-two
+DOMAIN-SUFFIX	2kct.onl	upstream/v2fly/take-two
+DOMAIN-SUFFIX	2kgames.com	upstream/v2fly/take-two
+DOMAIN-SUFFIX	2ksports.com	upstream/v2fly/take-two
+DOMAIN-SUFFIX	2kweb.online	upstream/v2fly/take-two
+DOMAIN-SUFFIX	rockstargames.com	upstream/v2fly/take-two
+DOMAIN-SUFFIX	rockstarnorth.com	upstream/v2fly/take-two
+DOMAIN-SUFFIX	rsg.ms	upstream/v2fly/take-two
+DOMAIN-SUFFIX	rsg.sc	upstream/v2fly/take-two
+DOMAIN-SUFFIX	take2games.com	upstream/v2fly/take-two
+DOMAIN-SUFFIX	zynga.com	upstream/v2fly/take-two
+DOMAIN-SUFFIX	zyngaplayersupport.com	upstream/v2fly/take-two
+DOMAIN-SUFFIX	zyngapoker.com	upstream/v2fly/take-two

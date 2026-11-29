@@ -1,0 +1,4 @@
+DOMAIN-SUFFIX	anaconda.cloud	upstream/v2fly/anaconda
+DOMAIN-SUFFIX	anaconda.com	upstream/v2fly/anaconda
+DOMAIN-SUFFIX	anaconda.org	upstream/v2fly/anaconda
+DOMAIN-SUFFIX	conda.io	upstream/v2fly/anaconda

@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain_suffix": [
+        "sndcdn.com",
+        "soundcloud.app.goo.gl",
+        "soundcloud.cloud",
+        "soundcloud.com",
+        "soundcloudmail.com"
+      ]
+    }
+  ]
+}

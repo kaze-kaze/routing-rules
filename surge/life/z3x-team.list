@@ -1,0 +1,5 @@
+# name: life/z3x-team
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,easy-jtag.com
+DOMAIN-SUFFIX,z3x-team.com

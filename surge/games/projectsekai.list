@@ -1,0 +1,5 @@
+# name: games/projectsekai
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,pjsekai.sega.jp
+DOMAIN-SUFFIX,sekai.colorfulpalette.org

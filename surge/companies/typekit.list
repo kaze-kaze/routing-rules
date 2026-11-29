@@ -1,0 +1,5 @@
+# name: companies/typekit
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,typekit.com
+DOMAIN-SUFFIX,typekit.net

@@ -1,0 +1,7 @@
+# name: games/embark
+# sources: v2fly (MIT)
+# rules: 4
+DOMAIN-SUFFIX,arcraiders.com
+DOMAIN-SUFFIX,embark-studios.com
+DOMAIN-SUFFIX,embark.games
+DOMAIN-SUFFIX,reachthefinals.com

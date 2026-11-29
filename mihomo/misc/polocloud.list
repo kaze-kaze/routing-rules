@@ -1,0 +1,5 @@
+# name: misc/polocloud
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,polocloud.net
+DOMAIN-SUFFIX,polocloud.xyz

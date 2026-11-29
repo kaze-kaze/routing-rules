@@ -1,0 +1,5 @@
+# name: network/hitun
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,hitun.io
+DOMAIN-SUFFIX,xn--90wwvt03e.com

@@ -1,0 +1,8 @@
+# name: companies/nic-ru
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 4
+DOMAIN-SUFFIX,nic.ru
+DOMAIN-SUFFIX,nichost.ru
+DOMAIN-SUFFIX,r01.ru
+DOMAIN-SUFFIX,sweb.ru

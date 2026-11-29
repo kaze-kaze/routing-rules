@@ -1,0 +1,5 @@
+# name: dev/github1s
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,github1s.com
+DOMAIN-SUFFIX,sourcegraph.com

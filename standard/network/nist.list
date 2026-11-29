@@ -1,0 +1,6 @@
+# name: network/nist
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,nist.gov
+DOMAIN-SUFFIX,time.gov

@@ -1,0 +1,6 @@
+# name: streaming/volmoe
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,mox.moe
+DOMAIN-SUFFIX,vol.moe

@@ -1,0 +1,4 @@
+# name: misc/linotype
+# sources: v2fly (MIT)
+# rules: 1
+DOMAIN-SUFFIX,linotype.com

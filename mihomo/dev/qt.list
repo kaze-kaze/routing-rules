@@ -1,0 +1,5 @@
+# name: dev/qt
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,qt-project.org
+DOMAIN-SUFFIX,qt.io

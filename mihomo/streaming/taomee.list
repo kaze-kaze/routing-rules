@@ -1,0 +1,5 @@
+# name: streaming/taomee
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,61.com
+DOMAIN-SUFFIX,taomee.com

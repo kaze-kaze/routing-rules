@@ -1,0 +1,6 @@
+# name: news/globalvoices
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,globalvoices.org
+DOMAIN-SUFFIX,globalvoicesonline.org

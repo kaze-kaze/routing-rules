@@ -1,0 +1,5 @@
+# name: dev/gitee
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,gitee.com
+DOMAIN-SUFFIX,gitee.io

@@ -1,0 +1,5 @@
+DOMAIN	prodforza.blob.core.windows.net	upstream/v2fly/forza
+DOMAIN-SUFFIX	forza.net	upstream/v2fly/forza
+DOMAIN-SUFFIX	forzamotorsport.net	upstream/v2fly/forza
+DOMAIN-SUFFIX	forzaracingchampionship.com	upstream/v2fly/forza
+DOMAIN-SUFFIX	forzarc.com	upstream/v2fly/forza

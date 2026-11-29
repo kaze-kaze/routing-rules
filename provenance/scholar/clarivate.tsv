@@ -1,0 +1,5 @@
+DOMAIN-SUFFIX	clarivate.com	upstream/v2fly/clarivate
+DOMAIN-SUFFIX	isiknowledge.com	upstream/v2fly/clarivate
+DOMAIN-SUFFIX	newisiknowledge.com	upstream/v2fly/clarivate
+DOMAIN-SUFFIX	webofknowledge.com	upstream/v2fly/clarivate
+DOMAIN-SUFFIX	webofscience.com	upstream/v2fly/clarivate

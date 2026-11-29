@@ -1,0 +1,6 @@
+# name: adult/youjizz
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,yjcontentdelivery.com
+DOMAIN-SUFFIX,youjizz.com

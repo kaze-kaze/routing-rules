@@ -1,0 +1,6 @@
+# name: adult/justav
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,hkporn.net
+DOMAIN-SUFFIX,justav.net
+DOMAIN-SUFFIX,twporn.net

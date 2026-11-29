@@ -1,0 +1,6 @@
+# name: dev/flutter
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,flutter.dev
+DOMAIN-SUFFIX,flutterapp.com
+DOMAIN-SUFFIX,pub.dev

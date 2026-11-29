@@ -1,0 +1,5 @@
+# name: network/boslife
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,boslife.biz
+DOMAIN-SUFFIX,boslife.net

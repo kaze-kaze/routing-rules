@@ -1,0 +1,8 @@
+DOMAIN-SUFFIX	consul.io	upstream/v2fly/hashicorp
+DOMAIN-SUFFIX	hashicorp.com	upstream/v2fly/hashicorp
+DOMAIN-SUFFIX	nomadproject.io	upstream/v2fly/hashicorp
+DOMAIN-SUFFIX	packer.io	upstream/v2fly/hashicorp
+DOMAIN-SUFFIX	terraform.io	upstream/v2fly/hashicorp
+DOMAIN-SUFFIX	vagrantcloud.com	upstream/v2fly/hashicorp
+DOMAIN-SUFFIX	vagrantup.com	upstream/v2fly/hashicorp
+DOMAIN-SUFFIX	vaultproject.io	upstream/v2fly/hashicorp

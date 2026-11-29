@@ -1,0 +1,6 @@
+# name: companies/tonec
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,internetdownloadmanager.com
+DOMAIN-SUFFIX,registeridm.com
+DOMAIN-SUFFIX,tonec.com
