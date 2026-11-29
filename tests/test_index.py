@@ -1,7 +1,13 @@
+import json
+import pathlib
 import posixpath
 import re
+import tempfile
 import unittest
-from rr.index import SPLIT_ABOVE, render_index
+from rr.build import build
+from rr.index import REPO, SPLIT_ABOVE, render_index
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 RAW = "https://raw.githubusercontent.com/o/r"
 OTHER_FILES = {"taxonomy.md", "overview.md", "SOURCES.md", "catalog.json"}  # written by the build, not by the index
@@ -226,6 +232,78 @@ class RenderIndexTest(unittest.TestCase):
     def test_the_repository_is_ours_unless_told_otherwise(self):
         front = render_index(CATALOG, MANIFEST)["README.md"]
         self.assertIn("https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/ai/ai.list", front)
+
+
+class RealIndexTest(unittest.TestCase):
+    """The directory of a build of today's snapshot, as it is written to disk."""
+
+    @classmethod
+    def setUpClass(cls):
+        tmp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(tmp.cleanup)
+        cls.out = pathlib.Path(tmp.name) / "dist"
+        cls.catalog = build(ROOT, cls.out)
+        cls.pages = {path.relative_to(cls.out).as_posix(): path.read_text(encoding="utf-8")
+                     for path in [cls.out / "README.md", *sorted((cls.out / "index").rglob("*.md"))]}
+
+    def test_the_build_writes_exactly_the_pages_of_the_directory(self):
+        manifest = json.loads((self.out / "manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual(self.pages, render_index(self.catalog, manifest))
+        self.assertEqual(sorted(path.relative_to(self.out).as_posix() for path in (self.out / "index").rglob("*")
+                                if path.is_file()), sorted(set(self.pages) - {"README.md"}))
+
+    def test_every_published_rule_set_is_listed_once(self):
+        listed = sorted(name for path, text in self.pages.items() if path != "README.md"
+                        # a rule set name has a slash in it; the first-character labels of a split source do not
+                        for name in re.findall(r"^\| `([^`]+/[^`]+)` \|", text, flags=re.MULTILINE))
+        self.assertEqual(listed, sorted(item["name"] for item in self.catalog["rulesets"]))
+
+    def test_the_front_page_lists_every_bundle(self):
+        front = self.pages["README.md"]
+        for item in self.catalog["rulesets"]:
+            if item["layer"] == "bundle":
+                with self.subTest(name=item["name"]):
+                    self.assertEqual(front.count(f" `{item['name']}` | "), 1)
+
+    def test_every_address_leads_to_a_file_of_this_build(self):
+        raw = f"https://raw.githubusercontent.com/{REPO}"
+        checked = 0
+        for path, text in self.pages.items():
+            for target in links(text):
+                if target.startswith(f"{raw}/release/"):
+                    file = self.out / target.removeprefix(f"{raw}/release/")
+                elif target.startswith(f"{raw}/release-bin/"):
+                    # Binaries are not compiled here; every .srs is compiled from the .json next to it.
+                    file = (self.out / target.removeprefix(f"{raw}/release-bin/")).with_suffix(".json")
+                else:
+                    continue
+                checked += 1
+                if not file.is_file():
+                    self.fail(f"{path}: {target} is not a file of this build")
+        self.assertGreater(checked, 10000)
+
+    def test_every_link_between_pages_leads_to_a_page_that_is_written(self):
+        for path, text in self.pages.items():
+            for target in links(text):
+                if not target.startswith(("https://", "#")):
+                    resolved = posixpath.normpath(posixpath.join(posixpath.dirname(path), target.split("#")[0]))
+                    if not (self.out / resolved).is_file():
+                        self.fail(f"{path}: {target} leads nowhere")
+
+    def test_no_page_is_too_big_for_github_to_show(self):
+        # GitHub cuts a README off after 500 KiB.
+        for path, text in self.pages.items():
+            with self.subTest(path=path):
+                self.assertLess(len(text.encode()), 400_000)
+
+    def test_the_one_big_source_is_split_and_the_others_are_not(self):
+        self.assertIn("index/upstream/v2fly/a.md", self.pages)
+        self.assertIn("index/upstream/v2fly/0-9.md", self.pages)
+        self.assertNotIn("`upstream/v2fly/", self.pages["index/upstream/v2fly.md"])
+        self.assertIn("| `upstream/v2fly/openai` |", self.pages["index/upstream/v2fly/o.md"])
+        self.assertIn("| `upstream/dler/media/netflix` |", self.pages["index/upstream/dler.md"])
+        self.assertEqual([path for path in self.pages if path.startswith("index/upstream/") and path.count("/") == 3
+                          and not path.startswith("index/upstream/v2fly/")], [])
 
 
 if __name__ == "__main__":
