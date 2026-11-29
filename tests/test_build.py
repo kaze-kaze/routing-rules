@@ -1,0 +1,111 @@
+import json
+import pathlib
+import tempfile
+import unittest
+from rr.build import MARKER, build
+from rr.rawlayer import BuildError
+
+SOURCES_TOML = '''
+[sources.t]
+repo = "o/r"
+branch = "main"
+license = "MIT"
+license_files = []
+[[sources.t.lists]]
+root = ""
+include = ["*.list"]
+exclude = []
+parser = "surge"
+strip_suffix = ".list"
+'''
+LOCK = {"t": {"repo": "o/r", "branch": "main", "commit": "1" * 40,
+              "committed_at": "2026-11-24T14:55:41Z", "files": 3}}
+
+
+def tree(root):
+    return {str(p.relative_to(root)): p.read_bytes() for p in sorted(root.rglob("*")) if p.is_file()}
+
+
+class BuildTest(unittest.TestCase):
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.repo = pathlib.Path(self._tmp.name) / "repo"
+        self.addCleanup(self._tmp.cleanup)
+        (self.repo / "upstream/t").mkdir(parents=True)
+        (self.repo / "sources.toml").write_text(SOURCES_TOML)
+        (self.repo / "sources.lock.json").write_text(json.dumps(LOCK))
+        (self.repo / "upstream/t/Mix.list").write_text(
+            "DOMAIN-SUFFIX,example.com\nIP-CIDR,203.0.113.0/24,no-resolve\nUSER-AGENT,Naver TV*\n")
+        (self.repo / "upstream/t/Asn.list").write_text("IP-ASN,13335\n")
+        (self.repo / "upstream/t/Empty.list").write_text("# nothing\n")
+
+    def test_outputs_and_catalog(self):
+        out = self.repo / "dist"
+        catalog = build(self.repo, out, main_commit="abc")
+        self.assertEqual(sorted(tree(out)), sorted([
+            MARKER, "SOURCES.md", "catalog.json", "manifest.json", "overview.md",
+            "standard/upstream/t/asn.list", "standard/upstream/t/mix.list",
+            "surge/upstream/t/asn.list", "surge/upstream/t/mix.list",
+            "mihomo/upstream/t/asn.list", "mihomo/upstream/t/mix.list",
+            "sing-box/upstream/t/mix.json", "xray/rr-site.dat", "xray/rr-ip.dat"]))
+        self.assertEqual(json.loads((out / "catalog.json").read_text()), catalog)
+        self.assertEqual(catalog["schema"], 1)
+        self.assertEqual(catalog["empty"], ["upstream/t/empty"])
+        self.assertEqual([r["name"] for r in catalog["rulesets"]], ["upstream/t/asn", "upstream/t/mix"])
+        self.assertEqual(catalog["rulesets"][1], {
+            "name": "upstream/t/mix", "layer": "upstream", "source": "t", "origin": "Mix.list",
+            "license": "MIT", "total": 3,
+            "counts": {"DOMAIN-SUFFIX": 1, "IP-CIDR": 1, "USER-AGENT": 1}, "notes": {},
+            "formats": {
+                "standard": {"path": "standard/upstream/t/mix.list"},
+                "surge": {"path": "surge/upstream/t/mix.list"},
+                "mihomo": {"path": "mihomo/upstream/t/mix.list", "omitted": {"USER-AGENT": 1}},
+                "sing-box": {"path": "sing-box/upstream/t/mix.json",
+                             "binary": "sing-box/upstream/t/mix.srs", "omitted": {"USER-AGENT": 1}},
+                "xray": {"site": {"file": "rr-site.dat", "tag": "upstream/t/mix"},
+                         "ip": {"file": "rr-ip.dat", "tag": "upstream/t/mix"},
+                         "omitted": {"USER-AGENT": 1}}}})
+        self.assertEqual(catalog["rulesets"][0]["formats"]["sing-box"], {"omitted": {"IP-ASN": 1}})
+        self.assertEqual(catalog["rulesets"][0]["formats"]["xray"], {"omitted": {"IP-ASN": 1}})
+
+    def test_manifest_sources_and_overview(self):
+        out = self.repo / "dist"
+        build(self.repo, out, main_commit="abc", tool_versions={"sing-box": "1.14.2"})
+        self.assertEqual(json.loads((out / "manifest.json").read_text()), {
+            "schema": 1, "main_commit": "abc",
+            "sources": {"t": {"repo": "o/r", "branch": "main", "commit": "1" * 40,
+                              "committed_at": "2026-11-24T14:55:41Z", "license": "MIT"}},
+            "tools": {"sing-box": "1.14.2"},
+            "totals": {"rulesets": 2, "rules": 4, "empty": 1}})
+        sources_md = (out / "SOURCES.md").read_text()
+        self.assertIn("| t | https://github.com/o/r | main | " + "1" * 40 + " | 2026-11-24T14:55:41Z | MIT | 3 |",
+                      sources_md)
+        overview = (out / "overview.md").read_text()
+        for line in ["- 规则集：2 份", "- 规则：4 条", "- 空清单：1 份", "| t | 2 | 4 |",
+                     "| sing-box | IP-ASN | 1 |", "| sing-box | USER-AGENT | 1 |",
+                     "| surge | — | 0 |", "- upstream/t/empty"]:
+            with self.subTest(line=line):
+                self.assertIn(line, overview)
+
+    def test_build_is_deterministic(self):
+        build(self.repo, self.repo / "d1", main_commit="abc")
+        build(self.repo, self.repo / "d2", main_commit="abc")
+        self.assertEqual(tree(self.repo / "d1"), tree(self.repo / "d2"))
+
+    def test_rebuild_replaces_old_output_but_never_wipes_a_foreign_directory(self):
+        out = self.repo / "dist"
+        build(self.repo, out)
+        (out / "stale.txt").write_text("old")
+        build(self.repo, out)
+        self.assertFalse((out / "stale.txt").exists())
+        foreign = self.repo / "precious"
+        foreign.mkdir()
+        (foreign / "keep.txt").write_text("mine")
+        with self.assertRaisesRegex(BuildError, "precious"):
+            build(self.repo, foreign)
+        self.assertTrue((foreign / "keep.txt").exists())
+
+    def test_compile_hook_is_called_for_every_singbox_file(self):
+        calls = []
+        build(self.repo, self.repo / "dist", compile_srs=lambda j, s: calls.append((j.name, s.name)))
+        self.assertEqual(calls, [("mix.json", "mix.srs")])

@@ -9,7 +9,10 @@ import urllib.request
 from collections.abc import Sequence
 from pathlib import Path
 
+from rr.build import build
 from rr.fetch import FetchError, update_source
+from rr.model import ParseError
+from rr.rawlayer import BuildError
 from rr.sources import dump_lock, load_lock, load_sources
 
 
@@ -47,6 +50,12 @@ def _cmd_fetch(args: argparse.Namespace) -> int:
     return 1 if failures else 0
 
 
+def _cmd_build(args: argparse.Namespace) -> int:
+    catalog = build(Path.cwd(), Path(args.out), main_commit=args.main_commit)
+    print(f"built {len(catalog['rulesets'])} rulesets ({len(catalog['empty'])} empty) -> {args.out}")
+    return 0
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python3 -m rr", description="Build the routing rule library.")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -55,9 +64,14 @@ def main(argv: Sequence[str] | None = None) -> int:
     fetch.add_argument("--only", nargs="+", metavar="ID", help="only these sources")
     fetch.set_defaults(run=_cmd_fetch)
 
+    build_cmd = commands.add_parser("build", help="build every product from the snapshots (offline)")
+    build_cmd.add_argument("--out", default="dist", metavar="DIR", help="output directory (default: dist)")
+    build_cmd.add_argument("--main-commit", metavar="SHA", help="commit of this repository, for manifest.json")
+    build_cmd.set_defaults(run=_cmd_build)
+
     args = parser.parse_args(argv)
     try:
         return args.run(args)
-    except ValueError as exc:  # invalid sources.toml / lock file
+    except (ValueError, ParseError, BuildError) as exc:  # bad configuration, bad upstream line, bad build
         print(f"error: {exc}", file=sys.stderr)
         return 1
