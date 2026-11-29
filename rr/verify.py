@@ -1,5 +1,11 @@
-"""Check the products with the real programs: every .srs exists, sampled rule
-sets match in sing-box, and Xray loads every category of the .dat files."""
+"""Check the products with the real programs: every .srs exists, sing-box
+loads and matches them (every rule set that carries a regular expression, and
+one in ten of the rest), and Xray loads every category of the .dat files
+without a single error or warning.
+
+Regular expressions are not checked in Python: Go's syntax differs, so the
+programs that will run the rules are the only reliable judges.
+"""
 
 from __future__ import annotations
 
@@ -20,6 +26,10 @@ _TAGS_PER_RULE = 200
 _SAMPLE_EVERY = 10
 _XRAY_TIMEOUT = 300
 _MATCH_TIMEOUT = 60
+# Kinds that end up as regular expressions in sing-box: a bad one only shows when the file is loaded.
+_REGEX_KINDS = frozenset({Kind.DOMAIN_REGEX.value, Kind.DOMAIN_WILDCARD.value})
+_LOAD_PROBE = "rr-load-check.invalid"  # matches nothing; used when a rule set offers no probe
+_XRAY_COMPLAINTS = ("[Error]", "[Warning]")
 
 
 def probe_for(rules: Sequence[Rule]) -> str | None:
@@ -67,7 +77,7 @@ def _check_matches(out_dir: Path, tools: ToolPaths, entries: Sequence[dict], pro
     by_name = sorted(entries, key=lambda entry: entry["name"])
     sample = {entry["name"]: entry for entry in by_name[::_SAMPLE_EVERY]}
     sample.update((entry["name"], entry) for entry in by_name
-                  if Kind.DOMAIN_WILDCARD.value in entry["counts"])
+                  if _REGEX_KINDS & entry["counts"].keys())
     for name in sorted(sample):
         formats = sample[name]["formats"]
         srs = out_dir / formats["sing-box"]["binary"]
@@ -83,11 +93,18 @@ def _check_matches(out_dir: Path, tools: ToolPaths, entries: Sequence[dict], pro
         first = probe_for(rules)
         if first is not None:
             probes.insert(0, first)
+        binary = formats["sing-box"]["binary"]
+        command = [str(tools.sing_box), "rule-set", "match", "--format", "binary", str(srs)]
+        if not probes:
+            # Nothing to match against, but the file must at least load.
+            code, output = _run([*command, _LOAD_PROBE], timeout=_MATCH_TIMEOUT)
+            if code != 0:
+                last = (output.strip().splitlines() or ["no output"])[-1]
+                problems.append(f"{name}: sing-box cannot load {binary} (exit {code}): {last}")
         for probe in probes:
-            _code, output = _run([str(tools.sing_box), "rule-set", "match", "--format", "binary",
-                                  str(srs), probe], timeout=_MATCH_TIMEOUT)
+            _code, output = _run([*command, probe], timeout=_MATCH_TIMEOUT)
             if "match rules" not in output:
-                problems.append(f"{name}: sing-box does not match {probe!r} in {formats['sing-box']['binary']}")
+                problems.append(f"{name}: sing-box does not match {probe!r} in {binary}")
 
 
 def _check_xray(out_dir: Path, tools: ToolPaths, entries: Sequence[dict], work_dir: Path,
@@ -104,10 +121,13 @@ def _check_xray(out_dir: Path, tools: ToolPaths, entries: Sequence[dict], work_d
     env = {**os.environ, "XRAY_LOCATION_ASSET": str((out_dir / "xray").resolve())}
     code, output = _run([str(tools.xray), "run", "-test", "-c", str(config)],
                         timeout=_XRAY_TIMEOUT, env=env)
-    if code != 0 or "Configuration OK" not in output:
-        tail = " | ".join(output.strip().splitlines()[-5:])
-        problems.append(f"xray: run -test failed (exit {code}) for {len(site_tags)} site and "
-                        f"{len(ip_tags)} ip categories: {tail}")
+    # Xray drops an entry it cannot use (a bad regular expression, say), logs a
+    # line about it and still reports "Configuration OK". Any complaint is a failure.
+    complaints = [line for line in output.splitlines() if any(mark in line for mark in _XRAY_COMPLAINTS)]
+    if code != 0 or "Configuration OK" not in output or complaints:
+        shown = complaints[:5] or output.strip().splitlines()[-5:]
+        problems.append(f"xray: run -test failed (exit {code}, {len(complaints)} error/warning lines) for "
+                        f"{len(site_tags)} site and {len(ip_tags)} ip categories: " + " | ".join(shown))
 
 
 def verify(out_dir: Path, tools: ToolPaths, *, work_dir: Path | None = None) -> list[str]:
