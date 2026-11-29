@@ -86,11 +86,15 @@ def publish(dist: Path, remote: str, *, main_commit: str) -> bool:
         if set(filter(None, changed.split("\0"))) <= {"manifest.json"}:
             return False  # manifest.json alone only says which commit was built
         _git(work, remote, "commit", "-q", "-m", f"release: {main_commit}")
-        _git(work, remote, "push", "-q", remote, "HEAD:refs/heads/release")
 
-        work = Path(tmp) / "release-bin"
-        _stage(work, remote, dist, binary, "release-bin")
-        _git(work, remote, "add", "-A")
-        _git(work, remote, "commit", "-q", "--allow-empty", "-m", f"release-bin: {main_commit}")
-        _git(work, remote, "push", "-q", "--force", remote, "HEAD:refs/heads/release-bin")
+        # Binaries go first. "Did anything change" is decided by the release
+        # branch alone, so release must only move once the binaries are out:
+        # if either push fails, the next run still sees a change and redoes both.
+        bin_work = Path(tmp) / "release-bin"
+        _stage(bin_work, remote, dist, binary, "release-bin")
+        _git(bin_work, remote, "add", "-A")
+        _git(bin_work, remote, "commit", "-q", "--allow-empty", "-m", f"release-bin: {main_commit}")
+        _git(bin_work, remote, "push", "-q", "--force", remote, "HEAD:refs/heads/release-bin")
+
+        _git(work, remote, "push", "-q", remote, "HEAD:refs/heads/release")
     return True

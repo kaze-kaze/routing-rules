@@ -58,6 +58,26 @@ class PublishTest(unittest.TestCase):
         self.assertNotIn("standard/upstream/t/gone.list", self.files("release"))
         self.assertEqual(git("show", "release-bin:sing-box/upstream/t/a.srs", cwd=self.remote), "SRS2")
 
+    def test_failed_binary_push_leaves_release_untouched_so_a_rerun_repairs_it(self):
+        publish(self.dist, str(self.remote), main_commit="c1")
+        head = git("rev-parse", "release", cwd=self.remote)
+        hook = self.remote / "hooks" / "pre-receive"
+        hook.parent.mkdir(exist_ok=True)
+        hook.write_text('#!/bin/sh\nwhile read old new ref; do\n'
+                        '  [ "$ref" = refs/heads/release-bin ] && exit 1\ndone\nexit 0\n')
+        hook.chmod(0o755)
+        (self.dist / "standard/upstream/t/a.list").write_text("DOMAIN,b.com\n")
+        (self.dist / "sing-box/upstream/t/a.srs").write_text("SRS2")
+        with self.assertRaises(PublishError):
+            publish(self.dist, str(self.remote), main_commit="c2")
+        # The text branch must not get ahead of the binaries: otherwise the next
+        # run would see "nothing changed" and the binaries would stay stale.
+        self.assertEqual(git("rev-parse", "release", cwd=self.remote), head)
+        hook.unlink()
+        self.assertTrue(publish(self.dist, str(self.remote), main_commit="c2"))
+        self.assertEqual(git("show", "release-bin:sing-box/upstream/t/a.srs", cwd=self.remote), "SRS2")
+        self.assertEqual(git("show", "release:standard/upstream/t/a.list", cwd=self.remote), "DOMAIN,b.com")
+
     def test_errors_never_show_the_remote(self):
         remote = str(self.remote.parent / "token-s3cr3t" / "missing.git")
         with self.assertRaises(PublishError) as cm:
