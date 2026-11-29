@@ -8,7 +8,7 @@ import binascii
 import ipaddress
 import re
 
-from rr.model import Kind, ParseError, RuleError, make_rule, sort_rules
+from rr.model import Kind, ParseError, Rule, RuleError, make_rule, sort_rules
 from rr.parsers import ParseResult, numbered_lines
 
 _SCHEME = re.compile(r"^[a-zA-Z][a-zA-Z0-9+.-]*://")
@@ -31,6 +31,13 @@ def _is_ip(host: str) -> bool:
     except ValueError:
         return False
     return True
+
+
+def _top_level_domain(host: str) -> Rule | None:
+    try:
+        return make_rule(Kind.DOMAIN_SUFFIX, host)
+    except RuleError:
+        return None
 
 
 def parse(text: str, where: str) -> ParseResult:
@@ -57,7 +64,13 @@ def parse(text: str, where: str) -> ParseResult:
             counts["skipped_ip"] += 1
             continue
         elif "." not in host:
-            counts["skipped_other"] += 1
+            # "||google" blocks a whole top-level domain and is a domain rule.
+            # A bare word such as "falundafa" is a URL keyword, which no domain rule can express.
+            rule = _top_level_domain(host) if line.startswith("||") else None
+            if rule is None:
+                counts["skipped_other"] += 1
+            else:
+                rules.append(rule)
             continue
         else:
             kind = Kind.DOMAIN_SUFFIX
