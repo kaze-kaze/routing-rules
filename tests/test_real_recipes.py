@@ -66,8 +66,14 @@ class RealRecipesTest(unittest.TestCase):
                      if pattern.startswith(V + "category-") and any(char in pattern for char in "*?[")]
         self.assertEqual(wildcards, [])
 
-    def test_the_marker_domain_of_sukka_is_dropped_from_merged_and_bundle_rule_sets(self):
-        self.assertEqual(self.recipes.markers, (Rule(Kind.DOMAIN, "7h15.ru1353t.1s.m4d3.by.5ukk4w.skk.moe"),))
+    def test_the_marker_domains_of_sukka_are_dropped_from_merged_and_bundle_rule_sets(self):
+        # The current spelling and the four older ones that are still in some of the files.
+        self.assertEqual(self.recipes.markers, tuple(Rule(Kind.DOMAIN, value) for value in (
+            "7h15.ru1353t.1s.m4d3.by.5ukk4w.skk.moe",
+            "7h15_ru1353t_1s_m4d3_by_5ukk4w.skk.moe",
+            "7h1s_rul35et_i5_mad3_by_5ukk4w-ruleset.skk.moe",
+            "th1s_rule5et_1s_m4d3_by_5ukk4w_ruleset.skk.moe",
+            "this_ruleset_is_made_by_sukkaw.ruleset.skk.moe")))
 
     def test_the_custom_readme_says_what_an_exclusion_on_a_service_does_not_do(self):
         readme = (ROOT / "custom" / "README.md").read_text(encoding="utf-8")

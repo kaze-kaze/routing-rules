@@ -1,4 +1,5 @@
 import pathlib
+import re
 import unittest
 from rr.custom import load_custom
 from rr.draft import draft
@@ -86,3 +87,15 @@ class RealLayersTest(unittest.TestCase):
         self.assertLess(cn_ip["IP-CIDR"], 9124)                 # 9124 networks went in; collapsing must shrink them
         self.assertGreater(self.by["cn/cn"].ruleset.counts()["DOMAIN-SUFFIX"], 110000)
         self.assertEqual(len([name for name in self.by if name.startswith("geoip/isp/")]), 7)
+
+    def test_no_marker_of_an_upstream_author_is_left_above_the_raw_layer(self):
+        # Markers are dropped by exact value. This looks for their shape instead, so that
+        # a spelling upstream starts to use tomorrow is noticed here and not in a rule set.
+        marker = re.compile(r"m[a4]d[e3][._]by[._](5ukk4w|sukkaw)")
+        left = sorted({f"{built.ruleset.name}: {rule.kind.value},{rule.value}"
+                       for built in self.layers.built for rule in built.ruleset.rules if marker.search(rule.value)})
+        self.assertEqual(left, [])
+        raw = [rs.name for rs in self.raw.rulesets if any(marker.search(rule.value) for rule in rs.rules)]
+        self.assertGreater(len(raw), 50)                   # the raw layer keeps them all
+        # A real domain that merely looks related is not a marker: chinalist lists it.
+        self.assertIn(Rule(S, "sukkaw.com"), self.by["cn/cn"].ruleset.rules)
