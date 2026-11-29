@@ -87,10 +87,6 @@ sources = ["upstream/v2fly/aparat"]
 region = "global"
 sources = ["upstream/v2fly/aptoide"]
 
-[service.archive]
-region = "global"
-sources = ["upstream/v2fly/archive"]
-
 [service.arphic]
 region = "global"
 sources = ["upstream/v2fly/arphic"]

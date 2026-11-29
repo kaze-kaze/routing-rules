@@ -133,3 +133,9 @@ class RealLayersTest(unittest.TestCase):
             with self.subTest(product=product):
                 self.assertIn(service, streaming.members)
                 self.assertLessEqual(set(raw[f"{U}dler/media/{product}"]), set(streaming.origins))
+
+    def test_a_list_that_only_repeats_a_category_is_not_a_service(self):
+        # v2fly's `archive` is one line, `include:category-web-archive`, and that category is in news/news.
+        self.assertNotIn("misc/archive", self.by)
+        self.assertTrue(self.recipes.is_kept(U + "v2fly/archive"))
+        self.assertIn(U + "v2fly/category-web-archive", self.by["news/news"].members)

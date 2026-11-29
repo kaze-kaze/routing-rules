@@ -194,5 +194,10 @@ match = [
 ]
 why = "v2fly group lists that no bundle uses"
 
+# Kept upstream "for compatibility only": its one line includes category-web-archive.
+[[keep]]
+match = ["upstream/v2fly/archive"]
+why = "the same rules as category-web-archive, which is in news/news"
+
 # Below this line: appended by `python3 -m rr draft`. Edit or move it freely;
 # the tool only ever appends and never rewrites what is here.
