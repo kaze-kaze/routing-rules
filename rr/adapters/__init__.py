@@ -64,4 +64,4 @@ def emit_text(adapter: str, rulesets: Sequence[RuleSet], licenses: Mapping[str, 
 
 
 # The shared pieces above must be defined before the adapter modules are imported.
-from rr.adapters import mihomo, surge  # noqa: E402,F401
+from rr.adapters import mihomo, singbox, surge  # noqa: E402,F401
