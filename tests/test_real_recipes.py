@@ -11,6 +11,9 @@ streaming/streaming-tw streaming/streaming-jp streaming/streaming-kr streaming/s
 social/social-cn games/games games/games-cn games/game-download dev/dev dev/dev-cn finance/finance finance/crypto
 finance/bank-cn life/shopping news/news news/news-cn scholar/scholar scholar/scholar-cn network/cdn network/cdn-cn
 network/download network/speedtest adult/adult""".split())
+NETWORK_BUNDLES = {"netdisk": "category-netdisk-!cn", "netdisk-cn": "category-netdisk-cn",
+                   "vpn": "category-vpnservices", "doh": "category-doh", "ntp": "category-ntp",
+                   "pt": "category-pt"}
 ASSERTIONS = {
     "ai/ai": (("chatgpt.com", "claude.ai", "api.anthropic.com"), ("www.baidu.com",)),
     "cn/cn": (("www.baidu.com",), ("www.google.com",)),
@@ -30,9 +33,16 @@ class RealRecipesTest(unittest.TestCase):
     def test_every_folder_has_a_file(self):
         self.assertEqual([folder.id for folder in self.recipes.folders], list(FOLDERS))
 
-    def test_the_bundles_are_the_forty_of_the_plan(self):
+    def test_the_forty_bundles_of_the_plan_are_all_there(self):
         self.assertEqual(len(BUNDLES), 40)
-        self.assertEqual(sorted(self.bundles), BUNDLES)
+        self.assertLessEqual(set(BUNDLES), set(self.bundles))
+
+    def test_the_network_bundles_added_in_review_are_made_of_their_category_only(self):
+        for key, category in NETWORK_BUNDLES.items():
+            with self.subTest(key=key):
+                bundle = self.bundles[f"network/{key}"]
+                self.assertEqual((bundle.services, bundle.members, bundle.without), (None, (V + category,), ()))
+                self.assertFalse(self.recipes.is_kept(V + category))     # used now, so no longer "kept on purpose"
 
     def test_the_required_assertions_are_written_down(self):
         for name, (match, no_match) in ASSERTIONS.items():

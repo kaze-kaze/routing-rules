@@ -83,6 +83,30 @@ members = [
     "upstream/sukka/domainset/speedtest",
 ]
 
+# Each of the six bundles below is one v2fly category as it is: the services that
+# category includes, and the domains it lists itself.
+[bundle.netdisk]
+members = ["upstream/v2fly/category-netdisk-!cn"]
+
+[bundle.netdisk-cn]
+members = ["upstream/v2fly/category-netdisk-cn"]
+
+# VPN providers and proxy subscription services.
+[bundle.vpn]
+members = ["upstream/v2fly/category-vpnservices"]
+
+# DNS-over-HTTPS resolvers, the Chinese ones included.
+[bundle.doh]
+members = ["upstream/v2fly/category-doh"]
+
+# Time servers. category-ntp includes category-ntp-cn and category-ntp-jp.
+[bundle.ntp]
+members = ["upstream/v2fly/category-ntp"]
+
+# Private BitTorrent trackers.
+[bundle.pt]
+members = ["upstream/v2fly/category-pt"]
+
 # HTTP DNS endpoints of Chinese apps.
 [service.httpdns]
 region = "none"
