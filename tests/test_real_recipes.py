@@ -71,6 +71,7 @@ class RealRecipesTest(unittest.TestCase):
 
     def test_the_custom_readme_says_what_an_exclusion_on_a_service_does_not_do(self):
         readme = (ROOT / "custom" / "README.md").read_text(encoding="utf-8")
-        for words in ["custom/add/", "custom/exclude/", "按效果", "upstream/", "全集", "overview.md"]:
+        for words in ["custom/add/", "custom/exclude/", "按效果", "upstream/", "全集", "overview.md",
+                      "核对不了", "IP-ASN", "DOMAIN-REGEX"]:
             with self.subTest(words=words):
                 self.assertIn(words, readme)

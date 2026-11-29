@@ -78,7 +78,9 @@ def build_catalog(raw: RawLayer, layers: Layers, recipes: Recipes, outputs: Mapp
         # how many merged and bundle rule sets a marker rule ([markers] drop) was kept out of
         "marker_rules_dropped": sum(1 for built in layers.built if built.markers_dropped),
         "unused_excludes": [{"ruleset": name, "line": line} for name, line in layers.unused_excludes],
-        "leaks": [{"ruleset": name, "line": line, "bundle": bundle} for name, line, bundle in layers.leaks]}
+        "leaks": [{"ruleset": name, "line": line, "bundle": bundle} for name, line, bundle in layers.leaks],
+        "unverified": [{"ruleset": name, "reason": reason, "lines": lines, "rules": rules}
+                       for name, reason, lines, rules in layers.unverified]}
     return {"schema": 2, "folders": folders, "rulesets": sorted(rulesets, key=lambda entry: entry["name"]),
             "empty": list(raw.empty), "report": report}
 
@@ -145,6 +147,27 @@ def _leaks_section(leaks: Sequence[tuple[str, str, str]]) -> list[str]:
               "因为全集还直接放了上游的总表。想让它从全集里也消失，就在那个全集的排除清单里再写一行。", "",
               "| 规则集 | 排除的行 | 还命中它的全集 |", "|---|---|---|"]
     lines.extend(f"| {name} | {_code(line)} | {bundle} |" for name, line, bundle in leaks)
+    return lines
+
+
+# Why an exclusion could not be checked, by the kind of rule that is left in the rule set.
+_UNVERIFIED_REASONS = {
+    Kind.IP_ASN.value: "排除了网段，但规则集里还有按 AS 号匹配的规则（`IP-ASN`）",
+    Kind.DOMAIN_REGEX.value: "排除了域名，但规则集里还有正则规则（`DOMAIN-REGEX`）",
+}
+
+
+def _unverified_section(unverified: Sequence[tuple[str, str, int, int]]) -> list[str]:
+    """The table of exclusions that could not be checked; shown in overview.md and taxonomy.md."""
+    lines = ["", "## 排除后核对不了的", ""]
+    if not unverified:
+        return [*lines, NOTHING]
+    lines += ["排除之后，构建会检查被排除的域名和网段是不是真的不再命中。下面两种规则它查不了：一个 AS 号包含哪些网段，",
+              "离线查不出来；正则可以不写出域名本身就命中它的子域名。所以这些排除不保证生效。",
+              "要保证生效，把那条 `IP-ASN` 或 `DOMAIN-REGEX` 规则也写进同一份排除清单。", "",
+              "| 规则集 | 原因 | 排除行 | 这类规则还剩 |", "|---|---|---|---|"]
+    lines.extend(f"| {name} | {_UNVERIFIED_REASONS[reason]} | {count} | {rules} |"
+                 for name, reason, count, rules in unverified)
     return lines
 
 
@@ -215,6 +238,8 @@ def render_overview(catalog: dict, sources: Sequence[Source]) -> str:
     if not catalog["empty"]:
         lines.append(NOTHING)
     lines += _leaks_section([(leak["ruleset"], leak["line"], leak["bundle"]) for leak in report.get("leaks", [])])
+    lines += _unverified_section([(item["ruleset"], item["reason"], item["lines"], item["rules"])
+                                  for item in report.get("unverified", [])])
     return "\n".join(lines) + "\n"
 
 
@@ -305,4 +330,5 @@ def render_taxonomy(recipes: Recipes, layers: Layers, raw: RawLayer) -> str:
         lines.append(NOTHING)
 
     lines += _leaks_section(layers.leaks)
+    lines += _unverified_section(layers.unverified)
     return "\n".join(lines) + "\n"

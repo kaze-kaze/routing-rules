@@ -180,6 +180,8 @@ class BuildTest(unittest.TestCase):
                 self.assertIn(line, taxonomy)
         # Nothing to report: every such section says so instead of being left out.
         self.assertIn("## 排除了但全集里还命中的\n\n（无）\n", overview)
+        self.assertIn("## 排除后核对不了的\n\n（无）\n", overview)
+        self.assertIn("## 排除后核对不了的\n\n（无）\n", taxonomy)
         self.assertIn("- 去掉了标记规则的合成版和全集：0 份（", overview)
         for title in ["待归位的", "标记还没定的服务", "没起作用的排除", "排除了但全集里还命中的"]:
             with self.subTest(title=title):
@@ -404,3 +406,23 @@ sources = ["upstream/t/other"]
         catalog = {"rulesets": [], "empty": [], "report": {"marker_rules_dropped": 0, "unused_excludes": [], "leaks": [
             {"ruleset": "misc/mix", "line": "DOMAIN-REGEX,(^|\\.)a\\.example$", "bundle": "misc/all"}]}}
         self.assertIn("| misc/mix | `DOMAIN-REGEX,(^\\|\\.)a\\.example$` | misc/all |", render_overview(catalog, []))
+
+    def test_an_exclusion_that_cannot_be_checked_is_reported_everywhere_and_still_builds(self):
+        (self.repo / "upstream/t/Mix.list").write_text(
+            "DOMAIN-SUFFIX,example.com\nDOMAIN-SUFFIX,gone.example\nIP-CIDR,203.0.113.0/24,no-resolve\n"
+            "IP-CIDR,198.51.100.0/24,no-resolve\nIP-ASN,13335\nIP-ASN,2906\n")
+        (self.repo / "custom/exclude/misc").mkdir(parents=True)
+        (self.repo / "custom/exclude/misc/mix.list").write_text("IP-CIDR,198.51.100.0/24\nDOMAIN-SUFFIX,gone.example\n")
+        done = self.run_build_command()
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertEqual(done.stdout.splitlines(), [
+            "built 4 rulesets (1 empty) -> dist",
+            "note: 1 rule set(s) have exclusions that could not be checked against the IP-ASN or DOMAIN-REGEX "
+            "rules left in them; see dist/overview.md"])
+        catalog = json.loads((self.repo / "dist/catalog.json").read_text())
+        self.assertEqual(catalog["report"]["unverified"], [
+            {"ruleset": "misc/mix", "reason": "IP-ASN", "lines": 1, "rules": 2}])
+        row = "| misc/mix | 排除了网段，但规则集里还有按 AS 号匹配的规则（`IP-ASN`） | 1 | 2 |"
+        for name in ("overview.md", "taxonomy.md"):
+            with self.subTest(name=name):
+                self.assertIn(row, (self.repo / "dist" / name).read_text())

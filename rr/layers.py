@@ -38,6 +38,8 @@ class Layers:
     built: tuple[Built, ...]  # services and bundles together, sorted by name
     unused_excludes: tuple[tuple[str, str], ...]  # (rule set, "KIND,value") lines that removed nothing
     leaks: tuple[tuple[str, str, str], ...]  # (rule set, "KIND,value", bundle): excluded there, still matched here
+    # (rule set, kind of rule left in it, exclusion lines, such rules): exclusions nothing here can check
+    unverified: tuple[tuple[str, str, int, int], ...] = ()
 
 
 def _line(rule: Rule) -> str:
@@ -116,6 +118,7 @@ def build_layers(raw: RawLayer, recipes: Recipes, custom: Custom, licenses: Mapp
     markers = frozenset(recipes.markers)
     problems: list[str] = []
     unused: list[tuple[str, str]] = []
+    unverified: list[tuple[str, str, int, int]] = []
     built: dict[str, Built] = {}
     kept_out: dict[str, frozenset[Rule]] = {}  # rule set -> the marker rules that did not get into it
 
@@ -143,6 +146,7 @@ def build_layers(raw: RawLayer, recipes: Recipes, custom: Custom, licenses: Mapp
             result = apply_excludes(origins, custom.exclude[name])
             origins, excluded = result.rules, result.removed
             unused.extend((name, _line(line)) for line in result.unused)
+            unverified.extend((name, kind.value, lines, rules) for kind, lines, rules in result.unverified)
             for line, rule in result.still_matched:
                 # A host name says more than the rule alone, unless it is just the excluded name again.
                 example = result.witnesses.get((line, rule), line.value)
@@ -194,8 +198,10 @@ def build_layers(raw: RawLayer, recipes: Recipes, custom: Custom, licenses: Mapp
 
     if problems:
         raise BuildError("\n".join(problems))
-    return Layers(built=tuple(built[name] for name in sorted(built)), unused_excludes=tuple(sorted(
-        unused, key=lambda item: item[0])), leaks=_leaks(built, contains, custom))
+    return Layers(built=tuple(built[name] for name in sorted(built)),
+                  unused_excludes=tuple(sorted(unused, key=lambda item: item[0])),
+                  leaks=_leaks(built, contains, custom),
+                  unverified=tuple(sorted(unverified, key=lambda item: item[0])))
 
 
 def _leaks(built: Mapping[str, Built], contains: Mapping[str, frozenset[str]],

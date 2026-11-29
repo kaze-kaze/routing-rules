@@ -276,3 +276,15 @@ class LayersTest(unittest.TestCase):
         self.assertIn("streaming/netflix: excluded DOMAIN-SUFFIX,nflx1.example is still matched by "
                       "DOMAIN-WILDCARD,*.img.*.nflx?.example (from upstream/v/netflix): "
                       "it matches a.img.a.nflx1.example\n", str(cm.exception) + "\n")
+
+    def test_exclusions_that_cannot_be_checked_are_listed_and_do_not_fail_the_build(self):
+        lists = {**LISTS, "upstream/v/netflix": LISTS["upstream/v/netflix"] + [
+            "IP-ASN,2906", r"DOMAIN-REGEX,^(img|cdn)\.(nflx|fast)\.example$"]}
+        layers, by = self.build(lists=lists, exclude={
+            "streaming/netflix": (Rule(S, "nflxvideo.net"), Rule(C4, "45.57.0.0/17")),
+            "streaming/streaming": (Rule(S, "stray.example"),)})
+        self.assertNotIn(Rule(C4, "45.57.0.0/17"), by["streaming/netflix"].ruleset.rules)
+        self.assertEqual(layers.unverified, (
+            ("streaming/netflix", "IP-ASN", 1, 1), ("streaming/netflix", "DOMAIN-REGEX", 1, 1),
+            ("streaming/streaming", "DOMAIN-REGEX", 1, 1)))
+        self.assertEqual(self.build()[0].unverified, ())

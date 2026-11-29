@@ -71,6 +71,10 @@ def _cmd_build(args: argparse.Namespace) -> int:
         # An exclusion list only governs its own rule set: say so where nobody can miss it.
         print(f"note: {len(leaks)} exclusion line(s) did not carry over to a bundle, which still matches them; "
               f"see {args.out}/overview.md")
+    unverified = {item["ruleset"] for item in catalog["report"]["unverified"]}
+    if unverified:
+        print(f"note: {len(unverified)} rule set(s) have exclusions that could not be checked against the "
+              f"IP-ASN or DOMAIN-REGEX rules left in them; see {args.out}/overview.md")
     return 0
 
 

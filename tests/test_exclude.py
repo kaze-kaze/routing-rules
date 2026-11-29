@@ -193,3 +193,26 @@ class WildcardsAfterAnExclusionTest(unittest.TestCase):
         out = run([wider, keyword, wildcard], [gone])
         self.assertEqual(out.witnesses, {(gone, wider): "foo.com", (gone, keyword): "foo.com",
                                          (gone, wildcard): "cdn.foo.com"})
+
+
+class UnverifiableTest(unittest.TestCase):
+    """What cannot be checked offline is said out loud; it is never silently counted as fine."""
+
+    ASN, REGEX = Rule(Kind.IP_ASN, "62041"), Rule(R, r"^(img|cdn)\.(foo|bar)\.com$")
+
+    def test_networks_excluded_while_as_numbers_remain(self):
+        out = run([Rule(C4, "91.108.4.0/22"), self.ASN, Rule(Kind.IP_ASN, "59930")],
+                  [Rule(C4, "91.108.4.0/24"), Rule(C6, "2001:db8::/32"), Rule(S, "example.com")])
+        self.assertEqual(out.unverified, ((Kind.IP_ASN, 2, 2),))        # two network lines, two IP-ASN rules left
+
+    def test_domains_excluded_while_regular_expressions_remain(self):
+        out = run([Rule(S, "foo.com"), self.REGEX, self.ASN], [Rule(S, "foo.com"), Rule(D, "x.foo.com")])
+        self.assertEqual(out.still_matched, ())                         # neither probe nor spelling gives it away
+        self.assertEqual(out.unverified, ((Kind.DOMAIN_REGEX, 2, 1),))
+
+    def test_nothing_is_reported_when_the_kinds_do_not_meet(self):
+        self.assertEqual(run([self.ASN, self.REGEX], [Rule(K, "foo")]).unverified, ())
+        self.assertEqual(run([self.ASN], [Rule(S, "foo.com")]).unverified, ())
+        self.assertEqual(run([self.REGEX], [Rule(C4, "10.0.0.0/8")]).unverified, ())
+        # A rule that is itself excluded is not left, so there is nothing to wonder about.
+        self.assertEqual(run([self.ASN, Rule(C4, "10.0.0.0/8")], [self.ASN, Rule(C4, "10.0.0.0/8")]).unverified, ())

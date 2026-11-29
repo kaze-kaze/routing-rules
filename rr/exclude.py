@@ -20,6 +20,10 @@ _NAME_CHARS = frozenset("abcdefghijklmnopqrstuvwxyz0123456789-")
 _PROBE_LABEL = "rr-excluded"  # stands for "any subdomain" when a suffix is checked
 _MAX_LABEL = 63  # the limits of a host name, as rr.model checks them
 _MAX_NAME = 253
+# Rules whose reach cannot be worked out here, and the exclusion lines they may defeat:
+# which networks an AS number covers is not known offline, and a regular
+# expression can match names under an excluded domain without spelling it.
+_UNVERIFIABLE = ((Kind.IP_ASN, _NETWORK_KINDS), (Kind.DOMAIN_REGEX, _DOMAIN_KINDS))
 
 
 @dataclass(frozen=True)
@@ -30,6 +34,8 @@ class Excluded:
     still_matched: tuple[tuple[Rule, Rule], ...]  # (exclusion line, a remaining rule that still covers it)
     # For a pair of still_matched: a host name the line covers and the rule matches, when one is known.
     witnesses: Mapping[tuple[Rule, Rule], str] = field(default_factory=dict)
+    # What could not be checked: (kind of rule that is left, exclusion lines it may defeat, such rules left).
+    unverified: tuple[tuple[Kind, int, int], ...] = ()
 
 
 def _span(network: ipaddress.IPv4Network | ipaddress.IPv6Network) -> tuple[int, int]:
@@ -218,6 +224,13 @@ def apply_excludes(rules: Origins, excludes: Sequence[Rule]) -> Excluded:
                 if covering[rule] is not None:
                     witnesses[line, rule] = covering[rule]
 
+    unverified = []
+    for kind, line_kinds in _UNVERIFIABLE:
+        lines = sum(1 for line in dict.fromkeys(excludes) if line.kind in line_kinds)
+        remaining = sum(1 for rule in left if rule.kind is kind)
+        if lines and remaining:
+            unverified.append((kind, lines, remaining))
+
     unused = tuple(line for line in dict.fromkeys(excludes) if line not in used)
     return Excluded(rules=left, removed=removed, unused=unused, still_matched=tuple(still_matched),
-                    witnesses=witnesses)
+                    witnesses=witnesses, unverified=tuple(unverified))
