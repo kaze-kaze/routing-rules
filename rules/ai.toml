@@ -1,0 +1,30 @@
+# AI services. ai/ai is the overseas ones, ai/ai-cn the Chinese ones.
+
+[folder]
+title = "AI 服务"
+
+[draft]
+# A new v2fly list that one of these lists includes becomes a service of this folder.
+v2fly = ["category-ai-!cn", "category-ai-cn", "category-ai-chat-!cn"]
+
+[bundle.ai]
+services = "global"
+members = [
+    "upstream/v2fly/category-ai-!cn",
+    "upstream/v2fly/category-ai-chat-!cn",
+    "upstream/viewer12/overseasai",
+    "upstream/viewer12/overseasai_custom",
+    "upstream/viewer12/overseasai_resolve",
+    "upstream/sukka/non_ip/ai",
+    "upstream/sukka/ip/ai",
+    "upstream/dler/ai-suite",
+]
+match = ["chatgpt.com", "claude.ai", "api.anthropic.com"]
+no_match = ["www.baidu.com"]
+
+[bundle.ai-cn]
+services = "cn"
+members = ["upstream/v2fly/category-ai-cn"]
+
+# Below this line: appended by `python3 -m rr draft`. Edit or move it freely;
+# the tool only ever appends and never rewrites what is here.

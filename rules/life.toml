@@ -1,0 +1,27 @@
+# Shopping and everyday services.
+
+[folder]
+title = "购物与生活"
+
+[draft]
+# A new v2fly list that one of these lists includes becomes a service of this folder.
+v2fly = [
+    "category-ecommerce",
+    "category-logistics-cn",
+    "category-food-cn",
+    "category-automobile-cn",
+    "category-hospital-cn",
+    "category-enterprise-query-platform-cn",
+    "category-electronic-cn",
+    "category-collaborate-cn",
+    "category-documents-cn",
+    "category-outsource-cn",
+    "category-number-verification-cn",
+    "category-mobile-repair",
+]
+
+[bundle.shopping]
+members = ["upstream/v2fly/category-ecommerce"]
+
+# Below this line: appended by `python3 -m rr draft`. Edit or move it freely;
+# the tool only ever appends and never rewrites what is here.

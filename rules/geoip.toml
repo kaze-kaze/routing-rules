@@ -1,0 +1,49 @@
+# Networks by geography and by operator. A service's own networks live with the service,
+# not here. Keys may be nested one level: isp/, country/, cloud/.
+
+[folder]
+title = "IP 网段"
+
+[bundle.cn]
+members = [
+    "upstream/gaoyifan/china",
+    "upstream/gaoyifan/china6",
+    "upstream/gaoyifan/china46",
+    "upstream/chnroutes2/chnroutes",
+    "upstream/sukka/ip/china_ip",
+    "upstream/sukka/ip/china_ip_ipv6",
+    "upstream/dler/domestic-ips",
+]
+match = ["114.114.114.114"]
+no_match = ["8.8.8.8"]
+
+[service."isp/cernet"]
+region = "cn"
+sources = ["upstream/gaoyifan/cernet", "upstream/gaoyifan/cernet6", "upstream/gaoyifan/cernet46"]
+
+[service."isp/chinanet"]
+region = "cn"
+sources = ["upstream/gaoyifan/chinanet", "upstream/gaoyifan/chinanet6", "upstream/gaoyifan/chinanet46"]
+
+[service."isp/cmcc"]
+region = "cn"
+sources = ["upstream/gaoyifan/cmcc", "upstream/gaoyifan/cmcc6", "upstream/gaoyifan/cmcc46"]
+
+[service."isp/cstnet"]
+region = "cn"
+sources = ["upstream/gaoyifan/cstnet", "upstream/gaoyifan/cstnet6", "upstream/gaoyifan/cstnet46"]
+
+[service."isp/drpeng"]
+region = "cn"
+sources = ["upstream/gaoyifan/drpeng", "upstream/gaoyifan/drpeng6", "upstream/gaoyifan/drpeng46"]
+
+[service."isp/googlecn"]
+region = "cn"
+sources = ["upstream/gaoyifan/googlecn", "upstream/gaoyifan/googlecn6", "upstream/gaoyifan/googlecn46"]
+
+[service."isp/unicom"]
+region = "cn"
+sources = ["upstream/gaoyifan/unicom", "upstream/gaoyifan/unicom6", "upstream/gaoyifan/unicom46"]
+
+# Below this line: appended by `python3 -m rr draft`. Edit or move it freely;
+# the tool only ever appends and never rewrites what is here.

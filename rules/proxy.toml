@@ -1,0 +1,22 @@
+# Commonly used sites outside mainland China.
+# Like cn/cn, proxy/proxy is made of the curated lists only; services are not swept in.
+
+[folder]
+title = "国外常用"
+
+# sukka/non_ip/global_plus is empty today.
+[bundle.proxy]
+members = [
+    "upstream/v2fly/geolocation-!cn",
+    "upstream/sukka/non_ip/global",
+    "upstream/sukka/non_ip/global_plus",
+    "upstream/dler/proxy",
+]
+match = ["www.google.com"]
+no_match = ["www.baidu.com"]
+
+[bundle."tld-!cn"]
+members = ["upstream/v2fly/tld-!cn"]
+
+# Below this line: appended by `python3 -m rr draft`. Edit or move it freely;
+# the tool only ever appends and never rewrites what is here.

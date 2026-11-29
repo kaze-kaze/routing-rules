@@ -1,0 +1,75 @@
+# Network infrastructure: CDNs, downloads, speed tests, net disks, DNS and time, certificate
+# authorities, VPN and anti-censorship tools.
+
+[folder]
+title = "网络基础设施"
+
+[draft]
+# A new v2fly list that one of these lists includes becomes a service of this folder.
+v2fly = [
+    "category-cdn-!cn",
+    "category-cdn-cn",
+    "category-netdisk-!cn",
+    "category-netdisk-cn",
+    "category-speedtest",
+    "category-doh",
+    "category-ntp",
+    "category-ntp-cn",
+    "category-ntp-jp",
+    "category-stun",
+    "category-httpdns-cn",
+    "category-ddns",
+    "category-cas",
+    "category-vpnservices",
+    "category-anticensorship",
+    "category-proxy-tunnels",
+    "category-remote-control",
+    "category-password-management",
+    "category-antivirus",
+    "category-ip-geo-detect",
+    "category-browser-!cn",
+    "category-urlshortner",
+    "category-public-tracker",
+    "category-pt",
+    "category-android-app-download",
+    "category-ipfs",
+    "category-network-security-cn",
+    "category-consent-management",
+    "category-orgs",
+    "category-tm",
+]
+
+[bundle.cdn]
+members = [
+    "upstream/v2fly/category-cdn-!cn",
+    "upstream/sukka/domainset/cdn",
+    "upstream/sukka/non_ip/cdn",
+    "upstream/sukka/ip/cdn",
+]
+
+[bundle.cdn-cn]
+members = ["upstream/v2fly/category-cdn-cn", "upstream/sukka/non_ip/domestic_cdn"]
+
+[bundle.download]
+members = [
+    "upstream/sukka/domainset/download",
+    "upstream/sukka/non_ip/download",
+    "upstream/sukka/ip/download",
+]
+
+# v2fly/speedtest is only another name for its ookla-speedtest list.
+[bundle.speedtest]
+members = [
+    "upstream/v2fly/category-speedtest",
+    "upstream/v2fly/speedtest",
+    "upstream/dler/speedtest",
+    "upstream/sukka/domainset/speedtest",
+]
+
+# HTTP DNS endpoints of Chinese apps.
+[service.httpdns]
+region = "none"
+sources = ["upstream/v2fly/category-httpdns-cn", "upstream/dler/httpdns"]
+
+# Below this line: appended by `python3 -m rr draft`. Edit or move it freely;
+# the tool only ever appends and never rewrites what is here.

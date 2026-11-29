@@ -1,0 +1,33 @@
+# Finance, payment, cryptocurrency and banks.
+
+[folder]
+title = "金融与支付"
+
+[draft]
+# A new v2fly list that one of these lists includes becomes a service of this folder.
+v2fly = [
+    "category-finance",
+    "category-cryptocurrency",
+    "category-bank-cn",
+    "category-bank-jp",
+    "category-bank-mm",
+    "category-securities-cn",
+]
+
+[bundle.finance]
+services = "global"
+members = [
+    "upstream/v2fly/category-finance",
+    "upstream/v2fly/category-cryptocurrency",
+    "upstream/v2fly/category-bank-jp",
+    "upstream/v2fly/category-bank-mm",
+]
+
+[bundle.crypto]
+members = ["upstream/v2fly/category-cryptocurrency", "upstream/dler/crypto"]
+
+[bundle.bank-cn]
+members = ["upstream/v2fly/category-bank-cn"]
+
+# Below this line: appended by `python3 -m rr draft`. Edit or move it freely;
+# the tool only ever appends and never rewrites what is here.

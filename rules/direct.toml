@@ -1,0 +1,18 @@
+# Direct connections, local networks and private addresses.
+
+[folder]
+title = "直连与局域网"
+
+[bundle.direct]
+members = ["upstream/sukka/non_ip/direct", "upstream/dler/special"]
+
+[bundle.lan]
+members = [
+    "upstream/sukka/non_ip/lan",
+    "upstream/sukka/ip/lan",
+    "upstream/dler/lan",
+    "upstream/v2fly/private",
+]
+
+# Below this line: appended by `python3 -m rr draft`. Edit or move it freely;
+# the tool only ever appends and never rewrites what is here.

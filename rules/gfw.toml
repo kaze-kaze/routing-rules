@@ -1,0 +1,11 @@
+# Domains blocked in mainland China, from gfwlist.
+
+[folder]
+title = "被墙域名"
+
+[bundle.gfw]
+members = ["upstream/gfwlist/gfwlist"]
+match = ["www.google.com"]
+
+# Below this line: appended by `python3 -m rr draft`. Edit or move it freely;
+# the tool only ever appends and never rewrites what is here.

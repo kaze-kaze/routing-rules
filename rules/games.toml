@@ -1,0 +1,35 @@
+# Games and game downloads.
+
+[folder]
+title = "游戏"
+
+[draft]
+# A new v2fly list that one of these lists includes becomes a service of this folder.
+v2fly = [
+    "category-games-!cn",
+    "category-games-cn",
+    "category-games",
+    "category-game-platforms-download",
+    "category-enhance-gaming",
+    "category-game-accelerator-cn",
+    "category-flight-simulator",
+]
+
+[bundle.games]
+services = "global"
+members = [
+    "upstream/v2fly/category-games-!cn",
+    "upstream/v2fly/category-enhance-gaming",
+    "upstream/v2fly/category-flight-simulator",
+]
+
+[bundle.games-cn]
+services = "cn"
+members = ["upstream/v2fly/category-games-cn", "upstream/v2fly/category-game-accelerator-cn"]
+
+# Large downloads of game platforms.
+[bundle.game-download]
+members = ["upstream/v2fly/category-game-platforms-download", "upstream/sukka/domainset/game-download"]
+
+# Below this line: appended by `python3 -m rr draft`. Edit or move it freely;
+# the tool only ever appends and never rewrites what is here.

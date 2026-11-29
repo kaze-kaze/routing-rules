@@ -1,0 +1,30 @@
+# Social networks, messaging and forums.
+
+[folder]
+title = "社交与通讯"
+
+[draft]
+# A new v2fly list that one of these lists includes becomes a service of this folder.
+v2fly = [
+    "category-social-media-!cn",
+    "category-social-media-cn",
+    "category-communication",
+    "category-forums",
+    "category-voip",
+]
+
+[bundle.social]
+services = "global"
+members = [
+    "upstream/v2fly/category-social-media-!cn",
+    "upstream/v2fly/category-communication",
+    "upstream/v2fly/category-forums",
+    "upstream/v2fly/category-voip",
+]
+
+[bundle.social-cn]
+services = "cn"
+members = ["upstream/v2fly/category-social-media-cn"]
+
+# Below this line: appended by `python3 -m rr draft`. Edit or move it freely;
+# the tool only ever appends and never rewrites what is here.

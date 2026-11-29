@@ -1,0 +1,15 @@
+# Adult content.
+
+[folder]
+title = "成人内容"
+
+[draft]
+# A new v2fly list that one of these lists includes becomes a service of this folder.
+v2fly = ["category-porn"]
+
+[bundle.adult]
+services = "global"
+members = ["upstream/v2fly/category-porn"]
+
+# Below this line: appended by `python3 -m rr draft`. Edit or move it freely;
+# the tool only ever appends and never rewrites what is here.

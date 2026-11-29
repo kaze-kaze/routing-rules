@@ -1,0 +1,16 @@
+# Big companies with everything they run. There is no bundle here: a company is used on its own.
+
+[folder]
+title = "大厂全家桶"
+
+[draft]
+# A new v2fly list that one of these lists includes becomes a service of this folder.
+v2fly = ["category-companies"]
+
+# Microsoft download domains that are served from inside China.
+[service.microsoft-cdn]
+region = "cn"
+sources = ["upstream/sukka/non_ip/microsoft_cdn"]
+
+# Below this line: appended by `python3 -m rr draft`. Edit or move it freely;
+# the tool only ever appends and never rewrites what is here.

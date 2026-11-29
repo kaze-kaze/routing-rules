@@ -1,0 +1,8 @@
+# Services that have no folder yet. Move a service by cutting its table from here and
+# pasting it into the file of the folder it belongs to.
+
+[folder]
+title = "还没归类"
+
+# Below this line: appended by `python3 -m rr draft`. Edit or move it freely;
+# the tool only ever appends and never rewrites what is here.

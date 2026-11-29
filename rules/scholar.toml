@@ -1,0 +1,37 @@
+# Academia and education.
+
+[folder]
+title = "学术与教育"
+
+[draft]
+# A new v2fly list that one of these lists includes becomes a service of this folder.
+v2fly = [
+    "category-scholar-!cn",
+    "category-scholar-cn",
+    "category-scholar-hk",
+    "category-scholar-uk",
+    "category-education-cn",
+    "category-mooc-cn",
+    "category-olympiad-in-informatics",
+]
+
+[bundle.scholar]
+services = "global"
+members = [
+    "upstream/v2fly/category-scholar-!cn",
+    "upstream/v2fly/category-scholar-hk",
+    "upstream/v2fly/category-scholar-uk",
+    "upstream/v2fly/category-olympiad-in-informatics",
+    "upstream/dler/scholar",
+]
+
+[bundle.scholar-cn]
+services = "cn"
+members = [
+    "upstream/v2fly/category-scholar-cn",
+    "upstream/v2fly/category-education-cn",
+    "upstream/v2fly/category-mooc-cn",
+]
+
+# Below this line: appended by `python3 -m rr draft`. Edit or move it freely;
+# the tool only ever appends and never rewrites what is here.
