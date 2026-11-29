@@ -1,0 +1,616 @@
+"""The daily sync workflow. A workflow cannot run here, but its shell can: the
+script of every step is taken out of the file and run against a local bare
+repository, with a stand-in for `gh` and for the commands that need the network."""
+
+import json
+import os
+import pathlib
+import re
+import shutil
+import stat
+import subprocess
+import sys
+import tempfile
+import unittest
+from rr import publish
+from rr.sync import PENDING_BRANCH, STAGES
+from tests.test_sync import BASE, C1, C2, RULES_UPSTREAM, catalog, lock, manifest
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+TEXT = (ROOT / ".github/workflows/sync.yml").read_text(encoding="utf-8")
+BUILD = (ROOT / ".github/workflows/build.yml").read_text(encoding="utf-8")
+TOKEN = "test-token"
+REMOTE_URL = f"https://x-access-token:{TOKEN}@github.com/o/r.git"
+
+
+def steps(text):
+    """id -> (the lines of the step before its script, its script), for every step with a run block."""
+    found, lines, index = {}, text.splitlines(), 0
+    head, step_id = [], None
+    while index < len(lines):
+        line = lines[index]
+        if re.match(r"\s+- (name|uses):", line):
+            head, step_id = [], None
+        head.append(line)
+        if match := re.fullmatch(r"\s+id: (\S+)", line):
+            step_id = match.group(1)
+        if match := re.fullmatch(r"(\s+)run: \|", line):
+            indent, body = len(match.group(1)) + 2, []
+            index += 1
+            while index < len(lines) and (not lines[index].strip() or lines[index].startswith(" " * indent)):
+                body.append(lines[index][indent:])
+                index += 1
+            assert step_id and step_id not in found, f"a step with a script needs its own id: {head}"
+            found[step_id] = ("\n".join(head), "\n".join(body).rstrip() + "\n")
+            continue
+        index += 1
+    return found
+
+
+STEPS = steps(TEXT)
+# The variables every step gets: the branch for a sync that needs a person, and the title that asks for one.
+ENV = dict(re.findall(r"^  ([A-Z_]+): (.+)$", TEXT[TEXT.index("\nenv:\n"):TEXT.index("\njobs:\n")], re.MULTILINE))
+
+
+def condition(step_id):
+    match = re.search(r"^\s+if: (.+)$", STEPS[step_id][0], re.MULTILINE)
+    return match.group(1) if match else None
+
+
+class TextTest(unittest.TestCase):
+    def test_it_runs_once_a_day_off_the_hour_and_by_hand(self):
+        (minute, hour, *rest), = re.findall(r'- cron: "(\S+) (\S+) (\S+) (\S+) (\S+)"', TEXT)
+        self.assertEqual(rest, ["*", "*", "*"])
+        self.assertTrue(minute.isdigit() and hour.isdigit())
+        self.assertNotIn(int(minute), (0, 30))
+        self.assertIn("\n  workflow_dispatch:\n", TEXT)
+        self.assertNotIn("push:", TEXT)
+        self.assertNotIn("pull_request:", TEXT)
+
+    def test_the_actions_are_the_two_of_the_build_workflow_at_the_same_commits(self):
+        uses = re.findall(r"uses: (\S+)", TEXT)
+        self.assertEqual(len(uses), 2)
+        self.assertEqual(set(uses), set(re.findall(r"uses: (\S+)", BUILD)))
+        for action in uses:
+            self.assertRegex(action, r"^actions/[a-z-]+@[0-9a-f]{40}$")
+
+    def test_main_is_checked_out_without_leaving_the_token_behind_and_python_is_3_13(self):
+        checkout = TEXT[TEXT.index("- uses: actions/checkout@"):TEXT.index("- uses: actions/setup-python@")]
+        self.assertIn("ref: main\n", checkout)
+        self.assertIn("persist-credentials: false\n", checkout)
+        self.assertIn('python-version: "3.13"\n', TEXT)
+
+    def test_it_shares_the_concurrency_group_of_a_build_on_main(self):
+        (group,) = re.findall(r"^  group: (.+)$", BUILD, re.MULTILINE)
+        self.assertIn("${{ github.ref }}", group)
+        on_main = group.replace("${{ github.ref }}", "refs/heads/main")
+        self.assertIn(f"\nconcurrency:\n  group: {on_main}\n  cancel-in-progress: false\n", TEXT)
+
+    def test_permissions_are_read_only_except_for_what_the_one_job_does(self):
+        self.assertIn("\npermissions:\n  contents: read\n\n", TEXT)
+        job = TEXT[TEXT.index("\njobs:\n"):TEXT.index("    steps:\n")]
+        granted = dict(re.findall(r"^      ([a-z-]+): (\w+)", job[job.index("    permissions:\n"):], re.MULTILINE))
+        self.assertEqual(granted, {"contents": "write", "pull-requests": "write", "issues": "write",
+                                   "actions": "write"})
+        self.assertRegex(job, r"\n    timeout-minutes: \d+\n")  # a run that hangs would hold back every publish
+
+    def test_the_token_is_only_ever_handed_over_in_the_environment(self):
+        for line in TEXT.splitlines():
+            if "github.token" in line or "secrets." in line:
+                self.assertRegex(line, r"^\s+(GH_TOKEN|GITHUB_TOKEN): \$\{\{ github\.token \}\}(\s+#.*)?$")
+        for step_id, (_head, script) in STEPS.items():
+            with self.subTest(step=step_id):
+                self.assertNotIn("${{", script)  # nothing is pasted into a script; values come as variables
+                self.assertNotIn("set -x", script)
+                self.assertNotRegex(script, r"(echo|printf|tee|>>?)[^\n]*TOKEN")
+                self.assertTrue(script.startswith("set -euo pipefail\n"), script)
+
+    def test_the_commit_is_made_as_the_same_bot_that_publishes(self):
+        name, email = (value.split("=", 1)[1] for value in publish._GIT if value.startswith("user."))
+        script = STEPS["commit"][1]
+        self.assertIn(f"user.name='{name}'", script)
+        self.assertIn(f"user.email='{email}'", script)
+
+    def test_the_stages_are_the_ones_the_note_knows_and_each_keeps_its_output(self):
+        names = [name for name, _label in STAGES]
+        for name in names:
+            head, script = STEPS[name]
+            self.assertIn("continue-on-error: true", head)
+            self.assertIn(f'| tee "$RUNNER_TEMP/sync/{name}.log"', script.replace("\\\n", " ").replace("  ", " "))
+            self.assertIn("2>&1", script)
+        self.assertEqual(re.findall(r'--stage "(\w+)=\$', STEPS["review"][1]), names)
+        self.assertIn("python3 -m rr draft", STEPS["draft"][1])
+        self.assertIn("python3 -m unittest discover -s tests -t . -v", STEPS["test"][1])
+        self.assertIn('python3 -m rr build --with-binaries --main-commit "$(git rev-parse HEAD)"',
+                      STEPS["build"][1])
+        self.assertIn("python3 -m rr verify", STEPS["verify"][1])
+
+    def test_every_step_waits_for_the_one_before_it(self):
+        self.assertIsNone(condition("fetch"))
+        self.assertEqual(condition("draft"), "steps.fetch.outputs.changed == 'true'")
+        self.assertEqual(condition("test"), "steps.draft.outcome == 'success'")
+        # the commit is made whatever the draft and the tests said: it is what a person gets to look at
+        self.assertEqual(condition("commit"), "steps.fetch.outputs.changed == 'true'")
+        self.assertNotIn("continue-on-error", STEPS["commit"][0])
+        self.assertEqual(condition("build"), "steps.test.outcome == 'success'")
+        self.assertEqual(condition("verify"), "steps.build.outcome == 'success'")
+        self.assertEqual(condition("check"), "steps.verify.outcome == 'success'")
+        self.assertNotIn("continue-on-error", STEPS["check"][0])  # an error of the comparison fails the run
+        self.assertEqual(condition("push"), "steps.check.outputs.verdict == 'pass'")
+        self.assertEqual(condition("close"), "steps.push.outputs.pushed == 'true'")
+        needs_review = "steps.commit.outcome == 'success' && steps.check.outputs.verdict != 'pass'"
+        self.assertEqual(condition("review"), needs_review)
+        self.assertEqual(condition("fail"), needs_review)
+        self.assertEqual(list(STEPS), ["fetch", "draft", "test", "commit", "build", "verify", "check", "push",
+                                       "close", "review", "fail"])
+
+    def test_the_stage_outcomes_reach_the_note(self):
+        head = STEPS["review"][0]
+        for name, _label in STAGES:
+            self.assertIn(f"{name.upper()}: ${{{{ steps.{name}.outcome }}}}", head)
+
+    def test_main_is_never_forced_and_the_pending_branch_always_is(self):
+        self.assertEqual(ENV["PENDING"], PENDING_BRANCH)
+        pushes = re.findall(r"git push(?:[^\n]*\\\n)*[^\n]*", TEXT)
+        self.assertEqual(len(pushes), 2)
+        to_main, to_pending = pushes
+        self.assertIn("refs/heads/main", to_main)
+        self.assertNotIn("--force", to_main)
+        self.assertNotIn("+", to_main.replace("++", ""))
+        self.assertNotIn(" -f", to_main)
+        self.assertIn("--force", to_pending)
+        self.assertIn('refs/heads/$PENDING"', to_pending)
+        self.assertNotIn("main", to_pending)
+
+    def test_publishing_is_left_to_the_build_workflow(self):
+        script = STEPS["push"][1]
+        self.assertLess(script.index("git push"), script.index("gh workflow run build.yml --ref main"))
+        self.assertIn("workflow_dispatch:", BUILD)
+        for copied in ("rr publish", "gh release", "release-bin"):
+            self.assertNotIn(copied, TEXT)
+
+
+# Whatever git setup the machine has (signing, hooks, another default branch) stays out of these repositories.
+GIT_ENV = {**{key: value for key, value in os.environ.items() if not key.startswith("GIT_")},
+           "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1", "GIT_TERMINAL_PROMPT": "0"}
+
+
+def git(*args, cwd):
+    return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", *args], cwd=cwd,
+                          check=True, capture_output=True, text=True, env=GIT_ENV).stdout.strip()
+
+
+FAKE_PYTHON = """#!/bin/sh
+# Stands in for python3 in a step: the commands that need the network or take minutes are played.
+for word in "$@"; do
+  [ "$word" != "${FAKE_FAIL:-}" ] || { echo "boom from $word"; echo "on stderr" >&2; exit 1; }
+done
+for word in "$@"; do
+  case "$word" in
+    fetch) [ -z "${FAKE_FETCH:-}" ] || sh "$FAKE_FETCH"; echo "fetched"; exit 0 ;;
+    draft|unittest|build|verify) echo "played $word"; exit 0 ;;
+  esac
+done
+exec "$REAL_PYTHON" "$@"
+"""
+
+FAKE_GH = """#!{python}
+# Stands in for gh: writes down how it was called and answers what the test told it to.
+import json, os, sys
+args = sys.argv[1:]
+call = {{"args": args, "token": os.environ.get("GH_TOKEN"), "repo": os.environ.get("GH_REPO")}}
+for index, arg in enumerate(args):
+    if arg == "--body-file":
+        call["body"] = open(args[index + 1], encoding="utf-8").read()
+    if arg.startswith("body=@"):
+        call["body"] = open(arg[len("body=@"):], encoding="utf-8").read()
+with open(os.environ["GH_LOG"], "a", encoding="utf-8") as log:
+    log.write(json.dumps(call) + "\\n")
+answers = json.load(open(os.environ["GH_ANSWERS"], encoding="utf-8"))
+answer = answers.get(" ".join(args[:2]), answers.get(args[0], ""))
+if isinstance(answer, dict):
+    sys.stderr.write(answer["stderr"])
+    sys.exit(answer["exit"])
+sys.stdout.write(answer)
+"""
+
+
+class ScriptTest(unittest.TestCase):
+    """Every step's script, run for real in a repository like the one the runner checks out."""
+
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.tmp = pathlib.Path(self._tmp.name)
+        self.addCleanup(self._tmp.cleanup)
+        self.remote = self.tmp / "remote.git"
+        git("init", "-q", "--bare", "-b", "main", str(self.remote), cwd=self.tmp)
+        seed = self.tmp / "seed"
+        git("init", "-q", "-b", "main", str(seed), cwd=self.tmp)
+        (seed / "upstream/a").mkdir(parents=True)
+        (seed / "rules").mkdir()
+        (seed / "upstream/a/x.list").write_text("DOMAIN,a.com\n")
+        (seed / "rules/upstream.toml").write_text(RULES_UPSTREAM)
+        (seed / "sources.lock.json").write_text(json.dumps(lock(a=C1)))
+        (seed / ".gitignore").write_text("dist/\n")
+        git("add", "-A", cwd=seed)
+        git("commit", "-q", "-m", "first", cwd=seed)
+        git("push", "-q", str(self.remote), "main", cwd=seed)
+        self.seed = seed
+        # What actions/checkout leaves: a shallow clone on main whose origin has no credentials.
+        self.repo = self.tmp / "repo"
+        git("clone", "-q", "--depth", "1", f"file://{self.remote}", str(self.repo), cwd=self.tmp)
+        self.base = git("rev-parse", "HEAD", cwd=self.repo)
+
+        bin_dir = self.tmp / "bin"
+        bin_dir.mkdir()
+        for name, text in (("python3", FAKE_PYTHON), ("gh", FAKE_GH.format(python=sys.executable)),
+                           ("sleep", "#!/bin/sh\n")):  # nothing here is worth waiting for
+            (bin_dir / name).write_text(text)
+            (bin_dir / name).chmod(stat.S_IRWXU)
+        self.work = self.tmp / "runner"
+        (self.work / "sync").mkdir(parents=True)
+        self.answers = {}
+        config = self.tmp / "gitconfig"
+        # The address the workflow pushes to leads to the local repository.
+        git("config", "--file", str(config), f"url.file://{self.remote}.insteadOf", REMOTE_URL, cwd=self.tmp)
+        self.env = {
+            **GIT_ENV, "PATH": f"{bin_dir}{os.pathsep}{os.environ['PATH']}", "HOME": str(self.tmp),
+            "GIT_CONFIG_GLOBAL": str(config), "GIT_CONFIG_NOSYSTEM": "1", "GIT_TERMINAL_PROMPT": "0",
+            "REAL_PYTHON": sys.executable, "PYTHONPATH": str(ROOT), "PYTHONDONTWRITEBYTECODE": "1",
+            "RUNNER_TEMP": str(self.work), "GITHUB_OUTPUT": str(self.work / "output"),
+            "GITHUB_STEP_SUMMARY": str(self.work / "summary"), "GITHUB_REPOSITORY": "o/r",
+            "GITHUB_SERVER_URL": "https://github.com", "GITHUB_RUN_ID": "7",
+            "GH_LOG": str(self.work / "gh.log"), "GH_ANSWERS": str(self.work / "answers.json"), **ENV}
+
+    def run_step(self, step_id, **env):
+        """Run the script of a step as the runner does. Returns (exit code, what it printed, its outputs)."""
+        for name in ("output", "summary"):
+            (self.work / name).write_text("")
+        (self.work / "answers.json").write_text(json.dumps(self.answers))
+        (self.work / "gh.log").write_text("")
+        script = self.tmp / f"{step_id}.sh"
+        script.write_text(STEPS[step_id][1])
+        result = subprocess.run(["bash", "--noprofile", "--norc", "-e", str(script)], cwd=self.repo,
+                                env={**self.env, **env}, capture_output=True, text=True, stdin=subprocess.DEVNULL)
+        outputs = dict(line.split("=", 1) for line in (self.work / "output").read_text().splitlines())
+        return result.returncode, result.stdout + result.stderr, outputs
+
+    def summary(self):
+        return (self.work / "summary").read_text(encoding="utf-8")
+
+    def gh_calls(self):
+        return [json.loads(line) for line in (self.work / "gh.log").read_text().splitlines()]
+
+    def remote_ref(self, name):
+        found = subprocess.run(["git", "rev-parse", "-q", "--verify", f"refs/heads/{name}"], cwd=self.remote,
+                               capture_output=True, text=True, env=GIT_ENV)
+        return found.stdout.strip() or None
+
+    def upstream_moves(self):
+        """What a fetch that found news leaves in the working tree."""
+        (self.repo / "upstream/a/x.list").write_text("DOMAIN,a.com\nDOMAIN,b.com\n")
+        (self.repo / "sources.lock.json").write_text(json.dumps(lock(a=C2)))
+
+    def commit(self):
+        self.upstream_moves()
+        code, out, outputs = self.run_step("commit")
+        self.assertEqual(code, 0, out)
+        return outputs["commit"]
+
+    def main_moves(self):
+        """Somebody pushes to main while the sync is running."""
+        (self.seed / "other.txt").write_text("x\n")
+        git("add", "-A", cwd=self.seed)
+        git("commit", "-q", "-m", "second", cwd=self.seed)
+        git("push", "-q", str(self.remote), "main", cwd=self.seed)
+        return git("rev-parse", "HEAD", cwd=self.seed)
+
+    # fetch
+
+    def test_fetch_without_news_ends_the_run_quietly(self):
+        code, out, outputs = self.run_step("fetch")
+        self.assertEqual(code, 0, out)
+        self.assertEqual(outputs, {"base": self.base, "changed": "false"})
+        self.assertEqual(self.summary(), "上游没有更新。\n")
+
+    def test_fetch_with_news_goes_on(self):
+        news = self.tmp / "news.sh"
+        news.write_text("echo DOMAIN,b.com >> upstream/a/x.list\n")
+        code, out, outputs = self.run_step("fetch", FAKE_FETCH=str(news))
+        self.assertEqual(code, 0, out)
+        self.assertEqual(outputs, {"base": self.base, "changed": "true"})
+        self.assertEqual(self.summary(), "")
+
+    def test_a_fetch_that_fails_fails_the_run_and_says_nothing_else(self):
+        code, _out, outputs = self.run_step("fetch", FAKE_FAIL="fetch")
+        self.assertNotEqual(code, 0)
+        self.assertNotIn("changed", outputs)
+
+    # the stages
+
+    def test_a_stage_that_fails_fails_its_step_although_its_output_is_piped(self):
+        for name, _label in STAGES:
+            word = "unittest" if name == "test" else name
+            with self.subTest(stage=name):
+                code, out, _outputs = self.run_step(name, FAKE_FAIL=word)
+                self.assertNotEqual(code, 0)
+                log = (self.work / f"sync/{name}.log").read_text()
+                self.assertEqual(log, f"boom from {word}\non stderr\n")
+                self.assertIn("boom from", out)
+                code, out, _outputs = self.run_step(name)
+                self.assertEqual(code, 0, out)
+                self.assertEqual((self.work / f"sync/{name}.log").read_text(), f"played {word}\n")
+
+    # commit
+
+    def test_the_commit_holds_the_snapshots_and_recipes_and_nothing_else(self):
+        (self.repo / "rules/upstream.toml").write_text(RULES_UPSTREAM + "# drafted\n")
+        (self.repo / "stray.txt").write_text("left by something\n")
+        commit = self.commit()
+        self.assertEqual(git("rev-parse", "HEAD", cwd=self.repo), commit)
+        self.assertEqual(git("rev-parse", "HEAD^", cwd=self.repo), self.base)
+        self.assertEqual(sorted(git("show", "--name-only", "--format=", "HEAD", cwd=self.repo).splitlines()),
+                         ["rules/upstream.toml", "sources.lock.json", "upstream/a/x.list"])
+        bot = dict(value.split("=", 1) for value in publish._GIT if value.startswith("user."))
+        self.assertEqual(bot["user.name"], "github-actions[bot]")
+        self.assertEqual(git("log", "-1", "--format=%an|%ae|%cn|%ce", cwd=self.repo),
+                         "|".join([bot["user.name"], bot["user.email"]] * 2))
+        self.assertEqual(git("log", "-1", "--format=%B", cwd=self.repo),
+                         f"sync: upstream snapshots of a\n\na: {C1[:12]} -> {C2[:12]} (o/a)")
+
+    # check
+
+    def publish_release(self, rulesets, files=("catalog.json", "manifest.json")):
+        release = self.tmp / "release"
+        git("init", "-q", "-b", "release", str(release), cwd=self.tmp)
+        data = {"catalog.json": catalog(rulesets), "manifest.json": manifest({"a": C1, "b": C1})}
+        for name in files:
+            (release / name).write_text(json.dumps(data[name]))
+        (release / "other.txt").write_text("x\n")
+        git("add", "-A", cwd=release)
+        git("commit", "-q", "-m", "release: x", cwd=release)
+        git("push", "-q", str(self.remote), "release", cwd=release)
+
+    def build_dist(self, rulesets):
+        (self.repo / "dist").mkdir()
+        (self.repo / "dist/catalog.json").write_text(json.dumps(catalog(rulesets)))
+        (self.repo / "dist/manifest.json").write_text(json.dumps(manifest({"a": C2, "b": C1})))
+
+    def test_check_passes_a_build_like_the_published_one(self):
+        self.publish_release(BASE)
+        self.build_dist({**BASE, "upstream/a/big": 990})
+        code, out, outputs = self.run_step("check")
+        self.assertEqual(code, 0, out)
+        self.assertEqual(outputs, {"verdict": "pass"})
+        self.assertIn("**放行。**", self.summary())
+        self.assertIn("| 1040 → 1030 |", self.summary())
+        self.assertEqual(self.summary(), (self.work / "sync/report.md").read_text(encoding="utf-8"))
+
+    def test_check_asks_for_a_review_without_failing_the_step(self):
+        self.publish_release(BASE)
+        self.build_dist({**BASE, "ai/ai": 500})
+        code, out, outputs = self.run_step("check")
+        self.assertEqual(code, 0, out)
+        self.assertEqual(outputs, {"verdict": "abnormal"})
+        self.assertIn("**需要过目，不自动发布。**", self.summary())
+
+    def test_check_passes_when_nothing_is_published_yet(self):
+        self.build_dist(BASE)
+        code, out, outputs = self.run_step("check")
+        self.assertEqual(code, 0, out)
+        self.assertEqual(outputs, {"verdict": "pass"})
+        self.assertIn("线上还没有发布过", self.summary())
+
+    def test_check_fails_the_step_when_the_comparison_cannot_be_made(self):
+        self.publish_release(BASE)
+        code, _out, outputs = self.run_step("check")  # nothing was built
+        self.assertNotIn(code, (0, 3))
+        self.assertEqual(outputs, {})
+
+    def test_check_fails_the_step_when_the_published_build_has_no_catalog(self):
+        self.publish_release(BASE, files=("manifest.json",))
+        self.build_dist(BASE)
+        code, _out, outputs = self.run_step("check")
+        self.assertNotEqual(code, 0)
+        self.assertEqual(outputs, {})
+
+    def test_check_fails_the_step_when_the_remote_cannot_be_asked(self):
+        self.build_dist(BASE)
+        git("remote", "set-url", "origin", f"file://{self.tmp}/not-there.git", cwd=self.repo)
+        code, _out, outputs = self.run_step("check")
+        self.assertNotEqual(code, 0)   # not "nothing is published yet"
+        self.assertEqual(outputs, {})
+
+    # push
+
+    def test_push_fast_forwards_main_and_starts_the_build(self):
+        commit = self.commit()
+        code, out, outputs = self.run_step("push", GH_TOKEN=TOKEN, GH_REPO="o/r", BASE=self.base, COMMIT=commit)
+        self.assertEqual(code, 0, out)
+        self.assertEqual(outputs, {"pushed": "true"})
+        self.assertEqual(self.remote_ref("main"), commit)
+        self.assertEqual([call["args"] for call in self.gh_calls()],
+                         [["workflow", "run", "build.yml", "--ref", "main"]])
+        self.assertEqual(self.gh_calls()[0]["token"], TOKEN)
+        self.assertIn(commit[:12], self.summary())
+        self.assertNotIn(TOKEN, out + self.summary())
+
+    def test_push_gives_up_without_failing_when_main_moved(self):
+        commit = self.commit()
+        moved = self.main_moves()
+        code, out, outputs = self.run_step("push", GH_TOKEN=TOKEN, GH_REPO="o/r", BASE=self.base, COMMIT=commit)
+        self.assertEqual(code, 0, out)
+        self.assertEqual(outputs, {})
+        self.assertEqual(self.remote_ref("main"), moved)
+        self.assertEqual(self.gh_calls(), [])
+        self.assertIn("放弃", self.summary())
+        self.assertIn(moved[:12], self.summary())
+
+    def hook(self, text):
+        path = self.remote / "hooks/pre-receive"
+        path.write_text("#!/bin/sh\n" + text)
+        path.chmod(stat.S_IRWXU)
+
+    def test_push_gives_up_when_main_moves_at_the_last_moment(self):
+        commit = self.commit()
+        (self.seed / "other.txt").write_text("x\n")
+        git("add", "-A", cwd=self.seed)
+        git("commit", "-q", "-m", "second", cwd=self.seed)
+        git("push", "-q", str(self.remote), "main:refs/heads/elsewhere", cwd=self.seed)
+        moved = git("rev-parse", "HEAD", cwd=self.seed)
+        # main is where it was when the script looks, and somewhere else once the push arrives
+        self.hook("unset GIT_QUARANTINE_PATH GIT_OBJECT_DIRECTORY GIT_ALTERNATE_OBJECT_DIRECTORIES\n"
+                  f"git update-ref refs/heads/main {moved}\nexit 1\n")
+        code, out, outputs = self.run_step("push", GH_TOKEN=TOKEN, GH_REPO="o/r", BASE=self.base, COMMIT=commit)
+        self.assertEqual(code, 0, out)
+        self.assertEqual(outputs, {})
+        self.assertEqual(self.remote_ref("main"), moved)
+        self.assertEqual(self.gh_calls(), [])
+        self.assertIn("放弃", self.summary())
+
+    def test_push_fails_when_it_is_refused_although_main_did_not_move(self):
+        commit = self.commit()
+        self.hook("echo 'protected branch' >&2\nexit 1\n")
+        code, out, outputs = self.run_step("push", GH_TOKEN=TOKEN, GH_REPO="o/r", BASE=self.base, COMMIT=commit)
+        self.assertNotEqual(code, 0)
+        self.assertEqual(outputs, {})
+        self.assertEqual(self.remote_ref("main"), self.base)
+        self.assertEqual(self.gh_calls(), [])
+        self.assertIn("被拒绝", self.summary())
+        self.assertNotIn(TOKEN, out + self.summary())
+
+    def test_push_fails_when_the_build_cannot_be_started(self):
+        commit = self.commit()
+        self.answers = {"workflow run": {"exit": 1, "stderr": "HTTP 500\n"}}
+        code, _out, outputs = self.run_step("push", GH_TOKEN=TOKEN, GH_REPO="o/r", BASE=self.base, COMMIT=commit)
+        self.assertNotEqual(code, 0)
+        self.assertEqual(self.remote_ref("main"), commit)
+        self.assertEqual(len(self.gh_calls()), 2)  # tried again once
+        self.assertIn("build", self.summary())
+        self.assertIn("手动", self.summary())
+
+    # close
+
+    def test_close_closes_the_pull_request_and_the_issue_that_asked_for_a_review(self):
+        self.answers = {"pr list": "12\n", "issue list": "30\n31\n"}
+        code, out, _outputs = self.run_step("close", GH_TOKEN=TOKEN, GH_REPO="o/r", COMMIT="c" * 40)
+        self.assertEqual(code, 0, out)
+        calls = [call["args"] for call in self.gh_calls()]
+        self.assertEqual(calls[0][:8], ["pr", "list", "--head", "sync/pending", "--base", "main", "--state", "open"])
+        self.assertEqual(calls[1][:3], ["pr", "close", "12"])
+        self.assertEqual(calls[2][:4], ["issue", "list", "--state", "open"])
+        self.assertIn(f'select(.title == "{ENV["TITLE"]}")', calls[2][-1])
+        self.assertEqual([call[:3] for call in calls[3:]], [["issue", "close", "30"], ["issue", "close", "31"]])
+        for call in (calls[1], calls[3], calls[4]):
+            self.assertEqual(call[3], "--comment")
+            self.assertIn("c" * 12, call[4])
+            self.assertIn("自动", call[4])
+
+    def test_close_does_nothing_when_nothing_is_open(self):
+        code, out, _outputs = self.run_step("close", GH_TOKEN=TOKEN, GH_REPO="o/r", COMMIT="c" * 40)
+        self.assertEqual(code, 0, out)
+        self.assertEqual([call["args"][:2] for call in self.gh_calls()], [["pr", "list"], ["issue", "list"]])
+
+    # review
+
+    def review(self, commit, **env):
+        (self.work / "sync/lock.json").write_text(json.dumps(lock(a=C1)))
+        (self.work / "sync/test.log").write_text("FAIL: test_known_content\nFAILED (failures=1)\n")
+        outcomes = {"DRAFT": "success", "TEST": "failure", "BUILD": "skipped", "VERIFY": "skipped"}
+        return self.run_step("review", GH_TOKEN=TOKEN, GH_REPO="o/r", COMMIT=commit, **{**outcomes, **env})
+
+    def test_review_puts_the_commit_on_the_pending_branch_and_opens_a_pull_request(self):
+        commit = self.commit()
+        self.answers = {"pr create": "https://github.com/o/r/pull/5\n"}
+        code, out, _outputs = self.review(commit)
+        self.assertEqual(code, 0, out)
+        self.assertEqual(self.remote_ref("sync/pending"), commit)
+        self.assertEqual(self.remote_ref("main"), self.base)
+        listed, created = self.gh_calls()
+        self.assertEqual(listed["args"][:8], ["pr", "list", "--head", "sync/pending", "--base", "main",
+                                              "--state", "open"])
+        self.assertEqual(created["args"][:8], ["pr", "create", "--base", "main", "--head", "sync/pending",
+                                               "--title", ENV["TITLE"]])
+        self.assertIn("“测试”这一步失败了", created["body"])
+        self.assertIn("FAILED (failures=1)", created["body"])
+        self.assertIn(f"`{C1[:12]}` → `{C2[:12]}`", created["body"])
+        self.assertIn("https://github.com/o/r/actions/runs/7", created["body"])
+        self.assertNotIn("compare/main", created["body"])
+        self.assertEqual(self.summary().strip(), "这次同步没有自动发布，等人过目：https://github.com/o/r/pull/5")
+        self.assertNotIn(TOKEN, out + created["body"])
+
+    def test_review_carries_the_report_when_the_comparison_found_something(self):
+        commit = self.commit()
+        (self.work / "sync/report.md").write_text("## 上游同步检查\n\n**需要过目，不自动发布。**\n", encoding="utf-8")
+        code, out, _outputs = self.review(commit, TEST="success", BUILD="success", VERIFY="success")
+        self.assertEqual(code, 0, out)
+        body = self.gh_calls()[1]["body"]
+        self.assertIn("## 上游同步检查", body)
+        self.assertIn("和线上的版本比较", body)
+        self.assertIn("合并这个 PR", body)
+
+    def test_review_overwrites_what_an_earlier_sync_left_on_the_pending_branch(self):
+        stale = self.main_moves()
+        git("push", "-q", str(self.remote), f"{stale}:refs/heads/sync/pending", cwd=self.seed)
+        git("push", "-q", "--force", str(self.remote), f"{self.base}:refs/heads/main", cwd=self.seed)
+        commit = self.commit()
+        code, out, _outputs = self.review(commit)
+        self.assertEqual(code, 0, out)
+        self.assertEqual(self.remote_ref("sync/pending"), commit)
+
+    def test_review_updates_the_pull_request_that_is_already_open(self):
+        commit = self.commit()
+        self.answers = {"pr list": "12\n"}
+        code, out, _outputs = self.review(commit)
+        self.assertEqual(code, 0, out)
+        _listed, patched = self.gh_calls()
+        self.assertEqual(patched["args"][:5], ["api", "--silent", "--method", "PATCH", "repos/o/r/pulls/12"])
+        self.assertIn("“测试”这一步失败了", patched["body"])
+        self.assertIn("https://github.com/o/r/pull/12", self.summary())
+
+    def test_review_opens_an_issue_when_no_pull_request_may_be_opened(self):
+        commit = self.commit()
+        self.answers = {"pr create": {"exit": 1, "stderr": "GitHub Actions is not permitted to create or "
+                                                            "approve pull requests (createPullRequest)\n"},
+                        "issue create": "https://github.com/o/r/issues/9\n"}
+        code, out, _outputs = self.review(commit)
+        self.assertEqual(code, 0, out)
+        self.assertEqual(self.remote_ref("sync/pending"), commit)
+        _listed, _refused, issues, created = self.gh_calls()
+        self.assertEqual(issues["args"][:4], ["issue", "list", "--state", "open"])
+        self.assertIn(f'select(.title == "{ENV["TITLE"]}")', issues["args"][-1])
+        self.assertEqual(created["args"][:4], ["issue", "create", "--title", ENV["TITLE"]])
+        self.assertIn("](https://github.com/o/r/compare/main...sync/pending?expand=1)", created["body"])
+        self.assertIn("开的是 issue", created["body"])
+        self.assertIn("https://github.com/o/r/issues/9", self.summary())
+
+    def test_review_comments_on_the_issue_that_is_already_open(self):
+        commit = self.commit()
+        self.answers = {"pr create": {"exit": 1, "stderr": "not permitted\n"}, "issue list": "9\n"}
+        code, out, _outputs = self.review(commit)
+        self.assertEqual(code, 0, out)
+        *_, commented = self.gh_calls()
+        self.assertEqual(commented["args"][:3], ["issue", "comment", "9"])
+        self.assertIn("compare/main...sync/pending", commented["body"])
+        self.assertEqual([call["args"][:2] for call in self.gh_calls()],
+                         [["pr", "list"], ["pr", "create"], ["issue", "list"], ["issue", "comment"]])
+        self.assertIn("https://github.com/o/r/issues/9", self.summary())
+
+    def test_review_fails_when_nobody_could_be_told(self):
+        commit = self.commit()
+        self.answers = {"pr create": {"exit": 1, "stderr": "no\n"}, "issue create": {"exit": 1, "stderr": "no\n"}}
+        code, _out, _outputs = self.review(commit)
+        self.assertNotEqual(code, 0)
+
+    def test_a_sync_that_needs_a_review_ends_as_a_failed_run(self):
+        code, _out, _outputs = self.run_step("fail")
+        self.assertEqual(code, 1)
+
+
+@unittest.skipUnless(shutil.which("bash"), "the scripts of the workflow are bash")
+class BashTest(unittest.TestCase):
+    def test_every_script_is_valid_bash(self):
+        for step_id, (_head, script) in STEPS.items():
+            with self.subTest(step=step_id):
+                checked = subprocess.run(["bash", "-n"], input=script, capture_output=True, text=True)
+                self.assertEqual((checked.returncode, checked.stderr), (0, ""))
