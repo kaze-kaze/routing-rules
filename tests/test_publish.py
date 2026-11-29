@@ -189,6 +189,19 @@ class PublishTest(unittest.TestCase):
                 self.assert_refused(re.escape(rel))
                 (self.dist / rel).write_bytes(saved)
 
+    def test_a_catalog_that_names_a_missing_provenance_file_is_never_published(self):
+        publish(self.dist, str(self.remote), main_commit="c1")
+        self.stamp("c2")
+        merged = {"name": "misc/mix", "provenance": "provenance/misc/mix.tsv",
+                  "formats": {"standard": {"path": "standard/upstream/t/a.list"}}}
+        (self.dist / "catalog.json").write_text(
+            json.dumps({**CATALOG, "rulesets": [*CATALOG["rulesets"], merged]}) + "\n")
+        self.assert_refused(re.escape("provenance/misc/mix.tsv"))
+        (self.dist / "provenance/misc").mkdir(parents=True)
+        (self.dist / "provenance/misc/mix.tsv").write_text("DOMAIN\ta.com\tupstream/t/a\n")
+        self.assertTrue(publish(self.dist, str(self.remote), main_commit="c2"))
+        self.assertIn("provenance/misc/mix.tsv", self.files("release"))
+
     def test_a_build_of_another_commit_is_never_published(self):
         publish(self.dist, str(self.remote), main_commit="c1")
         self.assert_refused("built from c1, not c2")
@@ -225,6 +238,11 @@ class PublishRealBuildTest(unittest.TestCase):
         (self.repo / "sources.toml").write_text(SOURCES_TOML)
         (self.repo / "sources.lock.json").write_text(json.dumps(LOCK))
         (self.repo / "upstream/t/A.list").write_text("DOMAIN-SUFFIX,example.com\n")
+        (self.repo / "rules").mkdir()
+        (self.repo / "rules/upstream.toml").write_text(
+            '[draft]\nfolder_priority = []\ngeneric = []\ngroups = []\nads = []\n'
+            'region_cn = "upstream/v/none-cn"\nregion_global = "upstream/v/none-global"\n\n'
+            '[[keep]]\nmatch = ["upstream/t/a"]\nwhy = "test"\n')
 
     def build(self, commit, srs):
         build(self.repo, self.dist, main_commit=commit,

@@ -30,7 +30,7 @@ class Built:
     match: tuple[str, ...]
     no_match: tuple[str, ...]
     excluded: int  # rules removed by its custom/exclude list
-    markers_dropped: int = 0  # marker rules ([markers] drop) taken out when it was put together
+    markers_dropped: int = 0  # marker rules ([markers] drop) kept out of it, directly or through its members
 
 
 @dataclass(frozen=True)
@@ -117,6 +117,7 @@ def build_layers(raw: RawLayer, recipes: Recipes, custom: Custom, licenses: Mapp
     problems: list[str] = []
     unused: list[tuple[str, str]] = []
     built: dict[str, Built] = {}
+    kept_out: dict[str, frozenset[Rule]] = {}  # rule set -> the marker rules that did not get into it
 
     def raw_rules(name: str) -> tuple[Rule, ...]:
         return raw_sets[name].rules if name in raw_sets else ()  # an empty list contributes nothing
@@ -128,6 +129,7 @@ def build_layers(raw: RawLayer, recipes: Recipes, custom: Custom, licenses: Mapp
 
     def finish(name: str, layer: str, folder: str, region: str | None, members: list[str],
                parts: list[Origins], match: tuple[str, ...], no_match: tuple[str, ...]) -> None:
+        inherited = frozenset(rule for member in members for rule in kept_out.get(member, ()))
         if name in custom.add:
             members = [*members, _CUSTOM_ADD + name]
             parts = [*parts, tag(custom.add[name], _CUSTOM_ADD + name)]
@@ -135,6 +137,7 @@ def build_layers(raw: RawLayer, recipes: Recipes, custom: Custom, licenses: Mapp
         dropped = [rule for rule in origins if rule in markers]
         for rule in dropped:
             del origins[rule]
+        kept_out[name] = inherited.union(dropped)
         excluded = 0
         if name in custom.exclude:
             result = apply_excludes(origins, custom.exclude[name])
@@ -160,7 +163,7 @@ def build_layers(raw: RawLayer, recipes: Recipes, custom: Custom, licenses: Mapp
         built[name] = Built(
             ruleset=RuleSet(name=name, source="", origin="", rules=tuple(origins), layer=layer, credits=credits),
             folder=folder, region=region, members=tuple(sorted(members)), origins=origins,
-            match=match, no_match=no_match, excluded=excluded, markers_dropped=len(dropped))
+            match=match, no_match=no_match, excluded=excluded, markers_dropped=len(kept_out[name]))
 
     for name, service in services.items():
         finish(name, "merged", service.folder, service.region, list(service.sources),

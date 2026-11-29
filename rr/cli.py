@@ -66,6 +66,11 @@ def _cmd_build(args: argparse.Namespace) -> int:
                  "tool_versions": tools.versions}
     catalog = build(root, Path(args.out), main_commit=args.main_commit, **extra)
     print(f"built {len(catalog['rulesets'])} rulesets ({len(catalog['empty'])} empty) -> {args.out}")
+    leaks = catalog["report"]["leaks"]
+    if leaks:
+        # An exclusion list only governs its own rule set: say so where nobody can miss it.
+        print(f"note: {len(leaks)} exclusion line(s) did not carry over to a bundle, which still matches them; "
+              f"see {args.out}/overview.md")
     return 0
 
 

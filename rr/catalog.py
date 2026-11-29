@@ -6,8 +6,10 @@ from __future__ import annotations
 from collections.abc import Mapping, Sequence
 
 from rr.adapters import AdapterOutput
-from rr.model import Kind
+from rr.layers import Built, Layers
+from rr.model import Kind, RuleSet
 from rr.rawlayer import RawLayer
+from rr.recipes import Recipes
 from rr.sources import Source
 
 SOFTWARE = ("surge", "mihomo", "sing-box", "xray")  # fixed order, after "standard"
@@ -21,23 +23,59 @@ _NOTE_LABELS = {
 }
 
 
-def build_catalog(raw: RawLayer, outputs: Mapping[str, AdapterOutput],
+def provenance_path(name: str) -> str:
+    """Where the provenance file of a merged or bundle rule set is written, relative to the output root."""
+    return f"provenance/{name}.tsv"
+
+
+def _formats(rs: RuleSet, outputs: Mapping[str, AdapterOutput]) -> dict:
+    formats = {"standard": {"path": f"standard/{rs.name}.list"}}
+    for software in SOFTWARE:
+        if software not in outputs:
+            continue
+        entry = dict(outputs[software].refs.get(rs.name, {}))
+        if rs.name in outputs[software].omitted:
+            entry["omitted"] = dict(outputs[software].omitted[rs.name])
+        formats[software] = entry
+    return formats
+
+
+def _built_entry(built: Built, aliases: Mapping[str, list[str]], outputs: Mapping[str, AdapterOutput],
+                 licenses: Mapping[str, str]) -> dict:
+    rs = built.ruleset
+    return {
+        "name": rs.name, "layer": rs.layer, "folder": built.folder, "region": built.region,
+        "aliases": aliases.get(rs.name, []), "members": list(built.members),
+        "sources": [{"id": source, "license": license} for source, license in rs.credits],
+        "license": rs.license_in(licenses), "total": len(rs.rules), "counts": rs.counts(),
+        "excluded": built.excluded, "provenance": provenance_path(rs.name),
+        "assert": {"match": list(built.match), "no_match": list(built.no_match)},
+        "formats": _formats(rs, outputs)}
+
+
+def build_catalog(raw: RawLayer, layers: Layers, recipes: Recipes, outputs: Mapping[str, AdapterOutput],
                   licenses: Mapping[str, str]) -> dict:
-    rulesets = []
-    for rs in raw.rulesets:
-        formats = {"standard": {"path": f"standard/{rs.name}.list"}}
-        for software in SOFTWARE:
-            if software not in outputs:
-                continue
-            entry = dict(outputs[software].refs.get(rs.name, {}))
-            if rs.name in outputs[software].omitted:
-                entry["omitted"] = dict(outputs[software].omitted[rs.name])
-            formats[software] = entry
-        rulesets.append({
-            "name": rs.name, "layer": "upstream", "source": rs.source, "origin": rs.origin,
-            "license": rs.license_in(licenses), "total": len(rs.rules), "counts": rs.counts(),
-            "notes": dict(rs.notes), "formats": formats})
-    return {"schema": 1, "rulesets": rulesets, "empty": list(raw.empty)}
+    """catalog.json, schema 2: the three layers in one list, sorted by name, and the folders."""
+    aliases: dict[str, list[str]] = {}  # service name -> the alias keys that lead to it, sorted
+    by_key = {service.key: service.name for service in recipes.services()}
+    for alias, target in sorted(recipes.aliases.items()):
+        if target in by_key:
+            aliases.setdefault(by_key[target], []).append(alias)
+    rulesets = [_built_entry(built, aliases, outputs, licenses) for built in layers.built]
+    rulesets += [{"name": rs.name, "layer": "upstream", "folder": "upstream", "source": rs.source,
+                  "origin": rs.origin, "license": rs.license_in(licenses), "total": len(rs.rules),
+                  "counts": rs.counts(), "notes": dict(rs.notes), "formats": _formats(rs, outputs)}
+                 for rs in raw.rulesets]
+    folders = [{"id": folder.id, "title": folder.title, "services": len(folder.services),
+                "bundles": sorted(bundle.name for bundle in folder.bundles)} for folder in recipes.folders]
+    folders.append({"id": "upstream", "title": "原料层", "services": 0, "bundles": []})
+    report = {
+        # how many merged and bundle rule sets a marker rule ([markers] drop) was kept out of
+        "marker_rules_dropped": sum(1 for built in layers.built if built.markers_dropped),
+        "unused_excludes": [{"ruleset": name, "line": line} for name, line in layers.unused_excludes],
+        "leaks": [{"ruleset": name, "line": line, "bundle": bundle} for name, line, bundle in layers.leaks]}
+    return {"schema": 2, "folders": folders, "rulesets": sorted(rulesets, key=lambda entry: entry["name"]),
+            "empty": list(raw.empty), "report": report}
 
 
 def build_manifest(sources: Sequence[Source], lock: Mapping[str, dict], catalog: dict, *,
@@ -53,7 +91,9 @@ def build_manifest(sources: Sequence[Source], lock: Mapping[str, dict], catalog:
         "tools": dict(tool_versions),
         "totals": {"rulesets": len(catalog["rulesets"]),
                    "rules": sum(entry["total"] for entry in catalog["rulesets"]),
-                   "empty": len(catalog["empty"])},
+                   "empty": len(catalog["empty"]),
+                   "layers": {layer: sum(1 for entry in catalog["rulesets"] if entry["layer"] == layer)
+                              for layer in ("upstream", "merged", "bundle")}},
     }
 
 
@@ -103,7 +143,7 @@ def render_overview(catalog: dict, sources: Sequence[Source]) -> str:
         "|---|---|---|",
     ]
     for source in sources:
-        own = [entry for entry in rulesets if entry["source"] == source.id]
+        own = [entry for entry in rulesets if entry.get("source") == source.id]  # the raw layer only
         lines.append(f"| {source.id} | {len(own)} | {sum(entry['total'] for entry in own)} |")
 
     lines += ["", "## 各软件少了的规则", "",
@@ -129,7 +169,7 @@ def render_overview(catalog: dict, sources: Sequence[Source]) -> str:
     lines += ["", "## 解析时没并入的行", ""]
     notes: dict[str, int] = {}
     for entry in rulesets:
-        for key, count in entry["notes"].items():
+        for key, count in entry.get("notes", {}).items():
             notes[key] = notes.get(key, 0) + count
     for key in sorted(notes):
         label = f"（{_NOTE_LABELS[key]}）" if key in _NOTE_LABELS else ""
@@ -146,3 +186,7 @@ def render_overview(catalog: dict, sources: Sequence[Source]) -> str:
     if not catalog["empty"]:
         lines.append("（无）")
     return "\n".join(lines) + "\n"
+
+
+def render_taxonomy(recipes: Recipes, layers: Layers, raw: RawLayer) -> str:
+    return "# 分类总表\n"

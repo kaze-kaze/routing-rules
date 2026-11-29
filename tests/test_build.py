@@ -24,6 +24,30 @@ strip_suffix = ".list"
 '''
 LOCK = {"t": {"repo": "o/r", "branch": "main", "commit": "1" * 40,
               "committed_at": "2026-11-24T14:55:41Z", "files": 3}}
+RULES_UPSTREAM = '''[draft]
+folder_priority = []
+generic = []
+groups = []
+ads = []
+region_cn = "upstream/v/none-cn"
+region_global = "upstream/v/none-global"
+
+[[keep]]
+match = ["upstream/t/asn", "upstream/t/empty"]
+why = "test"
+'''
+RULES_MISC = '''[folder]
+title = "还没归类"
+
+[bundle.all]
+members = ["misc/mix"]
+match = ["www.example.com"]
+no_match = ["example.org"]
+
+[service.mix]
+region = "global"
+sources = ["upstream/t/mix"]
+'''
 
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -58,22 +82,56 @@ class BuildTest(unittest.TestCase):
             "DOMAIN-SUFFIX,example.com\nIP-CIDR,203.0.113.0/24,no-resolve\nUSER-AGENT,Naver TV*\n")
         (self.repo / "upstream/t/Asn.list").write_text("IP-ASN,13335\n")
         (self.repo / "upstream/t/Empty.list").write_text("# nothing\n")
+        (self.repo / "rules").mkdir()
+        (self.repo / "rules/upstream.toml").write_text(RULES_UPSTREAM)
+        (self.repo / "rules/misc.toml").write_text(RULES_MISC)
 
     def test_outputs_and_catalog(self):
         out = self.repo / "dist"
         catalog = build(self.repo, out, main_commit="abc")
         self.assertEqual(sorted(tree(out)), sorted([
             MARKER, COMPLETE, "SOURCES.md", "binaries.sha256", "catalog.json", "manifest.json", "overview.md",
+            "taxonomy.md",
             "standard/upstream/t/asn.list", "standard/upstream/t/mix.list",
-            "surge/upstream/t/asn.list", "surge/upstream/t/mix.list",
-            "mihomo/upstream/t/asn.list", "mihomo/upstream/t/mix.list",
-            "sing-box/upstream/t/mix.json", "xray/rr-site.dat", "xray/rr-ip.dat"]))
+            "standard/misc/all.list", "standard/misc/mix.list",
+            "surge/upstream/t/asn.list", "surge/upstream/t/mix.list", "surge/misc/all.list", "surge/misc/mix.list",
+            "mihomo/upstream/t/asn.list", "mihomo/upstream/t/mix.list", "mihomo/misc/all.list", "mihomo/misc/mix.list",
+            "sing-box/upstream/t/mix.json", "sing-box/misc/all.json", "sing-box/misc/mix.json",
+            "provenance/misc/all.tsv", "provenance/misc/mix.tsv",
+            "xray/rr-site.dat", "xray/rr-ip.dat"]))
         self.assertEqual(json.loads((out / "catalog.json").read_text()), catalog)
-        self.assertEqual(catalog["schema"], 1)
+        self.assertEqual(catalog["schema"], 2)
+        self.assertEqual(catalog["folders"], [
+            {"id": "misc", "title": "还没归类", "services": 1, "bundles": ["misc/all"]},
+            {"id": "upstream", "title": "原料层", "services": 0, "bundles": []}])
         self.assertEqual(catalog["empty"], ["upstream/t/empty"])
-        self.assertEqual([r["name"] for r in catalog["rulesets"]], ["upstream/t/asn", "upstream/t/mix"])
+        self.assertEqual([r["name"] for r in catalog["rulesets"]],
+                         ["misc/all", "misc/mix", "upstream/t/asn", "upstream/t/mix"])
+        formats = {
+            "standard": {"path": "standard/misc/mix.list"},
+            "surge": {"path": "surge/misc/mix.list"},
+            "mihomo": {"path": "mihomo/misc/mix.list", "omitted": {"USER-AGENT": 1}},
+            "sing-box": {"path": "sing-box/misc/mix.json", "binary": "sing-box/misc/mix.srs",
+                         "omitted": {"USER-AGENT": 1}},
+            "xray": {"site": {"file": "rr-site.dat", "tag": "misc/mix"},
+                     "ip": {"file": "rr-ip.dat", "tag": "misc/mix"}, "omitted": {"USER-AGENT": 1}}}
         self.assertEqual(catalog["rulesets"][1], {
-            "name": "upstream/t/mix", "layer": "upstream", "source": "t", "origin": "Mix.list",
+            "name": "misc/mix", "layer": "merged", "folder": "misc", "region": "global", "aliases": [],
+            "members": ["upstream/t/mix"], "sources": [{"id": "t", "license": "MIT"}], "license": "MIT",
+            "total": 3, "counts": {"DOMAIN-SUFFIX": 1, "IP-CIDR": 1, "USER-AGENT": 1}, "excluded": 0,
+            "provenance": "provenance/misc/mix.tsv", "assert": {"match": [], "no_match": []},
+            "formats": formats})
+        bundle = catalog["rulesets"][0]
+        self.assertEqual((bundle["layer"], bundle["region"], bundle["members"], bundle["assert"]),
+                         ("bundle", None, ["misc/mix"], {"match": ["www.example.com"], "no_match": ["example.org"]}))
+        self.assertEqual(catalog["rulesets"][3]["folder"], "upstream")
+        self.assertEqual(catalog["rulesets"][3]["layer"], "upstream")
+        self.assertEqual((out / "provenance/misc/mix.tsv").read_text(),
+                         "DOMAIN-SUFFIX\texample.com\tupstream/t/mix\n"
+                         "IP-CIDR\t203.0.113.0/24\tupstream/t/mix\n"
+                         "USER-AGENT\tNaver TV*\tupstream/t/mix\n")
+        self.assertEqual(catalog["rulesets"][3], {
+            "name": "upstream/t/mix", "layer": "upstream", "folder": "upstream", "source": "t", "origin": "Mix.list",
             "license": "MIT", "total": 3,
             "counts": {"DOMAIN-SUFFIX": 1, "IP-CIDR": 1, "USER-AGENT": 1}, "notes": {},
             "formats": {
@@ -85,8 +143,8 @@ class BuildTest(unittest.TestCase):
                 "xray": {"site": {"file": "rr-site.dat", "tag": "upstream/t/mix"},
                          "ip": {"file": "rr-ip.dat", "tag": "upstream/t/mix"},
                          "omitted": {"USER-AGENT": 1}}}})
-        self.assertEqual(catalog["rulesets"][0]["formats"]["sing-box"], {"omitted": {"IP-ASN": 1}})
-        self.assertEqual(catalog["rulesets"][0]["formats"]["xray"], {"omitted": {"IP-ASN": 1}})
+        self.assertEqual(catalog["rulesets"][2]["formats"]["sing-box"], {"omitted": {"IP-ASN": 1}})
+        self.assertEqual(catalog["rulesets"][2]["formats"]["xray"], {"omitted": {"IP-ASN": 1}})
 
     def test_manifest_sources_and_overview(self):
         out = self.repo / "dist"
@@ -96,13 +154,14 @@ class BuildTest(unittest.TestCase):
             "sources": {"t": {"repo": "o/r", "branch": "main", "commit": "1" * 40,
                               "committed_at": "2026-11-24T14:55:41Z", "license": "MIT"}},
             "tools": {"sing-box": "1.14.2"},
-            "totals": {"rulesets": 2, "rules": 4, "empty": 1}})
+            "totals": {"rulesets": 4, "rules": 10, "empty": 1,
+                       "layers": {"upstream": 2, "merged": 1, "bundle": 1}}})
         sources_md = (out / "SOURCES.md").read_text()
         self.assertIn("| t | https://github.com/o/r | main | " + "1" * 40 + " | 2026-11-24T14:55:41Z | MIT | 3 |",
                       sources_md)
         overview = (out / "overview.md").read_text()
-        for line in ["- 规则集：2 份", "- 规则：4 条", "- 空清单：1 份", "| t | 2 | 4 |",
-                     "| sing-box | IP-ASN | 1 |", "| sing-box | USER-AGENT | 1 |",
+        for line in ["- 规则集：4 份", "- 规则：10 条", "- 空清单：1 份", "| t | 2 | 4 |",
+                     "| sing-box | IP-ASN | 1 |", "| sing-box | USER-AGENT | 3 |",
                      "| surge | — | 0 |", "- upstream/t/empty"]:
             with self.subTest(line=line):
                 self.assertIn(line, overview)
@@ -128,7 +187,7 @@ class BuildTest(unittest.TestCase):
     def test_compile_hook_is_called_for_every_singbox_file(self):
         calls = []
         build(self.repo, self.repo / "dist", compile_srs=lambda j, s: calls.append((j.name, s.name)))
-        self.assertEqual(calls, [("mix.json", "mix.srs")])
+        self.assertEqual(calls, [("all.json", "all.srs"), ("mix.json", "mix.srs"), ("mix.json", "mix.srs")])
 
     def test_completion_marker_is_written_and_says_what_was_built(self):
         out = self.repo / "dist"
@@ -153,7 +212,8 @@ class BuildTest(unittest.TestCase):
         out = self.repo / "dist"
         build(self.repo, out, compile_srs=lambda json_path, srs_path: srs_path.write_bytes(b"SRS1"))
         files = tree(out)
-        binaries = ["sing-box/upstream/t/mix.srs", "xray/rr-ip.dat", "xray/rr-site.dat"]
+        binaries = ["sing-box/misc/all.srs", "sing-box/misc/mix.srs", "sing-box/upstream/t/mix.srs",
+                    "xray/rr-ip.dat", "xray/rr-site.dat"]
         self.assertEqual(files["binaries.sha256"].decode(), "".join(
             f"{hashlib.sha256(files[rel]).hexdigest()}  {rel}\n" for rel in binaries))
 
@@ -170,7 +230,8 @@ license = "CC-BY-SA-2.0"
         out = self.repo / "dist"
         catalog = build(self.repo, out)
         self.assertEqual({r["name"]: r["license"] for r in catalog["rulesets"]},
-                         {"upstream/t/asn": "CC-BY-SA-2.0", "upstream/t/mix": "MIT"})
+                         {"misc/all": "MIT", "misc/mix": "MIT",
+                          "upstream/t/asn": "CC-BY-SA-2.0", "upstream/t/mix": "MIT"})
         for rel in ("standard/upstream/t/asn.list", "surge/upstream/t/asn.list", "mihomo/upstream/t/asn.list"):
             with self.subTest(rel=rel):
                 self.assertIn("# license: CC-BY-SA-2.0\n", (out / rel).read_text())
@@ -188,6 +249,11 @@ license = "CC-BY-SA-2.0"
             f"{d} @{attr}\n" for d, attr in zip(domains, ["ads", "cn", "!cn", "tracker"] * 15)))
         (self.repo / "upstream/v/data/wrapper").write_text("include:base\ninclude:other @-ads\nfull:w.example.io\n")
         (self.repo / "upstream/v/data/other").write_text("keyword:exam @ads\no.example.io &target @cn\n")
+        (self.repo / "rules/upstream.toml").write_text(
+            RULES_UPSTREAM.replace('"upstream/t/empty"]', '"upstream/t/empty", "upstream/v/*"]'))
+        (self.repo / "rules/misc.toml").write_text(
+            RULES_MISC + '\n[service.many]\nregion = "none"\n'
+                         'sources = ["upstream/t/many", "upstream/v/wrapper"]\n')
         script = ("import pathlib, sys\nfrom rr.build import build\n"
                   "build(pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]), main_commit='abc')\n")
         for seed in ("1", "2"):
@@ -196,3 +262,62 @@ license = "CC-BY-SA-2.0"
         first, second = tree(self.repo / "seed1"), tree(self.repo / "seed2")
         self.assertGreater(len(first), 40)
         self.assertEqual(first, second)
+
+    def test_custom_lists_change_the_merged_layer_and_never_the_raw_one(self):
+        (self.repo / "custom/add/misc").mkdir(parents=True)
+        (self.repo / "custom/add/misc/mix.list").write_text("DOMAIN,added.example\n")
+        out = self.repo / "dist"
+        build(self.repo, out)
+        merged = (out / "standard/misc/mix.list").read_text()
+        self.assertIn("# sources: custom (AGPL-3.0), t (MIT)\n", merged)
+        self.assertIn("DOMAIN,added.example\n", merged)
+        self.assertIn("DOMAIN\tadded.example\tcustom/add/misc/mix\n", (out / "provenance/misc/mix.tsv").read_text())
+        self.assertIn("DOMAIN,added.example\n", (out / "standard/misc/all.list").read_text())
+        self.assertNotIn("added.example", (out / "standard/upstream/t/mix.list").read_text())
+
+    def test_an_exclusion_that_breaks_an_assertion_fails_the_build(self):
+        (self.repo / "custom/exclude/misc").mkdir(parents=True)
+        (self.repo / "custom/exclude/misc/mix.list").write_text("DOMAIN-SUFFIX,example.com\n")
+        with self.assertRaisesRegex(BuildError, "misc/all: must match 'www.example.com'"):
+            build(self.repo, self.repo / "dist")
+        self.assertFalse((self.repo / "dist" / COMPLETE).exists())
+
+    def test_a_rule_with_a_tab_cannot_go_into_a_provenance_file(self):
+        (self.repo / "upstream/t/Mix.list").write_text("DOMAIN-SUFFIX,example.com\nUSER-AGENT,Naver\tTV*\n")
+        with self.assertRaisesRegex(BuildError, "misc/all: .*tab"):   # the first rule set that holds the rule
+            build(self.repo, self.repo / "dist")
+
+    def test_a_marker_rule_is_dropped_above_the_raw_layer_and_the_drop_is_counted(self):
+        (self.repo / "rules/upstream.toml").write_text(
+            RULES_UPSTREAM + '\n[markers]\ndrop = ["USER-AGENT,Naver TV*"]\n')
+        out = self.repo / "dist"
+        catalog = build(self.repo, out)
+        self.assertIn("USER-AGENT,Naver TV*\n", (out / "standard/upstream/t/mix.list").read_text())
+        for rel in ("standard/misc/mix.list", "standard/misc/all.list", "provenance/misc/mix.tsv"):
+            with self.subTest(rel=rel):
+                self.assertNotIn("Naver", (out / rel).read_text())
+        self.assertEqual(catalog["report"]["marker_rules_dropped"], 2)      # misc/mix, and misc/all through it
+
+    def run_build_command(self):
+        return subprocess.run([sys.executable, "-m", "rr", "build"], cwd=self.repo, text=True,
+                              capture_output=True, env={**os.environ, "PYTHONPATH": str(ROOT)})
+
+    def test_the_build_command_says_when_an_exclusion_did_not_reach_a_bundle(self):
+        done = self.run_build_command()
+        self.assertEqual((done.returncode, done.stdout), (0, "built 4 rulesets (1 empty) -> dist\n"), done.stderr)
+        # The bundle now also takes the upstream list itself, so what the service excludes comes back in.
+        (self.repo / "rules/misc.toml").write_text(
+            RULES_MISC.replace('members = ["misc/mix"]', 'members = ["misc/mix", "upstream/t/mix"]'))
+        (self.repo / "custom/exclude/misc").mkdir(parents=True)
+        (self.repo / "custom/exclude/misc/mix.list").write_text("DOMAIN-SUFFIX,example.com\n")
+        done = self.run_build_command()
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertEqual(done.stdout.splitlines(), [
+            "built 4 rulesets (1 empty) -> dist",
+            "note: 1 exclusion line(s) did not carry over to a bundle, which still matches them; "
+            "see dist/overview.md"])
+        catalog = json.loads((self.repo / "dist/catalog.json").read_text())
+        self.assertEqual(catalog["report"]["leaks"], [
+            {"ruleset": "misc/mix", "line": "DOMAIN-SUFFIX,example.com", "bundle": "misc/all"}])
+        self.assertNotIn("DOMAIN-SUFFIX,example.com\n", (self.repo / "dist/standard/misc/mix.list").read_text())
+        self.assertIn("DOMAIN-SUFFIX,example.com\n", (self.repo / "dist/standard/misc/all.list").read_text())

@@ -209,7 +209,8 @@ class LayersTest(unittest.TestCase):
                 self.assertNotIn(marker, by[name].origins)
         # Same value, another type: not the marker.
         self.assertIn(Rule(S, "mark.example"), by["streaming/streaming"].ruleset.rules)
-        self.assertEqual([by[name].markers_dropped for name in sorted(by)], [0, 1, 1, 0, 0])
+        # streaming-us is made of the netflix service: the marker was kept out of it through that member.
+        self.assertEqual([by[name].markers_dropped for name in sorted(by)], [0, 1, 1, 0, 1])
         self.assertIn(marker, raw_layer(lists).rulesets[-1].rules)       # upstream/v/netflix itself is untouched
         _layers, plain = self.build(lists=lists)
         self.assertIn(marker, plain["streaming/netflix"].ruleset.rules)   # without [markers] nothing is dropped

@@ -45,6 +45,18 @@ strip_suffix = ".list"
 '''
 LOCK = {"t": {"repo": "o/r", "branch": "main", "commit": "1" * 40,
               "committed_at": "2026-11-24T14:55:41Z", "files": 2}}
+RULES_UPSTREAM = '''[draft]
+folder_priority = []
+generic = []
+groups = []
+ads = []
+region_cn = "upstream/v/none-cn"
+region_global = "upstream/v/none-global"
+
+[[keep]]
+match = ["upstream/t/plain", "upstream/t/re"]
+why = "test"
+'''
 # Stand-ins for the official programs: `sing-box rule-set match --format binary <srs> <probe>`
 # prints "match rules..." when the probe matches, and `xray run -test` prints "Configuration OK.".
 GOOD_SING_BOX = '#!/bin/sh\n[ "$6" = rr-load-check.invalid ] && exit 0\necho "match rules.[0]" >&2\n'
@@ -66,6 +78,8 @@ class VerifyRunTest(unittest.TestCase):
         (repo / "upstream/t/Plain.list").write_text("DOMAIN-SUFFIX,example.com\n")
         # No domain or network to probe with, and not picked by the one-in-ten sample either.
         (repo / "upstream/t/Re.list").write_text("DOMAIN-REGEX,^re[0-9]+\\.example\\.net$\n")
+        (repo / "rules").mkdir()
+        (repo / "rules/upstream.toml").write_text(RULES_UPSTREAM)
         self.dist = self.tmp / "dist"
         build(repo, self.dist, compile_srs=lambda json_path, srs_path: srs_path.write_bytes(b"SRS"))
 
