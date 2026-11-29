@@ -1,0 +1,11 @@
+# > Apple News and Apple Map TOMTOM Version
+DOMAIN-SUFFIX,apple.comscoreresearch.com
+DOMAIN-SUFFIX,apple.news
+# DOMAIN,gateway.icloud.com
+DOMAIN,gspe1-ssl.ls.apple.com
+# DOMAIN,news-client.apple.com
+# DOMAIN,news-edge.apple.com
+# DOMAIN,news-events.apple.com
+USER-AGENT,AppleNews*
+USER-AGENT,com.apple.news*
+# USER-AGENT,News*

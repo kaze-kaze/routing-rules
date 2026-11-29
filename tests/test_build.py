@@ -1,0 +1,198 @@
+import hashlib
+import json
+import os
+import pathlib
+import subprocess
+import sys
+import tempfile
+import unittest
+from rr.build import COMPLETE, MARKER, build
+from rr.rawlayer import BuildError
+
+SOURCES_TOML = '''
+[sources.t]
+repo = "o/r"
+branch = "main"
+license = "MIT"
+license_files = []
+[[sources.t.lists]]
+root = ""
+include = ["*.list"]
+exclude = []
+parser = "surge"
+strip_suffix = ".list"
+'''
+LOCK = {"t": {"repo": "o/r", "branch": "main", "commit": "1" * 40,
+              "committed_at": "2026-11-24T14:55:41Z", "files": 3}}
+
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+V2FLY_SOURCE = '''
+[sources.v]
+repo = "o/v"
+branch = "master"
+license = "MIT"
+license_files = []
+[[sources.v.lists]]
+root = "data"
+include = ["*"]
+exclude = []
+parser = "v2fly"
+strip_suffix = ""
+'''
+
+
+def tree(root):
+    return {str(p.relative_to(root)): p.read_bytes() for p in sorted(root.rglob("*")) if p.is_file()}
+
+
+class BuildTest(unittest.TestCase):
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.repo = pathlib.Path(self._tmp.name) / "repo"
+        self.addCleanup(self._tmp.cleanup)
+        (self.repo / "upstream/t").mkdir(parents=True)
+        (self.repo / "sources.toml").write_text(SOURCES_TOML)
+        (self.repo / "sources.lock.json").write_text(json.dumps(LOCK))
+        (self.repo / "upstream/t/Mix.list").write_text(
+            "DOMAIN-SUFFIX,example.com\nIP-CIDR,203.0.113.0/24,no-resolve\nUSER-AGENT,Naver TV*\n")
+        (self.repo / "upstream/t/Asn.list").write_text("IP-ASN,13335\n")
+        (self.repo / "upstream/t/Empty.list").write_text("# nothing\n")
+
+    def test_outputs_and_catalog(self):
+        out = self.repo / "dist"
+        catalog = build(self.repo, out, main_commit="abc")
+        self.assertEqual(sorted(tree(out)), sorted([
+            MARKER, COMPLETE, "SOURCES.md", "binaries.sha256", "catalog.json", "manifest.json", "overview.md",
+            "standard/upstream/t/asn.list", "standard/upstream/t/mix.list",
+            "surge/upstream/t/asn.list", "surge/upstream/t/mix.list",
+            "mihomo/upstream/t/asn.list", "mihomo/upstream/t/mix.list",
+            "sing-box/upstream/t/mix.json", "xray/rr-site.dat", "xray/rr-ip.dat"]))
+        self.assertEqual(json.loads((out / "catalog.json").read_text()), catalog)
+        self.assertEqual(catalog["schema"], 1)
+        self.assertEqual(catalog["empty"], ["upstream/t/empty"])
+        self.assertEqual([r["name"] for r in catalog["rulesets"]], ["upstream/t/asn", "upstream/t/mix"])
+        self.assertEqual(catalog["rulesets"][1], {
+            "name": "upstream/t/mix", "layer": "upstream", "source": "t", "origin": "Mix.list",
+            "license": "MIT", "total": 3,
+            "counts": {"DOMAIN-SUFFIX": 1, "IP-CIDR": 1, "USER-AGENT": 1}, "notes": {},
+            "formats": {
+                "standard": {"path": "standard/upstream/t/mix.list"},
+                "surge": {"path": "surge/upstream/t/mix.list"},
+                "mihomo": {"path": "mihomo/upstream/t/mix.list", "omitted": {"USER-AGENT": 1}},
+                "sing-box": {"path": "sing-box/upstream/t/mix.json",
+                             "binary": "sing-box/upstream/t/mix.srs", "omitted": {"USER-AGENT": 1}},
+                "xray": {"site": {"file": "rr-site.dat", "tag": "upstream/t/mix"},
+                         "ip": {"file": "rr-ip.dat", "tag": "upstream/t/mix"},
+                         "omitted": {"USER-AGENT": 1}}}})
+        self.assertEqual(catalog["rulesets"][0]["formats"]["sing-box"], {"omitted": {"IP-ASN": 1}})
+        self.assertEqual(catalog["rulesets"][0]["formats"]["xray"], {"omitted": {"IP-ASN": 1}})
+
+    def test_manifest_sources_and_overview(self):
+        out = self.repo / "dist"
+        build(self.repo, out, main_commit="abc", tool_versions={"sing-box": "1.14.2"})
+        self.assertEqual(json.loads((out / "manifest.json").read_text()), {
+            "schema": 1, "main_commit": "abc",
+            "sources": {"t": {"repo": "o/r", "branch": "main", "commit": "1" * 40,
+                              "committed_at": "2026-11-24T14:55:41Z", "license": "MIT"}},
+            "tools": {"sing-box": "1.14.2"},
+            "totals": {"rulesets": 2, "rules": 4, "empty": 1}})
+        sources_md = (out / "SOURCES.md").read_text()
+        self.assertIn("| t | https://github.com/o/r | main | " + "1" * 40 + " | 2026-11-24T14:55:41Z | MIT | 3 |",
+                      sources_md)
+        overview = (out / "overview.md").read_text()
+        for line in ["- 规则集：2 份", "- 规则：4 条", "- 空清单：1 份", "| t | 2 | 4 |",
+                     "| sing-box | IP-ASN | 1 |", "| sing-box | USER-AGENT | 1 |",
+                     "| surge | — | 0 |", "- upstream/t/empty"]:
+            with self.subTest(line=line):
+                self.assertIn(line, overview)
+
+    def test_build_is_deterministic(self):
+        build(self.repo, self.repo / "d1", main_commit="abc")
+        build(self.repo, self.repo / "d2", main_commit="abc")
+        self.assertEqual(tree(self.repo / "d1"), tree(self.repo / "d2"))
+
+    def test_rebuild_replaces_old_output_but_never_wipes_a_foreign_directory(self):
+        out = self.repo / "dist"
+        build(self.repo, out)
+        (out / "stale.txt").write_text("old")
+        build(self.repo, out)
+        self.assertFalse((out / "stale.txt").exists())
+        foreign = self.repo / "precious"
+        foreign.mkdir()
+        (foreign / "keep.txt").write_text("mine")
+        with self.assertRaisesRegex(BuildError, "precious"):
+            build(self.repo, foreign)
+        self.assertTrue((foreign / "keep.txt").exists())
+
+    def test_compile_hook_is_called_for_every_singbox_file(self):
+        calls = []
+        build(self.repo, self.repo / "dist", compile_srs=lambda j, s: calls.append((j.name, s.name)))
+        self.assertEqual(calls, [("mix.json", "mix.srs")])
+
+    def test_completion_marker_is_written_and_says_what_was_built(self):
+        out = self.repo / "dist"
+        build(self.repo, out)
+        self.assertEqual((out / COMPLETE).read_text(), "text-only\n")
+        build(self.repo, out, compile_srs=lambda json_path, srs_path: srs_path.write_bytes(b"SRS"))
+        self.assertEqual((out / COMPLETE).read_text(), "binaries\n")
+
+    def test_a_build_that_fails_part_way_is_not_marked_complete(self):
+        out = self.repo / "dist"
+        build(self.repo, out, compile_srs=lambda json_path, srs_path: srs_path.write_bytes(b"SRS"))
+
+        def crash(json_path, srs_path):
+            raise RuntimeError("compiler crashed")
+
+        with self.assertRaises(RuntimeError):
+            build(self.repo, out, compile_srs=crash)
+        self.assertTrue((out / MARKER).is_file())       # still ours, the next build may empty it
+        self.assertFalse((out / COMPLETE).exists())     # but nothing may publish it
+
+    def test_binaries_sha256_lists_every_binary_file_sorted_by_path(self):
+        out = self.repo / "dist"
+        build(self.repo, out, compile_srs=lambda json_path, srs_path: srs_path.write_bytes(b"SRS1"))
+        files = tree(out)
+        binaries = ["sing-box/upstream/t/mix.srs", "xray/rr-ip.dat", "xray/rr-site.dat"]
+        self.assertEqual(files["binaries.sha256"].decode(), "".join(
+            f"{hashlib.sha256(files[rel]).hexdigest()}  {rel}\n" for rel in binaries))
+
+    def test_a_list_with_its_own_license_shows_it_everywhere(self):
+        (self.repo / "sources.toml").write_text(SOURCES_TOML.replace('include = ["*.list"]', 'include = ["Mix.list"]') + '''
+[[sources.t.lists]]
+root = ""
+include = ["Asn.list"]
+exclude = []
+parser = "surge"
+strip_suffix = ".list"
+license = "CC-BY-SA-2.0"
+''')
+        out = self.repo / "dist"
+        catalog = build(self.repo, out)
+        self.assertEqual({r["name"]: r["license"] for r in catalog["rulesets"]},
+                         {"upstream/t/asn": "CC-BY-SA-2.0", "upstream/t/mix": "MIT"})
+        for rel in ("standard/upstream/t/asn.list", "surge/upstream/t/asn.list", "mihomo/upstream/t/asn.list"):
+            with self.subTest(rel=rel):
+                self.assertIn("# license: CC-BY-SA-2.0\n", (out / rel).read_text())
+        self.assertIn("# license: MIT\n", (out / "standard/upstream/t/mix.list").read_text())
+        self.assertIn("| t | `Asn.list` | CC-BY-SA-2.0 |", (out / "SOURCES.md").read_text())
+
+    def test_output_does_not_depend_on_the_hash_seed(self):
+        # Sets of strings iterate in an order that changes with PYTHONHASHSEED; none of it may reach a file.
+        (self.repo / "sources.toml").write_text(SOURCES_TOML + V2FLY_SOURCE)
+        (self.repo / "sources.lock.json").write_text(json.dumps({**LOCK, "v": {**LOCK["t"], "repo": "o/v"}}))
+        (self.repo / "upstream/v/data").mkdir(parents=True)
+        domains = [f"site{n}.example.{tld}" for n in range(20) for tld in ("com", "net", "org")]
+        (self.repo / "upstream/t/Many.list").write_text("".join(f"DOMAIN-SUFFIX,{d}\n" for d in domains))
+        (self.repo / "upstream/v/data/base").write_text("".join(
+            f"{d} @{attr}\n" for d, attr in zip(domains, ["ads", "cn", "!cn", "tracker"] * 15)))
+        (self.repo / "upstream/v/data/wrapper").write_text("include:base\ninclude:other @-ads\nfull:w.example.io\n")
+        (self.repo / "upstream/v/data/other").write_text("keyword:exam @ads\no.example.io &target @cn\n")
+        script = ("import pathlib, sys\nfrom rr.build import build\n"
+                  "build(pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]), main_commit='abc')\n")
+        for seed in ("1", "2"):
+            subprocess.run([sys.executable, "-c", script, str(self.repo), str(self.repo / f"seed{seed}")],
+                           check=True, cwd=ROOT, env={**os.environ, "PYTHONHASHSEED": seed})
+        first, second = tree(self.repo / "seed1"), tree(self.repo / "seed2")
+        self.assertGreater(len(first), 40)
+        self.assertEqual(first, second)

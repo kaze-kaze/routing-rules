@@ -1,0 +1,13 @@
+# Official binaries used only to compile .srs files and to verify outputs.
+
+[sing-box]
+version = "1.14.2"
+url = "https://github.com/SagerNet/sing-box/releases/download/v1.14.2/sing-box-1.14.2-linux-amd64.tar.gz"
+sha256 = "a684484d7477d1437282ee411f4d131d0340aaad60a7868841ebd5d87dd8a0c6"
+member = "sing-box-1.14.2-linux-amd64/sing-box"
+
+[xray]
+version = "26.11.9"
+url = "https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-linux-64.zip"
+sha256 = "b651f7e1d9966ee2c1b1ee1bf8b52c72771824d3065dce96bbc8bcc19ed95f82"
+member = "xray"

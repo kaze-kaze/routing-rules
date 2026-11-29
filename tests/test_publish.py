@@ -1,0 +1,256 @@
+import json
+import os
+import pathlib
+import re
+import subprocess
+import tempfile
+import unittest
+from unittest import mock
+from rr.build import build
+from rr.publish import PublishError, _add_all, publish
+
+
+def git(*args, cwd=None):
+    return subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True).stdout.strip()
+
+
+CATALOG = {"schema": 1, "empty": [], "rulesets": [{"name": "upstream/t/a", "formats": {
+    "standard": {"path": "standard/upstream/t/a.list"}, "surge": {}, "mihomo": {},
+    "sing-box": {"path": "sing-box/upstream/t/a.json", "binary": "sing-box/upstream/t/a.srs"},
+    "xray": {"site": {"file": "rr-site.dat", "tag": "upstream/t/a"}}}}]}
+
+
+class PublishTest(unittest.TestCase):
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        tmp = pathlib.Path(self._tmp.name)
+        self.addCleanup(self._tmp.cleanup)
+        self.remote = tmp / "remote.git"
+        git("init", "--bare", str(self.remote))
+        self.dist = tmp / "dist"
+        for rel, data in {".rr-dist": "", ".rr-complete": "binaries\n",
+                          "standard/upstream/t/a.list": "DOMAIN,a.com\n",
+                          "sing-box/upstream/t/a.json": "{}\n", "sing-box/upstream/t/a.srs": "SRS1",
+                          "xray/rr-site.dat": "DAT1", "catalog.json": json.dumps(CATALOG) + "\n",
+                          "manifest.json": '{"main_commit": "c1"}\n'}.items():
+            path = self.dist / rel
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(data)
+
+    def files(self, branch):
+        return sorted(git("ls-tree", "-r", "--name-only", branch, cwd=self.remote).splitlines())
+
+    def count(self, branch):
+        return int(git("rev-list", "--count", branch, cwd=self.remote))
+
+    def stamp(self, commit):
+        """Say in manifest.json that dist was built from this commit."""
+        (self.dist / "manifest.json").write_text(json.dumps({"main_commit": commit}) + "\n")
+
+    def refs(self):
+        return git("for-each-ref", "--format=%(refname) %(objectname)", cwd=self.remote)
+
+    def assert_refused(self, pattern, commit="c2"):
+        before = self.refs()
+        self.assertIn("refs/heads/release-bin", before)
+        with self.assertRaisesRegex(PublishError, pattern):
+            publish(self.dist, str(self.remote), main_commit=commit)
+        self.assertEqual(self.refs(), before)
+
+    def test_first_publish_splits_text_and_binaries(self):
+        self.assertTrue(publish(self.dist, str(self.remote), main_commit="c1"))
+        self.assertEqual(self.files("release"), ["catalog.json", "manifest.json",
+                                                 "sing-box/upstream/t/a.json", "standard/upstream/t/a.list"])
+        self.assertEqual(self.files("release-bin"), ["sing-box/upstream/t/a.srs", "xray/rr-site.dat"])
+        self.assertEqual(git("log", "-1", "--format=%s", "release", cwd=self.remote), "release: c1")
+
+    def test_manifest_only_change_is_not_published(self):
+        publish(self.dist, str(self.remote), main_commit="c1")
+        head = git("rev-parse", "release", cwd=self.remote)
+        (self.dist / "manifest.json").write_text('{"main_commit": "c2"}\n')
+        self.assertFalse(publish(self.dist, str(self.remote), main_commit="c2"))
+        self.assertEqual(git("rev-parse", "release", cwd=self.remote), head)
+
+    def test_release_keeps_history_and_release_bin_does_not(self):
+        publish(self.dist, str(self.remote), main_commit="c1")
+        (self.dist / "standard/upstream/t/a.list").write_text("DOMAIN,b.com\n")
+        (self.dist / "sing-box/upstream/t/a.srs").write_text("SRS2")
+        (self.dist / "standard/upstream/t/gone.list").write_text("DOMAIN,c.com\n")
+        self.stamp("c2")
+        self.assertTrue(publish(self.dist, str(self.remote), main_commit="c2"))
+        (self.dist / "standard/upstream/t/gone.list").unlink()
+        self.stamp("c3")
+        self.assertTrue(publish(self.dist, str(self.remote), main_commit="c3"))
+        self.assertEqual(self.count("release"), 3)
+        self.assertEqual(self.count("release-bin"), 1)
+        self.assertNotIn("standard/upstream/t/gone.list", self.files("release"))
+        self.assertEqual(git("show", "release-bin:sing-box/upstream/t/a.srs", cwd=self.remote), "SRS2")
+
+    def test_failed_binary_push_leaves_release_untouched_so_a_rerun_repairs_it(self):
+        publish(self.dist, str(self.remote), main_commit="c1")
+        head = git("rev-parse", "release", cwd=self.remote)
+        hook = self.remote / "hooks" / "pre-receive"
+        hook.parent.mkdir(exist_ok=True)
+        hook.write_text('#!/bin/sh\nwhile read old new ref; do\n'
+                        '  [ "$ref" = refs/heads/release-bin ] && exit 1\ndone\nexit 0\n')
+        hook.chmod(0o755)
+        (self.dist / "standard/upstream/t/a.list").write_text("DOMAIN,b.com\n")
+        (self.dist / "sing-box/upstream/t/a.srs").write_text("SRS2")
+        self.stamp("c2")
+        with self.assertRaisesRegex(PublishError, "git push failed"):
+            publish(self.dist, str(self.remote), main_commit="c2")
+        # The text branch must not get ahead of the binaries: otherwise the next
+        # run would see "nothing changed" and the binaries would stay stale.
+        self.assertEqual(git("rev-parse", "release", cwd=self.remote), head)
+        hook.unlink()
+        self.assertTrue(publish(self.dist, str(self.remote), main_commit="c2"))
+        self.assertEqual(git("show", "release-bin:sing-box/upstream/t/a.srs", cwd=self.remote), "SRS2")
+        self.assertEqual(git("show", "release:standard/upstream/t/a.list", cwd=self.remote), "DOMAIN,b.com")
+
+    def test_errors_never_show_the_remote(self):
+        remote = str(self.remote.parent / "token-s3cr3t" / "missing.git")
+        with self.assertRaises(PublishError) as cm:
+            publish(self.dist, remote, main_commit="c1")
+        self.assertNotIn("s3cr3t", str(cm.exception))
+        self.assertIn("<remote>", str(cm.exception))
+
+    def test_a_directory_that_is_not_a_build_output_is_never_published(self):
+        publish(self.dist, str(self.remote), main_commit="c1")
+        head = git("rev-parse", "release", cwd=self.remote)
+        stray = self.dist.parent / "not-a-build"
+        stray.mkdir()
+        (stray / "notes.txt").write_text("mine")
+        with self.assertRaisesRegex(PublishError, "not-a-build"):
+            publish(stray, str(self.remote), main_commit="c2")
+        self.assertEqual(git("rev-parse", "release", cwd=self.remote), head)
+        self.assertEqual(self.files("release-bin"), ["sing-box/upstream/t/a.srs", "xray/rr-site.dat"])
+
+    def test_git_variables_in_the_environment_do_not_redirect_the_publish(self):
+        other = self.dist.parent / "other"
+        git("init", "-q", str(other))
+        (other / "mine.txt").write_text("mine")
+
+        def snapshot():
+            return sorted((str(path.relative_to(other)), path.read_bytes() if path.is_file() else None)
+                          for path in other.rglob("*"))
+
+        before = snapshot()
+        with mock.patch.dict(os.environ, {"GIT_DIR": str(other / ".git"), "GIT_WORK_TREE": str(other),
+                                          "GIT_INDEX_FILE": str(other / ".git" / "index")}):
+            self.assertTrue(publish(self.dist, str(self.remote), main_commit="c1"))
+        self.assertEqual(snapshot(), before)
+        self.assertEqual(self.files("release"), ["catalog.json", "manifest.json",
+                                                 "sing-box/upstream/t/a.json", "standard/upstream/t/a.list"])
+        self.assertEqual(self.files("release-bin"), ["sing-box/upstream/t/a.srs", "xray/rr-site.dat"])
+
+    def test_the_users_ignore_rules_do_not_drop_files(self):
+        home = self.dist.parent / "home"
+        (home / ".config/git").mkdir(parents=True)
+        (home / ".config/git/ignore").write_text("*.json\n*.srs\n")
+        (home / "ignore-too").write_text("*.list\n*.dat\n")
+        (home / ".gitconfig").write_text(f"[core]\n\texcludesFile = {home / 'ignore-too'}\n")
+        with mock.patch.dict(os.environ, {"HOME": str(home), "XDG_CONFIG_HOME": str(home / ".config")}):
+            self.assertTrue(publish(self.dist, str(self.remote), main_commit="c1"))
+        self.assertEqual(self.files("release"), ["catalog.json", "manifest.json",
+                                                 "sing-box/upstream/t/a.json", "standard/upstream/t/a.list"])
+        self.assertEqual(self.files("release-bin"), ["sing-box/upstream/t/a.srs", "xray/rr-site.dat"])
+
+    def test_staging_anything_else_than_the_expected_files_is_an_error(self):
+        work = self.dist.parent / "work"
+        work.mkdir()
+        git("init", "-q", str(work))
+        (work / "a.txt").write_text("a")
+        with self.assertRaisesRegex(PublishError, "1 missing, 0 unexpected, e.g. ghost.txt"):
+            _add_all(work, "unused", ["a.txt", "ghost.txt"])
+        with self.assertRaisesRegex(PublishError, "0 missing, 1 unexpected, e.g. a.txt"):
+            _add_all(work, "unused", [])
+        _add_all(work, "unused", ["a.txt"])
+
+    def test_a_build_that_did_not_finish_is_never_published(self):
+        publish(self.dist, str(self.remote), main_commit="c1")
+        self.stamp("c2")
+        (self.dist / ".rr-complete").unlink()       # what an interrupted build leaves behind
+        self.assert_refused("not a complete build")
+
+    def test_a_build_without_binaries_is_never_published(self):
+        publish(self.dist, str(self.remote), main_commit="c1")
+        self.stamp("c2")
+        (self.dist / ".rr-complete").write_text("text-only\n")
+        self.assert_refused("without binaries")
+
+    def test_a_catalog_that_names_a_missing_file_is_never_published(self):
+        publish(self.dist, str(self.remote), main_commit="c1")
+        self.stamp("c2")
+        for rel in ["standard/upstream/t/a.list", "sing-box/upstream/t/a.json",
+                    "sing-box/upstream/t/a.srs", "xray/rr-site.dat"]:
+            with self.subTest(rel=rel):
+                saved = (self.dist / rel).read_bytes()
+                (self.dist / rel).unlink()
+                self.assert_refused(re.escape(rel))
+                (self.dist / rel).write_bytes(saved)
+
+    def test_a_build_of_another_commit_is_never_published(self):
+        publish(self.dist, str(self.remote), main_commit="c1")
+        self.assert_refused("built from c1, not c2")
+
+
+SOURCES_TOML = '''
+[sources.t]
+repo = "o/r"
+branch = "main"
+license = "MIT"
+license_files = []
+[[sources.t.lists]]
+root = ""
+include = ["*.list"]
+exclude = []
+parser = "surge"
+strip_suffix = ".list"
+'''
+LOCK = {"t": {"repo": "o/r", "branch": "main", "commit": "1" * 40,
+              "committed_at": "2026-11-24T14:55:41Z", "files": 1}}
+
+
+class PublishRealBuildTest(unittest.TestCase):
+    """publish() fed by build() itself, not by a hand-made directory."""
+
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        tmp = pathlib.Path(self._tmp.name)
+        self.addCleanup(self._tmp.cleanup)
+        self.remote = tmp / "remote.git"
+        git("init", "--bare", str(self.remote))
+        self.repo, self.dist = tmp / "repo", tmp / "dist"
+        (self.repo / "upstream/t").mkdir(parents=True)
+        (self.repo / "sources.toml").write_text(SOURCES_TOML)
+        (self.repo / "sources.lock.json").write_text(json.dumps(LOCK))
+        (self.repo / "upstream/t/A.list").write_text("DOMAIN-SUFFIX,example.com\n")
+
+    def build(self, commit, srs):
+        build(self.repo, self.dist, main_commit=commit,
+              compile_srs=lambda json_path, srs_path: srs_path.write_bytes(srs))
+
+    def test_a_change_in_binaries_alone_is_published(self):
+        self.build("c1", b"compiled by sing-box 1.14.2")
+        self.assertTrue(publish(self.dist, str(self.remote), main_commit="c1"))
+        text_before = git("ls-tree", "-r", "release", cwd=self.remote)
+        self.build("c2", b"compiled by a newer sing-box")    # same rules, different .srs bytes
+        self.assertTrue(publish(self.dist, str(self.remote), main_commit="c2"))
+        self.assertEqual(git("show", "release-bin:sing-box/upstream/t/a.srs", cwd=self.remote),
+                         "compiled by a newer sing-box")
+        changed = git("diff", "--name-only", "release~1", "release", cwd=self.remote).splitlines()
+        self.assertEqual(changed, ["binaries.sha256", "manifest.json"])
+        self.assertNotEqual(git("ls-tree", "-r", "release", cwd=self.remote), text_before)
+
+    def test_both_branches_arrive_in_one_push(self):
+        log = self.remote / "pushes.log"
+        hook = self.remote / "hooks" / "pre-receive"
+        hook.parent.mkdir(exist_ok=True)
+        hook.write_text(f'#!/bin/sh\necho push >> "{log}"\ncat >> "{log}"\n')
+        hook.chmod(0o755)
+        self.build("c1", b"SRS")
+        self.assertTrue(publish(self.dist, str(self.remote), main_commit="c1"))
+        lines = log.read_text().splitlines()
+        self.assertEqual(lines.count("push"), 1)
+        self.assertEqual(sorted(line.split()[2] for line in lines if line != "push"),
+                         ["refs/heads/release", "refs/heads/release-bin"])
