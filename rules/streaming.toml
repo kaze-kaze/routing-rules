@@ -36,11 +36,14 @@ members = [
 ]
 without = ["upstream/v2fly/category-games-!cn"]
 match = ["netflix.com"]
+no_match = ["store.steampowered.com"]
 
 [bundle.streaming-cn]
 services = "cn"
 members = ["upstream/v2fly/category-entertainment-cn"]
 without = ["upstream/v2fly/category-games-cn"]
+match = ["www.bilibili.com"]
+no_match = ["netflix.com"]
 
 [bundle.streaming-us]
 members = ["upstream/sukka/non_ip/stream_us", "upstream/sukka/ip/stream_us"]

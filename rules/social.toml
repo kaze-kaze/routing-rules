@@ -36,10 +36,14 @@ members = [
     "upstream/v2fly/category-forums",
     "upstream/v2fly/category-voip",
 ]
+match = ["twitter.com", "www.facebook.com"]
+no_match = ["weibo.com"]
 
 [bundle.social-cn]
 services = "cn"
 members = ["upstream/v2fly/category-social-media-cn"]
+match = ["weibo.com"]
+no_match = ["twitter.com"]
 
 # Below this line: appended by `python3 -m rr draft`. Edit or move it freely;
 # the tool only ever appends and never rewrites what is here.

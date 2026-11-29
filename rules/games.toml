@@ -25,14 +25,18 @@ members = [
     "upstream/v2fly/category-enhance-gaming",
     "upstream/v2fly/category-flight-simulator",
 ]
+match = ["store.steampowered.com"]
 
 [bundle.games-cn]
 services = "cn"
 members = ["upstream/v2fly/category-games-cn", "upstream/v2fly/category-game-accelerator-cn"]
+match = ["www.mihoyo.com"]
+no_match = ["www.hoyoverse.com"]
 
 # Large downloads of game platforms.
 [bundle.game-download]
 members = ["upstream/v2fly/category-game-platforms-download", "upstream/sukka/domainset/game-download"]
+match = ["steamcontent.com"]
 
 # Below this line: appended by `python3 -m rr draft`. Edit or move it freely;
 # the tool only ever appends and never rewrites what is here.

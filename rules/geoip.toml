@@ -15,7 +15,7 @@ members = [
     "upstream/dler/domestic-ips",
 ]
 match = ["114.114.114.114"]
-no_match = ["8.8.8.8"]
+no_match = ["8.8.8.8", "1.1.1.1"]
 
 [service."isp/cernet"]
 region = "cn"

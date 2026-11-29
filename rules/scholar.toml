@@ -45,6 +45,7 @@ members = [
     "upstream/v2fly/category-olympiad-in-informatics",
     "upstream/dler/scholar",
 ]
+match = ["scholar.google.com"]
 
 [bundle.scholar-cn]
 services = "cn"
@@ -53,6 +54,8 @@ members = [
     "upstream/v2fly/category-education-cn",
     "upstream/v2fly/category-mooc-cn",
 ]
+match = ["www.cnki.net"]
+no_match = ["scholar.google.com"]
 
 # Below this line: appended by `python3 -m rr draft`. Edit or move it freely;
 # the tool only ever appends and never rewrites what is here.

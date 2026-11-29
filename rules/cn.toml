@@ -14,7 +14,7 @@ members = [
     "upstream/dler/domestic",
 ]
 match = ["www.baidu.com"]
-no_match = ["www.google.com"]
+no_match = ["www.google.com", "www.tiktok.com"]
 
 # Apple domains served from inside China. sukka/non_ip/apple_cdn is empty today.
 [bundle.apple-cn]
@@ -32,6 +32,8 @@ members = ["upstream/chinalist/google.china", "upstream/v2fly/google@cn"]
 
 [bundle.tld-cn]
 members = ["upstream/v2fly/tld-cn"]
+match = ["www.gov.cn"]
+no_match = ["www.google.com"]
 
 # Below this line: appended by `python3 -m rr draft`. Edit or move it freely;
 # the tool only ever appends and never rewrites what is here.

@@ -36,12 +36,15 @@ members = [
     "upstream/v2fly/category-bank-jp",
     "upstream/v2fly/category-bank-mm",
 ]
+match = ["www.paypal.com"]
 
 [bundle.crypto]
 members = ["upstream/v2fly/category-cryptocurrency", "upstream/dler/crypto"]
+match = ["www.binance.com"]
 
 [bundle.bank-cn]
 members = ["upstream/v2fly/category-bank-cn"]
+match = ["www.icbc.com.cn"]
 
 # Below this line: appended by `python3 -m rr draft`. Edit or move it freely;
 # the tool only ever appends and never rewrites what is here.

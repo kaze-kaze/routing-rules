@@ -17,6 +17,8 @@ no_match = ["www.baidu.com"]
 
 [bundle."tld-!cn"]
 members = ["upstream/v2fly/tld-!cn"]
+match = ["www.gov.uk"]
+no_match = ["www.gov.cn"]
 
 # Below this line: appended by `python3 -m rr draft`. Edit or move it freely;
 # the tool only ever appends and never rewrites what is here.

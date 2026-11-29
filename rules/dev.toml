@@ -23,10 +23,14 @@ names = [
 [bundle.dev]
 services = "global"
 members = ["upstream/v2fly/category-dev", "upstream/v2fly/category-container"]
+match = ["github.com"]
+no_match = ["gitee.com"]
 
 [bundle.dev-cn]
 services = "cn"
 members = ["upstream/v2fly/category-dev-cn"]
+match = ["gitee.com"]
+no_match = ["github.com"]
 
 # Below this line: appended by `python3 -m rr draft`. Edit or move it freely;
 # the tool only ever appends and never rewrites what is here.

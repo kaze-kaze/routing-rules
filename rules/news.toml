@@ -24,6 +24,7 @@ members = [
     "upstream/v2fly/category-tech-media",
     "upstream/v2fly/category-web-archive",
 ]
+match = ["www.bbc.com"]
 
 [bundle.news-cn]
 services = "cn"
@@ -32,6 +33,8 @@ members = [
     "upstream/v2fly/category-wiki-cn",
     "upstream/v2fly/category-blog-cn",
 ]
+match = ["www.cctv.com"]
+no_match = ["www.bbc.com"]
 
 # Below this line: appended by `python3 -m rr draft`. Edit or move it freely;
 # the tool only ever appends and never rewrites what is here.

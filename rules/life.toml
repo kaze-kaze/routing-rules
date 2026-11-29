@@ -48,6 +48,7 @@ names = [
 
 [bundle.shopping]
 members = ["upstream/v2fly/category-ecommerce"]
+match = ["www.ebay.com"]
 
 # Below this line: appended by `python3 -m rr draft`. Edit or move it freely;
 # the tool only ever appends and never rewrites what is here.

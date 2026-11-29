@@ -13,6 +13,8 @@ members = [
     "upstream/dler/lan",
     "upstream/v2fly/private",
 ]
+match = ["192.168.1.1"]
+no_match = ["8.8.8.8"]
 
 # Below this line: appended by `python3 -m rr draft`. Edit or move it freely;
 # the tool only ever appends and never rewrites what is here.

@@ -14,14 +14,24 @@ network/download network/speedtest adult/adult""".split())
 NETWORK_BUNDLES = {"netdisk": "category-netdisk-!cn", "netdisk-cn": "category-netdisk-cn",
                    "vpn": "category-vpnservices", "doh": "category-doh", "ntp": "category-ntp",
                    "pt": "category-pt"}
+# Probes a bundle must at least carry: (must match, must not match). The first six rows are the plan's.
 ASSERTIONS = {
     "ai/ai": (("chatgpt.com", "claude.ai", "api.anthropic.com"), ("www.baidu.com",)),
-    "cn/cn": (("www.baidu.com",), ("www.google.com",)),
+    "cn/cn": (("www.baidu.com",), ("www.google.com", "www.tiktok.com")),
     "gfw/gfw": (("www.google.com",), ()),
     "proxy/proxy": (("www.google.com",), ("www.baidu.com",)),
-    "geoip/cn": (("114.114.114.114",), ("8.8.8.8",)),
-    "streaming/streaming": (("netflix.com",), ()),
+    "geoip/cn": (("114.114.114.114",), ("8.8.8.8", "1.1.1.1")),
+    "streaming/streaming": (("netflix.com",), ("store.steampowered.com",)),
+    "direct/lan": (("192.168.1.1",), ("8.8.8.8",)),
+    "games/games": (("store.steampowered.com",), ()),
+    "games/games-cn": ((), ("www.hoyoverse.com",)),
+    "dev/dev": (("github.com",), ()),
 }
+# Bundles that have no assertion on purpose: nothing in them is an obvious host name that will
+# still be there in a few years (lists one upstream curates by hand, CDN and download hosts).
+NO_ASSERTIONS = sorted("""cn/apple-cn cn/google-cn direct/direct network/cdn-cn network/download
+streaming/streaming-us streaming/streaming-hk streaming/streaming-tw streaming/streaming-jp
+streaming/streaming-kr streaming/streaming-eu""".split())
 
 
 class RealRecipesTest(unittest.TestCase):
@@ -47,7 +57,15 @@ class RealRecipesTest(unittest.TestCase):
     def test_the_required_assertions_are_written_down(self):
         for name, (match, no_match) in ASSERTIONS.items():
             with self.subTest(name=name):
-                self.assertEqual((self.bundles[name].match, self.bundles[name].no_match), (match, no_match))
+                self.assertLessEqual(set(match), set(self.bundles[name].match))
+                self.assertLessEqual(set(no_match), set(self.bundles[name].no_match))
+
+    def test_a_bundle_without_any_assertion_is_a_decision_not_an_oversight(self):
+        bare = sorted(name for name, bundle in self.bundles.items() if not bundle.match and not bundle.no_match)
+        self.assertEqual(bare, NO_ASSERTIONS)
+        for name, bundle in self.bundles.items():
+            with self.subTest(name=name):
+                self.assertLessEqual(len(bundle.match) + len(bundle.no_match), 4)      # a few stable probes, not a census
 
     def test_viewer12_is_part_of_ai(self):
         for name in ("overseasai", "overseasai_custom", "overseasai_resolve"):
