@@ -235,6 +235,14 @@ class UnverifiableTest(unittest.TestCase):
         self.assertEqual(run([Rule(S, "foo.com"), url], [Rule(S, "foo.com")]).unverified, ((Kind.URL_REGEX, 1, 1),))
         self.assertEqual(run([Rule(C4, "10.0.0.0/8"), url], [Rule(C4, "10.0.0.0/8")]).unverified, ())
 
+    def test_suffixes_excluded_while_keywords_remain(self):
+        # Every keyword matches some name under every suffix (cdn.foo.com here), so it cannot fail the build.
+        out = run([Rule(S, "foo.com"), Rule(K, "cdn")], [Rule(S, "foo.com"), Rule(D, "x.foo.com")])
+        self.assertEqual(out.still_matched, ())
+        self.assertEqual(out.unverified, ((Kind.DOMAIN_KEYWORD, 1, 1),))    # the suffix line only
+        # An exact domain is one name: a keyword either matches it, which fails, or it does not.
+        self.assertEqual(run([Rule(K, "cdn")], [Rule(D, "x.foo.com")]).unverified, ())
+
     def test_nothing_is_reported_when_the_kinds_do_not_meet(self):
         self.assertEqual(run([self.ASN, self.REGEX], [Rule(K, "foo")]).unverified, ())
         self.assertEqual(run([self.ASN], [Rule(S, "foo.com")]).unverified, ())

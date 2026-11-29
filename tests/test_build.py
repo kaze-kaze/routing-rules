@@ -430,7 +430,7 @@ sources = ["upstream/t/other"]
     def test_every_kind_of_rule_that_cannot_be_checked_has_its_wording(self):
         from rr.catalog import render_overview
         from rr.exclude import UNVERIFIABLE_KINDS
-        self.assertEqual([kind.value for kind in UNVERIFIABLE_KINDS], ["IP-ASN", "DOMAIN-REGEX", "URL-REGEX", "AND"])
+        self.assertEqual([kind.value for kind in UNVERIFIABLE_KINDS], ["IP-ASN", "DOMAIN-KEYWORD", "DOMAIN-REGEX", "URL-REGEX", "AND"])
         report = {"marker_rules_dropped": 0, "unused_excludes": [], "leaks": [], "unverified": [
             {"ruleset": "misc/mix", "reason": kind.value, "lines": 1, "rules": 2} for kind in UNVERIFIABLE_KINDS]}
         overview = render_overview({"rulesets": [], "empty": [], "report": report}, [])
