@@ -1,11 +1,13 @@
 import json
+import os
 import pathlib
 import re
 import subprocess
 import tempfile
 import unittest
+from unittest import mock
 from rr.build import build
-from rr.publish import PublishError, publish
+from rr.publish import PublishError, _add_all, publish
 
 
 def git(*args, cwd=None):
@@ -122,6 +124,47 @@ class PublishTest(unittest.TestCase):
             publish(stray, str(self.remote), main_commit="c2")
         self.assertEqual(git("rev-parse", "release", cwd=self.remote), head)
         self.assertEqual(self.files("release-bin"), ["sing-box/upstream/t/a.srs", "xray/rr-site.dat"])
+
+    def test_git_variables_in_the_environment_do_not_redirect_the_publish(self):
+        other = self.dist.parent / "other"
+        git("init", "-q", str(other))
+        (other / "mine.txt").write_text("mine")
+
+        def snapshot():
+            return sorted((str(path.relative_to(other)), path.read_bytes() if path.is_file() else None)
+                          for path in other.rglob("*"))
+
+        before = snapshot()
+        with mock.patch.dict(os.environ, {"GIT_DIR": str(other / ".git"), "GIT_WORK_TREE": str(other),
+                                          "GIT_INDEX_FILE": str(other / ".git" / "index")}):
+            self.assertTrue(publish(self.dist, str(self.remote), main_commit="c1"))
+        self.assertEqual(snapshot(), before)
+        self.assertEqual(self.files("release"), ["catalog.json", "manifest.json",
+                                                 "sing-box/upstream/t/a.json", "standard/upstream/t/a.list"])
+        self.assertEqual(self.files("release-bin"), ["sing-box/upstream/t/a.srs", "xray/rr-site.dat"])
+
+    def test_the_users_ignore_rules_do_not_drop_files(self):
+        home = self.dist.parent / "home"
+        (home / ".config/git").mkdir(parents=True)
+        (home / ".config/git/ignore").write_text("*.json\n*.srs\n")
+        (home / "ignore-too").write_text("*.list\n*.dat\n")
+        (home / ".gitconfig").write_text(f"[core]\n\texcludesFile = {home / 'ignore-too'}\n")
+        with mock.patch.dict(os.environ, {"HOME": str(home), "XDG_CONFIG_HOME": str(home / ".config")}):
+            self.assertTrue(publish(self.dist, str(self.remote), main_commit="c1"))
+        self.assertEqual(self.files("release"), ["catalog.json", "manifest.json",
+                                                 "sing-box/upstream/t/a.json", "standard/upstream/t/a.list"])
+        self.assertEqual(self.files("release-bin"), ["sing-box/upstream/t/a.srs", "xray/rr-site.dat"])
+
+    def test_staging_anything_else_than_the_expected_files_is_an_error(self):
+        work = self.dist.parent / "work"
+        work.mkdir()
+        git("init", "-q", str(work))
+        (work / "a.txt").write_text("a")
+        with self.assertRaisesRegex(PublishError, "1 missing, 0 unexpected, e.g. ghost.txt"):
+            _add_all(work, "unused", ["a.txt", "ghost.txt"])
+        with self.assertRaisesRegex(PublishError, "0 missing, 1 unexpected, e.g. a.txt"):
+            _add_all(work, "unused", [])
+        _add_all(work, "unused", ["a.txt"])
 
     def test_a_build_that_did_not_finish_is_never_published(self):
         publish(self.dist, str(self.remote), main_commit="c1")

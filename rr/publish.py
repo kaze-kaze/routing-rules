@@ -22,7 +22,6 @@ from rr.build import BINARY_SUFFIXES, COMPLETE
 _GIT = ("git",
         "-c", "user.name=github-actions[bot]",
         "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com",
-        # Do not let the machine's own git configuration change what gets published.
         "-c", "commit.gpgsign=false", "-c", "core.hooksPath=/dev/null", "-c", "core.autocrlf=false")
 _CREDENTIALS = re.compile(r"://[^/@\s]+@")
 
@@ -31,10 +30,21 @@ class PublishError(Exception):
     """git failed. The message never contains the remote address, which may carry a token."""
 
 
+def _git_env() -> dict[str, str]:
+    """The environment git runs in: nothing of the machine's own git setup may leak in.
+
+    GIT_DIR, GIT_WORK_TREE, GIT_INDEX_FILE and friends would point the commands
+    at some other repository; the user's and the system's configuration could
+    sign, rewrite or hook what gets published.
+    """
+    env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+    env.update(GIT_TERMINAL_PROMPT="0", GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")
+    return env
+
+
 def _git(cwd: Path, remote: str, *args: str) -> str:
-    env = {**os.environ, "GIT_TERMINAL_PROMPT": "0"}
     result = subprocess.run([*_GIT, *args], cwd=cwd, capture_output=True, text=True,
-                            stdin=subprocess.DEVNULL, env=env)
+                            stdin=subprocess.DEVNULL, env=_git_env())
     if result.returncode != 0:
         detail = _CREDENTIALS.sub("://<credentials>@", result.stderr.strip().replace(remote, "<remote>"))
         raise PublishError(f"git {args[0]} failed: {detail}")
@@ -101,6 +111,17 @@ def _check_dist(dist: Path, main_commit: str) -> None:
         raise PublishError(f"{dist} was built from {built_from}, not {main_commit}")
 
 
+def _add_all(work: Path, remote: str, files: list[str]) -> None:
+    """Stage the whole working tree and make sure the index holds exactly the given files."""
+    # -f: an ignore rule (the user's default ignore file still applies) must not drop a product.
+    _git(work, remote, "add", "-A", "-f")
+    staged = set(filter(None, _git(work, remote, "ls-files", "-z").split("\0")))
+    if staged != set(files):
+        missing, extra = sorted(set(files) - staged), sorted(staged - set(files))
+        raise PublishError(f"git staged something else than the build output: {len(missing)} missing, "
+                           f"{len(extra)} unexpected, e.g. {(missing + extra)[0]}")
+
+
 def publish(dist: Path, remote: str, *, main_commit: str) -> bool:
     """Publish dist. True: a new release commit was pushed and release-bin replaced.
     False: nothing but manifest.json changed, so nothing was pushed."""
@@ -113,18 +134,18 @@ def publish(dist: Path, remote: str, *, main_commit: str) -> bool:
             # Commit on top of the published branch without checking its files out.
             _git(work, remote, "fetch", "-q", "--depth", "1", remote, "refs/heads/release")
             _git(work, remote, "update-ref", "refs/heads/release", "FETCH_HEAD")
-            _git(work, remote, "add", "-A")
+            _add_all(work, remote, text)
             changed = _git(work, remote, "diff", "--cached", "--name-only", "-z", "HEAD")
         else:
-            _git(work, remote, "add", "-A")
-            changed = _git(work, remote, "ls-files", "-z")
+            _add_all(work, remote, text)
+            changed = "\0".join(text)
         if set(filter(None, changed.split("\0"))) <= {"manifest.json"}:
             return False  # manifest.json alone only says which commit was built
         _git(work, remote, "commit", "-q", "-m", f"release: {main_commit}")
 
         bin_work = Path(tmp) / "release-bin"
         _stage(bin_work, remote, dist, binary, "release-bin")
-        _git(bin_work, remote, "add", "-A")
+        _add_all(bin_work, remote, binary)
         _git(bin_work, remote, "commit", "-q", "--allow-empty", "-m", f"release-bin: {main_commit}")
 
         # "Did anything change" is decided by the release branch alone, so the two
