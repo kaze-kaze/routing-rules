@@ -18,7 +18,8 @@ from rr.publish import PublishError, publish
 from rr.rawlayer import BuildError, build_raw_layer
 from rr.recipes import load_recipes
 from rr.sources import dump_lock, load_lock, load_sources
-from rr.sync import ABNORMAL, PASS, Limits, SyncError, compare, load_snapshot, render_report
+from rr.sync import (ABNORMAL, OUTCOMES, PASS, STAGES, Limits, SyncError, commit_message, compare, load_snapshot,
+                     lock_changes, render_report, review_note)
 from rr.tools import ToolError, compile_srs, ensure_tools
 from rr.verify import verify
 
@@ -137,6 +138,38 @@ def _cmd_sync_check(args: argparse.Namespace) -> int:
     return ABNORMAL
 
 
+def _cmd_sync_message(args: argparse.Namespace) -> int:
+    after = load_lock(Path.cwd() / "sources.lock.json")
+    print(commit_message(load_lock(Path(args.before)), after), end="")
+    return 0
+
+
+def _cmd_sync_note(args: argparse.Namespace) -> int:
+    logs = {}
+    for name, _label in STAGES:
+        path = Path(args.logs) / f"{name}.log" if args.logs else None
+        if path is not None and path.is_file():
+            # Whatever a failing tool printed: bytes that are not text must not stop the note.
+            logs[name] = path.read_text(encoding="utf-8", errors="replace")
+    report = Path(args.report) if args.report else None
+    updates = ()
+    if args.before:
+        updates = lock_changes(load_lock(Path(args.before)), load_lock(Path.cwd() / "sources.lock.json"))
+    print(review_note(outcomes=dict(args.stage or ()), logs=logs, updates=updates, run_url=args.run_url,
+                      pr_url=args.pr_url,
+                      report=report.read_text(encoding="utf-8") if report and report.is_file() else None), end="")
+    return 0
+
+
+def _stage(text: str) -> tuple[str, str]:
+    """'build=failure' -> ('build', 'failure'). A step that did not run may come with no outcome at all."""
+    name, separator, outcome = text.partition("=")
+    outcome = outcome or "skipped"
+    if not separator or name not in dict(STAGES) or outcome not in OUTCOMES:
+        raise ValueError(text)
+    return name, outcome
+
+
 def _percent(text: str) -> float:
     value = float(text)
     if not 0 <= value < float("inf"):
@@ -198,6 +231,23 @@ def main(argv: Sequence[str] | None = None) -> int:
     check.add_argument("--min-change", type=_count, default=defaults.min_change, metavar="RULES",
                        help="a change of fewer rules than this never counts (default: %(default)s)")
     check.set_defaults(run=_cmd_sync_check)
+
+    message = commands.add_parser("sync-message", help="print the message of the commit a sync makes")
+    message.add_argument("--before", required=True, metavar="FILE",
+                         help="sources.lock.json as it was before the fetch")
+    message.set_defaults(run=_cmd_sync_message)
+
+    note = commands.add_parser("sync-note", help="print the text that asks a person to look at a sync")
+    note.add_argument("--stage", action="append", type=_stage, metavar="NAME=OUTCOME",
+                      help=f"outcome of a workflow step; NAME is one of {', '.join(name for name, _ in STAGES)}")
+    note.add_argument("--logs", metavar="DIR", help="directory with the output of each stage as <NAME>.log")
+    note.add_argument("--report", metavar="FILE", help="the report of sync-check; it may be missing")
+    note.add_argument("--before", metavar="FILE", help="sources.lock.json as it was before the fetch")
+    note.add_argument("--run-url", metavar="URL", help="the workflow run")
+    note.add_argument("--pr-url", metavar="URL",
+                      help="where a pull request can be opened from the pending branch; "
+                           "for a note that goes into an issue")
+    note.set_defaults(run=_cmd_sync_note)
 
     args = parser.parse_args(argv)
     try:

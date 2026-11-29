@@ -9,7 +9,8 @@ import tempfile
 import unittest
 from rr.build import build
 from rr.cli import main
-from rr.sync import ABNORMAL, PASS, Limits, SyncError, compare, load_snapshot, read_snapshot, render_report
+from rr.sync import (ABNORMAL, PASS, PENDING_BRANCH, STAGES, Limits, SyncError, commit_message, compare,
+                     load_snapshot, lock_changes, read_snapshot, render_report, review_note)
 
 C1, C2, C3 = "1" * 40, "2" * 40, "3" * 40
 RULES_UPSTREAM = '''[draft]
@@ -518,3 +519,198 @@ class RealCatalogTest(unittest.TestCase):
         self.assertEqual(snap.empty, frozenset({"upstream/t/empty"}))
         self.assertEqual(snap.commits, {"t": ("o/r", C1)})
         self.assertTrue(compare(snap, snap).passes)
+
+
+def lock(**commits):
+    return {source: {"repo": f"o/{source}", "branch": "main", "commit": commit,
+                     "committed_at": "2026-11-29T10:00:04Z", "files": 2, "spec": "s"}
+            for source, commit in commits.items()}
+
+
+class CommitMessageTest(unittest.TestCase):
+    def test_the_sources_that_moved_are_named_with_old_and_new_commit(self):
+        message = commit_message(lock(a=C1, b=C2, c=C1), lock(a=C3, b=C2, c=C2))
+        self.assertEqual(message, "sync: upstream snapshots of a, c\n\n"
+                                  f"a: {C1[:12]} -> {C3[:12]} (o/a)\n"
+                                  f"c: {C1[:12]} -> {C2[:12]} (o/c)\n")
+
+    def test_a_source_without_a_snapshot_so_far_is_new(self):
+        message = commit_message(lock(a=C1), lock(a=C1, b=C2))
+        self.assertEqual(message, f"sync: upstream snapshots of b\n\nb: new -> {C2[:12]} (o/b)\n")
+
+    def test_many_sources_are_counted_in_the_subject_and_still_listed(self):
+        ids = [f"source{index:02}" for index in range(8)]
+        message = commit_message(lock(**dict.fromkeys(ids, C1)), lock(**dict.fromkeys(ids, C2)))
+        subject, blank, *body = message.splitlines()
+        self.assertEqual((subject, blank), ("sync: upstream snapshots of 8 sources", ""))
+        self.assertEqual(len(body), 8)
+        self.assertLessEqual(max(map(len, message.splitlines())), 72)
+
+    def test_a_snapshot_taken_again_at_the_same_commit_has_a_message_too(self):
+        message = commit_message(lock(a=C1), lock(a=C1))
+        self.assertEqual(message.splitlines()[0], "sync: upstream snapshots taken again")
+        self.assertIn("No upstream commit changed", message)
+
+    def test_the_command_compares_the_lock_before_with_the_one_in_the_repository(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            (root / "before.json").write_text(json.dumps(lock(a=C1, b=C2)))
+            (root / "sources.lock.json").write_text(json.dumps(lock(a=C3, b=C2)))
+            out = io.StringIO()
+            with contextlib.chdir(root), contextlib.redirect_stdout(out):
+                code = main(["sync-message", "--before", "before.json"])
+        self.assertEqual(code, 0)
+        self.assertEqual(out.getvalue(), f"sync: upstream snapshots of a\n\na: {C1[:12]} -> {C3[:12]} (o/a)\n")
+
+
+OK = dict.fromkeys((name for name, _label in STAGES), "success")
+REPORT = "## 上游同步检查\n\n### 结论\n\n**需要过目，不自动发布。** 共 1 处：\n\n1. 全集 ai/ai 的规则数少了\n"
+
+
+class ReviewNoteTest(unittest.TestCase):
+    def test_the_stages_are_the_steps_of_the_workflow_in_order(self):
+        self.assertEqual([name for name, _label in STAGES], ["draft", "test", "build", "verify"])
+        self.assertEqual(PENDING_BRANCH, "sync/pending")
+
+    def test_the_first_stage_that_failed_is_named_with_the_end_of_its_output(self):
+        output = "".join(f"line {number}\n" for number in range(1, 101))
+        note = review_note(outcomes={"draft": "success", "test": "failure", "build": "skipped", "verify": "skipped"},
+                           logs={"test": output, "draft": "draft: 0 change(s)\n"})
+        self.assertIn("没有自动发布", note)
+        self.assertIn("`sync/pending`", note)
+        self.assertIn("测试", note.split("###")[0])
+        self.assertNotIn("构建", note.split("###")[0])
+        tail = note[note.index("### 失败输出的末尾"):]
+        self.assertIn("```text\nline 61\n", tail)
+        self.assertIn("line 100\n```", tail)
+        self.assertNotIn("line 60\n", tail)
+        self.assertNotIn("draft: 0 change(s)", note)
+
+    def test_every_stage_can_be_the_one_that_failed(self):
+        for position, (name, label) in enumerate(STAGES):
+            outcomes = {stage: ("success" if index < position else "failure" if index == position else "skipped")
+                        for index, (stage, _label) in enumerate(STAGES)}
+            with self.subTest(stage=name):
+                self.assertIn(label, review_note(outcomes=outcomes, logs={}).split("###")[0])
+
+    def test_a_failed_stage_without_output_says_so(self):
+        note = review_note(outcomes={**OK, "build": "failure", "verify": "skipped"}, logs={})
+        self.assertIn("没有留下输出", note)
+        self.assertNotIn("```", note)
+
+    def test_a_comparison_that_found_something_is_the_reason_when_no_stage_failed(self):
+        note = review_note(outcomes=OK, logs={}, report=REPORT)
+        self.assertIn("和线上的版本比较", note.split("###")[0])
+        self.assertIn(REPORT.rstrip(), note)
+        self.assertNotIn("### 失败输出的末尾", note)
+
+    def test_only_a_failure_is_a_failure(self):
+        for outcomes in ({}, dict.fromkeys(OK, "skipped"), dict.fromkeys(OK, "cancelled")):
+            with self.subTest(outcomes=outcomes):
+                note = review_note(outcomes=outcomes, logs={"draft": "noise\n"}, report=REPORT)
+                self.assertIn("和线上的版本比较", note.split("###")[0])
+                self.assertNotIn("noise", note)
+
+    def test_when_nothing_explains_it_the_run_is_where_to_look(self):
+        note = review_note(outcomes=OK, logs={}, run_url="https://github.com/o/r/actions/runs/7")
+        self.assertIn("没能确定", note)
+        self.assertIn("https://github.com/o/r/actions/runs/7", note)
+
+    def test_without_a_report_the_upstream_updates_are_listed(self):
+        moved = lock_changes(lock(a=C1, b=C2), lock(a=C3, b=C2, c=C2))
+        note = review_note(outcomes={**OK, "verify": "failure"}, logs={}, updates=moved)
+        section = note[note.index("### 上游更新"):note.index("### 失败输出的末尾")]
+        self.assertIn(f"- a：[`{C1[:12]}` → `{C3[:12]}`](https://github.com/o/a/compare/{C1}...{C3})\n", section)
+        self.assertIn(f"- c：新来源，`{C2[:12]}`\n", section)
+        self.assertNotIn("- b", section)
+
+    def test_with_a_report_the_updates_are_not_said_twice(self):
+        moved = lock_changes(lock(a=C1), lock(a=C3))
+        self.assertNotIn("### 上游更新", review_note(outcomes=OK, logs={}, report=REPORT, updates=moved))
+
+    def test_a_pull_request_says_to_merge_it_and_an_issue_links_to_opening_one(self):
+        link = "https://github.com/o/r/compare/main...sync/pending?expand=1"
+        pull = review_note(outcomes=OK, logs={}, report=REPORT)
+        issue = review_note(outcomes=OK, logs={}, report=REPORT, pr_url=link)
+        self.assertIn("合并这个 PR", pull)
+        self.assertNotIn("compare/main", pull)
+        self.assertIn(f"]({link})并合并", issue)
+        self.assertNotIn("合并这个 PR", issue)
+        for note in (pull, issue):
+            self.assertIn("不要把提交推回 `sync/pending`", note)
+
+    def test_a_failed_stage_is_not_something_to_merge_as_it_is(self):
+        link = "https://github.com/o/r/compare/main...sync/pending?expand=1"
+        failed = {**OK, "test": "failure", "build": "skipped", "verify": "skipped"}
+        pull = review_note(outcomes=failed, logs={"test": "FAILED (failures=1)\n"})
+        issue = review_note(outcomes=failed, logs={"test": "FAILED (failures=1)\n"}, pr_url=link)
+        for note in (pull, issue, review_note(outcomes=OK, logs={})):
+            self.assertNotIn("看过觉得没问题", note)
+            self.assertIn("光合并是发布不出去的", note)
+            self.assertIn("不要把提交推回 `sync/pending`", note)
+        self.assertIn(f"]({link})，先不要合并", issue)  # the issue still says where a pull request can be opened
+        self.assertNotIn("compare/main", pull)
+
+    def test_credentials_in_the_output_are_not_passed_on(self):
+        token = "ghs_" + "A1b2" * 10
+        output = (f"fatal: unable to access 'https://x-access-token:{token}@github.com/o/r.git/'\n"
+                  f"Authorization: Bearer {token}\npat github_pat_{'9z' * 20}\n")
+        note = review_note(outcomes={**OK, "verify": "failure"}, logs={"verify": output})
+        self.assertNotIn(token, note)
+        self.assertNotIn("github_pat_9z", note)
+        self.assertIn("https://<credentials>@github.com/o/r.git/", note)
+
+    def test_backticks_and_colour_codes_in_the_output_cannot_break_the_note(self):
+        output = "ok\n````\n\x1b[31mFAILED\x1b[0m (failures=1)\n"
+        note = review_note(outcomes={**OK, "test": "failure"}, logs={"test": output})
+        self.assertIn("`````text\nok\n````\nFAILED (failures=1)\n`````", note)
+
+    def test_very_long_lines_and_very_long_reports_are_cut(self):
+        note = review_note(outcomes={**OK, "build": "failure"}, logs={"build": "x" * 100_000 + "\nend\n"})
+        self.assertLess(len(note), 6000)
+        self.assertIn("end\n```", note)
+        long_report = "## 上游同步检查\n\n" + "".join(f"- `upstream/a/n{index}`\n" for index in range(9000))
+        note = review_note(outcomes=OK, logs={}, report=long_report)
+        self.assertLess(len(note), 60_000)  # GitHub refuses a body of more than 65536 characters
+        self.assertIn("报告太长", note)
+        self.assertIn("### 接下来", note)
+
+    def note_command(self, root, *args):
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.chdir(root), contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            try:
+                code = main(["sync-note", *args])
+            except SystemExit as exc:
+                code = exc.code
+        return code, out.getvalue(), err.getvalue()
+
+    def test_the_command_reads_outcomes_logs_report_and_locks(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            (root / "logs").mkdir()
+            (root / "logs/build.log").write_text("error: misc/x is empty\n")
+            (root / "logs/lock.json").write_text(json.dumps(lock(a=C1)))
+            (root / "sources.lock.json").write_text(json.dumps(lock(a=C3)))
+            code, out, err = self.note_command(
+                root, "--stage", "draft=success", "--stage", "test=success", "--stage", "build=failure",
+                "--stage", "verify=", "--logs", "logs", "--report", "logs/report.md",
+                "--before", "logs/lock.json", "--run-url", "https://github.com/o/r/actions/runs/7")
+            self.assertEqual((code, err), (0, ""))
+            self.assertIn("error: misc/x is empty", out)
+            self.assertIn(f"- a：[`{C1[:12]}` → `{C3[:12]}`](https://github.com/o/a/compare/{C1}...{C3})", out)
+            self.assertIn("actions/runs/7", out)
+            (root / "logs/report.md").write_text(REPORT)
+            code, out, _err = self.note_command(root, *(f"--stage={name}=success" for name, _label in STAGES),
+                                                "--logs", "logs", "--report", "logs/report.md",
+                                                "--pr-url", "https://github.com/o/r/compare/main...sync/pending")
+            self.assertEqual(code, 0)
+            self.assertIn("全集 ai/ai", out)
+            self.assertIn("](https://github.com/o/r/compare/main...sync/pending)", out)
+
+    def test_the_command_refuses_a_stage_or_an_outcome_it_does_not_know(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for stage in ("deploy=failure", "build", "build=broken"):
+                with self.subTest(stage=stage):
+                    code, _out, err = self.note_command(pathlib.Path(tmp), "--stage", stage, "--logs", ".")
+                    self.assertEqual(code, 2)
+                    self.assertIn("--stage", err)

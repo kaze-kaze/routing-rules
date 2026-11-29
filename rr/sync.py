@@ -8,6 +8,7 @@ works on what is passed in or already on disk: no network, no git.
 from __future__ import annotations
 
 import json
+import re
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
@@ -22,6 +23,23 @@ ABNORMAL = 3
 SHOWN_CHANGES = 20  # rows in the table of the largest changes
 SHOWN_NAMES = 100   # names in a list of rule sets, and problems in the conclusion
 _LAYERS = dict(LAYER_LABELS)
+
+PENDING_BRANCH = "sync/pending"  # where the workflow puts a sync that a person has to look at
+# The steps of the workflow that may fail between the fetch and the comparison, in the order they run.
+STAGES = (("draft", "给新清单归位（`python3 -m rr draft`）"),
+          ("test", "测试"),
+          ("build", "构建（`python3 -m rr build --with-binaries`）"),
+          ("verify", "核对成品（`python3 -m rr verify`）"))
+OUTCOMES = ("success", "failure", "cancelled", "skipped")  # of a workflow step
+TAIL_LINES = 40      # of the output of a failed stage that go into the note
+TAIL_WIDTH = 300     # characters of one such line
+NOTE_LIMIT = 60_000  # characters; GitHub refuses a pull request or issue body of more than 65536
+_SUBJECT_WIDTH = 72
+
+_ANSI = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]")
+# Nothing that looks like a credential leaves in a note, whatever a failing tool printed.
+_SECRETS = ((re.compile(r"://[^/@\s]+@"), "://<credentials>@"),
+            (re.compile(r"\b(?:gh[opsur]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})"), "<token>"))
 
 
 class SyncError(Exception):
@@ -368,3 +386,101 @@ def render_report(result: Comparison) -> str:
                   "（小的清单加减几条就会超过比例，所以条数太少的变化不算）；"
                   "或者线上有的规则集在这一版里不见了，不论哪一层。"]
     return "\n".join(lines) + "\n"
+
+
+def lock_changes(before: Mapping[str, Mapping], after: Mapping[str, Mapping]) -> tuple[SourceChange, ...]:
+    """The sources whose snapshot is at another commit in the second sources.lock.json, sorted by id."""
+    changes = []
+    for source in sorted(after):
+        old, new = before.get(source, {}).get("commit"), after[source]["commit"]
+        if old != new:
+            changes.append(SourceChange(source, after[source]["repo"], old, new, None, None))
+    return tuple(changes)
+
+
+def commit_message(before: Mapping[str, Mapping], after: Mapping[str, Mapping]) -> str:
+    """The message of the commit a sync makes, from sources.lock.json before and after the fetch."""
+    changes = lock_changes(before, after)
+    if not changes:
+        return ("sync: upstream snapshots taken again\n\n"
+                "No upstream commit changed; the files of a snapshot did.\n")
+    subject = f"sync: upstream snapshots of {', '.join(change.id for change in changes)}"
+    if len(subject) > _SUBJECT_WIDTH:
+        subject = f"sync: upstream snapshots of {len(changes)} sources"
+    body = [f"{change.id}: {change.old_commit[:12] if change.old_commit else 'new'} -> "
+            f"{change.new_commit[:12]} ({change.repo})" for change in changes]
+    return "\n".join([subject, "", *body]) + "\n"
+
+
+def _tail(output: str) -> str:
+    """The end of what a failed stage printed, as a fenced block; '' when it printed nothing."""
+    lines = []
+    for line in output.splitlines()[-TAIL_LINES:]:
+        line = _ANSI.sub("", line)
+        for pattern, replacement in _SECRETS:
+            line = pattern.sub(replacement, line)
+        lines.append(line[:TAIL_WIDTH].rstrip())
+    while lines and not lines[0]:
+        lines.pop(0)
+    if not lines:
+        return ""
+    longest = max((len(run) for line in lines for run in re.findall(r"`+", line)), default=0)
+    fence = "`" * max(3, longest + 1)  # longer than any run of backticks inside, so the block cannot end early
+    return "\n".join([f"{fence}text", *lines, fence])
+
+
+def review_note(*, outcomes: Mapping[str, str], logs: Mapping[str, str], report: str | None = None,
+                updates: Sequence[SourceChange] = (), run_url: str | None = None,
+                pr_url: str | None = None) -> str:
+    """The body of the pull request, or of the issue, that asks a person to look at a sync.
+
+    outcomes: stage -> outcome of its workflow step. logs: stage -> what it
+    printed. report: the report of sync-check, when the run got that far.
+    updates: what lock_changes says; shown when there is no report to show it.
+    pr_url: where a pull request can be opened from the pending branch; given
+    when the note goes into an issue because no pull request could be opened.
+    """
+    failed = next(((name, label) for name, label in STAGES if outcomes.get(name) == "failure"), None)
+    if failed:
+        reason = f"“{failed[1]}”这一步失败了"
+    elif report is not None:
+        reason = "和线上的版本比较时，发现了要人看的变化，见下面的报告"
+    else:
+        reason = "没能确定是哪一步出的问题，请看这次运行的日志"
+    head = [f"今天的上游同步没有自动发布：{reason}。", "",
+            f"新的快照提交在 `{PENDING_BRANCH}` 分支上，`main` 没有动，线上也还是原来的版本。"]
+    if pr_url:
+        head += ["", "这个仓库没有允许 Actions 创建 PR，所以开的是 issue。"]
+    if run_url:
+        head += ["", f"这次运行：{run_url}"]
+    if report is None and updates:
+        head += ["", "### 上游更新", ""]
+        head.extend(f"- {source.id}：{_commits(source)}" for source in updates)
+    if failed:
+        head += ["", "### 失败输出的末尾", "",
+                 _tail(logs.get(failed[0], "")) or "这一步没有留下输出，请看这次运行的日志。"]
+
+    open_pr = f"[从 `{PENDING_BRANCH}` 开一个 PR]({pr_url})" if pr_url else None
+    foot = ["### 接下来", ""]
+    if report is not None and not failed:
+        # Only numbers moved: merging is all it takes to publish.
+        foot += [f"- 看过觉得没问题：{f'{open_pr}并合并' if open_pr else '合并这个 PR'}，`main` 上的构建会照常发布。",
+                 "- 觉得有问题：先放着。每天的同步都会重新比较一遍，上游恢复正常后会自动发布，并把这里关掉。"]
+    else:
+        # Something is broken, and it would break the build on main just the same.
+        foot += ["- 光合并是发布不出去的：同一步在 `main` 的构建里也会失败，要先修。",
+                 f"- 怎么修：只和代码、测试有关的，直接改在 `main` 上；要配合新快照改配方的，在本地检出 `{PENDING_BRANCH}`，"
+                 "把修正提交在它上面，推到另一个分支再开 PR 合并。",
+                 "- 上游自己改回来的话，什么都不用做：每天的同步都会重做一遍，通过后会自动发布，并把这里关掉。"]
+        if open_pr:
+            foot.append(f"- 想在网页上看这次的改动：{open_pr}，先不要合并。")
+    foot.append(f"- 不要把提交推回 `{PENDING_BRANCH}`：下一次同步会把这个分支整个覆盖。")
+    parts = ["\n".join(head), "\n".join(foot)]
+    if report is not None:
+        text = report.strip()
+        room = NOTE_LIMIT - sum(len(part) + 2 for part in parts)
+        if len(text) > room:
+            text = (text[:text.rfind("\n", 0, room - 100)].rstrip()
+                    + "\n\n（报告太长，这里截断了；完整的在这次运行的摘要里。）")
+        parts.insert(1, text)
+    return "\n\n".join(parts) + "\n"
