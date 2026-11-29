@@ -1,7 +1,8 @@
 """Check the products with the real programs: every .srs exists, sing-box
 loads and matches them (every rule set that carries a regular expression, and
-one in ten of the rest), and Xray loads every category of the .dat files
-without a single error or warning.
+one in ten of the rest), sing-box agrees with every assertion of the recipes,
+and Xray loads every category of the .dat files without a single error or
+warning.
 
 Regular expressions are not checked in Python: Go's syntax differs, so the
 programs that will run the rules are the only reliable judges.
@@ -107,6 +108,28 @@ def _check_matches(out_dir: Path, tools: ToolPaths, entries: Sequence[dict], pro
                 problems.append(f"{name}: sing-box does not match {probe!r} in {binary}")
 
 
+def _check_assertions(out_dir: Path, tools: ToolPaths, entries: Sequence[dict], problems: list[str]) -> None:
+    """The build checked the assertions with its own matcher; the program that will run the rules has the last word."""
+    for entry in sorted(entries, key=lambda entry: entry["name"]):
+        checks = entry.get("assert") or {}
+        binary = entry["formats"]["sing-box"]["binary"]
+        if not (out_dir / binary).is_file():
+            continue  # already reported as missing
+        name = entry["name"]
+        command = [str(tools.sing_box), "rule-set", "match", "--format", "binary", str(out_dir / binary)]
+        for probe in checks.get("match", []):
+            _code, output = _run([*command, probe], timeout=_MATCH_TIMEOUT)
+            if "match rules" not in output:
+                problems.append(f"{name}: sing-box does not match {probe!r} although the recipe says it must")
+        for probe in checks.get("no_match", []):
+            code, output = _run([*command, probe], timeout=_MATCH_TIMEOUT)
+            if "match rules" in output:
+                problems.append(f"{name}: sing-box matches {probe!r} although the recipe says it must not")
+            elif code != 0:  # no match was printed, but only because the program did not get that far
+                last = (output.strip().splitlines() or ["no output"])[-1]
+                problems.append(f"{name}: sing-box could not check {probe!r} against {binary} (exit {code}): {last}")
+
+
 def _check_xray(out_dir: Path, tools: ToolPaths, entries: Sequence[dict], work_dir: Path,
                 problems: list[str]) -> None:
     site_tags = [entry["formats"]["xray"]["site"]["tag"] for entry in entries
@@ -149,5 +172,6 @@ def verify(out_dir: Path, tools: ToolPaths, *, work_dir: Path | None = None) -> 
         if not srs.is_file() or srs.stat().st_size == 0:
             problems.append(f"{entry['name']}: {binary} is missing or empty")
     _check_matches(out_dir, tools, with_binary, problems)
+    _check_assertions(out_dir, tools, with_binary, problems)
     _check_xray(out_dir, tools, entries, work_dir or Path(".cache") / "verify", problems)
     return problems
