@@ -7,14 +7,13 @@ from rr.model import Kind, ParseError, Rule, RuleError, RuleSet, make_rule, sort
 _KINDS = {kind.value: kind for kind in Kind}
 
 
-def dump_standard(rs: RuleSet, *, license: str, layer: str = "upstream") -> str:
-    lines = [
-        f"# name: {rs.name}",
-        f"# layer: {layer}",
-        f"# origin: {rs.source}:{rs.origin}",
-        f"# license: {license}",
-        f"# rules: {len(rs.rules)}",
-    ]
+def dump_standard(rs: RuleSet, *, license: str) -> str:
+    lines = [f"# name: {rs.name}", f"# layer: {rs.layer}"]
+    if rs.credits:
+        lines.append(f"# sources: {rs.sources_line()}")
+    else:
+        lines += [f"# origin: {rs.source}:{rs.origin}", f"# license: {license}"]
+    lines.append(f"# rules: {len(rs.rules)}")
     lines.extend(f"{rule.kind.value},{rule.value}" for rule in rs.rules)
     return "\n".join(lines) + "\n"
 

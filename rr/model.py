@@ -220,10 +220,24 @@ class RuleSet:
     rules: tuple[Rule, ...]
     notes: Mapping[str, int] = field(default_factory=dict)
     license: str | None = None  # set when this rule set's license differs from its source's
+    layer: str = "upstream"  # "upstream" | "merged" | "bundle"
+    # Merged and bundle rule sets only: (source id, license) of everything in them, sorted, unique.
+    # Their source and origin are "".
+    credits: tuple[tuple[str, str], ...] = ()
 
     def license_in(self, licenses: Mapping[str, str]) -> str:
-        """The license of this rule set: its own if it has one, else its source's (source id -> license)."""
+        """The license of this rule set (licenses: source id -> license).
+
+        With credits: the distinct licenses of its sources, joined by " + ".
+        Otherwise its own if it has one, else its source's.
+        """
+        if self.credits:
+            return " + ".join(sorted({license for _source, license in self.credits}))
         return self.license if self.license is not None else licenses[self.source]
+
+    def sources_line(self) -> str:
+        """'<id> (<license>), ...' for the header of a file with several sources."""
+        return ", ".join(f"{source} ({license})" for source, license in self.credits)
 
     def counts(self) -> dict[str, int]:
         """Kind value -> number of rules; non-zero only, in kind declaration order."""
