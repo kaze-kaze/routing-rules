@@ -66,3 +66,9 @@ class RawLayerTest(unittest.TestCase):
     def test_missing_snapshot_directory_is_an_error(self):
         with self.assertRaisesRegex(BuildError, "upstream/t"):
             build_raw_layer([source("t", "surge")], self.up)
+
+    def test_control_characters_in_a_file_path_are_an_error(self):
+        self.write("t/Provider/Good.list", "DOMAIN,a.com\n")
+        self.write("t/Provider/Bad\nName.list", "DOMAIN,b.com\n")
+        with self.assertRaisesRegex(BuildError, "control character"):
+            build_raw_layer([source("t", "surge")], self.up)

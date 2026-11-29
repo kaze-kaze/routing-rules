@@ -72,6 +72,20 @@ class ExtractTest(unittest.TestCase):
                 with self.assertRaises(FetchError):
                     extract_snapshot(tmp / "s.tar.gz", SRC, tmp / "out")
 
+    def test_rejects_control_characters_in_selected_paths(self):
+        for char in ("\n", "\t", "\x1b", "\x7f"):
+            with self.subTest(char=repr(char)), tempfile.TemporaryDirectory() as tmp:
+                tmp = pathlib.Path(tmp)
+                make_tar(tmp / "s.tar.gz", {**FILES, f"Surge/Surge 3/Provider/Bad{char}Name.list": b"DOMAIN,a.com\n"})
+                with self.assertRaisesRegex(FetchError, "control character"):
+                    extract_snapshot(tmp / "s.tar.gz", SRC, tmp / "out")
+
+    def test_control_characters_in_files_we_do_not_take_are_ignored(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = pathlib.Path(tmp)
+            make_tar(tmp / "s.tar.gz", {**FILES, "Clash/Bad\nName.yaml": b"payload: []\n"})
+            self.assertEqual(len(extract_snapshot(tmp / "s.tar.gz", SRC, tmp / "out")), 3)
+
 
 class UpdateTest(unittest.TestCase):
     def setUp(self):

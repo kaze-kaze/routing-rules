@@ -9,7 +9,7 @@ from pathlib import Path
 from rr.model import RuleSet
 from rr.names import raw_name
 from rr.parsers import DIR_PARSERS, FILE_PARSERS, ParseResult
-from rr.sources import ListSpec, Source, list_files
+from rr.sources import ListSpec, Source, has_control_characters, list_files
 
 
 class BuildError(Exception):
@@ -41,6 +41,9 @@ def _parse_spec(source: Source, source_dir: Path,
     """Yield (name, origin, result) for every list of one spec; result is None for an empty list."""
     prefix = f"{spec.root}/" if spec.root else ""
     files = list_files(source_dir, spec)
+    for rel in files:
+        if has_control_characters(rel):
+            raise BuildError(f"{source.id}:{prefix + rel!r} has a control character in its path")
     if spec.parser in FILE_PARSERS:
         for rel in files:
             origin = prefix + rel

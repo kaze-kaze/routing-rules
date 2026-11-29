@@ -115,6 +115,15 @@ def load_sources(path: Path) -> tuple[Source, ...]:
     return tuple(sources)
 
 
+def has_control_characters(path: str) -> bool:
+    """True when a path contains a character below 0x20 or the character 0x7F.
+
+    Such a path would garble every line-based file it is written into
+    (catalog, checksums, logs), so it is refused where paths enter.
+    """
+    return any(ord(char) < 0x20 or ord(char) == 0x7F for char in path)
+
+
 def _match_segments(path: Sequence[str], pattern: Sequence[str]) -> bool:
     if not pattern:
         return not path

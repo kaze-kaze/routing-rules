@@ -19,7 +19,7 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import BinaryIO
 
-from rr.sources import Source, match_path
+from rr.sources import Source, has_control_characters, match_path
 
 
 class FetchError(Exception):
@@ -82,6 +82,8 @@ def extract_snapshot(tar_path: Path, source: Source, dest: Path) -> list[str]:
                 _top, _, path = member.name.partition("/")  # drop the '<repo>-<sha>/' directory
                 if not path or member.isdir() or not _wanted(path, source):
                     continue
+                if has_control_characters(path):
+                    raise FetchError(f"{source.id}: {path!r} has a control character in its path")
                 if not member.isreg():
                     raise FetchError(f"{source.id}: {path!r} is not a regular file")
                 clean = posixpath.normpath(path)
