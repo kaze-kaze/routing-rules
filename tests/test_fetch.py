@@ -1,9 +1,12 @@
+import contextlib
 import io
 import json
 import pathlib
 import tarfile
 import tempfile
 import unittest
+from unittest import mock
+from rr.cli import main
 from rr.fetch import FetchError, extract_snapshot, resolve_head, update_source
 from rr.sources import ListSpec, Source
 
@@ -119,3 +122,59 @@ class UpdateTest(unittest.TestCase):
             update_source(SRC, self.root, lock, opener=opener, token=None)
         self.assertEqual(lock["t"], before)
         self.assertTrue((self.root / "upstream/t/Surge/Surge 3/Provider/Telegram.list").is_file())
+
+
+class RepoOpener:
+    """Serves several repositories; a repository mapped to None fails at the commits API."""
+    def __init__(self, heads, tar_bytes):
+        self.heads, self.tar_bytes = heads, tar_bytes
+
+    def __call__(self, request, timeout=None):
+        url = request.full_url
+        for repo, sha in self.heads.items():
+            if url == f"https://api.github.com/repos/{repo}/commits/main":
+                if sha is None:
+                    raise OSError("connection reset")
+                body = {"sha": sha, "commit": {"committer": {"date": "2026-11-24T14:55:41Z"}}}
+                return io.BytesIO(json.dumps(body).encode())
+            if url == f"https://codeload.github.com/{repo}/tar.gz/{sha}":
+                return io.BytesIO(self.tar_bytes)
+        raise AssertionError(f"unexpected url {url}")
+
+
+class FetchCommandTest(unittest.TestCase):
+    """`python3 -m rr fetch`: one failing source must not hold back the others."""
+
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.root = pathlib.Path(self._tmp.name)
+        self.addCleanup(self._tmp.cleanup)
+        (self.root / "sources.toml").write_text("".join(
+            f'[sources.{name}]\nrepo = "o/{name}"\nbranch = "main"\nlicense = "MIT"\nlicense_files = []\n'
+            f'[[sources.{name}.lists]]\nroot = ""\ninclude = ["*.list"]\nexclude = []\n'
+            'parser = "surge"\nstrip_suffix = ".list"\n' for name in ("a", "b", "c")))
+        make_tar(self.root / "fixture.tar.gz", {"x.list": b"DOMAIN,a.com\n"})
+        self.tar_bytes = (self.root / "fixture.tar.gz").read_bytes()
+
+    def fetch(self, heads):
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.chdir(self.root), contextlib.redirect_stdout(out), contextlib.redirect_stderr(err), \
+                mock.patch("urllib.request.urlopen", RepoOpener(heads, self.tar_bytes)):
+            code = main(["fetch"])
+        return code, out.getvalue().splitlines(), err.getvalue().splitlines()
+
+    def test_a_failing_source_is_reported_and_the_others_are_still_updated(self):
+        code, out, err = self.fetch({"o/a": SHA1, "o/b": None, "o/c": SHA2})
+        self.assertEqual(code, 1)
+        self.assertEqual(out, ["a: updated to 111111111111", "c: updated to 222222222222"])
+        self.assertEqual(err, ["error: b: https://api.github.com/repos/o/b/commits/main: connection reset"])
+        lock = json.loads((self.root / "sources.lock.json").read_text())
+        self.assertEqual({name: entry["commit"] for name, entry in lock.items()}, {"a": SHA1, "c": SHA2})
+        self.assertTrue((self.root / "upstream/a/x.list").is_file())
+        self.assertTrue((self.root / "upstream/c/x.list").is_file())
+        self.assertFalse((self.root / "upstream/b").exists())
+
+    def test_all_sources_succeeding_returns_zero(self):
+        code, out, err = self.fetch({"o/a": SHA1, "o/b": SHA1, "o/c": SHA2})
+        self.assertEqual((code, err), (0, []))
+        self.assertEqual(len(out), 3)

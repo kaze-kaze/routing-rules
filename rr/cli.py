@@ -25,23 +25,26 @@ def _cmd_fetch(args: argparse.Namespace) -> int:
     lock_path = root / "sources.lock.json"
     lock = load_lock(lock_path)
     token = os.environ.get("GITHUB_TOKEN") or None
-    status = 0
+    failures = []
     try:
         for source in sources:
             try:
                 changed = update_source(source, root, lock, opener=urllib.request.urlopen, token=token)
             except FetchError as exc:
-                print(f"error: {source.id}: {exc}", file=sys.stderr)
-                status = 1
-                break
+                # One upstream in trouble must not hold back the others: it stays on
+                # its old snapshot and lock entry, and the rest are still processed.
+                failures.append((source.id, str(exc)))
+                continue
             if changed:
                 print(f"{source.id}: updated to {lock[source.id]['commit'][:12]}")
             else:
                 print(f"{source.id}: up to date")
     finally:
-        # Sources updated before a failure keep their new snapshot, so their lock entries must be kept too.
+        # Every source that was updated has a new snapshot on disk, so its lock entry must be written.
         lock_path.write_text(dump_lock(lock), encoding="utf-8")
-    return status
+    for source_id, reason in failures:
+        print(f"error: {source_id}: {reason}", file=sys.stderr)
+    return 1 if failures else 0
 
 
 def main(argv: Sequence[str] | None = None) -> int:
