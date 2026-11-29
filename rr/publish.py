@@ -16,6 +16,8 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from rr.build import MARKER
+
 BINARY_SUFFIXES = (".srs", ".dat")
 
 _GIT = ("git",
@@ -65,6 +67,9 @@ def _stage(work: Path, remote: str, dist: Path, files: list[str], branch: str) -
 def publish(dist: Path, remote: str, *, main_commit: str) -> bool:
     """Publish dist. True: a new release commit was pushed and release-bin replaced.
     False: nothing but manifest.json changed, so nothing was pushed."""
+    if not (dist / MARKER).is_file():
+        # Publishing replaces both branches with what is in dist; anything else would wipe them.
+        raise PublishError(f"{dist} is not a build output (no {MARKER} file); run `python3 -m rr build` first")
     text, binary = _split(dist)
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp) / "release"

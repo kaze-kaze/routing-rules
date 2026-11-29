@@ -64,3 +64,14 @@ class PublishTest(unittest.TestCase):
             publish(self.dist, remote, main_commit="c1")
         self.assertNotIn("s3cr3t", str(cm.exception))
         self.assertIn("<remote>", str(cm.exception))
+
+    def test_a_directory_that_is_not_a_build_output_is_never_published(self):
+        publish(self.dist, str(self.remote), main_commit="c1")
+        head = git("rev-parse", "release", cwd=self.remote)
+        stray = self.dist.parent / "not-a-build"
+        stray.mkdir()
+        (stray / "notes.txt").write_text("mine")
+        with self.assertRaisesRegex(PublishError, "not-a-build"):
+            publish(stray, str(self.remote), main_commit="c2")
+        self.assertEqual(git("rev-parse", "release", cwd=self.remote), head)
+        self.assertEqual(self.files("release-bin"), ["sing-box/upstream/t/a.srs", "xray/rr-site.dat"])
