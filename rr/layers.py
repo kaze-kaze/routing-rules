@@ -162,7 +162,7 @@ def build_layers(raw: RawLayer, recipes: Recipes, custom: Custom, licenses: Mapp
         credits = tuple(sorted({credit(origin) for names in origins.values() for origin in names}))
         built[name] = Built(
             ruleset=RuleSet(name=name, source="", origin="", rules=tuple(origins), layer=layer, credits=credits),
-            folder=folder, region=region, members=tuple(sorted(members)), origins=origins,
+            folder=folder, region=region, members=tuple(sorted(set(members))), origins=origins,
             match=match, no_match=no_match, excluded=excluded, markers_dropped=len(kept_out[name]))
 
     for name, service in services.items():

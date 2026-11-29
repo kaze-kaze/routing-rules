@@ -261,3 +261,10 @@ class LayersTest(unittest.TestCase):
         self.assertEqual(layers.leaks, (
             ("streaming/netflix", "DOMAIN-SUFFIX,netflix.com", "streaming/streaming"),
             ("streaming/netflix", "DOMAIN-SUFFIX,netflix.com", "streaming/streaming-us")))
+
+    def test_a_service_named_twice_in_a_bundle_is_a_member_once(self):
+        both = STREAMING.replace('members = ["upstream/v/category-entertainment"]',
+                                 'members = ["upstream/v/category-entertainment", "streaming/netflix"]')
+        _layers, by = self.build(streaming=both)          # selected by `services` and listed in `members`
+        self.assertEqual(by["streaming/streaming"].members,
+                         ("streaming/netflix", "upstream/v/category-entertainment"))
