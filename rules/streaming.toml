@@ -95,3 +95,571 @@ sources = ["upstream/dler/media/pandora"]
 
 # Below this line: appended by `python3 -m rr draft`. Edit or move it freely;
 # the tool only ever appends and never rewrites what is here.
+
+[service.7tv]
+region = "global"
+sources = ["upstream/v2fly/7tv"]
+
+[service.aamgame]
+region = "cn"
+sources = ["upstream/v2fly/aamgame"]
+
+[service.abc]
+region = "global"
+sources = ["upstream/dler/media/abc", "upstream/v2fly/abc"]
+
+[service.abema]
+region = "global"
+sources = ["upstream/dler/media/abema-tv", "upstream/v2fly/abema"]
+
+[service.acfun]
+region = "cn"
+sources = ["upstream/v2fly/acfun"]
+
+[service.amc]
+region = "global"
+sources = ["upstream/v2fly/amc"]
+
+[service.anime]
+region = "global"
+sources = ["upstream/v2fly/anime"]
+
+[service.apple-music]
+region = "global"
+sources = ["upstream/dler/media/apple-music", "upstream/v2fly/apple-music"]
+
+[service.apple-podcasts]
+region = "global"
+sources = ["upstream/v2fly/apple-podcasts"]
+
+[service.apple-tvplus]
+region = "global"
+sources = ["upstream/dler/media/apple-tv", "upstream/v2fly/apple-tvplus"]
+
+[service.archiveofourown]
+region = "global"
+sources = ["upstream/v2fly/archiveofourown"]
+
+[service.attwatchtv]
+region = "global"
+sources = ["upstream/v2fly/attwatchtv"]
+
+[service.bahamut]
+region = "global"
+sources = ["upstream/dler/media/bahamut", "upstream/v2fly/bahamut"]
+
+[service.bamtech]
+region = "global"
+sources = ["upstream/v2fly/bamtech"]
+
+[service.bandcamp]
+region = "global"
+sources = ["upstream/v2fly/bandcamp"]
+
+[service.bangumi]
+region = "global"
+sources = ["upstream/v2fly/bangumi"]
+
+[service.bestv]
+region = "cn"
+sources = ["upstream/v2fly/bestv"]
+
+[service.bilibili]
+region = "cn"
+sources = ["upstream/dler/media/bilibili", "upstream/v2fly/bilibili"]
+
+[service.bilibili-cdn]
+region = "cn"
+sources = ["upstream/v2fly/bilibili-cdn"]
+
+[service.boomerang]
+region = "global"
+sources = ["upstream/v2fly/boomerang"]
+
+[service.bushiroad]
+region = "global"
+sources = ["upstream/v2fly/bushiroad"]
+
+[service.catchplay]
+region = "global"
+sources = ["upstream/v2fly/catchplay"]
+
+[service.chesscom]
+region = "global"
+sources = ["upstream/v2fly/chesscom"]
+
+[service.ciweimao]
+region = "cn"
+sources = ["upstream/v2fly/ciweimao"]
+
+[service.copymanga]
+region = "global"
+sources = ["upstream/v2fly/copymanga"]
+
+[service.dailymotion]
+region = "global"
+sources = ["upstream/v2fly/dailymotion"]
+
+[service.dandanplay]
+region = "global"
+sources = ["upstream/v2fly/dandanplay"]
+
+[service.dandanzan]
+region = "global"
+sources = ["upstream/v2fly/dandanzan"]
+
+[service.dazn]
+region = "global"
+sources = ["upstream/dler/media/dazn", "upstream/v2fly/dazn"]
+
+[service.dedao]
+region = "cn"
+sources = ["upstream/v2fly/dedao"]
+
+[service.deezer]
+region = "global"
+sources = ["upstream/v2fly/deezer"]
+
+[service.deviantart]
+region = "global"
+sources = ["upstream/v2fly/deviantart"]
+
+[service.discoveryplus]
+region = "global"
+sources = ["upstream/dler/media/discovery-plus", "upstream/v2fly/discoveryplus"]
+
+[service.disney]
+region = "global"
+sources = ["upstream/dler/media/disney-plus", "upstream/v2fly/disney"]
+
+[service.dlsite]
+region = "global"
+sources = ["upstream/v2fly/dlsite"]
+
+[service.douyin]
+region = "cn"
+sources = ["upstream/dler/douyin", "upstream/v2fly/douyin"]
+
+[service.douyu]
+region = "cn"
+sources = ["upstream/v2fly/douyu"]
+
+[service.duitang]
+region = "cn"
+sources = ["upstream/v2fly/duitang"]
+
+[service.duowan]
+region = "cn"
+sources = ["upstream/v2fly/duowan"]
+
+[service.espn]
+region = "global"
+sources = ["upstream/v2fly/espn"]
+
+[service.fanfiction]
+region = "global"
+sources = ["upstream/v2fly/fanfiction"]
+
+[service.fengxing]
+region = "cn"
+sources = ["upstream/v2fly/fengxing"]
+
+[service.ficbook]
+region = "global"
+sources = ["upstream/v2fly/ficbook"]
+
+[service.formula1]
+region = "global"
+sources = ["upstream/dler/media/f1-tv", "upstream/v2fly/formula1"]
+
+[service.fqnovel]
+region = "cn"
+sources = ["upstream/v2fly/fqnovel"]
+
+[service.fzdm]
+region = "global"
+sources = ["upstream/v2fly/fzdm"]
+
+[service.gamersky]
+region = "cn"
+sources = ["upstream/v2fly/gamersky"]
+
+[service.gimy]
+region = "global"
+sources = ["upstream/v2fly/gimy"]
+
+[service.gitv]
+region = "cn"
+sources = ["upstream/v2fly/gitv"]
+
+[service.goodreads]
+region = "global"
+sources = ["upstream/v2fly/goodreads"]
+
+[service.hamivideo]
+region = "global"
+sources = ["upstream/v2fly/hamivideo"]
+
+[service.hbo]
+region = "global"
+sources = ["upstream/dler/media/max", "upstream/v2fly/hbo"]
+
+[service.hotstar]
+region = "global"
+sources = ["upstream/v2fly/hotstar"]
+
+[service.hulu]
+region = "global"
+sources = ["upstream/dler/media/hulu", "upstream/v2fly/hulu"]
+
+[service.hunantv]
+region = "cn"
+sources = ["upstream/v2fly/hunantv"]
+
+[service.huya]
+region = "cn"
+sources = ["upstream/v2fly/huya"]
+
+[service.imdb]
+region = "global"
+sources = ["upstream/v2fly/imdb"]
+
+[service.iqiyi]
+region = "cn"
+sources = ["upstream/dler/media/iqiyi", "upstream/v2fly/iqiyi"]
+
+[service.itunes]
+region = "global"
+sources = ["upstream/v2fly/itunes"]
+
+[service.iyf]
+region = "global"
+sources = ["upstream/v2fly/iyf"]
+
+[service.kick]
+region = "global"
+sources = ["upstream/v2fly/kick"]
+
+[service.kingkonglive]
+region = "global"
+sources = ["upstream/v2fly/kingkonglive"]
+
+[service.kinopoisk]
+region = "global"
+sources = ["upstream/v2fly/kinopoisk"]
+
+[service.kkbox]
+region = "global"
+sources = ["upstream/dler/media/kkbox", "upstream/v2fly/kkbox"]
+
+[service.kktv]
+region = "global"
+sources = ["upstream/dler/media/kktv", "upstream/v2fly/kktv"]
+
+[service.kodi]
+region = "global"
+sources = ["upstream/v2fly/kodi"]
+
+[service.ku6]
+region = "cn"
+sources = ["upstream/v2fly/ku6"]
+
+[service.kuaikan]
+region = "cn"
+sources = ["upstream/v2fly/kuaikan"]
+
+[service.kuaishou]
+region = "cn"
+sources = ["upstream/v2fly/kuaishou"]
+
+[service.kugou]
+region = "cn"
+sources = ["upstream/v2fly/kugou"]
+
+[service.kuwo]
+region = "cn"
+sources = ["upstream/v2fly/kuwo"]
+
+[service.lastfm]
+region = "global"
+sources = ["upstream/v2fly/lastfm"]
+
+[service.le]
+region = "cn"
+sources = ["upstream/dler/media/letv", "upstream/v2fly/le"]
+
+[service.likee]
+region = "global"
+sources = ["upstream/v2fly/likee"]
+
+[service.litv]
+region = "global"
+sources = ["upstream/v2fly/litv"]
+
+[service.lizhi]
+region = "cn"
+sources = ["upstream/v2fly/lizhi"]
+
+[service.manhuagui]
+region = "global"
+sources = ["upstream/v2fly/manhuagui"]
+
+[service.manhuaren]
+region = "cn"
+sources = ["upstream/v2fly/manhuaren"]
+
+[service.marvel]
+region = "global"
+sources = ["upstream/v2fly/marvel"]
+
+[service.metacritic]
+region = "global"
+sources = ["upstream/v2fly/metacritic"]
+
+[service.mubi]
+region = "global"
+sources = ["upstream/v2fly/mubi"]
+
+[service.mudvod]
+region = "global"
+sources = ["upstream/v2fly/mudvod"]
+
+[service.mytvsuper]
+region = "global"
+sources = ["upstream/dler/media/mytv-super", "upstream/v2fly/mytvsuper"]
+
+[service.nationalgeographic]
+region = "global"
+sources = ["upstream/v2fly/nationalgeographic"]
+
+[service.netflix]
+region = "global"
+sources = ["upstream/dler/media/netflix", "upstream/v2fly/netflix"]
+
+[service.niconico]
+region = "global"
+sources = ["upstream/dler/media/niconico", "upstream/v2fly/niconico"]
+
+[service.now]
+region = "global"
+sources = ["upstream/v2fly/now"]
+
+[service.okko]
+region = "global"
+sources = ["upstream/v2fly/okko"]
+
+[service.olevod]
+region = "global"
+sources = ["upstream/v2fly/olevod"]
+
+[service.openrec]
+region = "global"
+sources = ["upstream/v2fly/openrec"]
+
+[service.pbs]
+region = "global"
+sources = ["upstream/dler/media/pbs", "upstream/v2fly/pbs"]
+
+[service.pixiv]
+region = "global"
+sources = ["upstream/v2fly/pixiv"]
+
+[service.plutotv]
+region = "global"
+sources = ["upstream/v2fly/plutotv"]
+
+[service.pocketcasts]
+region = "global"
+sources = ["upstream/v2fly/pocketcasts"]
+
+[service.pptv]
+region = "cn"
+sources = ["upstream/v2fly/pptv"]
+
+[service.primevideo]
+region = "global"
+sources = ["upstream/v2fly/primevideo"]
+
+[service.qimao]
+region = "cn"
+sources = ["upstream/v2fly/qimao"]
+
+[service.qingtingfm]
+region = "cn"
+sources = ["upstream/v2fly/qingtingfm"]
+
+[service.radiko]
+region = "global"
+sources = ["upstream/v2fly/radiko"]
+
+[service.roku]
+region = "global"
+sources = ["upstream/v2fly/roku"]
+
+[service.rumble]
+region = "global"
+sources = ["upstream/v2fly/rumble"]
+
+[service.rutube]
+region = "global"
+sources = ["upstream/v2fly/rutube"]
+
+[service.sakurafrp]
+region = "cn"
+sources = ["upstream/v2fly/sakurafrp"]
+
+[service.showtimeanytime]
+region = "global"
+sources = ["upstream/v2fly/showtimeanytime"]
+
+[service.shuqi]
+region = "cn"
+sources = ["upstream/v2fly/shuqi"]
+
+[service.sling]
+region = "global"
+sources = ["upstream/v2fly/sling"]
+
+[service.sonemic]
+region = "global"
+sources = ["upstream/v2fly/sonemic"]
+
+[service.sonypictures]
+region = "global"
+sources = ["upstream/v2fly/sonypictures"]
+
+[service.soundcloud]
+region = "global"
+sources = ["upstream/dler/media/soundcloud", "upstream/v2fly/soundcloud"]
+
+[service.spotify]
+region = "global"
+sources = ["upstream/dler/media/spotify", "upstream/v2fly/spotify"]
+
+[service.starplus]
+region = "global"
+sources = ["upstream/v2fly/starplus"]
+
+[service.streamable]
+region = "global"
+sources = ["upstream/v2fly/streamable"]
+
+[service.subscene]
+region = "global"
+sources = ["upstream/v2fly/subscene"]
+
+[service.taihe]
+region = "cn"
+sources = ["upstream/v2fly/taihe"]
+
+[service.taomee]
+region = "cn"
+sources = ["upstream/v2fly/taomee"]
+
+[service.tencent-tme]
+region = "cn"
+sources = ["upstream/v2fly/tencent-tme"]
+
+[service.tgbus]
+region = "cn"
+sources = ["upstream/v2fly/tgbus"]
+
+[service.tidal]
+region = "global"
+sources = ["upstream/v2fly/tidal"]
+
+[service.tiktok]
+region = "global"
+sources = ["upstream/dler/tiktok", "upstream/v2fly/tiktok"]
+
+[service.tmdb]
+region = "global"
+sources = ["upstream/v2fly/tmdb"]
+
+[service.tvdb]
+region = "global"
+sources = ["upstream/v2fly/tvdb"]
+
+[service.tver]
+region = "global"
+sources = ["upstream/v2fly/tver"]
+
+[service.twitch]
+region = "global"
+sources = ["upstream/v2fly/twitch"]
+
+[service.unext]
+region = "global"
+sources = ["upstream/v2fly/unext"]
+
+[service.vgtime]
+region = "cn"
+sources = ["upstream/v2fly/vgtime"]
+
+[service.vimeo]
+region = "global"
+sources = ["upstream/v2fly/vimeo"]
+
+[service.visualarts]
+region = "global"
+sources = ["upstream/v2fly/visualarts"]
+
+[service.viu]
+region = "global"
+sources = ["upstream/dler/media/viutv", "upstream/v2fly/viu"]
+
+[service.volmoe]
+region = "global"
+sources = ["upstream/v2fly/volmoe"]
+
+[service.wallhaven]
+region = "global"
+sources = ["upstream/v2fly/wallhaven"]
+
+[service.wasu]
+region = "cn"
+sources = ["upstream/v2fly/wasu"]
+
+[service.webnovel]
+region = "global"
+sources = ["upstream/v2fly/webnovel"]
+
+[service.wink]
+region = "global"
+sources = ["upstream/v2fly/wink"]
+
+[service.wwe]
+region = "global"
+sources = ["upstream/v2fly/wwe"]
+
+[service.xiaoheihe]
+region = "cn"
+sources = ["upstream/v2fly/xiaoheihe"]
+
+[service.xiaoyuzhou]
+region = "cn"
+sources = ["upstream/v2fly/xiaoyuzhou"]
+
+[service.ximalaya]
+region = "cn"
+sources = ["upstream/v2fly/ximalaya"]
+
+[service.youku]
+region = "cn"
+sources = ["upstream/dler/media/youku", "upstream/v2fly/youku"]
+
+[service.youtube]
+region = "global"
+sources = ["upstream/dler/media/youtube", "upstream/dler/media/youtube-music", "upstream/v2fly/youtube"]
+
+[service.yuewen]
+region = "cn"
+sources = ["upstream/v2fly/yuewen"]
+
+[service.yy]
+region = "cn"
+sources = ["upstream/v2fly/yy"]
+
+[service.zeetv]
+region = "global"
+sources = ["upstream/v2fly/zeetv"]

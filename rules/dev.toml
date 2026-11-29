@@ -30,3 +30,439 @@ members = ["upstream/v2fly/category-dev-cn"]
 
 # Below this line: appended by `python3 -m rr draft`. Edit or move it freely;
 # the tool only ever appends and never rewrites what is here.
+
+[service.aixcoder]
+region = "cn"
+sources = ["upstream/v2fly/aixcoder"]
+
+[service.amp]
+region = "global"
+sources = ["upstream/v2fly/amp"]
+
+[service.anaconda]
+region = "global"
+sources = ["upstream/v2fly/anaconda"]
+
+[service.android]
+region = "global"
+sources = ["upstream/v2fly/android"]
+
+[service.apifox]
+region = "cn"
+sources = ["upstream/v2fly/apifox"]
+
+[service.apipost]
+region = "cn"
+sources = ["upstream/v2fly/apipost"]
+
+[service.apple-dev]
+region = "global"
+sources = ["upstream/v2fly/apple-dev"]
+
+[service.archlinux]
+region = "global"
+sources = ["upstream/v2fly/archlinux"]
+
+[service.baltamatica]
+region = "cn"
+sources = ["upstream/v2fly/baltamatica"]
+
+[service.bootstrap]
+region = "global"
+sources = ["upstream/v2fly/bootstrap"]
+
+[service.braveux]
+region = "global"
+sources = ["upstream/v2fly/braveux"]
+
+[service.canonical]
+region = "global"
+sources = ["upstream/v2fly/canonical"]
+
+[service.cnb]
+region = "cn"
+sources = ["upstream/v2fly/cnb"]
+
+[service.cnblogs]
+region = "cn"
+sources = ["upstream/v2fly/cnblogs"]
+
+[service.codeberg]
+region = "global"
+sources = ["upstream/v2fly/codeberg"]
+
+[service.coding]
+region = "cn"
+sources = ["upstream/v2fly/coding"]
+
+[service.csdn]
+region = "cn"
+sources = ["upstream/v2fly/csdn"]
+
+[service.dart]
+region = "global"
+sources = ["upstream/v2fly/dart"]
+
+[service.debian]
+region = "global"
+sources = ["upstream/v2fly/debian"]
+
+[service.deepin]
+region = "cn"
+sources = ["upstream/v2fly/deepin"]
+
+[service.discourse]
+region = "global"
+sources = ["upstream/v2fly/discourse"]
+
+[service.docker]
+region = "global"
+sources = ["upstream/v2fly/docker"]
+
+[service.electron]
+region = "global"
+sources = ["upstream/v2fly/electron"]
+
+[service.embedly]
+region = "global"
+sources = ["upstream/v2fly/embedly"]
+
+[service.facebook-dev]
+region = "global"
+sources = ["upstream/v2fly/facebook-dev"]
+
+[service.fastlane]
+region = "global"
+sources = ["upstream/v2fly/fastlane"]
+
+[service.fedora]
+region = "global"
+sources = ["upstream/v2fly/fedora"]
+
+[service.firebase]
+region = "global"
+sources = ["upstream/v2fly/firebase"]
+
+[service.flatpak]
+region = "global"
+sources = ["upstream/v2fly/flatpak"]
+
+[service.flutter]
+region = "global"
+sources = ["upstream/v2fly/flutter"]
+
+[service.flyio]
+region = "global"
+sources = ["upstream/v2fly/flyio"]
+
+[service.fontawesome]
+region = "global"
+sources = ["upstream/v2fly/fontawesome"]
+
+[service.framer]
+region = "global"
+sources = ["upstream/v2fly/framer"]
+
+[service.freebuff]
+region = "global"
+sources = ["upstream/v2fly/freebuff"]
+
+[service.freecodecamp]
+region = "global"
+sources = ["upstream/v2fly/freecodecamp"]
+
+[service.gemfury]
+region = "global"
+sources = ["upstream/v2fly/gemfury"]
+
+[service.gitbook]
+region = "global"
+sources = ["upstream/v2fly/gitbook"]
+
+[service.gitee]
+region = "cn"
+sources = ["upstream/v2fly/gitee"]
+
+[service.github]
+region = "global"
+sources = ["upstream/v2fly/github"]
+
+[service.github1s]
+region = "global"
+sources = ["upstream/v2fly/github1s"]
+
+[service.gitlab]
+region = "global"
+sources = ["upstream/sukka/non_ip/gitlab", "upstream/v2fly/gitlab"]
+
+[service.golang]
+region = "global"
+sources = ["upstream/v2fly/golang"]
+
+[service.goproxy]
+region = "cn"
+sources = ["upstream/v2fly/goproxy"]
+
+[service.grafanalabs]
+region = "global"
+sources = ["upstream/v2fly/grafanalabs"]
+
+[service.hashicorp]
+region = "global"
+sources = ["upstream/v2fly/hashicorp"]
+
+[service.haskell]
+region = "global"
+sources = ["upstream/v2fly/haskell"]
+
+[service.heroku]
+region = "global"
+sources = ["upstream/v2fly/heroku"]
+
+[service.homebrew]
+region = "global"
+sources = ["upstream/v2fly/homebrew"]
+
+[service.huawei-dev]
+region = "cn"
+sources = ["upstream/v2fly/huawei-dev"]
+
+[service.intel-dev]
+region = "global"
+sources = ["upstream/v2fly/intel-dev"]
+
+[service.java]
+region = "global"
+sources = ["upstream/v2fly/java"]
+
+[service.jetbrains]
+region = "global"
+sources = ["upstream/v2fly/jetbrains"]
+
+[service.jfrog]
+region = "global"
+sources = ["upstream/v2fly/jfrog"]
+
+[service.jquery]
+region = "global"
+sources = ["upstream/v2fly/jquery"]
+
+[service.juejin]
+region = "cn"
+sources = ["upstream/v2fly/juejin"]
+
+[service.kernel]
+region = "global"
+sources = ["upstream/v2fly/kernel"]
+
+[service.kuaiyikeji]
+region = "cn"
+sources = ["upstream/v2fly/kuaiyikeji"]
+
+[service.kubernetes]
+region = "global"
+sources = ["upstream/v2fly/kubernetes"]
+
+[service.laracasts]
+region = "global"
+sources = ["upstream/v2fly/laracasts"]
+
+[service.launchpad]
+region = "global"
+sources = ["upstream/v2fly/launchpad"]
+
+[service.linux]
+region = "global"
+sources = ["upstream/v2fly/linux"]
+
+[service.microsoft-dev]
+region = "global"
+sources = ["upstream/v2fly/microsoft-dev"]
+
+[service.mocha]
+region = "global"
+sources = ["upstream/v2fly/mocha"]
+
+[service.mongodb]
+region = "global"
+sources = ["upstream/v2fly/mongodb"]
+
+[service.netlify]
+region = "global"
+sources = ["upstream/v2fly/netlify"]
+
+[service.nginx]
+region = "global"
+sources = ["upstream/v2fly/nginx"]
+
+[service.nixos]
+region = "global"
+sources = ["upstream/v2fly/nixos"]
+
+[service.nodejs]
+region = "global"
+sources = ["upstream/v2fly/nodejs"]
+
+[service.nowcoder]
+region = "cn"
+sources = ["upstream/v2fly/nowcoder"]
+
+[service.npmjs]
+region = "global"
+sources = ["upstream/v2fly/npmjs"]
+
+[service.openjsfoundation]
+region = "global"
+sources = ["upstream/v2fly/openjsfoundation"]
+
+[service.openwrt]
+region = "global"
+sources = ["upstream/v2fly/openwrt"]
+
+[service.oschina]
+region = "cn"
+sources = ["upstream/v2fly/oschina"]
+
+[service.perl]
+region = "global"
+sources = ["upstream/v2fly/perl"]
+
+[service.pgyer]
+region = "cn"
+sources = ["upstream/v2fly/pgyer"]
+
+[service.pingcap]
+region = "cn"
+sources = ["upstream/v2fly/pingcap"]
+
+[service.polymer]
+region = "global"
+sources = ["upstream/v2fly/polymer"]
+
+[service.python]
+region = "global"
+sources = ["upstream/v2fly/python"]
+
+[service.qt]
+region = "global"
+sources = ["upstream/v2fly/qt"]
+
+[service.readthedocs]
+region = "global"
+sources = ["upstream/v2fly/readthedocs"]
+
+[service.redhat]
+region = "global"
+sources = ["upstream/v2fly/redhat"]
+
+[service.redis]
+region = "global"
+sources = ["upstream/v2fly/redis"]
+
+[service.ruby]
+region = "global"
+sources = ["upstream/v2fly/ruby"]
+
+[service.rubychina]
+region = "cn"
+sources = ["upstream/v2fly/rubychina"]
+
+[service.rust]
+region = "global"
+sources = ["upstream/v2fly/rust"]
+
+[service.scala]
+region = "global"
+sources = ["upstream/v2fly/scala"]
+
+[service.segmentfault]
+region = "cn"
+sources = ["upstream/v2fly/segmentfault"]
+
+[service.sentry]
+region = "global"
+sources = ["upstream/v2fly/sentry"]
+
+[service.snapcraft]
+region = "global"
+sources = ["upstream/v2fly/snapcraft"]
+
+[service.sourceforge]
+region = "global"
+sources = ["upstream/v2fly/sourceforge"]
+
+[service.sourcehut]
+region = "global"
+sources = ["upstream/v2fly/sourcehut"]
+
+[service.stackexchange]
+region = "global"
+sources = ["upstream/v2fly/stackexchange"]
+
+[service.strikingly]
+region = "global"
+sources = ["upstream/v2fly/strikingly"]
+
+[service.swift]
+region = "global"
+sources = ["upstream/v2fly/swift"]
+
+[service.sxl]
+region = "cn"
+sources = ["upstream/v2fly/sxl"]
+
+[service.tencent-dev]
+region = "cn"
+sources = ["upstream/v2fly/tencent-dev"]
+
+[service.termux]
+region = "global"
+sources = ["upstream/v2fly/termux"]
+
+[service.thelinuxfoundation]
+region = "global"
+sources = ["upstream/v2fly/thelinuxfoundation"]
+
+[service.tilda]
+region = "global"
+sources = ["upstream/v2fly/tilda"]
+
+[service.ubuntu]
+region = "global"
+sources = ["upstream/v2fly/ubuntu"]
+
+[service.ubuntukylin]
+region = "cn"
+sources = ["upstream/v2fly/ubuntukylin"]
+
+[service.unity]
+region = "global"
+sources = ["upstream/v2fly/unity"]
+
+[service.unitychina]
+region = "cn"
+sources = ["upstream/v2fly/unitychina"]
+
+[service.v8]
+region = "global"
+sources = ["upstream/v2fly/v8"]
+
+[service.vercel]
+region = "global"
+sources = ["upstream/v2fly/vercel"]
+
+[service.w3schools]
+region = "global"
+sources = ["upstream/v2fly/w3schools"]
+
+[service.webflow]
+region = "global"
+sources = ["upstream/v2fly/webflow"]
+
+[service.wix]
+region = "global"
+sources = ["upstream/v2fly/wix"]
+
+[service.wordpress]
+region = "global"
+sources = ["upstream/v2fly/wordpress"]

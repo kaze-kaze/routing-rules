@@ -51,3 +51,363 @@ members = ["upstream/v2fly/category-ecommerce"]
 
 # Below this line: appended by `python3 -m rr draft`. Edit or move it freely;
 # the tool only ever appends and never rewrites what is here.
+
+[service.58tongcheng]
+region = "cn"
+sources = ["upstream/v2fly/58tongcheng"]
+
+[service.800best]
+region = "cn"
+sources = ["upstream/v2fly/800best"]
+
+[service.adidas]
+region = "global"
+sources = ["upstream/v2fly/adidas"]
+
+[service.aiqicha]
+region = "cn"
+sources = ["upstream/v2fly/aiqicha"]
+
+[service.airbnb]
+region = "global"
+sources = ["upstream/v2fly/airbnb"]
+
+[service.airchina]
+region = "cn"
+sources = ["upstream/v2fly/airchina"]
+
+[service.autoru]
+region = "global"
+sources = ["upstream/v2fly/autoru"]
+
+[service.avito]
+region = "global"
+sources = ["upstream/v2fly/avito"]
+
+[service.bestbuy]
+region = "global"
+sources = ["upstream/v2fly/bestbuy"]
+
+[service.bestore]
+region = "cn"
+sources = ["upstream/v2fly/bestore"]
+
+[service.bitauto]
+region = "cn"
+sources = ["upstream/v2fly/bitauto"]
+
+[service.booking]
+region = "global"
+sources = ["upstream/v2fly/booking"]
+
+[service.books]
+region = "global"
+sources = ["upstream/v2fly/books"]
+
+[service.borneoschematics]
+region = "global"
+sources = ["upstream/v2fly/borneoschematics"]
+
+[service.cainiao]
+region = "cn"
+sources = ["upstream/v2fly/cainiao"]
+
+[service.chinapost]
+region = "cn"
+sources = ["upstream/v2fly/chinapost"]
+
+[service.cian]
+region = "global"
+sources = ["upstream/v2fly/cian"]
+
+[service.costco]
+region = "global"
+sources = ["upstream/v2fly/costco"]
+
+[service.coupang]
+region = "global"
+sources = ["upstream/v2fly/coupang"]
+
+[service.craigslist]
+region = "global"
+sources = ["upstream/v2fly/craigslist"]
+
+[service.ctrip]
+region = "cn"
+sources = ["upstream/v2fly/ctrip"]
+
+[service.dangdang]
+region = "cn"
+sources = ["upstream/v2fly/dangdang"]
+
+[service.ddmaicai]
+region = "cn"
+sources = ["upstream/v2fly/ddmaicai"]
+
+[service.deppon]
+region = "cn"
+sources = ["upstream/v2fly/deppon"]
+
+[service.dewu]
+region = "cn"
+sources = ["upstream/v2fly/dewu"]
+
+[service.didi]
+region = "cn"
+sources = ["upstream/v2fly/didi"]
+
+[service.dmm]
+region = "global"
+sources = ["upstream/dler/media/dmm", "upstream/v2fly/dmm"]
+
+[service.dmm-porn]
+region = "global"
+sources = ["upstream/v2fly/dmm-porn"]
+
+[service.dongchedi]
+region = "cn"
+sources = ["upstream/v2fly/dongchedi"]
+
+[service.ebay]
+region = "global"
+sources = ["upstream/v2fly/ebay"]
+
+[service.ebuyer]
+region = "global"
+sources = ["upstream/v2fly/ebuyer"]
+
+[service.eleme]
+region = "cn"
+sources = ["upstream/v2fly/eleme"]
+
+[service.eneba]
+region = "global"
+sources = ["upstream/v2fly/eneba"]
+
+[service.espressif]
+region = "cn"
+sources = ["upstream/v2fly/espressif"]
+
+[service.familymart]
+region = "global"
+sources = ["upstream/v2fly/familymart"]
+
+[service.farfetch]
+region = "global"
+sources = ["upstream/v2fly/farfetch"]
+
+[service.fcbox]
+region = "cn"
+sources = ["upstream/v2fly/fcbox"]
+
+[service.flowwow]
+region = "global"
+sources = ["upstream/v2fly/flowwow"]
+
+[service.funpay]
+region = "global"
+sources = ["upstream/v2fly/funpay"]
+
+[service.ganji]
+region = "cn"
+sources = ["upstream/v2fly/ganji"]
+
+[service.ggsel]
+region = "global"
+sources = ["upstream/v2fly/ggsel"]
+
+[service.gucci]
+region = "global"
+sources = ["upstream/v2fly/gucci"]
+
+[service.hainanairlines]
+region = "cn"
+sources = ["upstream/v2fly/hainanairlines"]
+
+[service.hm]
+region = "global"
+sources = ["upstream/v2fly/hm"]
+
+[service.homedepot]
+region = "global"
+sources = ["upstream/v2fly/homedepot"]
+
+[service.ikea]
+region = "global"
+sources = ["upstream/v2fly/ikea"]
+
+[service.jlc]
+region = "cn"
+sources = ["upstream/v2fly/jlc"]
+
+[service.jtexpress]
+region = "cn"
+sources = ["upstream/v2fly/jtexpress"]
+
+[service.kuaidi100]
+region = "cn"
+sources = ["upstream/v2fly/kuaidi100"]
+
+[service.lianjia]
+region = "cn"
+sources = ["upstream/v2fly/lianjia"]
+
+[service.lkcoffee]
+region = "cn"
+sources = ["upstream/v2fly/lkcoffee"]
+
+[service.mafengwo]
+region = "cn"
+sources = ["upstream/v2fly/mafengwo"]
+
+[service.mcdonalds]
+region = "global"
+sources = ["upstream/v2fly/mcdonalds"]
+
+[service.meituan]
+region = "cn"
+sources = ["upstream/v2fly/meituan"]
+
+[service.miniso]
+region = "global"
+sources = ["upstream/v2fly/miniso"]
+
+[service.mogujie]
+region = "cn"
+sources = ["upstream/v2fly/mogujie"]
+
+[service.momo]
+region = "global"
+sources = ["upstream/v2fly/momo"]
+
+[service.muji]
+region = "global"
+sources = ["upstream/v2fly/muji"]
+
+[service.newegg]
+region = "global"
+sources = ["upstream/v2fly/newegg"]
+
+[service.nike]
+region = "global"
+sources = ["upstream/v2fly/nike"]
+
+[service.nordstrom]
+region = "global"
+sources = ["upstream/v2fly/nordstrom"]
+
+[service.ozon]
+region = "global"
+sources = ["upstream/v2fly/ozon"]
+
+[service.pchome]
+region = "global"
+sources = ["upstream/v2fly/pchome"]
+
+[service.qcc]
+region = "cn"
+sources = ["upstream/v2fly/qcc"]
+
+[service.qixin]
+region = "cn"
+sources = ["upstream/v2fly/qixin"]
+
+[service.rakuten]
+region = "global"
+sources = ["upstream/v2fly/rakuten"]
+
+[service.ruten]
+region = "global"
+sources = ["upstream/v2fly/ruten"]
+
+[service.sf-express]
+region = "cn"
+sources = ["upstream/v2fly/sf-express"]
+
+[service.shopee]
+region = "global"
+sources = ["upstream/v2fly/shopee"]
+
+[service.shopify]
+region = "global"
+sources = ["upstream/v2fly/shopify"]
+
+[service.smzdm]
+region = "cn"
+sources = ["upstream/v2fly/smzdm"]
+
+[service.starbucks]
+region = "global"
+sources = ["upstream/v2fly/starbucks"]
+
+[service.sto-express]
+region = "cn"
+sources = ["upstream/v2fly/sto-express"]
+
+[service.suning]
+region = "cn"
+sources = ["upstream/v2fly/suning"]
+
+[service.suruga-ya]
+region = "global"
+sources = ["upstream/v2fly/suruga-ya"]
+
+[service.target]
+region = "global"
+sources = ["upstream/v2fly/target"]
+
+[service.technogym]
+region = "global"
+sources = ["upstream/v2fly/technogym"]
+
+[service.tianyancha]
+region = "cn"
+sources = ["upstream/v2fly/tianyancha"]
+
+[service.tongcheng]
+region = "cn"
+sources = ["upstream/v2fly/tongcheng"]
+
+[service.vancl]
+region = "cn"
+sources = ["upstream/v2fly/vancl"]
+
+[service.walmart]
+region = "global"
+sources = ["upstream/v2fly/walmart"]
+
+[service.wildberries]
+region = "global"
+sources = ["upstream/v2fly/wildberries"]
+
+[service.wish]
+region = "global"
+sources = ["upstream/v2fly/wish"]
+
+[service.xedge]
+region = "cn"
+sources = ["upstream/v2fly/xedge"]
+
+[service.ymtc]
+region = "cn"
+sources = ["upstream/v2fly/ymtc"]
+
+[service.yto-express]
+region = "cn"
+sources = ["upstream/v2fly/yto-express"]
+
+[service.yundaex]
+region = "cn"
+sources = ["upstream/v2fly/yundaex"]
+
+[service.z3x-team]
+region = "global"
+sources = ["upstream/v2fly/z3x-team"]
+
+[service.ziroom]
+region = "cn"
+sources = ["upstream/v2fly/ziroom"]
+
+[service.zto-express]
+region = "cn"
+sources = ["upstream/v2fly/zto-express"]

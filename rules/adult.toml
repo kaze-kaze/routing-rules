@@ -13,3 +13,323 @@ members = ["upstream/v2fly/category-porn"]
 
 # Below this line: appended by `python3 -m rr draft`. Edit or move it freely;
 # the tool only ever appends and never rewrites what is here.
+
+[service.18comic]
+region = "global"
+sources = ["upstream/v2fly/18comic"]
+
+[service.54647]
+region = "global"
+sources = ["upstream/v2fly/54647"]
+
+[service.anon-v]
+region = "global"
+sources = ["upstream/v2fly/anon-v"]
+
+[service.avmoo]
+region = "global"
+sources = ["upstream/v2fly/avmoo"]
+
+[service.bdsmhub]
+region = "global"
+sources = ["upstream/v2fly/bdsmhub"]
+
+[service.bilibili2]
+region = "global"
+sources = ["upstream/v2fly/bilibili2"]
+
+[service.boboporn]
+region = "global"
+sources = ["upstream/v2fly/boboporn"]
+
+[service.bongacams]
+region = "global"
+sources = ["upstream/v2fly/bongacams"]
+
+[service.boylove]
+region = "global"
+sources = ["upstream/v2fly/boylove"]
+
+[service.brazzers]
+region = "global"
+sources = ["upstream/v2fly/brazzers"]
+
+[service.bttzyw]
+region = "global"
+sources = ["upstream/v2fly/bttzyw"]
+
+[service.camwhores]
+region = "global"
+sources = ["upstream/v2fly/camwhores"]
+
+[service.cavporn]
+region = "global"
+sources = ["upstream/v2fly/cavporn"]
+
+[service.chatwhores]
+region = "global"
+sources = ["upstream/v2fly/chatwhores"]
+
+[service.clips4sale]
+region = "global"
+sources = ["upstream/v2fly/clips4sale"]
+
+[service.coomer]
+region = "global"
+sources = ["upstream/v2fly/coomer"]
+
+[service.cuinc]
+region = "global"
+sources = ["upstream/v2fly/cuinc"]
+
+[service.digitalplayground]
+region = "global"
+sources = ["upstream/v2fly/digitalplayground"]
+
+[service.ehentai]
+region = "global"
+sources = ["upstream/v2fly/ehentai"]
+
+[service.erolabs]
+region = "global"
+sources = ["upstream/v2fly/erolabs"]
+
+[service.fans66]
+region = "global"
+sources = ["upstream/v2fly/fans66"]
+
+[service.fansta]
+region = "global"
+sources = ["upstream/v2fly/fansta"]
+
+[service.haitang]
+region = "global"
+sources = ["upstream/v2fly/haitang"]
+
+[service.hentaichen]
+region = "global"
+sources = ["upstream/v2fly/hentaichen"]
+
+[service.hentaivn]
+region = "global"
+sources = ["upstream/v2fly/hentaivn"]
+
+[service.heyzo]
+region = "global"
+sources = ["upstream/v2fly/heyzo"]
+
+[service.hooligapps]
+region = "global"
+sources = ["upstream/v2fly/hooligapps"]
+
+[service.illgames]
+region = "global"
+sources = ["upstream/v2fly/illgames"]
+
+[service.illusion-nonofficial]
+region = "global"
+sources = ["upstream/v2fly/illusion-nonofficial"]
+
+[service.jable]
+region = "global"
+sources = ["upstream/v2fly/jable"]
+
+[service.japonx]
+region = "global"
+sources = ["upstream/dler/media/japonx", "upstream/v2fly/japonx"]
+
+[service.javbus]
+region = "global"
+sources = ["upstream/v2fly/javbus"]
+
+[service.javcc]
+region = "global"
+sources = ["upstream/v2fly/javcc"]
+
+[service.javdb]
+region = "global"
+sources = ["upstream/v2fly/javdb"]
+
+[service.javwide]
+region = "global"
+sources = ["upstream/v2fly/javwide"]
+
+[service.jkf]
+region = "global"
+sources = ["upstream/v2fly/jkf"]
+
+[service.johren]
+region = "global"
+sources = ["upstream/v2fly/johren"]
+
+[service.justav]
+region = "global"
+sources = ["upstream/v2fly/justav"]
+
+[service.kemono]
+region = "global"
+sources = ["upstream/v2fly/kemono"]
+
+[service.konachan]
+region = "global"
+sources = ["upstream/v2fly/konachan"]
+
+[service.kubakuba]
+region = "global"
+sources = ["upstream/v2fly/kubakuba"]
+
+[service.lethalhardcore]
+region = "global"
+sources = ["upstream/v2fly/lethalhardcore"]
+
+[service.lisiku]
+region = "global"
+sources = ["upstream/v2fly/lisiku"]
+
+[service.metart]
+region = "global"
+sources = ["upstream/v2fly/metart"]
+
+[service.mindgeek-porn]
+region = "global"
+sources = ["upstream/v2fly/mindgeek-porn"]
+
+[service.missav]
+region = "global"
+sources = ["upstream/v2fly/missav"]
+
+[service.moxing]
+region = "global"
+sources = ["upstream/v2fly/moxing"]
+
+[service.mydirtyhobby]
+region = "global"
+sources = ["upstream/v2fly/mydirtyhobby"]
+
+[service.netflav]
+region = "global"
+sources = ["upstream/v2fly/netflav"]
+
+[service.newgrounds]
+region = "global"
+sources = ["upstream/v2fly/newgrounds"]
+
+[service.nudevista]
+region = "global"
+sources = ["upstream/v2fly/nudevista"]
+
+[service.nutaku]
+region = "global"
+sources = ["upstream/v2fly/nutaku"]
+
+[service.pawchive]
+region = "global"
+sources = ["upstream/v2fly/pawchive"]
+
+[service.picacg]
+region = "global"
+sources = ["upstream/v2fly/picacg"]
+
+[service.playboy]
+region = "global"
+sources = ["upstream/v2fly/playboy"]
+
+[service.pornhub]
+region = "global"
+sources = ["upstream/dler/media/pornhub", "upstream/v2fly/pornhub"]
+
+[service.pornpros]
+region = "global"
+sources = ["upstream/v2fly/pornpros"]
+
+[service.projectpoi]
+region = "global"
+sources = ["upstream/v2fly/projectpoi"]
+
+[service.realitykings]
+region = "global"
+sources = ["upstream/v2fly/realitykings"]
+
+[service.redtube]
+region = "global"
+sources = ["upstream/v2fly/redtube"]
+
+[service.sehuatang]
+region = "global"
+sources = ["upstream/v2fly/sehuatang"]
+
+[service.shireyishunjian]
+region = "global"
+sources = ["upstream/v2fly/shireyishunjian"]
+
+[service.smtiaojiaoshi]
+region = "global"
+sources = ["upstream/v2fly/smtiaojiaoshi"]
+
+[service.spankbang]
+region = "global"
+sources = ["upstream/v2fly/spankbang"]
+
+[service.swag]
+region = "global"
+sources = ["upstream/v2fly/swag"]
+
+[service.theporndude]
+region = "global"
+sources = ["upstream/v2fly/theporndude"]
+
+[service.thescoregroup]
+region = "global"
+sources = ["upstream/v2fly/thescoregroup"]
+
+[service.tokyo-toshokan]
+region = "global"
+sources = ["upstream/v2fly/tokyo-toshokan"]
+
+[service.truyen-hentai]
+region = "global"
+sources = ["upstream/v2fly/truyen-hentai"]
+
+[service.tube8]
+region = "global"
+sources = ["upstream/v2fly/tube8"]
+
+[service.uu-chat]
+region = "global"
+sources = ["upstream/v2fly/uu-chat"]
+
+[service.vixengroup]
+region = "global"
+sources = ["upstream/v2fly/vixengroup"]
+
+[service.xhamster]
+region = "global"
+sources = ["upstream/v2fly/xhamster"]
+
+[service.xingkongwuxianmedia]
+region = "global"
+sources = ["upstream/v2fly/xingkongwuxianmedia"]
+
+[service.xnxx]
+region = "global"
+sources = ["upstream/v2fly/xnxx"]
+
+[service.xvideos]
+region = "global"
+sources = ["upstream/v2fly/xvideos"]
+
+[service.youjizz]
+region = "global"
+sources = ["upstream/v2fly/youjizz"]
+
+[service.youporn]
+region = "global"
+sources = ["upstream/v2fly/youporn"]
+
+[service.yunlaopo]
+region = "global"
+sources = ["upstream/v2fly/yunlaopo"]
+
+[service.zhimeishe]
+region = "global"
+sources = ["upstream/v2fly/zhimeishe"]

@@ -31,3 +31,119 @@ members = ["upstream/v2fly/category-ai-cn"]
 
 # Below this line: appended by `python3 -m rr draft`. Edit or move it freely;
 # the tool only ever appends and never rewrites what is here.
+
+[service.anthropic]
+region = "global"
+sources = ["upstream/v2fly/anthropic"]
+
+[service.apple-intelligence]
+region = "global"
+sources = ["upstream/sukka/non_ip/apple_intelligence", "upstream/v2fly/apple-intelligence"]
+
+[service.askdiandian]
+region = "cn"
+sources = ["upstream/v2fly/askdiandian"]
+
+[service."bytedance-ai-!cn"]
+region = "global"
+sources = ["upstream/v2fly/bytedance-ai-!cn"]
+
+[service.cerebras]
+region = "global"
+sources = ["upstream/v2fly/cerebras"]
+
+[service.comfy]
+region = "global"
+sources = ["upstream/v2fly/comfy"]
+
+[service.comfy-ui-launcher]
+region = "global"
+sources = ["upstream/v2fly/comfy-ui-launcher"]
+
+[service.cursor]
+region = "global"
+sources = ["upstream/v2fly/cursor"]
+
+[service.deepseek]
+region = "cn"
+sources = ["upstream/v2fly/deepseek"]
+
+[service.dola]
+region = "global"
+sources = ["upstream/v2fly/dola"]
+
+[service.doubao]
+region = "cn"
+sources = ["upstream/v2fly/doubao"]
+
+[service.elevenlabs]
+region = "global"
+sources = ["upstream/v2fly/elevenlabs"]
+
+[service.envato]
+region = "global"
+sources = ["upstream/v2fly/envato"]
+
+[service.github-copilot]
+region = "global"
+sources = ["upstream/v2fly/github-copilot"]
+
+[service.google-deepmind]
+region = "global"
+sources = ["upstream/v2fly/google-deepmind"]
+
+[service.google-gemini]
+region = "global"
+sources = ["upstream/v2fly/google-gemini"]
+
+[service.groq]
+region = "global"
+sources = ["upstream/v2fly/groq"]
+
+[service.huggingface]
+region = "global"
+sources = ["upstream/v2fly/huggingface"]
+
+[service.jetbrains-ai]
+region = "global"
+sources = ["upstream/v2fly/jetbrains-ai"]
+
+[service.liveperson]
+region = "global"
+sources = ["upstream/v2fly/liveperson"]
+
+[service.manus]
+region = "global"
+sources = ["upstream/v2fly/manus"]
+
+[service.openai]
+region = "global"
+sources = ["upstream/v2fly/openai"]
+
+[service.perplexity]
+region = "global"
+sources = ["upstream/v2fly/perplexity"]
+
+[service.poe]
+region = "global"
+sources = ["upstream/v2fly/poe"]
+
+[service.trae]
+region = "cn"
+sources = ["upstream/v2fly/trae"]
+
+[service.windsurf]
+region = "global"
+sources = ["upstream/v2fly/windsurf"]
+
+[service.xai]
+region = "global"
+sources = ["upstream/v2fly/xai"]
+
+[service.xiaomi-ai]
+region = "cn"
+sources = ["upstream/v2fly/xiaomi-ai"]
+
+[service.youmind]
+region = "global"
+sources = ["upstream/v2fly/youmind"]

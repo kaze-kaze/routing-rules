@@ -36,3 +36,339 @@ members = ["upstream/v2fly/category-game-platforms-download", "upstream/sukka/do
 
 # Below this line: appended by `python3 -m rr draft`. Edit or move it freely;
 # the tool only ever appends and never rewrites what is here.
+
+[service.2kgames]
+region = "global"
+sources = ["upstream/v2fly/2kgames"]
+
+[service.4399]
+region = "cn"
+sources = ["upstream/v2fly/4399"]
+
+[service.activision]
+region = "global"
+sources = ["upstream/v2fly/activision"]
+
+[service.activision-blizzard]
+region = "global"
+sources = ["upstream/v2fly/activision-blizzard"]
+
+[service.aligames]
+region = "cn"
+sources = ["upstream/v2fly/aligames"]
+
+[service.artstation]
+region = "global"
+sources = ["upstream/v2fly/artstation"]
+
+[service.asobo]
+region = "global"
+sources = ["upstream/v2fly/asobo"]
+
+[service.bethesda]
+region = "global"
+sources = ["upstream/v2fly/bethesda"]
+
+[service.bilibili-game]
+region = "cn"
+sources = ["upstream/v2fly/bilibili-game"]
+
+[service.blizzard]
+region = "global"
+sources = ["upstream/v2fly/blizzard"]
+
+[service.bluearchive]
+region = "global"
+sources = ["upstream/v2fly/bluearchive"]
+
+[service.bluepoch]
+region = "cn"
+sources = ["upstream/v2fly/bluepoch"]
+
+[service.bluepoch-games]
+region = "cn"
+sources = ["upstream/v2fly/bluepoch-games"]
+
+[service.bohemia]
+region = "global"
+sources = ["upstream/v2fly/bohemia"]
+
+[service.cdprojekt]
+region = "global"
+sources = ["upstream/v2fly/cdprojekt"]
+
+[service.changyou]
+region = "cn"
+sources = ["upstream/v2fly/changyou"]
+
+[service.cowlevel]
+region = "cn"
+sources = ["upstream/v2fly/cowlevel"]
+
+[service.curseforge]
+region = "global"
+sources = ["upstream/v2fly/curseforge"]
+
+[service.cygames]
+region = "global"
+sources = ["upstream/v2fly/cygames"]
+
+[service.ea]
+region = "global"
+sources = ["upstream/v2fly/ea"]
+
+[service.embark]
+region = "global"
+sources = ["upstream/v2fly/embark"]
+
+[service.epicgames]
+region = "global"
+sources = ["upstream/v2fly/epicgames"]
+
+[service.escapefromtarkov]
+region = "global"
+sources = ["upstream/v2fly/escapefromtarkov"]
+
+[service.faceit]
+region = "global"
+sources = ["upstream/v2fly/faceit"]
+
+[service.fflogs]
+region = "global"
+sources = ["upstream/v2fly/fflogs"]
+
+[service.forza]
+region = "global"
+sources = ["upstream/v2fly/forza"]
+
+[service.gaijin]
+region = "global"
+sources = ["upstream/v2fly/gaijin"]
+
+[service.gamesplanet]
+region = "global"
+sources = ["upstream/v2fly/gamesplanet"]
+
+[service.garena]
+region = "global"
+sources = ["upstream/v2fly/garena"]
+
+[service.gog]
+region = "global"
+sources = ["upstream/v2fly/gog"]
+
+[service.herogame]
+region = "cn"
+sources = ["upstream/v2fly/herogame"]
+
+[service.hoyoverse]
+region = "global"
+sources = ["upstream/v2fly/hoyoverse"]
+
+[service.humblebundle]
+region = "global"
+sources = ["upstream/v2fly/humblebundle"]
+
+[service.hypergryph]
+region = "cn"
+sources = ["upstream/v2fly/hypergryph"]
+
+[service.itchio]
+region = "global"
+sources = ["upstream/v2fly/itchio"]
+
+[service.konami]
+region = "global"
+sources = ["upstream/v2fly/konami"]
+
+[service.kurogames]
+region = "cn"
+sources = ["upstream/v2fly/kurogames"]
+
+[service.lowiro]
+region = "global"
+sources = ["upstream/v2fly/lowiro"]
+
+[service.mihoyo]
+region = "cn"
+sources = ["upstream/dler/mihoyo", "upstream/v2fly/mihoyo"]
+
+[service.mihoyo-cn]
+region = "cn"
+sources = ["upstream/v2fly/mihoyo-cn"]
+
+[service.modrinth]
+region = "global"
+sources = ["upstream/v2fly/modrinth"]
+
+[service.mojang]
+region = "global"
+sources = ["upstream/v2fly/mojang"]
+
+[service.nexon]
+region = "global"
+sources = ["upstream/v2fly/nexon"]
+
+[service.nexusmods]
+region = "global"
+sources = ["upstream/v2fly/nexusmods"]
+
+[service.nikke]
+region = "global"
+sources = ["upstream/v2fly/nikke"]
+
+[service.nintendo]
+region = "global"
+sources = ["upstream/v2fly/nintendo"]
+
+[service.op]
+region = "global"
+sources = ["upstream/v2fly/op"]
+
+[service.origin]
+region = "global"
+sources = ["upstream/v2fly/origin"]
+
+[service.osu]
+region = "global"
+sources = ["upstream/v2fly/osu"]
+
+[service.pandanet]
+region = "global"
+sources = ["upstream/v2fly/pandanet"]
+
+[service.pinkcore]
+region = "global"
+sources = ["upstream/v2fly/pinkcore"]
+
+[service.playcover]
+region = "global"
+sources = ["upstream/v2fly/playcover"]
+
+[service.playstation]
+region = "global"
+sources = ["upstream/v2fly/playstation"]
+
+[service.projectmoon]
+region = "global"
+sources = ["upstream/v2fly/projectmoon"]
+
+[service.projectsekai]
+region = "global"
+sources = ["upstream/v2fly/projectsekai"]
+
+[service.pubg]
+region = "global"
+sources = ["upstream/v2fly/pubg"]
+
+[service.purikonejp]
+region = "global"
+sources = ["upstream/v2fly/purikonejp"]
+
+[service.riot]
+region = "global"
+sources = ["upstream/v2fly/riot"]
+
+[service.roblox]
+region = "global"
+sources = ["upstream/v2fly/roblox"]
+
+[service.rockstar]
+region = "global"
+sources = ["upstream/v2fly/rockstar"]
+
+[service.seasun]
+region = "cn"
+sources = ["upstream/v2fly/seasun"]
+
+[service.snk]
+region = "global"
+sources = ["upstream/v2fly/snk"]
+
+[service.steam]
+region = "global"
+sources = ["upstream/dler/steam", "upstream/v2fly/steam"]
+
+[service.steaminventoryhelper]
+region = "global"
+sources = ["upstream/v2fly/steaminventoryhelper"]
+
+[service.steamunlocked]
+region = "global"
+sources = ["upstream/v2fly/steamunlocked"]
+
+[service.supercell]
+region = "global"
+sources = ["upstream/v2fly/supercell"]
+
+[service.take-two]
+region = "global"
+sources = ["upstream/v2fly/take-two"]
+
+[service.taptap]
+region = "cn"
+sources = ["upstream/v2fly/taptap"]
+
+[service.tencent-games]
+region = "cn"
+sources = ["upstream/v2fly/tencent-games"]
+
+[service.tiancity]
+region = "cn"
+sources = ["upstream/v2fly/tiancity"]
+
+[service.trackernetwork]
+region = "global"
+sources = ["upstream/v2fly/trackernetwork"]
+
+[service.ubisoft]
+region = "global"
+sources = ["upstream/v2fly/ubisoft"]
+
+[service.vatsim]
+region = "global"
+sources = ["upstream/v2fly/vatsim"]
+
+[service.vrchat]
+region = "global"
+sources = ["upstream/v2fly/vrchat"]
+
+[service.vrzwk]
+region = "cn"
+sources = ["upstream/v2fly/vrzwk"]
+
+[service.wanmei]
+region = "cn"
+sources = ["upstream/v2fly/wanmei"]
+
+[service.wargaming]
+region = "global"
+sources = ["upstream/v2fly/wargaming"]
+
+[service.wbgames]
+region = "global"
+sources = ["upstream/v2fly/wbgames"]
+
+[service.xbox]
+region = "global"
+sources = ["upstream/v2fly/xbox"]
+
+[service.xd]
+region = "cn"
+sources = ["upstream/v2fly/xd"]
+
+[service.ynoproject]
+region = "global"
+sources = ["upstream/v2fly/ynoproject"]
+
+[service.yokaverse]
+region = "cn"
+sources = ["upstream/v2fly/yokaverse"]
+
+[service.yostar]
+region = "global"
+sources = ["upstream/v2fly/yostar"]
+
+[service.zynga]
+region = "global"
+sources = ["upstream/v2fly/zynga"]

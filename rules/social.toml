@@ -43,3 +43,295 @@ members = ["upstream/v2fly/category-social-media-cn"]
 
 # Below this line: appended by `python3 -m rr draft`. Edit or move it freely;
 # the tool only ever appends and never rewrites what is here.
+
+[service.2ch]
+region = "global"
+sources = ["upstream/v2fly/2ch"]
+
+[service.4chan]
+region = "global"
+sources = ["upstream/v2fly/4chan"]
+
+[service.5ch]
+region = "global"
+sources = ["upstream/v2fly/5ch"]
+
+[service.6park]
+region = "global"
+sources = ["upstream/v2fly/6park"]
+
+[service.bluesky]
+region = "global"
+sources = ["upstream/v2fly/bluesky"]
+
+[service.ck101]
+region = "global"
+sources = ["upstream/v2fly/ck101"]
+
+[service.clubhouse]
+region = "global"
+sources = ["upstream/v2fly/clubhouse"]
+
+[service.coolapk]
+region = "cn"
+sources = ["upstream/v2fly/coolapk"]
+
+[service.dcard]
+region = "global"
+sources = ["upstream/v2fly/dcard"]
+
+[service.dingtalk]
+region = "cn"
+sources = ["upstream/v2fly/dingtalk"]
+
+[service.discord]
+region = "global"
+sources = ["upstream/dler/discord", "upstream/v2fly/discord"]
+
+[service.douban]
+region = "cn"
+sources = ["upstream/v2fly/douban"]
+
+[service.dslreports]
+region = "global"
+sources = ["upstream/v2fly/dslreports"]
+
+[service.dzen]
+region = "global"
+sources = ["upstream/v2fly/dzen"]
+
+[service.facebook]
+region = "global"
+sources = ["upstream/v2fly/facebook"]
+
+[service.feishu]
+region = "cn"
+sources = ["upstream/v2fly/feishu"]
+
+[service.fluxer]
+region = "global"
+sources = ["upstream/v2fly/fluxer"]
+
+[service.freenode]
+region = "global"
+sources = ["upstream/v2fly/freenode"]
+
+[service.gracg]
+region = "cn"
+sources = ["upstream/v2fly/gracg"]
+
+[service.habr]
+region = "global"
+sources = ["upstream/v2fly/habr"]
+
+[service.hkgolden]
+region = "global"
+sources = ["upstream/v2fly/hkgolden"]
+
+[service.hupu]
+region = "cn"
+sources = ["upstream/v2fly/hupu"]
+
+[service.instagram]
+region = "global"
+sources = ["upstream/v2fly/instagram"]
+
+[service.intercom]
+region = "global"
+sources = ["upstream/v2fly/intercom"]
+
+[service.keybase]
+region = "global"
+sources = ["upstream/v2fly/keybase"]
+
+[service.lark]
+region = "cn"
+sources = ["upstream/v2fly/lark"]
+
+[service.lark-global]
+region = "cn"
+sources = ["upstream/v2fly/lark-global"]
+
+[service.lihkg]
+region = "global"
+sources = ["upstream/v2fly/lihkg"]
+
+[service.line]
+region = "global"
+sources = ["upstream/dler/media/line-tv", "upstream/v2fly/line"]
+
+[service.linkedin]
+region = "global"
+sources = ["upstream/v2fly/linkedin"]
+
+[service.linuxdo]
+region = "global"
+sources = ["upstream/v2fly/linuxdo"]
+
+[service.livejournal]
+region = "global"
+sources = ["upstream/v2fly/livejournal"]
+
+[service.mailcom]
+region = "global"
+sources = ["upstream/v2fly/mailcom"]
+
+[service.matrix]
+region = "global"
+sources = ["upstream/v2fly/matrix"]
+
+[service.meipian]
+region = "cn"
+sources = ["upstream/v2fly/meipian"]
+
+[service.messenger]
+region = "global"
+sources = ["upstream/v2fly/messenger"]
+
+[service.misskey]
+region = "global"
+sources = ["upstream/v2fly/misskey"]
+
+[service.misskey-universe]
+region = "global"
+sources = ["upstream/v2fly/misskey-universe"]
+
+[service.mixi]
+region = "global"
+sources = ["upstream/v2fly/mixi"]
+
+[service.mobile01]
+region = "global"
+sources = ["upstream/v2fly/mobile01"]
+
+[service.nga]
+region = "cn"
+sources = ["upstream/v2fly/nga"]
+
+[service.nicegram]
+region = "global"
+sources = ["upstream/v2fly/nicegram"]
+
+[service.nodeseek]
+region = "global"
+sources = ["upstream/v2fly/nodeseek"]
+
+[service.ok]
+region = "global"
+sources = ["upstream/v2fly/ok"]
+
+[service.okjike]
+region = "cn"
+sources = ["upstream/v2fly/okjike"]
+
+[service.pinterest]
+region = "global"
+sources = ["upstream/v2fly/pinterest"]
+
+[service.pixnet]
+region = "global"
+sources = ["upstream/v2fly/pixnet"]
+
+[service.protonmail]
+region = "global"
+sources = ["upstream/v2fly/protonmail"]
+
+[service.ptt]
+region = "global"
+sources = ["upstream/v2fly/ptt"]
+
+[service.quora]
+region = "global"
+sources = ["upstream/v2fly/quora"]
+
+[service.reddit]
+region = "global"
+sources = ["upstream/v2fly/reddit"]
+
+[service.renren]
+region = "cn"
+sources = ["upstream/v2fly/renren"]
+
+[service.rutracker]
+region = "global"
+sources = ["upstream/v2fly/rutracker"]
+
+[service.signal]
+region = "global"
+sources = ["upstream/v2fly/signal"]
+
+[service.sina]
+region = "cn"
+sources = ["upstream/v2fly/sina"]
+
+[service.slack]
+region = "global"
+sources = ["upstream/v2fly/slack"]
+
+[service.soyjakparty]
+region = "global"
+sources = ["upstream/v2fly/soyjakparty"]
+
+[service.stage1st]
+region = "cn"
+sources = ["upstream/v2fly/stage1st"]
+
+[service.talkatone]
+region = "global"
+sources = ["upstream/v2fly/talkatone"]
+
+[service.teamspeak]
+region = "global"
+sources = ["upstream/v2fly/teamspeak"]
+
+[service.telegram]
+region = "global"
+sources = ["upstream/dler/telegram", "upstream/sukka/ip/telegram", "upstream/sukka/ip/telegram_asn", "upstream/sukka/ip/teleproto", "upstream/sukka/non_ip/telegram", "upstream/v2fly/telegram"]
+
+[service.temp-mail]
+region = "global"
+sources = ["upstream/v2fly/temp-mail"]
+
+[service.threads]
+region = "global"
+sources = ["upstream/v2fly/threads"]
+
+[service.tumblr]
+region = "global"
+sources = ["upstream/v2fly/tumblr"]
+
+[service.tutanota]
+region = "global"
+sources = ["upstream/v2fly/tutanota"]
+
+[service.twitter]
+region = "global"
+sources = ["upstream/v2fly/twitter"]
+
+[service.viber]
+region = "global"
+sources = ["upstream/v2fly/viber"]
+
+[service.vk]
+region = "global"
+sources = ["upstream/v2fly/vk"]
+
+[service.whatsapp]
+region = "global"
+sources = ["upstream/v2fly/whatsapp"]
+
+[service.xda]
+region = "global"
+sources = ["upstream/v2fly/xda"]
+
+[service.xiaohongshu]
+region = "cn"
+sources = ["upstream/v2fly/xiaohongshu"]
+
+[service.zhihu]
+region = "cn"
+sources = ["upstream/v2fly/zhihu"]
+
+[service.zoom]
+region = "global"
+sources = ["upstream/v2fly/zoom"]

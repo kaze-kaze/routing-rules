@@ -35,3 +35,463 @@ members = [
 
 # Below this line: appended by `python3 -m rr draft`. Edit or move it freely;
 # the tool only ever appends and never rewrites what is here.
+
+[service.36kr]
+region = "cn"
+sources = ["upstream/v2fly/36kr"]
+
+[service.4plebs]
+region = "global"
+sources = ["upstream/v2fly/4plebs"]
+
+[service.9news]
+region = "global"
+sources = ["upstream/v2fly/9news"]
+
+[service.9to5]
+region = "global"
+sources = ["upstream/v2fly/9to5"]
+
+[service.afp]
+region = "global"
+sources = ["upstream/v2fly/afp"]
+
+[service.aljazeera]
+region = "global"
+sources = ["upstream/v2fly/aljazeera"]
+
+[service.anandtech]
+region = "global"
+sources = ["upstream/v2fly/anandtech"]
+
+[service.ap]
+region = "global"
+sources = ["upstream/v2fly/ap"]
+
+[service.appledaily]
+region = "global"
+sources = ["upstream/v2fly/appledaily"]
+
+[service.archivetoday]
+region = "global"
+sources = ["upstream/v2fly/archivetoday"]
+
+[service.asahi]
+region = "global"
+sources = ["upstream/v2fly/asahi"]
+
+[service.barrons]
+region = "global"
+sources = ["upstream/v2fly/barrons"]
+
+[service.bbc]
+region = "global"
+sources = ["upstream/dler/media/bbc-iplayer", "upstream/v2fly/bbc"]
+
+[service.bloomberg]
+region = "global"
+sources = ["upstream/v2fly/bloomberg"]
+
+[service.boxun]
+region = "global"
+sources = ["upstream/v2fly/boxun"]
+
+[service.c-span]
+region = "global"
+sources = ["upstream/v2fly/c-span"]
+
+[service.cabletv]
+region = "global"
+sources = ["upstream/v2fly/cabletv"]
+
+[service.cbs]
+region = "global"
+sources = ["upstream/v2fly/cbs"]
+
+[service.cctv]
+region = "cn"
+sources = ["upstream/v2fly/cctv"]
+
+[service.chinanews]
+region = "cn"
+sources = ["upstream/v2fly/chinanews"]
+
+[service.cnbc]
+region = "global"
+sources = ["upstream/v2fly/cnbc"]
+
+[service.cnbeta]
+region = "global"
+sources = ["upstream/v2fly/cnbeta"]
+
+[service.cnet]
+region = "global"
+sources = ["upstream/v2fly/cnet"]
+
+[service.cnn]
+region = "global"
+sources = ["upstream/v2fly/cnn"]
+
+[service.dailymail]
+region = "global"
+sources = ["upstream/v2fly/dailymail"]
+
+[service.dowjones]
+region = "global"
+sources = ["upstream/v2fly/dowjones"]
+
+[service.dw]
+region = "global"
+sources = ["upstream/v2fly/dw"]
+
+[service.economist]
+region = "global"
+sources = ["upstream/v2fly/economist"]
+
+[service.epochmediagroup]
+region = "global"
+sources = ["upstream/v2fly/epochmediagroup"]
+
+[service.falungong]
+region = "global"
+sources = ["upstream/v2fly/falungong"]
+
+[service.forbes]
+region = "global"
+sources = ["upstream/v2fly/forbes"]
+
+[service.fox]
+region = "global"
+sources = ["upstream/dler/media/fox-now", "upstream/dler/media/fox-plus", "upstream/v2fly/fox"]
+
+[service.ft]
+region = "global"
+sources = ["upstream/v2fly/ft"]
+
+[service.ftv]
+region = "global"
+sources = ["upstream/v2fly/ftv"]
+
+[service.gannett]
+region = "global"
+sources = ["upstream/v2fly/gannett"]
+
+[service.globalvoices]
+region = "global"
+sources = ["upstream/v2fly/globalvoices"]
+
+[service.globo]
+region = "global"
+sources = ["upstream/v2fly/globo"]
+
+[service.guo]
+region = "global"
+sources = ["upstream/v2fly/guo"]
+
+[service.guokr]
+region = "cn"
+sources = ["upstream/v2fly/guokr"]
+
+[service.harpercollins]
+region = "global"
+sources = ["upstream/v2fly/harpercollins"]
+
+[service.hketgroup]
+region = "global"
+sources = ["upstream/v2fly/hketgroup"]
+
+[service.huanghuagang]
+region = "global"
+sources = ["upstream/v2fly/huanghuagang"]
+
+[service.huffpost]
+region = "global"
+sources = ["upstream/v2fly/huffpost"]
+
+[service.icable]
+region = "global"
+sources = ["upstream/v2fly/icable"]
+
+[service.idg]
+region = "global"
+sources = ["upstream/v2fly/idg"]
+
+[service.ifanr]
+region = "cn"
+sources = ["upstream/v2fly/ifanr"]
+
+[service.infowars]
+region = "global"
+sources = ["upstream/v2fly/infowars"]
+
+[service.insider]
+region = "global"
+sources = ["upstream/v2fly/insider"]
+
+[service.internet-archive]
+region = "global"
+sources = ["upstream/v2fly/internet-archive"]
+
+[service.jiemian]
+region = "cn"
+sources = ["upstream/v2fly/jiemian"]
+
+[service.kanzhongguo]
+region = "global"
+sources = ["upstream/v2fly/kanzhongguo"]
+
+[service.kyodonews]
+region = "global"
+sources = ["upstream/v2fly/kyodonews"]
+
+[service.landian]
+region = "cn"
+sources = ["upstream/v2fly/landian"]
+
+[service.lifewire]
+region = "global"
+sources = ["upstream/v2fly/lifewire"]
+
+[service.londonreal]
+region = "global"
+sources = ["upstream/v2fly/londonreal"]
+
+[service.ltn]
+region = "global"
+sources = ["upstream/v2fly/ltn"]
+
+[service.mainichi]
+region = "global"
+sources = ["upstream/v2fly/mainichi"]
+
+[service.manorama]
+region = "global"
+sources = ["upstream/v2fly/manorama"]
+
+[service.manoto]
+region = "global"
+sources = ["upstream/v2fly/manoto"]
+
+[service.matters]
+region = "global"
+sources = ["upstream/v2fly/matters"]
+
+[service.mediachinesegroup]
+region = "global"
+sources = ["upstream/v2fly/mediachinesegroup"]
+
+[service.medium]
+region = "global"
+sources = ["upstream/v2fly/medium"]
+
+[service.myradio]
+region = "global"
+sources = ["upstream/v2fly/myradio"]
+
+[service.nbcuniversal]
+region = "global"
+sources = ["upstream/v2fly/nbcuniversal"]
+
+[service.neowin]
+region = "global"
+sources = ["upstream/v2fly/neowin"]
+
+[service.newscorp]
+region = "global"
+sources = ["upstream/v2fly/newscorp"]
+
+[service.newsmax]
+region = "global"
+sources = ["upstream/v2fly/newsmax"]
+
+[service.nhk]
+region = "global"
+sources = ["upstream/v2fly/nhk"]
+
+[service.nikkan-gendai]
+region = "global"
+sources = ["upstream/v2fly/nikkan-gendai"]
+
+[service.nikkei]
+region = "global"
+sources = ["upstream/v2fly/nikkei"]
+
+[service.nypost]
+region = "global"
+sources = ["upstream/v2fly/nypost"]
+
+[service.nytimes]
+region = "global"
+sources = ["upstream/v2fly/nytimes"]
+
+[service.oan]
+region = "global"
+sources = ["upstream/v2fly/oan"]
+
+[service.phoenix]
+region = "cn"
+sources = ["upstream/v2fly/phoenix"]
+
+[service.reagroup]
+region = "global"
+sources = ["upstream/v2fly/reagroup"]
+
+[service.realclear]
+region = "global"
+sources = ["upstream/v2fly/realclear"]
+
+[service.reuters]
+region = "global"
+sources = ["upstream/v2fly/reuters"]
+
+[service.rferl]
+region = "global"
+sources = ["upstream/v2fly/rferl"]
+
+[service.rossiyasegodnya]
+region = "global"
+sources = ["upstream/v2fly/rossiyasegodnya"]
+
+[service.rt]
+region = "global"
+sources = ["upstream/v2fly/rt"]
+
+[service.rthk]
+region = "global"
+sources = ["upstream/v2fly/rthk"]
+
+[service.ruanmei]
+region = "cn"
+sources = ["upstream/v2fly/ruanmei"]
+
+[service.ruleoflaw]
+region = "global"
+sources = ["upstream/v2fly/ruleoflaw"]
+
+[service.sankei]
+region = "global"
+sources = ["upstream/v2fly/sankei"]
+
+[service.scmp]
+region = "global"
+sources = ["upstream/v2fly/scmp"]
+
+[service.setn]
+region = "global"
+sources = ["upstream/v2fly/setn"]
+
+[service.singtaonewscorp]
+region = "global"
+sources = ["upstream/v2fly/singtaonewscorp"]
+
+[service.sky]
+region = "global"
+sources = ["upstream/v2fly/sky"]
+
+[service.sohu]
+region = "cn"
+sources = ["upstream/v2fly/sohu"]
+
+[service.soundofhope]
+region = "global"
+sources = ["upstream/v2fly/soundofhope"]
+
+[service.techpowerup]
+region = "global"
+sources = ["upstream/v2fly/techpowerup"]
+
+[service.techtimes]
+region = "global"
+sources = ["upstream/v2fly/techtimes"]
+
+[service.theguardian]
+region = "global"
+sources = ["upstream/v2fly/theguardian"]
+
+[service.theinitium]
+region = "global"
+sources = ["upstream/v2fly/theinitium"]
+
+[service.thesun]
+region = "global"
+sources = ["upstream/v2fly/thesun"]
+
+[service.thetimes]
+region = "global"
+sources = ["upstream/v2fly/thetimes"]
+
+[service.thetype]
+region = "global"
+sources = ["upstream/v2fly/thetype"]
+
+[service.thomsonreuters]
+region = "global"
+sources = ["upstream/v2fly/thomsonreuters"]
+
+[service.tmtpost]
+region = "cn"
+sources = ["upstream/v2fly/tmtpost"]
+
+[service.tokyo-sports]
+region = "global"
+sources = ["upstream/v2fly/tokyo-sports"]
+
+[service.tubi]
+region = "global"
+sources = ["upstream/v2fly/tubi"]
+
+[service.tvb]
+region = "global"
+sources = ["upstream/dler/media/encoretvb", "upstream/v2fly/tvb"]
+
+[service.udn]
+region = "global"
+sources = ["upstream/v2fly/udn"]
+
+[service.voanews]
+region = "global"
+sources = ["upstream/v2fly/voanews"]
+
+[service.voxmedia]
+region = "global"
+sources = ["upstream/v2fly/voxmedia"]
+
+[service.wantmedia]
+region = "global"
+sources = ["upstream/v2fly/wantmedia"]
+
+[service.watchout]
+region = "global"
+sources = ["upstream/v2fly/watchout"]
+
+[service.weiphone]
+region = "cn"
+sources = ["upstream/v2fly/weiphone"]
+
+[service.wsj]
+region = "global"
+sources = ["upstream/v2fly/wsj"]
+
+[service.xueqiu]
+region = "cn"
+sources = ["upstream/v2fly/xueqiu"]
+
+[service.ycombinator]
+region = "global"
+sources = ["upstream/v2fly/ycombinator"]
+
+[service.ynet]
+region = "cn"
+sources = ["upstream/v2fly/ynet"]
+
+[service.yomiuri]
+region = "global"
+sources = ["upstream/v2fly/yomiuri"]
+
+[service.zaobao]
+region = "global"
+sources = ["upstream/v2fly/zaobao"]
+
+[service.zee]
+region = "global"
+sources = ["upstream/v2fly/zee"]

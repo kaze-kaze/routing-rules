@@ -6,3 +6,1071 @@ title = "还没归类"
 
 # Below this line: appended by `python3 -m rr draft`. Edit or move it freely;
 # the tool only ever appends and never rewrites what is here.
+
+[service.0x0]
+region = "global"
+sources = ["upstream/v2fly/0x0"]
+
+[service.1337x]
+region = "global"
+sources = ["upstream/v2fly/1337x"]
+
+[service.4pda]
+region = "none"
+sources = ["upstream/v2fly/4pda"]
+
+[service.51job]
+region = "cn"
+sources = ["upstream/v2fly/51job"]
+
+[service.8btc]
+region = "cn"
+sources = ["upstream/v2fly/8btc"]
+
+[service.accuweather]
+region = "global"
+sources = ["upstream/v2fly/accuweather"]
+
+[service.adblock]
+region = "global"
+sources = ["upstream/v2fly/adblock"]
+
+[service.adblockplus]
+region = "global"
+sources = ["upstream/v2fly/adblockplus"]
+
+[service.addtoany]
+region = "global"
+sources = ["upstream/v2fly/addtoany"]
+
+[service.adguard]
+region = "global"
+sources = ["upstream/v2fly/adguard"]
+
+[service.aerogard]
+region = "global"
+sources = ["upstream/v2fly/aerogard"]
+
+[service.afdian]
+region = "cn"
+sources = ["upstream/v2fly/afdian"]
+
+[service.agora]
+region = "cn"
+sources = ["upstream/v2fly/agora"]
+
+[service.airwick]
+region = "global"
+sources = ["upstream/v2fly/airwick"]
+
+[service.aisiku]
+region = "cn"
+sources = ["upstream/v2fly/aisiku"]
+
+[service.akiko]
+region = "cn"
+sources = ["upstream/v2fly/akiko"]
+
+[service.amap]
+region = "cn"
+sources = ["upstream/v2fly/amap"]
+
+[service.amplitude]
+region = "global"
+sources = ["upstream/v2fly/amplitude"]
+
+[service.aparat]
+region = "none"
+sources = ["upstream/v2fly/aparat"]
+
+[service.aptoide]
+region = "global"
+sources = ["upstream/v2fly/aptoide"]
+
+[service.archive]
+region = "global"
+sources = ["upstream/v2fly/archive"]
+
+[service.arphic]
+region = "global"
+sources = ["upstream/v2fly/arphic"]
+
+[service.auxgroup]
+region = "cn"
+sources = ["upstream/v2fly/auxgroup"]
+
+[service.avaxhome]
+region = "global"
+sources = ["upstream/v2fly/avaxhome"]
+
+[service.aviasales]
+region = "none"
+sources = ["upstream/v2fly/aviasales"]
+
+[service.awempire]
+region = "global"
+sources = ["upstream/v2fly/awempire"]
+
+[service.b3log]
+region = "cn"
+sources = ["upstream/v2fly/b3log"]
+
+[service.beisen]
+region = "cn"
+sources = ["upstream/v2fly/beisen"]
+
+[service.betboom]
+region = "none"
+sources = ["upstream/v2fly/betboom"]
+
+[service.betterexplained]
+region = "global"
+sources = ["upstream/v2fly/betterexplained"]
+
+[service.bitrix]
+region = "none"
+sources = ["upstream/v2fly/bitrix"]
+
+[service.bjyouth]
+region = "cn"
+sources = ["upstream/v2fly/bjyouth"]
+
+[service.blender]
+region = "global"
+sources = ["upstream/v2fly/blender"]
+
+[service.bmw]
+region = "global"
+sources = ["upstream/v2fly/bmw"]
+
+[service.bridgestone]
+region = "global"
+sources = ["upstream/v2fly/bridgestone"]
+
+[service.brightcove]
+region = "global"
+sources = ["upstream/v2fly/brightcove"]
+
+[service.btdig]
+region = "global"
+sources = ["upstream/v2fly/btdig"]
+
+[service.buymeacoffee]
+region = "global"
+sources = ["upstream/v2fly/buymeacoffee"]
+
+[service.calgoncarbon]
+region = "global"
+sources = ["upstream/v2fly/calgoncarbon"]
+
+[service.capitalonline]
+region = "cn"
+sources = ["upstream/v2fly/capitalonline"]
+
+[service.casimages]
+region = "global"
+sources = ["upstream/v2fly/casimages"]
+
+[service.cdek]
+region = "none"
+sources = ["upstream/v2fly/cdek"]
+
+[service.chatango]
+region = "global"
+sources = ["upstream/v2fly/chatango"]
+
+[service.cheetahmobile]
+region = "cn"
+sources = ["upstream/v2fly/cheetahmobile"]
+
+[service.chinapower]
+region = "global"
+sources = ["upstream/v2fly/chinapower"]
+
+[service.chinaso]
+region = "cn"
+sources = ["upstream/v2fly/chinaso"]
+
+[service.chinaz]
+region = "cn"
+sources = ["upstream/v2fly/chinaz"]
+
+[service.clearasil]
+region = "global"
+sources = ["upstream/v2fly/clearasil"]
+
+[service.cloudconvert]
+region = "global"
+sources = ["upstream/v2fly/cloudconvert"]
+
+[service.cloudinary]
+region = "global"
+sources = ["upstream/v2fly/cloudinary"]
+
+[service.code]
+region = "global"
+sources = ["upstream/v2fly/code"]
+
+[service.codeforces]
+region = "global"
+sources = ["upstream/v2fly/codeforces"]
+
+[service.colorfulclouds]
+region = "cn"
+sources = ["upstream/v2fly/colorfulclouds"]
+
+[service.comssone]
+region = "none"
+sources = ["upstream/v2fly/comssone"]
+
+[service.contentful]
+region = "global"
+sources = ["upstream/v2fly/contentful"]
+
+[service.ctexcel]
+region = "none"
+sources = ["upstream/v2fly/ctexcel"]
+
+[service.decryptipastore]
+region = "global"
+sources = ["upstream/v2fly/decryptipastore"]
+
+[service.demonoid]
+region = "global"
+sources = ["upstream/v2fly/demonoid"]
+
+[service.dettol]
+region = "global"
+sources = ["upstream/v2fly/dettol"]
+
+[service.dingdatech]
+region = "cn"
+sources = ["upstream/v2fly/dingdatech"]
+
+[service.discuz]
+region = "cn"
+sources = ["upstream/v2fly/discuz"]
+
+[service.disqus]
+region = "global"
+sources = ["upstream/v2fly/disqus"]
+
+[service.divar]
+region = "none"
+sources = ["upstream/v2fly/divar"]
+
+[service.dongjiao]
+region = "cn"
+sources = ["upstream/v2fly/dongjiao"]
+
+[service.dribbble]
+region = "global"
+sources = ["upstream/v2fly/dribbble"]
+
+[service.dsn-host]
+region = "none"
+sources = ["upstream/v2fly/dsn-host"]
+
+[service.duckduckgo]
+region = "global"
+sources = ["upstream/v2fly/duckduckgo"]
+
+[service.durex]
+region = "global"
+sources = ["upstream/v2fly/durex"]
+
+[service.dyna]
+region = "global"
+sources = ["upstream/v2fly/dyna"]
+
+[service.easylist]
+region = "global"
+sources = ["upstream/v2fly/easylist"]
+
+[service.egghead]
+region = "global"
+sources = ["upstream/v2fly/egghead"]
+
+[service.enfa]
+region = "global"
+sources = ["upstream/v2fly/enfa"]
+
+[service.entermediadb]
+region = "global"
+sources = ["upstream/v2fly/entermediadb"]
+
+[service.esri]
+region = "global"
+sources = ["upstream/v2fly/esri"]
+
+[service.evernote]
+region = "global"
+sources = ["upstream/v2fly/evernote"]
+
+[service.fandom]
+region = "global"
+sources = ["upstream/v2fly/fandom"]
+
+[service.faststone]
+region = "global"
+sources = ["upstream/v2fly/faststone"]
+
+[service.feedly]
+region = "global"
+sources = ["upstream/v2fly/feedly"]
+
+[service.figma]
+region = "global"
+sources = ["upstream/v2fly/figma"]
+
+[service.filimo]
+region = "none"
+sources = ["upstream/v2fly/filimo"]
+
+[service.finish]
+region = "global"
+sources = ["upstream/v2fly/finish"]
+
+[service.flibusta]
+region = "none"
+sources = ["upstream/v2fly/flibusta"]
+
+[service.flowus]
+region = "cn"
+sources = ["upstream/v2fly/flowus"]
+
+[service.focuschina]
+region = "cn"
+sources = ["upstream/v2fly/focuschina"]
+
+[service.fonbet]
+region = "none"
+sources = ["upstream/v2fly/fonbet"]
+
+[service.fontexplorer]
+region = "global"
+sources = ["upstream/v2fly/fontexplorer"]
+
+[service.fonts]
+region = "global"
+sources = ["upstream/v2fly/fonts"]
+
+[service.fontshop]
+region = "global"
+sources = ["upstream/v2fly/fontshop"]
+
+[service.fontsinuse]
+region = "global"
+sources = ["upstream/v2fly/fontsinuse"]
+
+[service.geetest]
+region = "cn"
+sources = ["upstream/v2fly/geetest"]
+
+[service.gettyimages]
+region = "global"
+sources = ["upstream/v2fly/gettyimages"]
+
+[service.getui]
+region = "cn"
+sources = ["upstream/v2fly/getui"]
+
+[service.gfycat]
+region = "global"
+sources = ["upstream/v2fly/gfycat"]
+
+[service.gismeteo]
+region = "none"
+sources = ["upstream/v2fly/gismeteo"]
+
+[service.glyphs]
+region = "global"
+sources = ["upstream/v2fly/glyphs"]
+
+[service.gofundme]
+region = "global"
+sources = ["upstream/v2fly/gofundme"]
+
+[service.google-registry-tld]
+region = "global"
+sources = ["upstream/v2fly/google-registry-tld"]
+
+[service.gravatar]
+region = "global"
+sources = ["upstream/v2fly/gravatar"]
+
+[service.hanyi]
+region = "cn"
+sources = ["upstream/v2fly/hanyi"]
+
+[service.hcaptcha]
+region = "global"
+sources = ["upstream/v2fly/hcaptcha"]
+
+[service.hdrezka]
+region = "none"
+sources = ["upstream/v2fly/hdrezka"]
+
+[service.hupun]
+region = "cn"
+sources = ["upstream/v2fly/hupun"]
+
+[service.ihuman]
+region = "cn"
+sources = ["upstream/v2fly/ihuman"]
+
+[service.iina]
+region = "global"
+sources = ["upstream/v2fly/iina"]
+
+[service.illusion]
+region = "global"
+sources = ["upstream/v2fly/illusion"]
+
+[service.imagebam]
+region = "global"
+sources = ["upstream/v2fly/imagebam"]
+
+[service.imagecurl]
+region = "global"
+sources = ["upstream/v2fly/imagecurl"]
+
+[service.imageshack]
+region = "global"
+sources = ["upstream/v2fly/imageshack"]
+
+[service.imagetwist]
+region = "global"
+sources = ["upstream/v2fly/imagetwist"]
+
+[service.imgbb]
+region = "global"
+sources = ["upstream/v2fly/imgbb"]
+
+[service.imgur]
+region = "global"
+sources = ["upstream/v2fly/imgur"]
+
+[service.infrapedia]
+region = "global"
+sources = ["upstream/v2fly/infrapedia"]
+
+[service.inoreader]
+region = "global"
+sources = ["upstream/v2fly/inoreader"]
+
+[service.intsig]
+region = "cn"
+sources = ["upstream/v2fly/intsig"]
+
+[service.ishumei]
+region = "cn"
+sources = ["upstream/v2fly/ishumei"]
+
+[service.ixbt]
+region = "none"
+sources = ["upstream/v2fly/ixbt"]
+
+[service.jianshu]
+region = "cn"
+sources = ["upstream/v2fly/jianshu"]
+
+[service.jibencaozuo]
+region = "cn"
+sources = ["upstream/v2fly/jibencaozuo"]
+
+[service.jiguang]
+region = "cn"
+sources = ["upstream/v2fly/jiguang"]
+
+[service.jinshuju]
+region = "cn"
+sources = ["upstream/v2fly/jinshuju"]
+
+[service.jiyukobo]
+region = "global"
+sources = ["upstream/v2fly/jiyukobo"]
+
+[service.jushuitan]
+region = "cn"
+sources = ["upstream/v2fly/jushuitan"]
+
+[service.jutongbao]
+region = "cn"
+sources = ["upstream/v2fly/jutongbao"]
+
+[service.jwplayer]
+region = "global"
+sources = ["upstream/v2fly/jwplayer"]
+
+[service.kechuang]
+region = "cn"
+sources = ["upstream/v2fly/kechuang"]
+
+[service.keep]
+region = "cn"
+sources = ["upstream/v2fly/keep"]
+
+[service.kindle4rss]
+region = "global"
+sources = ["upstream/v2fly/kindle4rss"]
+
+[service.kinopub]
+region = "none"
+sources = ["upstream/v2fly/kinopub"]
+
+[service.kodik]
+region = "none"
+sources = ["upstream/v2fly/kodik"]
+
+[service.kontur]
+region = "none"
+sources = ["upstream/v2fly/kontur"]
+
+[service.lagou]
+region = "cn"
+sources = ["upstream/v2fly/lagou"]
+
+[service.lavteam]
+region = "global"
+sources = ["upstream/v2fly/lavteam"]
+
+[service.liberapay]
+region = "global"
+sources = ["upstream/v2fly/liberapay"]
+
+[service.liepin]
+region = "cn"
+sources = ["upstream/v2fly/liepin"]
+
+[service.ligastavok]
+region = "none"
+sources = ["upstream/v2fly/ligastavok"]
+
+[service.linakesi]
+region = "cn"
+sources = ["upstream/v2fly/linakesi"]
+
+[service.linguee]
+region = "global"
+sources = ["upstream/v2fly/linguee"]
+
+[service.linotype]
+region = "global"
+sources = ["upstream/v2fly/linotype"]
+
+[service.localizejs]
+region = "global"
+sources = ["upstream/v2fly/localizejs"]
+
+[service.lumion]
+region = "global"
+sources = ["upstream/v2fly/lumion"]
+
+[service.lysol]
+region = "global"
+sources = ["upstream/v2fly/lysol"]
+
+[service.madshi]
+region = "global"
+sources = ["upstream/v2fly/madshi"]
+
+[service.magnit]
+region = "none"
+sources = ["upstream/v2fly/magnit"]
+
+[service.mailru]
+region = "global"
+sources = ["upstream/v2fly/mailru"]
+
+[service.maocloud]
+region = "cn"
+sources = ["upstream/v2fly/maocloud"]
+
+[service.mapbox]
+region = "global"
+sources = ["upstream/v2fly/mapbox"]
+
+[service.meadjohnson]
+region = "global"
+sources = ["upstream/v2fly/meadjohnson"]
+
+[service.meduza]
+region = "none"
+sources = ["upstream/v2fly/meduza"]
+
+[service.meitu]
+region = "cn"
+sources = ["upstream/v2fly/meitu"]
+
+[service.miaomiaozhe]
+region = "cn"
+sources = ["upstream/v2fly/miaomiaozhe"]
+
+[service.mini]
+region = "global"
+sources = ["upstream/v2fly/mini"]
+
+[service.miraheze]
+region = "global"
+sources = ["upstream/v2fly/miraheze"]
+
+[service.moji]
+region = "cn"
+sources = ["upstream/v2fly/moji"]
+
+[service.monotype]
+region = "global"
+sources = ["upstream/v2fly/monotype"]
+
+[service.moonvy]
+region = "cn"
+sources = ["upstream/v2fly/moonvy"]
+
+[service.morisawa]
+region = "global"
+sources = ["upstream/v2fly/morisawa"]
+
+[service.mortein]
+region = "global"
+sources = ["upstream/v2fly/mortein"]
+
+[service.mosmetro]
+region = "none"
+sources = ["upstream/v2fly/mosmetro"]
+
+[service.movefree]
+region = "global"
+sources = ["upstream/v2fly/movefree"]
+
+[service.mucinex]
+region = "global"
+sources = ["upstream/v2fly/mucinex"]
+
+[service.mvideo]
+region = "none"
+sources = ["upstream/v2fly/mvideo"]
+
+[service.myfonts]
+region = "global"
+sources = ["upstream/v2fly/myfonts"]
+
+[service.myoffice-ru]
+region = "none"
+sources = ["upstream/v2fly/myoffice-ru"]
+
+[service.mzed]
+region = "global"
+sources = ["upstream/v2fly/mzed"]
+
+[service.narwal]
+region = "cn"
+sources = ["upstream/v2fly/narwal"]
+
+[service.netcraze]
+region = "none"
+sources = ["upstream/v2fly/netcraze"]
+
+[service.notion]
+region = "global"
+sources = ["upstream/v2fly/notion"]
+
+[service.nurofen]
+region = "global"
+sources = ["upstream/v2fly/nurofen"]
+
+[service.nyaa]
+region = "global"
+sources = ["upstream/v2fly/nyaa"]
+
+[service.okaapps]
+region = "global"
+sources = ["upstream/v2fly/okaapps"]
+
+[service.opencollective]
+region = "global"
+sources = ["upstream/v2fly/opencollective"]
+
+[service.oreilly]
+region = "global"
+sources = ["upstream/v2fly/oreilly"]
+
+[service.organicmaps]
+region = "global"
+sources = ["upstream/v2fly/organicmaps"]
+
+[service.oskelly]
+region = "none"
+sources = ["upstream/v2fly/oskelly"]
+
+[service.overclockers-ru]
+region = "none"
+sources = ["upstream/v2fly/overclockers-ru"]
+
+[service.pastebin]
+region = "global"
+sources = ["upstream/v2fly/pastebin"]
+
+[service.patreon]
+region = "global"
+sources = ["upstream/v2fly/patreon"]
+
+[service.petrochina]
+region = "cn"
+sources = ["upstream/v2fly/petrochina"]
+
+[service.pingpe]
+region = "global"
+sources = ["upstream/v2fly/pingpe"]
+
+[service.pingsx]
+region = "global"
+sources = ["upstream/v2fly/pingsx"]
+
+[service.piratebay]
+region = "global"
+sources = ["upstream/v2fly/piratebay"]
+
+[service.pixhost]
+region = "global"
+sources = ["upstream/v2fly/pixhost"]
+
+[service.polocloud]
+region = "none"
+sources = ["upstream/v2fly/polocloud"]
+
+[service.polyv]
+region = "cn"
+sources = ["upstream/v2fly/polyv"]
+
+[service.positive-technologies]
+region = "none"
+sources = ["upstream/v2fly/positive-technologies"]
+
+[service.postimages]
+region = "global"
+sources = ["upstream/v2fly/postimages"]
+
+[service.pstorage]
+region = "global"
+sources = ["upstream/v2fly/pstorage"]
+
+[service.pugpig]
+region = "global"
+sources = ["upstream/v2fly/pugpig"]
+
+[service.qianxin]
+region = "cn"
+sources = ["upstream/v2fly/qianxin"]
+
+[service.quip]
+region = "global"
+sources = ["upstream/v2fly/quip"]
+
+[service.qweather]
+region = "cn"
+sources = ["upstream/v2fly/qweather"]
+
+[service.rarbg]
+region = "global"
+sources = ["upstream/v2fly/rarbg"]
+
+[service.rb]
+region = "global"
+sources = ["upstream/v2fly/rb"]
+
+[service.reabble]
+region = "global"
+sources = ["upstream/v2fly/reabble"]
+
+[service.realtype]
+region = "global"
+sources = ["upstream/v2fly/realtype"]
+
+[service.rsshub]
+region = "global"
+sources = ["upstream/v2fly/rsshub"]
+
+[service.rsshub-3rd]
+region = "global"
+sources = ["upstream/v2fly/rsshub-3rd"]
+
+[service.sb]
+region = "global"
+sources = ["upstream/v2fly/sb"]
+
+[service.sber]
+region = "global"
+sources = ["upstream/v2fly/sber"]
+
+[service.scaleflex]
+region = "global"
+sources = ["upstream/v2fly/scaleflex"]
+
+[service.scenesource]
+region = "global"
+sources = ["upstream/v2fly/scenesource"]
+
+[service.scp]
+region = "global"
+sources = ["upstream/v2fly/scp"]
+
+[service.servicepipe]
+region = "none"
+sources = ["upstream/v2fly/servicepipe"]
+
+[service.setapp]
+region = "global"
+sources = ["upstream/v2fly/setapp"]
+
+[service.sharethis]
+region = "global"
+sources = ["upstream/v2fly/sharethis"]
+
+[service.sinopec]
+region = "cn"
+sources = ["upstream/v2fly/sinopec"]
+
+[service.sitepoint]
+region = "global"
+sources = ["upstream/v2fly/sitepoint"]
+
+[service.skyeng]
+region = "none"
+sources = ["upstream/v2fly/skyeng"]
+
+[service.slideshare]
+region = "global"
+sources = ["upstream/v2fly/slideshare"]
+
+[service.smena]
+region = "none"
+sources = ["upstream/v2fly/smena"]
+
+[service.snapp]
+region = "none"
+sources = ["upstream/v2fly/snapp"]
+
+[service.snodehome]
+region = "cn"
+sources = ["upstream/v2fly/snodehome"]
+
+[service.sokolov]
+region = "none"
+sources = ["upstream/v2fly/sokolov"]
+
+[service.spiceworks]
+region = "global"
+sources = ["upstream/v2fly/spiceworks"]
+
+[service.startpage]
+region = "global"
+sources = ["upstream/v2fly/startpage"]
+
+[service.starworld]
+region = "cn"
+sources = ["upstream/v2fly/starworld"]
+
+[service.steemit]
+region = "global"
+sources = ["upstream/v2fly/steemit"]
+
+[service.strepsils]
+region = "global"
+sources = ["upstream/v2fly/strepsils"]
+
+[service.suishouji]
+region = "cn"
+sources = ["upstream/v2fly/suishouji"]
+
+[service.sumkoo]
+region = "cn"
+sources = ["upstream/v2fly/sumkoo"]
+
+[service.svp]
+region = "global"
+sources = ["upstream/v2fly/svp"]
+
+[service.teambition]
+region = "cn"
+sources = ["upstream/v2fly/teambition"]
+
+[service.ted]
+region = "global"
+sources = ["upstream/v2fly/ted"]
+
+[service.tendcloud]
+region = "cn"
+sources = ["upstream/v2fly/tendcloud"]
+
+[service.test]
+region = "none"
+sources = ["upstream/v2fly/test"]
+
+[service.tex]
+region = "global"
+sources = ["upstream/v2fly/tex"]
+
+[service.tidelift]
+region = "global"
+sources = ["upstream/v2fly/tidelift"]
+
+[service.tongfang]
+region = "cn"
+sources = ["upstream/v2fly/tongfang"]
+
+[service.translatewiki]
+region = "global"
+sources = ["upstream/v2fly/translatewiki"]
+
+[service.transtelecom]
+region = "none"
+sources = ["upstream/v2fly/transtelecom"]
+
+[service.tsquare]
+region = "global"
+sources = ["upstream/v2fly/tsquare"]
+
+[service.twilio]
+region = "global"
+sources = ["upstream/v2fly/twilio"]
+
+[service.typenetwork]
+region = "global"
+sources = ["upstream/v2fly/typenetwork"]
+
+[service.typography]
+region = "global"
+sources = ["upstream/v2fly/typography"]
+
+[service.uc]
+region = "cn"
+sources = ["upstream/v2fly/uc"]
+
+[service.umeng]
+region = "cn"
+sources = ["upstream/v2fly/umeng"]
+
+[service.vanish]
+region = "global"
+sources = ["upstream/v2fly/vanish"]
+
+[service.vaptcha]
+region = "cn"
+sources = ["upstream/v2fly/vaptcha"]
+
+[service.veet]
+region = "global"
+sources = ["upstream/v2fly/veet"]
+
+[service.vokino]
+region = "none"
+sources = ["upstream/v2fly/vokino"]
+
+[service.volvo]
+region = "global"
+sources = ["upstream/v2fly/volvo"]
+
+[service.weathercn]
+region = "cn"
+sources = ["upstream/v2fly/weathercn"]
+
+[service.webtype]
+region = "global"
+sources = ["upstream/v2fly/webtype"]
+
+[service.whoosh]
+region = "none"
+sources = ["upstream/v2fly/whoosh"]
+
+[service.wikidot]
+region = "global"
+sources = ["upstream/v2fly/wikidot"]
+
+[service.wikihow]
+region = "global"
+sources = ["upstream/v2fly/wikihow"]
+
+[service.wikimedia]
+region = "global"
+sources = ["upstream/v2fly/wikimedia"]
+
+[service.windy]
+region = "global"
+sources = ["upstream/v2fly/windy"]
+
+[service.winline]
+region = "none"
+sources = ["upstream/v2fly/winline"]
+
+[service.wistia]
+region = "global"
+sources = ["upstream/v2fly/wistia"]
+
+[service.wiwide]
+region = "cn"
+sources = ["upstream/v2fly/wiwide"]
+
+[service.wjx]
+region = "cn"
+sources = ["upstream/v2fly/wjx"]
+
+[service.wolai]
+region = "cn"
+sources = ["upstream/v2fly/wolai"]
+
+[service.woolite]
+region = "global"
+sources = ["upstream/v2fly/woolite"]
+
+[service.wps]
+region = "cn"
+sources = ["upstream/v2fly/wps"]
+
+[service.x]
+region = "global"
+sources = ["upstream/v2fly/x"]
+
+[service.x5]
+region = "global"
+sources = ["upstream/v2fly/x5"]
+
+[service.xdty]
+region = "global"
+sources = ["upstream/v2fly/xdty"]
+
+[service.xingrz]
+region = "global"
+sources = ["upstream/v2fly/xingrz"]
+
+[service.youquan]
+region = "cn"
+sources = ["upstream/v2fly/youquan"]
+
+[service.youzan]
+region = "cn"
+sources = ["upstream/v2fly/youzan"]
+
+[service.yuanbei]
+region = "cn"
+sources = ["upstream/v2fly/yuanbei"]
+
+[service.zendesk]
+region = "global"
+sources = ["upstream/v2fly/zendesk"]
+
+[service.zeplin]
+region = "global"
+sources = ["upstream/v2fly/zeplin"]
+
+[service.zhangtao]
+region = "cn"
+sources = ["upstream/v2fly/zhangtao"]
+
+[service.zhubajie]
+region = "cn"
+sources = ["upstream/v2fly/zhubajie"]
+
+[service.zoho]
+region = "global"
+sources = ["upstream/v2fly/zoho"]
