@@ -170,6 +170,13 @@ class UpdateTest(unittest.TestCase):
         by_host = {r.host: r.get_header("Authorization") for r in opener.requests}
         self.assertEqual(by_host, {"api.github.com": "Bearer secret", "codeload.github.com": None})
 
+    def test_token_is_not_sent_along_when_the_api_redirects(self):
+        opener = FakeOpener(SHA1, b"")
+        resolve_head("o/r", "main", opener=opener, token="secret")
+        request = opener.requests[0]
+        self.assertEqual(request.unredirected_hdrs.get("Authorization"), "Bearer secret")
+        self.assertNotIn("Authorization", request.headers)   # these are copied to a redirect target
+
     def test_resolve_head(self):
         self.assertEqual(resolve_head("o/r", "main", opener=FakeOpener(SHA1, b""), token=None),
                          (SHA1, "2026-11-24T14:55:41Z"))

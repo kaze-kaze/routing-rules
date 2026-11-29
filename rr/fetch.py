@@ -55,7 +55,8 @@ def resolve_head(repo: str, branch: str, *, opener: Opener, token: str | None) -
     request = urllib.request.Request(url, headers={
         "Accept": "application/vnd.github+json", "User-Agent": _USER_AGENT})
     if token:
-        request.add_header("Authorization", f"Bearer {token}")
+        # Unredirected: if the API ever answers with a redirect, the token stays behind.
+        request.add_unredirected_header("Authorization", f"Bearer {token}")
     try:
         with opener(request, timeout=_TIMEOUT) as response:
             body = json.loads(response.read())
