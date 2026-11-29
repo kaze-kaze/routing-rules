@@ -40,6 +40,23 @@ class SurgeTest(unittest.TestCase):
             with self.subTest(text=text), self.assertRaises(ParseError):
                 surge.parse(text, "t:x.list")
 
+    def test_trailing_options_are_not_part_of_the_value(self):
+        text = ("PROCESS-NAME,Thunder,extended-matching\n"
+                "URL-REGEX,^a{1,3}$,extended-matching\n"
+                "DOMAIN-REGEX,^b{2,3}\\.example\\.com$,extended-matching,no-resolve\n"
+                "USER-AGENT,Foo*\n")
+        self.assertEqual(surge.parse(text, "t:x.list").rules, sort_rules([
+            Rule(Kind.PROCESS_NAME, "Thunder"), Rule(Kind.URL_REGEX, "^a{1,3}$"),
+            Rule(Kind.DOMAIN_REGEX, "^b{2,3}\\.example\\.com$"), Rule(Kind.USER_AGENT, "Foo*")]))
+
+    def test_unknown_options_on_process_name_and_user_agent_are_errors(self):
+        cases = {"USER-AGENT,Foo*,PROXY\n": "t:x.list:1: unknown option 'PROXY'",
+                 "PROCESS-NAME,Thunder,nope\n": "t:x.list:1: unknown option 'nope'"}
+        for text, message in cases.items():
+            with self.subTest(text=text), self.assertRaises(ParseError) as cm:
+                surge.parse(text, "t:x.list")
+            self.assertEqual(str(cm.exception), message)
+
 
 class OtherLineParsersTest(unittest.TestCase):
     def test_domainset(self):

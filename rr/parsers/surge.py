@@ -9,9 +9,16 @@ _COMMENTS = ("#", "//", ";")
 _KINDS = {kind.value: kind for kind in Kind}
 # Options are specific to one program; the standard format does not keep them.
 _OPTIONS = frozenset({"no-resolve", "extended-matching"})
-# Kinds whose value is everything after the type, commas included.
-_WHOLE_LINE = frozenset({Kind.DOMAIN_REGEX, Kind.URL_REGEX, Kind.USER_AGENT,
-                         Kind.PROCESS_NAME, Kind.AND})
+# A regular expression may contain commas, so only known options at the very end are cut off.
+_REGEX_KINDS = frozenset({Kind.DOMAIN_REGEX, Kind.URL_REGEX})
+
+
+def _without_trailing_options(rest: str) -> str:
+    while True:
+        head, comma, tail = rest.rpartition(",")
+        if not comma or tail.strip() not in _OPTIONS:
+            return rest
+        rest = head
 
 
 def parse(text: str, where: str) -> ParseResult:
@@ -25,8 +32,10 @@ def parse(text: str, where: str) -> ParseResult:
             raise ParseError(where, number, f"unknown rule type {kind_text!r}")
         if not comma:
             raise ParseError(where, number, f"missing value after {kind_text!r}")
-        if kind in _WHOLE_LINE:
-            value = rest
+        if kind is Kind.AND:
+            value = rest  # a logical rule is kept exactly as written
+        elif kind in _REGEX_KINDS:
+            value = _without_trailing_options(rest)
         else:
             value, *options = rest.split(",")
             for option in options:
