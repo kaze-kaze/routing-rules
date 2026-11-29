@@ -18,6 +18,7 @@ from rr.publish import PublishError, publish
 from rr.rawlayer import BuildError, build_raw_layer
 from rr.recipes import load_recipes
 from rr.sources import dump_lock, load_lock, load_sources
+from rr.sync import ABNORMAL, PASS, Limits, SyncError, compare, load_snapshot, render_report
 from rr.tools import ToolError, compile_srs, ensure_tools
 from rr.verify import verify
 
@@ -112,6 +113,44 @@ def _cmd_publish(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_sync_check(args: argparse.Namespace) -> int:
+    out = Path(args.out)
+    current = load_snapshot(out)
+    if current is None:
+        raise SyncError(f"{out} has no catalog.json and manifest.json; run `python3 -m rr build` first")
+    baseline = load_snapshot(Path(args.baseline))  # None: nothing is published yet
+    pending = load_recipes(Path.cwd() / "rules").pending
+    result = compare(baseline, current, pending=pending, limits=Limits(
+        max_drop=args.max_drop, max_growth=args.max_growth, min_change=args.min_change))
+    report = render_report(result)
+    if args.report:
+        Path(args.report).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.report).write_text(report, encoding="utf-8")
+    else:
+        print(report)
+    if result.passes:
+        print("sync-check: pass")
+        return PASS
+    print(f"sync-check: {len(result.problems)} problem(s)")
+    for problem in result.problems:
+        print(f"  {problem}")
+    return ABNORMAL
+
+
+def _percent(text: str) -> float:
+    value = float(text)
+    if not 0 <= value < float("inf"):
+        raise ValueError(text)
+    return value
+
+
+def _count(text: str) -> int:
+    value = int(text)
+    if value < 0:
+        raise ValueError(text)
+    return value
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python3 -m rr", description="Build the routing rule library.")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -142,9 +181,27 @@ def main(argv: Sequence[str] | None = None) -> int:
     publish_cmd.add_argument("--out", default="dist", metavar="DIR", help="directory to publish (default: dist)")
     publish_cmd.set_defaults(run=_cmd_publish)
 
+    defaults = Limits()
+    check = commands.add_parser(
+        "sync-check", help="compare a build with the published one: may it be published unseen?",
+        description="Exit code 0: nothing a person has to look at. 3: a person has to look, the report says at "
+                    "what. Anything else: the comparison could not be made.")
+    check.add_argument("--baseline", required=True, metavar="DIR",
+                       help="directory with catalog.json and manifest.json of the published build; "
+                            "when neither is there, nothing is published yet and the build passes")
+    check.add_argument("--out", default="dist", metavar="DIR", help="the build to check (default: dist)")
+    check.add_argument("--report", metavar="FILE", help="write the report here as Markdown instead of printing it")
+    check.add_argument("--max-drop", type=_percent, default=defaults.max_drop, metavar="PERCENT",
+                       help="a source or a bundle may lose this share of its rules (default: %(default)g)")
+    check.add_argument("--max-growth", type=_percent, default=defaults.max_growth, metavar="PERCENT",
+                       help="a source or a bundle may grow by this share (default: %(default)g)")
+    check.add_argument("--min-change", type=_count, default=defaults.min_change, metavar="RULES",
+                       help="a change of fewer rules than this never counts (default: %(default)s)")
+    check.set_defaults(run=_cmd_sync_check)
+
     args = parser.parse_args(argv)
     try:
         return args.run(args)
-    except (ValueError, ParseError, BuildError, ToolError, PublishError) as exc:
+    except (ValueError, ParseError, BuildError, ToolError, PublishError, SyncError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1

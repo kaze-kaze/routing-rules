@@ -1,0 +1,520 @@
+"""`python3 -m rr sync-check`: may a build made from new upstream snapshots be
+published without anyone looking at it?"""
+
+import contextlib
+import io
+import json
+import pathlib
+import tempfile
+import unittest
+from rr.build import build
+from rr.cli import main
+from rr.sync import ABNORMAL, PASS, Limits, SyncError, compare, load_snapshot, read_snapshot, render_report
+
+C1, C2, C3 = "1" * 40, "2" * 40, "3" * 40
+RULES_UPSTREAM = '''[draft]
+folder_priority = []
+generic = []
+groups = []
+ads = []
+region_cn = "upstream/v/none-cn"
+region_global = "upstream/v/none-global"
+'''
+
+
+def catalog(rulesets, *, schema=2, empty=()):
+    """rulesets: name -> number of rules. The layer is read off the name, as the build names them."""
+    entries = []
+    for name, total in sorted(rulesets.items()):
+        if name.startswith("upstream/"):
+            entry = {"name": name, "layer": "upstream", "source": name.split("/")[1], "total": total}
+        else:
+            layer = "bundle" if name.split("/")[0] == name.split("/")[1].split("-")[0] else "merged"
+            entry = {"name": name, "layer": layer, "total": total}
+        if schema == 1:
+            del entry["layer"]
+        entries.append(entry)
+    result = {"schema": schema, "rulesets": entries, "empty": list(empty)}
+    if schema == 2:
+        result.update(folders=[], report={})
+    return result
+
+
+def manifest(commits, *, main_commit="a" * 40):
+    return {"schema": 1, "main_commit": main_commit,
+            "sources": {source: {"repo": f"o/{source}", "branch": "main", "commit": commit,
+                                 "committed_at": "2026-11-29T10:00:04Z", "license": "MIT"}
+                        for source, commit in commits.items()}}
+
+
+def snapshot(rulesets, commits=None, **kwargs):
+    commits = commits or {name.split("/")[1]: C1 for name in rulesets if name.startswith("upstream/")}
+    schema = kwargs.pop("schema", 2)
+    empty = kwargs.pop("empty", ())
+    return read_snapshot(catalog(rulesets, schema=schema, empty=empty), manifest(commits, **kwargs))
+
+
+BASE = {"upstream/a/big": 1000, "upstream/a/small": 40, "upstream/b/only": 500,
+        "ai/openai": 30, "ai/ai": 1000, "streaming/streaming-kr": 10}
+
+
+def changed(**totals):
+    """BASE with other numbers: a__big=990 is upstream/a/big, ai=500 is the bundle ai/ai."""
+    names = {"a__big": "upstream/a/big", "a__small": "upstream/a/small", "b__only": "upstream/b/only",
+             "openai": "ai/openai", "ai": "ai/ai", "kr": "streaming/streaming-kr"}
+    return {**BASE, **{names[key]: total for key, total in totals.items()}}
+
+
+class ReadSnapshotTest(unittest.TestCase):
+    def test_schema_2_gives_totals_layers_and_the_source_of_every_raw_rule_set(self):
+        snap = snapshot(BASE, {"a": C1, "b": C2})
+        self.assertEqual(snap.schema, 2)
+        self.assertEqual(snap.totals["ai/ai"], 1000)
+        self.assertEqual(snap.layers["ai/ai"], "bundle")
+        self.assertEqual(snap.layers["ai/openai"], "merged")
+        self.assertEqual(snap.layers["upstream/a/big"], "upstream")
+        self.assertEqual(snap.sources, {"upstream/a/big": "a", "upstream/a/small": "a", "upstream/b/only": "b"})
+        self.assertEqual(snap.commits, {"a": ("o/a", C1), "b": ("o/b", C2)})
+        self.assertEqual(snap.main_commit, "a" * 40)
+
+    def test_schema_1_has_the_raw_layer_only_and_needs_no_layer_key(self):
+        raw = {name: total for name, total in BASE.items() if name.startswith("upstream/")}
+        snap = snapshot(raw, schema=1)
+        self.assertEqual(snap.schema, 1)
+        self.assertEqual(set(snap.layers.values()), {"upstream"})
+        self.assertEqual(snap.sources["upstream/b/only"], "b")
+
+    def test_a_schema_1_entry_without_a_source_takes_it_from_its_name(self):
+        data = catalog({"upstream/a/big": 5}, schema=1)
+        del data["rulesets"][0]["source"]
+        self.assertEqual(read_snapshot(data, manifest({"a": C1})).sources, {"upstream/a/big": "a"})
+
+    def test_the_lists_without_rules_are_kept(self):
+        self.assertEqual(snapshot(BASE, empty=["upstream/a/none"]).empty, frozenset({"upstream/a/none"}))
+
+    def test_what_is_not_a_catalog_of_a_known_schema_is_refused(self):
+        good = catalog(BASE)
+        for broken in ([], {**good, "schema": 3}, {**good, "rulesets": {}},
+                       {**good, "rulesets": [{"name": "ai/ai", "layer": "bundle"}]},
+                       {**good, "rulesets": [{"name": "ai/ai", "layer": "bundle", "total": "7"}]},
+                       {**good, "rulesets": [{"name": "ai/ai", "layer": "other", "total": 7}]},
+                       {**good, "rulesets": [{"name": "ai/ai", "total": 7}]},  # schema 2 names the layer
+                       {**good, "rulesets": [*good["rulesets"], good["rulesets"][0]]},
+                       {key: value for key, value in good.items() if key != "empty"}):
+            with self.subTest(broken=str(broken)[:60]), self.assertRaises(SyncError):
+                read_snapshot(broken, manifest({"a": C1, "b": C1}))
+
+    def test_what_is_not_a_manifest_is_refused(self):
+        for broken in ([], {}, {"sources": []}, {"sources": {"a": {"repo": "o/a"}}},
+                       {"sources": {"a": {"repo": "o/a", "commit": 7}}}):
+            with self.subTest(broken=broken), self.assertRaises(SyncError):
+                read_snapshot(catalog(BASE), broken)
+
+
+class LoadSnapshotTest(unittest.TestCase):
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.dir = pathlib.Path(self._tmp.name)
+        self.addCleanup(self._tmp.cleanup)
+
+    def write(self, **files):
+        for name, data in files.items():
+            (self.dir / f"{name}.json").write_text(data if isinstance(data, str) else json.dumps(data))
+
+    def test_both_files_give_a_snapshot(self):
+        self.write(catalog=catalog(BASE), manifest=manifest({"a": C1, "b": C1}))
+        self.assertEqual(load_snapshot(self.dir).totals["ai/ai"], 1000)
+
+    def test_nothing_published_yet_is_not_an_error(self):
+        self.assertIsNone(load_snapshot(self.dir))
+        self.assertIsNone(load_snapshot(self.dir / "not-there"))
+
+    def test_half_a_baseline_is_an_error_not_a_first_publish(self):
+        self.write(catalog=catalog(BASE))
+        with self.assertRaisesRegex(SyncError, "manifest.json"):
+            load_snapshot(self.dir)
+
+    def test_a_file_that_is_not_json_is_an_error(self):
+        self.write(catalog="<html>rate limited</html>", manifest=manifest({"a": C1}))
+        with self.assertRaisesRegex(SyncError, "catalog.json"):
+            load_snapshot(self.dir)
+
+    def test_an_empty_file_is_an_error(self):
+        self.write(catalog="", manifest=manifest({"a": C1}))
+        with self.assertRaisesRegex(SyncError, "catalog.json"):
+            load_snapshot(self.dir)
+
+
+class CompareTest(unittest.TestCase):
+    def problems(self, new, base=BASE, **kwargs):
+        return compare(snapshot(base), snapshot(new), **kwargs).problems
+
+    def test_nothing_published_yet_passes(self):
+        result = compare(None, snapshot(BASE))
+        self.assertEqual(result.problems, ())
+        self.assertTrue(result.passes)
+        self.assertEqual((result.added, result.removed, result.changed), ((), (), ()))
+
+    def test_the_same_build_passes(self):
+        result = compare(snapshot(BASE), snapshot(BASE))
+        self.assertTrue(result.passes)
+        self.assertEqual((result.added, result.removed, result.changed), ((), (), ()))
+
+    def test_a_source_that_lost_more_than_a_tenth_of_its_rules(self):
+        # source a: 1040 -> 930
+        (problem,) = self.problems(changed(a__big=890))
+        self.assertIn("来源 a ", problem)
+        self.assertIn("1040 → 930", problem)
+        self.assertIn("少了 10.58%", problem)
+
+    def test_exactly_a_tenth_is_still_fine(self):
+        self.assertEqual(self.problems(changed(a__big=896)), ())      # 1040 -> 936, -10.0%
+        self.assertEqual(len(self.problems(changed(a__big=895))), 1)  # 1040 -> 935
+
+    def test_a_source_that_grew_by_more_than_three_tenths(self):
+        self.assertEqual(self.problems(changed(b__only=650)), ())     # +30.0%
+        (problem,) = self.problems(changed(b__only=651))
+        self.assertIn("来源 b ", problem)
+        self.assertIn("500 → 651", problem)
+        self.assertIn("多了 30.20%", problem)
+
+    def test_a_source_is_judged_by_its_total_not_by_one_list(self):
+        # one list of source a halves, the source as a whole loses 1.9%
+        self.assertEqual(self.problems(changed(a__small=20)), ())
+
+    def test_a_bundle_that_lost_or_gained_too_much(self):
+        (drop,) = self.problems(changed(ai=899))
+        self.assertIn("全集 ai/ai ", drop)
+        self.assertIn("1000 → 899", drop)
+        (growth,) = self.problems(changed(ai=1301))
+        self.assertIn("全集 ai/ai ", growth)
+        self.assertEqual(self.problems(changed(ai=900)), ())
+        self.assertEqual(self.problems(changed(ai=1300)), ())
+
+    def test_a_merged_rule_set_may_change_as_it_likes(self):
+        result = compare(snapshot(BASE), snapshot(changed(openai=300)))
+        self.assertEqual(result.problems, ())
+        self.assertEqual([(change.name, change.old, change.new) for change in result.changed],
+                         [("ai/openai", 30, 300)])
+
+    def test_a_change_of_fewer_than_twenty_rules_never_counts(self):
+        # 10 -> 29 is +190%, 40 -> 21 is -47.5%; neither moves twenty rules
+        self.assertEqual(self.problems(changed(kr=29)), ())
+        base = {**BASE, "ai/ai": 40}
+        self.assertEqual(self.problems({**base, "ai/ai": 21}, base), ())
+        self.assertEqual(len(self.problems({**base, "ai/ai": 20}, base)), 1)
+        self.assertEqual(len(self.problems(changed(kr=30))), 1)
+
+    def test_the_limits_can_be_set(self):
+        strict = Limits(max_drop=1, max_growth=2, min_change=5)
+        self.assertEqual(len(self.problems(changed(ai=985), limits=strict)), 1)
+        self.assertEqual(len(self.problems(changed(ai=1025), limits=strict)), 1)
+        self.assertEqual(self.problems(changed(ai=1020), limits=strict), ())
+        self.assertEqual(self.problems(changed(kr=14), limits=strict), ())
+        loose = Limits(max_drop=60, max_growth=300, min_change=20)
+        self.assertEqual(self.problems(changed(ai=500, b__only=1900), limits=loose), ())
+
+    def test_a_rule_set_that_is_gone_is_a_problem_in_every_layer(self):
+        for name in ("upstream/a/small", "ai/openai", "streaming/streaming-kr"):
+            with self.subTest(name=name):
+                new = {key: total for key, total in BASE.items() if key != name}
+                result = compare(snapshot(BASE), snapshot(new))
+                self.assertEqual(result.removed, (name,))
+                (problem,) = result.problems
+                self.assertIn(name, problem)
+                self.assertFalse(result.passes)
+
+    def test_a_list_that_lost_all_its_rules_is_gone_too_and_said_to_be_empty(self):
+        new = {key: total for key, total in BASE.items() if key != "upstream/a/small"}
+        result = compare(snapshot(BASE), snapshot(new, {"a": C1, "b": C1}, empty=["upstream/a/small"]))
+        (problem,) = result.problems
+        self.assertIn("upstream/a/small", problem)
+        self.assertIn("没有规则", problem)
+
+    def test_a_new_rule_set_is_listed_and_is_not_a_problem(self):
+        result = compare(snapshot(BASE), snapshot({**BASE, "upstream/a/new": 3, "ai/new": 3}))
+        self.assertEqual(result.added, ("ai/new", "upstream/a/new"))
+        self.assertTrue(result.passes)
+
+    def test_changes_are_listed_largest_first(self):
+        result = compare(snapshot(BASE), snapshot(changed(a__big=995, ai=1020, openai=29)))
+        self.assertEqual([(change.name, change.new - change.old) for change in result.changed],
+                         [("ai/ai", 20), ("upstream/a/big", -5), ("ai/openai", -1)])
+
+    def test_every_source_is_listed_with_its_commits_and_totals(self):
+        result = compare(snapshot(BASE, {"a": C1, "b": C2}),
+                         snapshot(changed(a__big=990), {"a": C3, "b": C2}))
+        self.assertEqual([(s.id, s.repo, s.old_commit, s.new_commit, s.old_total, s.new_total)
+                          for s in result.sources],
+                         [("a", "o/a", C1, C3, 1040, 1030), ("b", "o/b", C2, C2, 500, 500)])
+
+    def test_a_source_that_is_new_or_gone_is_listed(self):
+        with_c = {**BASE, "upstream/c/x": 5}
+        added = compare(snapshot(BASE), snapshot(with_c)).sources[-1]
+        self.assertEqual((added.id, added.old_commit, added.new_commit, added.old_total, added.new_total),
+                         ("c", None, C1, None, 5))
+        gone = compare(snapshot(with_c), snapshot(BASE))
+        self.assertEqual([(s.id, s.new_commit, s.new_total) for s in gone.sources if s.id == "c"],
+                         [("c", None, None)])
+        self.assertFalse(gone.passes)  # its rule sets are gone
+
+    def test_against_a_schema_1_baseline_sources_and_missing_rule_sets_are_still_checked(self):
+        raw = {name: total for name, total in BASE.items() if name.startswith("upstream/")}
+        old = snapshot(raw, schema=1)
+        self.assertTrue(compare(old, snapshot(BASE)).passes)  # merged and bundle are new, which is fine
+        self.assertEqual(len(compare(old, snapshot(changed(a__big=800))).problems), 1)
+        without = {name: total for name, total in BASE.items() if name != "upstream/b/only"}
+        result = compare(old, snapshot(without, {"a": C1, "b": C1}))
+        self.assertEqual(result.removed, ("upstream/b/only",))
+        self.assertFalse(result.passes)
+
+    def test_a_list_is_newly_pending_only_when_the_published_build_did_not_know_it(self):
+        new = snapshot({**BASE, "upstream/a/fresh": 3}, {"a": C1, "b": C1}, empty=["upstream/a/void"])
+        old = snapshot(BASE, {"a": C1, "b": C1}, empty=["upstream/a/old-void"])
+        result = compare(old, new, pending=[("upstream/a/fresh", "generic name"), ("upstream/a/small", "old"),
+                                            ("upstream/a/void", "empty list"), ("upstream/a/old-void", "empty")])
+        self.assertEqual(result.pending, (("upstream/a/fresh", "generic name"), ("upstream/a/void", "empty list")))
+        self.assertTrue(result.passes)  # waiting for a place is reported, it does not hold anything back
+
+
+class ReportTest(unittest.TestCase):
+    def report(self, new, base=BASE, old_commits=None, new_commits=None, **kwargs):
+        return render_report(compare(snapshot(base, old_commits), snapshot(new, new_commits), **kwargs))
+
+    def test_a_passing_report_says_so_last(self):
+        text = self.report(changed(a__big=990), old_commits={"a": C1, "b": C2}, new_commits={"a": C3, "b": C2})
+        self.assertTrue(text.startswith("## 上游同步检查\n"))
+        self.assertIn("### 结论", text)
+        conclusion = text[text.index("### 结论"):]
+        self.assertIn("**放行。**", conclusion)
+        self.assertNotIn("需要过目", conclusion)
+        self.assertTrue(text.endswith("\n"))
+
+    def test_sources_show_old_and_new_commit_in_short_form_with_a_link_to_the_difference(self):
+        text = self.report(changed(a__big=990), old_commits={"a": C1, "b": C2},
+                           new_commits={"a": C3, "b": C2})
+        self.assertIn(f"| a | [`{C1[:12]}` → `{C3[:12]}`](https://github.com/o/a/compare/{C1}...{C3}) "
+                      "| 1040 → 1030 | -10（-0.96%） |", text)
+        self.assertIn(f"| b | `{C2[:12]}`（没变） | 500 | 0 |", text)
+
+    def test_added_and_removed_rule_sets_are_named(self):
+        new = {key: total for key, total in BASE.items() if key != "ai/openai"} | {"upstream/a/new": 7}
+        text = self.report(new)
+        added = text[text.index("### 新增的规则集"):text.index("### 消失的规则集")]
+        removed = text[text.index("### 消失的规则集"):text.index("### 规则数变化最大的")]
+        self.assertIn("`upstream/a/new`（原料，7 条）", added)
+        self.assertIn("`ai/openai`（合成，线上 30 条）", removed)
+        self.assertNotIn("ai/openai", added)
+
+    def test_nothing_added_or_removed_is_said_plainly(self):
+        text = self.report(BASE)
+        self.assertIn("### 新增的规则集\n\n（无）\n", text)
+        self.assertIn("### 消失的规则集\n\n（无）\n", text)
+        self.assertIn("### 规则数变化最大的\n\n（无）\n", text)
+        self.assertIn("### 新进“待归位”的清单\n\n（无）\n", text)
+
+    def test_the_largest_changes_are_a_table_cut_at_twenty(self):
+        base = {f"upstream/a/l{index:02}": 100 for index in range(30)}
+        new = {name: 100 + index for index, name in enumerate(sorted(base))}
+        text = self.report(new, base)
+        table = text[text.index("### 规则数变化最大的"):text.index("### 新进“待归位”的清单")]
+        self.assertIn("29 份", table)                       # l00 did not change
+        self.assertEqual(table.count("| `upstream/a/"), 20)
+        self.assertIn("| `upstream/a/l29` | 原料 | 100 | 129 | +29（+29.00%） |", table)
+        self.assertNotIn("upstream/a/l09`", table)
+
+    def test_long_lists_of_names_are_cut_and_say_how_many_are_left_out(self):
+        new = {**BASE, **{f"upstream/a/n{index:03}": 1 for index in range(130)}}
+        text = self.report(new)
+        added = text[text.index("### 新增的规则集"):text.index("### 消失的规则集")]
+        self.assertIn("共 130 份", added)
+        self.assertEqual(added.count("- `upstream/a/n"), 100)
+        self.assertIn("另有 30 份", added)
+
+    def test_newly_pending_lists_come_with_the_reason(self):
+        text = self.report({**BASE, "upstream/a/fresh": 3}, pending=[("upstream/a/fresh", "generic name")])
+        self.assertIn("- `upstream/a/fresh`：generic name", text)
+
+    def test_problems_are_numbered_in_the_conclusion_and_the_limits_are_spelled_out(self):
+        new = {key: total for key, total in changed(ai=500).items() if key != "upstream/a/small"}
+        text = self.report(new)
+        conclusion = text[text.index("### 结论"):]
+        self.assertIn("**需要过目，不自动发布。**", conclusion)
+        self.assertIn("1. 全集 ai/ai ", conclusion)
+        self.assertIn("2. 规则集 upstream/a/small ", conclusion)
+        self.assertNotIn("放行", conclusion.replace("不自动发布", ""))
+        self.assertIn("10%", conclusion)
+        self.assertIn("30%", conclusion)
+        self.assertIn("20 条", conclusion)
+
+    def test_the_limits_in_the_explanation_are_the_ones_used(self):
+        text = self.report(BASE, limits=Limits(max_drop=2.5, max_growth=40, min_change=7))
+        conclusion = text[text.index("### 结论"):]
+        for expected in ("2.5%", "40%", "7 条"):
+            self.assertIn(expected, conclusion)
+
+    def test_very_many_problems_are_cut_in_the_conclusion(self):
+        base = {**BASE, **{f"upstream/a/n{index:03}": 1 for index in range(130)}}
+        text = render_report(compare(snapshot(base), snapshot(BASE)))
+        conclusion = text[text.index("### 结论"):]
+        self.assertIn("共 131 处", conclusion)                 # 130 rule sets gone, and source a shrank
+        self.assertIn("100. ", conclusion)
+        self.assertNotIn("101. ", conclusion)
+        self.assertIn("另有 31 处", conclusion)
+
+    def test_nothing_published_yet(self):
+        text = render_report(compare(None, snapshot(BASE, {"a": C1, "b": C2})))
+        self.assertIn("线上还没有发布过", text)
+        self.assertIn(f"| a | `{C1[:12]}` | 1040 |", text)
+        self.assertIn("**放行。**", text)
+
+    def test_a_schema_1_baseline_is_said_to_have_no_bundles_to_compare(self):
+        raw = {name: total for name, total in BASE.items() if name.startswith("upstream/")}
+        text = render_report(compare(snapshot(raw, schema=1), snapshot(BASE)))
+        self.assertIn("第 1 版", text)
+        self.assertIn("没有全集可以比较", text)
+
+    def test_a_name_cannot_break_a_table(self):
+        text = self.report({**BASE, "upstream/a/x|y": 30}, {**BASE, "upstream/a/x|y": 3})
+        self.assertIn("| `upstream/a/x\\|y` | 原料 | 3 | 30 |", text)
+
+
+class SyncCheckCommandTest(unittest.TestCase):
+    """The workflow branches on the exit code: 0 publish, 3 ask a person, anything else is a failure."""
+
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.root = pathlib.Path(self._tmp.name)
+        self.addCleanup(self._tmp.cleanup)
+        (self.root / "rules").mkdir()
+        (self.root / "rules/upstream.toml").write_text(RULES_UPSTREAM)
+
+    def put(self, where, rulesets, commits=None, **kwargs):
+        target = self.root / where
+        target.mkdir(parents=True, exist_ok=True)
+        commits = commits or {name.split("/")[1]: C1 for name in rulesets if name.startswith("upstream/")}
+        (target / "catalog.json").write_text(json.dumps(catalog(rulesets, **kwargs)))
+        (target / "manifest.json").write_text(json.dumps(manifest(commits)))
+
+    def run_check(self, *extra):
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.chdir(self.root), contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            try:
+                code = main(["sync-check", "--baseline", "baseline", "--out", "dist", "--report", "report.md",
+                             *extra])
+            except SystemExit as exc:  # argparse
+                code = exc.code
+        return code, out.getvalue(), err.getvalue()
+
+    def test_the_exit_codes_do_not_collide_with_those_of_a_failure(self):
+        self.assertEqual((PASS, ABNORMAL), (0, 3))
+
+    def test_a_build_like_the_published_one_passes_and_the_report_is_written(self):
+        self.put("baseline", BASE)
+        self.put("dist", changed(a__big=990))
+        code, out, err = self.run_check()
+        self.assertEqual((code, err), (0, ""))
+        self.assertIn("sync-check: pass", out)
+        report = (self.root / "report.md").read_text(encoding="utf-8")
+        self.assertIn("**放行。**", report)
+        self.assertIn("upstream/a/big", report)
+
+    def test_a_problem_exits_with_3_and_the_report_is_still_written(self):
+        self.put("baseline", BASE)
+        self.put("dist", changed(ai=500))
+        code, out, _err = self.run_check()
+        self.assertEqual(code, 3)
+        self.assertIn("sync-check: 1 problem(s)", out)
+        self.assertIn("全集 ai/ai ", out)
+        self.assertIn("**需要过目，不自动发布。**", (self.root / "report.md").read_text(encoding="utf-8"))
+
+    def test_nothing_published_yet_passes(self):
+        self.put("dist", BASE)
+        code, _out, _err = self.run_check()
+        self.assertEqual(code, 0)
+        self.assertIn("线上还没有发布过", (self.root / "report.md").read_text(encoding="utf-8"))
+
+    def test_a_missing_build_is_an_error_and_neither_pass_nor_problem(self):
+        self.put("baseline", BASE)
+        code, _out, err = self.run_check()
+        self.assertNotIn(code, (0, 3))
+        self.assertIn("error:", err)
+        self.assertIn("dist", err)
+        self.assertFalse((self.root / "report.md").exists())
+
+    def test_a_baseline_that_cannot_be_read_is_an_error(self):
+        self.put("dist", BASE)
+        (self.root / "baseline").mkdir()
+        (self.root / "baseline/catalog.json").write_text("not json")
+        (self.root / "baseline/manifest.json").write_text("{}")
+        code, _out, err = self.run_check()
+        self.assertNotIn(code, (0, 3))
+        self.assertIn("catalog.json", err)
+
+    def test_wrong_usage_is_an_error(self):
+        self.put("dist", BASE)
+        for extra in (["--max-drop", "ten"], ["--max-growth", "-1"], ["--min-change", "1.5"], ["--nonsense"]):
+            with self.subTest(extra=extra):
+                code, _out, _err = self.run_check(*extra)
+                self.assertNotIn(code, (0, 3))
+
+    def test_the_limits_are_options(self):
+        self.put("baseline", BASE)
+        self.put("dist", changed(ai=950))
+        self.assertEqual(self.run_check()[0], 0)
+        self.assertEqual(self.run_check("--max-drop", "4")[0], 3)
+        self.assertEqual(self.run_check("--max-drop", "4", "--min-change", "51")[0], 0)
+        self.put("dist", changed(ai=1100))
+        self.assertEqual(self.run_check("--max-growth", "9.5")[0], 3)
+
+    def test_newly_pending_lists_are_read_from_the_recipes(self):
+        with (self.root / "rules/upstream.toml").open("a", encoding="utf-8") as recipe:
+            recipe.write('\n[[pending]]\nlist = "upstream/a/fresh"\nwhy = "generic name; place it by hand"\n')
+        self.put("baseline", BASE)
+        self.put("dist", {**BASE, "upstream/a/fresh": 3})
+        code, _out, _err = self.run_check()
+        self.assertEqual(code, 0)
+        self.assertIn("- `upstream/a/fresh`：generic name; place it by hand",
+                      (self.root / "report.md").read_text(encoding="utf-8"))
+
+    def test_the_report_directory_is_made_when_it_is_missing(self):
+        self.put("dist", BASE)
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.chdir(self.root), contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            code = main(["sync-check", "--baseline", "baseline", "--out", "dist", "--report", "deep/er/report.md"])
+        self.assertEqual(code, 0)
+        self.assertTrue((self.root / "deep/er/report.md").is_file())
+
+
+class RealCatalogTest(unittest.TestCase):
+    """The catalog the build writes today must be one the comparison can read."""
+
+    def test_the_catalog_of_a_real_build_is_understood(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = pathlib.Path(tmp)
+            (repo / "upstream/t").mkdir(parents=True)
+            (repo / "rules").mkdir()
+            (repo / "sources.toml").write_text(
+                '[sources.t]\nrepo = "o/r"\nbranch = "main"\nlicense = "MIT"\nlicense_files = []\n'
+                '[[sources.t.lists]]\nroot = ""\ninclude = ["*.list"]\nexclude = []\n'
+                'parser = "surge"\nstrip_suffix = ".list"\n')
+            (repo / "sources.lock.json").write_text(json.dumps({"t": {
+                "repo": "o/r", "branch": "main", "commit": C1, "committed_at": "2026-11-24T14:55:41Z",
+                "files": 2}}))
+            (repo / "upstream/t/Mix.list").write_text("DOMAIN-SUFFIX,example.com\n")
+            (repo / "upstream/t/Empty.list").write_text("# nothing\n")
+            (repo / "rules/upstream.toml").write_text(
+                RULES_UPSTREAM + '\n[[keep]]\nmatch = ["upstream/t/empty"]\nwhy = "test"\n')
+            (repo / "rules/misc.toml").write_text(
+                '[folder]\ntitle = "x"\n\n[bundle.all]\nmembers = ["misc/mix"]\n\n'
+                '[service.mix]\nregion = "global"\nsources = ["upstream/t/mix"]\n')
+            build(repo, repo / "dist", main_commit="c" * 40)
+            snap = load_snapshot(repo / "dist")
+        self.assertEqual(snap.schema, 2)
+        self.assertEqual(snap.main_commit, "c" * 40)
+        self.assertEqual(snap.layers, {"misc/all": "bundle", "misc/mix": "merged", "upstream/t/mix": "upstream"})
+        self.assertEqual(snap.totals, {"misc/all": 1, "misc/mix": 1, "upstream/t/mix": 1})
+        self.assertEqual(snap.sources, {"upstream/t/mix": "t"})
+        self.assertEqual(snap.empty, frozenset({"upstream/t/empty"}))
+        self.assertEqual(snap.commits, {"t": ("o/r", C1)})
+        self.assertTrue(compare(snap, snap).passes)
