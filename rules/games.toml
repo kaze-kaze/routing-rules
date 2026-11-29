@@ -189,8 +189,11 @@ sources = ["upstream/v2fly/kurogames"]
 region = "global"
 sources = ["upstream/v2fly/lowiro"]
 
+# Both editions in one: upstream's `mihoyo` list is `mihoyo-cn` plus `hoyoverse`, and each of
+# the two is a service of its own below. Marked "none" so that it joins neither games-cn
+# nor games; as "cn" it carried HoYoverse's overseas domains into games-cn.
 [service.mihoyo]
-region = "cn"
+region = "none"
 sources = ["upstream/dler/mihoyo", "upstream/v2fly/mihoyo"]
 
 [service.mihoyo-cn]

@@ -111,3 +111,14 @@ class RealLayersTest(unittest.TestCase):
         self.assertGreater(len(raw), 50)                   # the raw layer keeps them all
         # A real domain that merely looks related is not a marker: chinalist lists it.
         self.assertIn(Rule(S, "sukkaw.com"), self.by["cn/cn"].ruleset.rules)
+
+    def test_a_cn_edition_plus_its_overseas_edition_joins_neither_regional_bundle(self):
+        # v2fly's `mihoyo` is `mihoyo-cn` and `hoyoverse` in one list. Each of the two is a service
+        # of its own; the list of both must not carry HoYoverse's domains into games-cn.
+        self.assertEqual(self.by["games/mihoyo"].region, "none")
+        cn, abroad = self.by["games/games-cn"], self.by["games/games"]
+        self.assertNotIn("games/mihoyo", cn.members + abroad.members)
+        self.assertIn("games/mihoyo-cn", cn.members)
+        self.assertIn("games/hoyoverse", abroad.members)
+        self.assertNotIn(Rule(S, "hoyoverse.com"), cn.ruleset.rules)
+        self.assertIn(Rule(S, "hoyoverse.com"), abroad.ruleset.rules)
