@@ -9,8 +9,8 @@
   },
   "chnroutes2": {
     "branch": "master",
-    "commit": "7d78fa25063beb6138d864498c313143f0c9cfbe",
-    "committed_at": "2026-11-29T10:00:04Z",
+    "commit": "1864880e2783bc6a78ecfeeddc1a63c2f3bcebcd",
+    "committed_at": "2026-11-29T23:00:03Z",
     "files": 2,
     "repo": "misakaio/chnroutes2",
     "spec": "c1970ac5c315d22a17cb7cc6e2829df06735ec531081d9a25bdeb0db08ae79ba"
@@ -25,8 +25,8 @@
   },
   "gaoyifan": {
     "branch": "ip-lists",
-    "commit": "694f2ff3c1517a7e4bfe8f265752afd43f815e54",
-    "committed_at": "2026-11-28T11:01:21Z",
+    "commit": "af583ecc626d2e5c3e763247677320314e8717ff",
+    "committed_at": "2026-11-29T11:06:21Z",
     "files": 25,
     "repo": "gaoyifan/china-operator-ip",
     "spec": "01dc6c5f2a381ef24c737fc7de80d2d0b5cff4a9c76aaf654c928da1fa435bbd"
@@ -41,8 +41,8 @@
   },
   "sukka": {
     "branch": "master",
-    "commit": "c1a0638df2e801685c72e6cc4b872afb70ffb387",
-    "committed_at": "2026-11-28T22:46:51Z",
+    "commit": "c27279a15aebf781c16d3c5e6bce34775a060fdb",
+    "committed_at": "2026-11-29T23:07:14Z",
     "files": 61,
     "repo": "SukkaLab/ruleset.skk.moe",
     "spec": "aeae3f545139dfe2bf7d7a190c2146a6ef0a84e2247ab4534570c37030790cf4"
