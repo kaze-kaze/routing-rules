@@ -143,8 +143,12 @@ def build_layers(raw: RawLayer, recipes: Recipes, custom: Custom, licenses: Mapp
             result = apply_excludes(origins, custom.exclude[name])
             origins, excluded = result.rules, result.removed
             unused.extend((name, _line(line)) for line in result.unused)
-            problems.extend(f"{name}: excluded {_line(line)} is still matched by {_line(rule)} "
-                            f"(from {', '.join(origins[rule])})" for line, rule in result.still_matched)
+            for line, rule in result.still_matched:
+                # A host name says more than the rule alone, unless it is just the excluded name again.
+                example = result.witnesses.get((line, rule), line.value)
+                problems.append(f"{name}: excluded {_line(line)} is still matched by {_line(rule)} "
+                                f"(from {', '.join(origins[rule])})"
+                                + (f": it matches {example}" if example != line.value else ""))
         if not origins:
             problems.append(f"{name} is empty")
         if match or no_match or name in custom.exclude:  # the only rule sets a matcher is built for

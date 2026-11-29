@@ -5,18 +5,21 @@ from __future__ import annotations
 
 import ipaddress
 import re
-from collections.abc import Sequence
-from dataclasses import dataclass
+from collections import deque
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass, field
 
 from rr.match import Matcher
 from rr.merge import Origins
 from rr.model import Kind, Rule, sort_rules
+from rr.wildcard import wildcard_to_regex
 
 _NETWORK_KINDS = (Kind.IP_CIDR, Kind.IP_CIDR6)
 _DOMAIN_KINDS = (Kind.DOMAIN, Kind.DOMAIN_SUFFIX)
-_PATTERN_KINDS = (Kind.DOMAIN_WILDCARD, Kind.DOMAIN_REGEX)
 _NAME_CHARS = frozenset("abcdefghijklmnopqrstuvwxyz0123456789-")
 _PROBE_LABEL = "rr-excluded"  # stands for "any subdomain" when a suffix is checked
+_MAX_LABEL = 63  # the limits of a host name, as rr.model checks them
+_MAX_NAME = 253
 
 
 @dataclass(frozen=True)
@@ -25,6 +28,8 @@ class Excluded:
     removed: int  # rules that were dropped or cut
     unused: tuple[Rule, ...]  # exclusion lines that removed nothing, in the given order
     still_matched: tuple[tuple[Rule, Rule], ...]  # (exclusion line, a remaining rule that still covers it)
+    # For a pair of still_matched: a host name the line covers and the rule matches, when one is known.
+    witnesses: Mapping[tuple[Rule, Rule], str] = field(default_factory=dict)
 
 
 def _span(network: ipaddress.IPv4Network | ipaddress.IPv6Network) -> tuple[int, int]:
@@ -64,8 +69,71 @@ def _cut_networks(rules: Origins, lines: Sequence[Rule], kind: Kind,
     return {Rule(kind, str(network)): tuple(sorted(origins)) for network, origins in left.items()}, touched
 
 
+def _label_prefixes(pattern: str) -> dict[int, str]:
+    """Where a wildcard can stand after it has matched a run of whole labels.
+
+    Returns {position in the pattern: the shortest text of the form
+    'label.label. ... label.' that takes the pattern there}; position 0 comes
+    with ''. Labels are those of a real host name: letters, digits, '_' and
+    inner '-', at most 63 characters. '*' matches any run of characters and
+    '?' exactly one, dots included, as in rr.match.
+    """
+    # A state is (position in the pattern, where in a label, length of that label):
+    # 0 = at the start of a label, 1 = after a letter, digit or '_', 2 = after a '-'.
+    # A shortest-path search: a step that consumes a character costs one, a star that stops costs nothing.
+    start = (0, 0, 0)
+    texts = {start: ""}
+    queue = deque([start])
+
+    def reach(state: tuple[int, int, int], text: str, *, free: bool) -> None:
+        if state not in texts or len(text) < len(texts[state]):
+            texts[state] = text
+            if free:
+                queue.appendleft(state)
+            else:
+                queue.append(state)
+
+    while queue:
+        position, place, length = state = queue.popleft()
+        text = texts[state]
+        if position == len(pattern):
+            continue
+        symbol = pattern[position]
+        if symbol == "*":  # the star matches nothing more
+            reach((position + 1, place, length), text, free=True)
+        if len(text) >= _MAX_NAME:
+            continue
+        for char in ("a", "-", ".") if symbol in "*?" else (symbol,):
+            if char == ".":
+                after = (0, 0) if place == 1 else None  # a label ends after a letter or digit only
+            elif char == "-":
+                after = (2, length + 1) if place else None  # and does not begin with '-'
+            else:
+                after = (1, length + 1)
+            if after is not None and after[1] <= _MAX_LABEL:
+                reach((position if symbol == "*" else position + 1, *after), text + char, free=False)
+    return {position: texts[position, 0, 0] for position in range(len(pattern) + 1) if (position, 0, 0) in texts}
+
+
+def wildcard_witness(pattern: str, suffix: str, *, prefixes: Mapping[int, str] | None = None) -> str | None:
+    """A host name that DOMAIN-WILDCARD,pattern matches and DOMAIN-SUFFIX,suffix covers, or None.
+
+    The answer is exact, not a guess from how the pattern is spelled: None
+    means that no host name equal to the suffix or ending in '.' + suffix is
+    matched by the pattern, with the matching rules of rr.match. prefixes
+    takes the result of _label_prefixes when one pattern is asked about many suffixes.
+    """
+    best: str | None = None
+    for position, text in (_label_prefixes(pattern) if prefixes is None else prefixes).items():
+        # The pattern has matched whole labels up to here; the rest of it must match the suffix itself.
+        if (len(text) + len(suffix) <= _MAX_NAME and (best is None or len(text) < len(best) - len(suffix))
+                and re.fullmatch(wildcard_to_regex(pattern[position:]), suffix)):
+            best = text + suffix
+    return best
+
+
 def _written_in(pattern: str, domain: str) -> bool:
-    """True when a wildcard or regex names the domain so that it may match names under it.
+    """True when a regex names the domain so that it may match names under it.
 
     The domain counts when it appears as it is or escaped for a regex, and the
     character before it cannot belong to a longer name ('notfoo.com' is not 'foo.com').
@@ -123,16 +191,33 @@ def apply_excludes(rules: Origins, excludes: Sequence[Rule]) -> Excluded:
     left = {rule: left[rule] for rule in sort_rules(left)}
 
     still_matched: list[tuple[Rule, Rule]] = []
+    witnesses: dict[tuple[Rule, Rule], str] = {}
     checked = [line for line in dict.fromkeys(excludes) if line.kind in _DOMAIN_KINDS]
     if checked:
         matcher = Matcher(left)
-        patterns = [rule for rule in left if rule.kind in _PATTERN_KINDS]
+        regexes = [rule for rule in left if rule.kind is Kind.DOMAIN_REGEX]
+        wildcards = [(rule, _label_prefixes(rule.value)) for rule in left if rule.kind is Kind.DOMAIN_WILDCARD]
         for line in checked:
-            covering = set(matcher.hits(line.value))
+            # rule -> a host name it matches although the line covers it (None: known only from its spelling)
+            covering: dict[Rule, str | None] = dict.fromkeys(matcher.hits(line.value), line.value)
             if line.kind is Kind.DOMAIN_SUFFIX:
-                covering.update(matcher.hits(f"{_PROBE_LABEL}.{line.value}"))
-                covering.update(rule for rule in patterns if _written_in(rule.value, line.value))
-            still_matched.extend((line, rule) for rule in sort_rules(covering))
+                # Wildcards are decided exactly. Regular expressions cannot be: a probe that
+                # stands for any subdomain, and a look at how the expression is spelled.
+                for rule, prefixes in wildcards:
+                    witness = wildcard_witness(rule.value, line.value, prefixes=prefixes)
+                    if witness is not None:
+                        covering.setdefault(rule, witness)
+                below = f"{_PROBE_LABEL}.{line.value}"
+                for rule in matcher.hits(below):
+                    covering.setdefault(rule, below)
+                for rule in regexes:
+                    if _written_in(rule.value, line.value):
+                        covering.setdefault(rule, None)
+            for rule in sort_rules(covering):
+                still_matched.append((line, rule))
+                if covering[rule] is not None:
+                    witnesses[line, rule] = covering[rule]
 
     unused = tuple(line for line in dict.fromkeys(excludes) if line not in used)
-    return Excluded(rules=left, removed=removed, unused=unused, still_matched=tuple(still_matched))
+    return Excluded(rules=left, removed=removed, unused=unused, still_matched=tuple(still_matched),
+                    witnesses=witnesses)

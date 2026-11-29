@@ -1,6 +1,9 @@
+import itertools
+import random
 import time
 import unittest
-from rr.exclude import apply_excludes
+from rr.exclude import apply_excludes, wildcard_witness
+from rr.match import Matcher, parse_probe
 from rr.merge import tag
 from rr.model import Kind, Rule
 
@@ -79,3 +82,114 @@ class ExcludeTest(unittest.TestCase):
         out = run(rules, excludes)
         self.assertEqual(len(out.rules), 99_000)
         self.assertLess(time.monotonic() - started, 5)
+
+
+def host_is_under(host, suffix):
+    return host == suffix or host.endswith("." + suffix)
+
+
+class WildcardAgainstASuffixTest(unittest.TestCase):
+    """Whether a DOMAIN-WILDCARD rule matches at least one host an excluded suffix covers: decided, not guessed."""
+
+    def assert_witness(self, pattern, suffix):
+        witness = wildcard_witness(pattern, suffix)
+        self.assertIsNotNone(witness, (pattern, suffix))
+        self.assertEqual(parse_probe(witness), witness)                       # a host name that can exist
+        self.assertTrue(host_is_under(witness, suffix), witness)
+        self.assertEqual(Matcher([Rule(W, pattern)]).hits(witness), (Rule(W, pattern),))
+        return witness
+
+    def test_a_wildcard_that_never_spells_the_suffix_is_still_found(self):
+        self.assertEqual(self.assert_witness("*.img.*.sendibm?.com", "sendibm1.com"), "a.img.a.sendibm1.com")
+        self.assertEqual(self.assert_witness("cdn.fo?.com", "foo.com"), "cdn.foo.com")
+        self.assertEqual(self.assert_witness("cdn-*.foo.com", "foo.com"), "cdn-a.foo.com")
+        self.assertEqual(self.assert_witness("*foo.com", "foo.com"), "foo.com")
+        self.assertEqual(self.assert_witness("?.?oo.*", "foo.com"), "a.foo.com")
+        # The star may also swallow the excluded name itself.
+        self.assertEqual(self.assert_witness("notfoo.*", "foo.com"), "notfoo.foo.com")
+
+    def test_a_wildcard_that_only_matches_other_names_is_not(self):
+        for pattern, suffix in [("*.notfoo.com", "foo.com"), ("notfoo.c?m", "foo.com"), ("?foo.com", "foo.com"),
+                                ("*-foo.com", "foo.com"), ("*.foo.com.cn", "foo.com"), ("foo.com", "a.foo.com"),
+                                ("*.fo?.org", "foo.com"), ("cdn.*.foo.co", "foo.com")]:
+            with self.subTest(pattern=pattern, suffix=suffix):
+                self.assertIsNone(wildcard_witness(pattern, suffix))
+
+    def test_a_witness_is_a_name_that_can_exist(self):
+        # 64 characters before the suffix cannot be one label, but they can be two.
+        witness = self.assert_witness("?" * 64 + ".foo.com", "foo.com")
+        self.assertLessEqual(max(len(label) for label in witness.split(".")), 63)
+        self.assertIsNone(wildcard_witness("a" * 64 + ".foo.com", "foo.com"))      # one label of 64: no such host
+        self.assertIsNone(wildcard_witness("*." + "a.b" * 90 + ".foo.com", "foo.com"))   # longer than 253 in all
+        self.assertIsNone(wildcard_witness("*-.foo.com", "foo.com"))               # a label cannot end with '-'
+        self.assertEqual(self.assert_witness("*-?.foo.com", "foo.com"), "a-a.foo.com")
+
+    def test_agrees_with_the_matcher_on_every_small_case(self):
+        # Random small patterns over a tiny alphabet, so that hits and misses both happen often.
+        # Every host name that could be a witness is tried: the decision must be the same.
+        chance = random.Random(20261129)
+        letters = "ab-."
+        labels = ["a", "b", "ab", "a-b", "ba"]
+        prefixes = [""] + ["".join(chars) + "." for size in range(1, 6)
+                           for chars in itertools.product(letters, repeat=size)]
+        prefixes = [prefix for prefix in prefixes if is_host_name(prefix + "a")]     # whole labels only
+        decided = {True: 0, False: 0}
+        for _round in range(400):
+            pattern = "".join(chance.choice("ab-.*?*?") for _char in range(chance.randint(1, 5)))
+            suffix = ".".join(chance.choice(labels) for _label in range(chance.randint(1, 2)))
+            matcher = Matcher([Rule(W, pattern)])
+            covered = [prefix + suffix for prefix in prefixes if matcher.hits(prefix + suffix)]
+            witness = wildcard_witness(pattern, suffix)
+            decided[witness is not None] += 1
+            with self.subTest(pattern=pattern, suffix=suffix):
+                self.assertEqual(witness is not None, bool(covered), covered[:3])
+                if witness is not None:
+                    self.assertTrue(is_host_name(witness) and host_is_under(witness, suffix), witness)
+                    self.assertTrue(matcher.hits(witness), witness)
+        self.assertGreater(min(decided.values()), 40, decided)                 # both answers were exercised
+
+    def test_random_hosts_under_the_suffix_are_never_matched_when_the_answer_is_no(self):
+        chance = random.Random(7)
+        tried = 0
+        while tried < 200:
+            pattern = "".join(chance.choice("abc-.*?") for _char in range(chance.randint(2, 9)))
+            suffix = chance.choice(["foo.com", "a.b.c", "c-a.cc"])
+            if wildcard_witness(pattern, suffix) is not None:
+                continue
+            tried += 1
+            matcher = Matcher([Rule(W, pattern)])
+            for _host in range(40):
+                labels = ["".join(chance.choice("abc-") for _char in range(chance.randint(1, 4)))
+                          for _label in range(chance.randint(0, 3))]
+                host = ".".join([*labels, suffix])
+                if is_host_name(host):
+                    self.assertEqual(matcher.hits(host), (), (pattern, host))
+
+
+def is_host_name(text):
+    try:
+        return parse_probe(text) == text
+    except ValueError:
+        return False
+
+
+class WildcardsAfterAnExclusionTest(unittest.TestCase):
+    def test_a_wildcard_left_behind_fails_like_a_keyword_does(self):
+        gone = Rule(S, "sendibm1.com")
+        wildcard = Rule(W, "*.img.*.sendibm?.com")
+        out = run([wildcard, Rule(W, "*.notsendibm1.com"), Rule(S, "example.org")], [gone])
+        self.assertEqual(out.still_matched, ((gone, wildcard),))
+        self.assertEqual(out.witnesses[gone, wildcard], "a.img.a.sendibm1.com")
+        self.assertEqual(out.unused, (gone,))            # the line removed nothing, and it did not take effect either
+
+    def test_a_wildcard_is_no_longer_blamed_for_merely_spelling_the_suffix(self):
+        # 'foo.com' is written in the pattern, but every name it matches ends in .foo.com.cn.
+        out = run([Rule(W, "*.foo.com.cn")], [Rule(S, "foo.com")])
+        self.assertEqual(out.still_matched, ())
+
+    def test_every_pair_has_a_host_name_to_show_when_one_is_known(self):
+        gone = Rule(S, "foo.com")
+        wider, keyword, wildcard = Rule(S, "com"), Rule(K, "foo"), Rule(W, "cdn.fo?.com")
+        out = run([wider, keyword, wildcard], [gone])
+        self.assertEqual(out.witnesses, {(gone, wider): "foo.com", (gone, keyword): "foo.com",
+                                         (gone, wildcard): "cdn.foo.com"})

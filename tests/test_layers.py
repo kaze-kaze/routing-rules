@@ -268,3 +268,11 @@ class LayersTest(unittest.TestCase):
         _layers, by = self.build(streaming=both)          # selected by `services` and listed in `members`
         self.assertEqual(by["streaming/streaming"].members,
                          ("streaming/netflix", "upstream/v/category-entertainment"))
+
+    def test_a_wildcard_that_still_matches_under_an_excluded_suffix_fails_with_an_example(self):
+        lists = {**LISTS, "upstream/v/netflix": LISTS["upstream/v/netflix"] + ["DOMAIN-WILDCARD,*.img.*.nflx?.example"]}
+        with self.assertRaises(BuildError) as cm:
+            self.build(lists=lists, exclude={"streaming/netflix": (Rule(S, "nflx1.example"),)})
+        self.assertIn("streaming/netflix: excluded DOMAIN-SUFFIX,nflx1.example is still matched by "
+                      "DOMAIN-WILDCARD,*.img.*.nflx?.example (from upstream/v/netflix): "
+                      "it matches a.img.a.nflx1.example\n", str(cm.exception) + "\n")
