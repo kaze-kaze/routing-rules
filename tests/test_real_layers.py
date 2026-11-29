@@ -139,3 +139,15 @@ class RealLayersTest(unittest.TestCase):
         self.assertNotIn("misc/archive", self.by)
         self.assertTrue(self.recipes.is_kept(U + "v2fly/archive"))
         self.assertIn(U + "v2fly/category-web-archive", self.by["news/news"].members)
+
+    def test_services_placed_by_hand_after_the_review(self):
+        for name in ("companies/x", "scholar/wikimedia"):
+            with self.subTest(name=name):
+                self.assertIn(name, self.by)
+                self.assertNotIn("misc/" + name.split("/")[1], self.by)
+        self.assertEqual(self.recipes.service_keys()["wikipedia"].name, "scholar/wikimedia")   # the alias follows
+        self.assertIn("scholar/wikimedia", self.by["scholar/scholar"].members)
+        # The hints say the same, so a draft from scratch would put them in the same place.
+        names = {folder.id: folder.names for folder in self.recipes.folders}
+        self.assertIn("x", names["companies"])
+        self.assertIn("wikimedia", names["scholar"])

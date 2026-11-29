@@ -52,6 +52,7 @@ names = [
     "chinaunicom",
     "chinabroadnet",
     "chinatower",
+    "x",
 ]
 
 # Microsoft download domains that are served from inside China.
@@ -785,3 +786,8 @@ sources = ["upstream/v2fly/zscaler"]
 [service.zte]
 region = "cn"
 sources = ["upstream/v2fly/zte"]
+
+# X Corp: upstream's `x` list is its `twitter` and `xai` lists together. Moved here from misc by hand.
+[service.x]
+region = "global"
+sources = ["upstream/v2fly/x"]

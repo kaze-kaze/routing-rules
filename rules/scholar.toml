@@ -33,6 +33,7 @@ names = [
     "embl",
     "hkedcity",
     "pearson",
+    "wikimedia",
 ]
 
 [bundle.scholar]
@@ -279,3 +280,8 @@ sources = ["upstream/v2fly/zotero"]
 [service.zuoyebang]
 region = "cn"
 sources = ["upstream/v2fly/zuoyebang"]
+
+# Wikipedia and its sister projects. Moved here from misc by hand.
+[service.wikimedia]
+region = "global"
+sources = ["upstream/v2fly/wikimedia"]

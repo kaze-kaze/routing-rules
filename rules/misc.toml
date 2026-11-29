@@ -987,10 +987,6 @@ sources = ["upstream/v2fly/wikidot"]
 region = "global"
 sources = ["upstream/v2fly/wikihow"]
 
-[service.wikimedia]
-region = "global"
-sources = ["upstream/v2fly/wikimedia"]
-
 [service.windy]
 region = "global"
 sources = ["upstream/v2fly/windy"]
@@ -1022,10 +1018,6 @@ sources = ["upstream/v2fly/woolite"]
 [service.wps]
 region = "cn"
 sources = ["upstream/v2fly/wps"]
-
-[service.x]
-region = "global"
-sources = ["upstream/v2fly/x"]
 
 [service.x5]
 region = "global"
