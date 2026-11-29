@@ -132,12 +132,56 @@ def _port(raw: str) -> str:
     return value
 
 
+# A logical rule is ((item),(item),...). An item is TYPE,value or an operator
+# followed by another ((...)) group. The value is stored exactly as written;
+# only the structure and the sub-rule types are checked.
+_LOGICAL_OPERATORS = frozenset({"AND", "OR", "NOT"})
+_LOGICAL_LEAVES = frozenset({"DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD",
+                             "IP-CIDR", "IP-CIDR6", "IP-ASN", "PROCESS-NAME", "USER-AGENT",
+                             "DEST-PORT", "SRC-IP"})
+_LOGICAL_TYPE = re.compile(r"[A-Z0-9-]*")
+
+
+def _expect(text: str, pos: int, char: str) -> int:
+    if pos >= len(text) or text[pos] != char:
+        raise RuleError(f"invalid logical rule {text!r}: expected {char!r} at position {pos + 1}")
+    return pos + 1
+
+
+def _logical_item(text: str, pos: int) -> int:
+    pos = _expect(text, pos, "(")
+    match = _LOGICAL_TYPE.match(text, pos)
+    kind, pos = match.group(), match.end()
+    if kind in _LOGICAL_OPERATORS:
+        pos = _logical_group(text, _expect(text, pos, ","))
+    elif kind in _LOGICAL_LEAVES:
+        start = pos = _expect(text, pos, ",")
+        depth = 0  # the value may contain balanced parentheses of its own
+        while pos < len(text) and (depth or text[pos] != ")"):
+            depth += (text[pos] == "(") - (text[pos] == ")")
+            pos += 1
+        if pos == start:
+            raise RuleError(f"invalid logical rule {text!r}: sub-rule {kind} has no value")
+    else:
+        raise RuleError(f"invalid logical rule {text!r}: sub-rule type {kind!r} is not allowed")
+    return _expect(text, pos, ")")
+
+
+def _logical_group(text: str, pos: int) -> int:
+    pos = _expect(text, pos, "(")
+    while True:
+        pos = _logical_item(text, pos)
+        if pos < len(text) and text[pos] == ",":
+            pos += 1
+            continue
+        return _expect(text, pos, ")")
+
+
 def _logical(raw: str) -> str:
     value = _verbatim(raw)
-    if not (value.startswith("((") and value.endswith("))")):
-        raise RuleError(f"invalid logical rule {raw!r}: must look like ((...),(...))")
-    if value.count("(") != value.count(")"):
-        raise RuleError(f"invalid logical rule {raw!r}: unbalanced parentheses")
+    end = _logical_group(value, 0)
+    if end != len(value):
+        raise RuleError(f"invalid logical rule {value!r}: unexpected text at position {end + 1}")
     return value
 
 

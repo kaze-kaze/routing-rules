@@ -57,6 +57,25 @@ class MakeRuleTest(unittest.TestCase):
             with self.subTest(kind=kind, bad=bad), self.assertRaises(RuleError):
                 make_rule(kind, bad)
 
+    def test_logical_rules_are_checked_for_structure_and_sub_rule_types(self):
+        for good in ["((DOMAIN-SUFFIX,sharepoint.com),(PROCESS-NAME,*CloudMounter))",
+                     "((NOT,((DEST-PORT,21))),(NOT,((DEST-PORT,22))))",
+                     "((OR,((DOMAIN,a.com),(DOMAIN-KEYWORD,b))),(SRC-IP,10.0.0.0/8))",
+                     "((USER-AGENT,Foo (bar)*),(IP-CIDR,10.0.0.0/8))"]:
+            with self.subTest(good=good):
+                self.assertEqual(make_rule(Kind.AND, f" {good} ").value, good)
+        for bad in ["((FOO,bar),(NOPE,1))", "(())(())", "((DOMAIN,a.com))x", "((DOMAIN,a.com),)",
+                    "((DOMAIN,))", "((NOT,(DEST-PORT,21)))", "((DOMAIN,a.com)(DOMAIN,b.com))",
+                    "((URL-REGEX,^https://a))", "((DOMAIN,a.com),(GEOIP,CN))"]:
+            with self.subTest(bad=bad), self.assertRaises(RuleError):
+                make_rule(Kind.AND, bad)
+
+    def test_logical_rule_error_names_the_sub_rule_type(self):
+        with self.assertRaisesRegex(RuleError, "'FOO'"):
+            make_rule(Kind.AND, "((FOO,bar),(NOPE,1))")
+        with self.assertRaisesRegex(RuleError, "'GEOIP'"):
+            make_rule(Kind.AND, "((DOMAIN,a.com),(NOT,((GEOIP,CN))))")
+
 
 class SortAndSetTest(unittest.TestCase):
     RULES = [Rule(Kind.IP_CIDR, "1.0.0.0/8"), Rule(S, "b.com"), Rule(D, "z.com"),
