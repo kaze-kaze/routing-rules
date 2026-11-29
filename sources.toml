@@ -1,0 +1,104 @@
+# Upstream sources. Order here is the processing order.
+# license = SPDX id, or "NONE" when upstream declares none.
+
+[sources.dler]
+repo = "dler-io/Rules"
+branch = "main"
+license = "NONE"
+license_files = []
+[[sources.dler.lists]]
+root = "Surge/Surge 3/Provider"
+include = ["**/*.list"]
+exclude = ["AdBlock.list"]          # ad blocking is out of scope
+parser = "surge"
+strip_suffix = ".list"
+
+[sources.sukka]
+repo = "SukkaLab/ruleset.skk.moe"
+branch = "master"
+license = "AGPL-3.0"
+license_files = ["LICENSE"]
+[[sources.sukka.lists]]
+root = "List"
+include = ["non_ip/*.conf", "ip/*.conf"]
+exclude = ["*/reject*", "non_ip/my_reject.conf"]   # ad blocking is out of scope
+parser = "surge"
+strip_suffix = ".conf"
+[[sources.sukka.lists]]
+root = "List"
+include = ["domainset/*.conf"]
+exclude = ["*/reject*"]
+parser = "domainset"
+strip_suffix = ".conf"
+
+[sources.v2fly]
+repo = "v2fly/domain-list-community"
+branch = "master"
+license = "MIT"
+license_files = ["LICENSE"]
+[[sources.v2fly.lists]]
+root = "data"
+include = ["*"]
+exclude = []
+parser = "v2fly"
+strip_suffix = ""
+
+[sources.gfwlist]
+repo = "gfwlist/gfwlist"
+branch = "master"
+license = "LGPL-2.1"
+license_files = ["COPYING.txt"]
+[[sources.gfwlist.lists]]
+root = ""
+include = ["gfwlist.txt"]
+exclude = []
+parser = "gfwlist"
+strip_suffix = ".txt"
+
+[sources.chinalist]
+repo = "felixonmars/dnsmasq-china-list"
+branch = "master"
+license = "WTFPL"
+license_files = ["LICENSE"]
+[[sources.chinalist.lists]]
+root = ""
+include = ["accelerated-domains.china.conf", "apple.china.conf", "google.china.conf"]
+exclude = []
+parser = "dnsmasq"
+strip_suffix = ".conf"
+
+[sources.gaoyifan]
+repo = "gaoyifan/china-operator-ip"
+branch = "ip-lists"
+license = "MIT"
+license_files = ["LICENSE"]
+[[sources.gaoyifan.lists]]
+root = ""
+include = ["*.txt"]
+exclude = [".*"]                    # dotfiles hold ASN numbers, not CIDR lists
+parser = "cidr"
+strip_suffix = ".txt"
+
+[sources.chnroutes2]
+repo = "misakaio/chnroutes2"
+branch = "master"
+license = "CC-BY-SA-4.0"
+license_files = ["LICENSE"]
+[[sources.chnroutes2.lists]]
+root = ""
+include = ["chnroutes.txt"]
+exclude = []
+parser = "cidr"
+strip_suffix = ".txt"
+
+[sources.viewer12]
+repo = "viewer12/OverseasAI.list"
+branch = "main"
+license = "GPL-2.0"
+license_files = ["LICENSE"]
+[[sources.viewer12.lists]]
+root = "rule/Surge/OverseasAI"
+include = ["*.list"]
+exclude = []
+parser = "surge"
+strip_suffix = ".list"
