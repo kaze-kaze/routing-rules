@@ -1,7 +1,7 @@
 # name: upstream/gaoyifan/china6
 # origin: gaoyifan:china6.txt
 # license: MIT
-# rules: 3451
+# rules: 3444
 IP-CIDR6,2001:250::/30,no-resolve
 IP-CIDR6,2001:254::/33,no-resolve
 IP-CIDR6,2001:255::/32,no-resolve
@@ -2256,7 +2256,6 @@ IP-CIDR6,2406:840:5e00::/39,no-resolve
 IP-CIDR6,2406:840:6000::/35,no-resolve
 IP-CIDR6,2406:840:600::/41,no-resolve
 IP-CIDR6,2406:840:60::/44,no-resolve
-IP-CIDR6,2406:840:681::/48,no-resolve
 IP-CIDR6,2406:840:682::/47,no-resolve
 IP-CIDR6,2406:840:684::/46,no-resolve
 IP-CIDR6,2406:840:688::/45,no-resolve
@@ -2614,13 +2613,7 @@ IP-CIDR6,2406:840:f500::/40,no-resolve
 IP-CIDR6,2406:840:f600::/42,no-resolve
 IP-CIDR6,2406:840:f640::/43,no-resolve
 IP-CIDR6,2406:840:f670::/44,no-resolve
-IP-CIDR6,2406:840:f680::/47,no-resolve
-IP-CIDR6,2406:840:f682::/48,no-resolve
-IP-CIDR6,2406:840:f684::/46,no-resolve
-IP-CIDR6,2406:840:f688::/45,no-resolve
-IP-CIDR6,2406:840:f690::/44,no-resolve
-IP-CIDR6,2406:840:f6a0::/43,no-resolve
-IP-CIDR6,2406:840:f6c0::/42,no-resolve
+IP-CIDR6,2406:840:f680::/41,no-resolve
 IP-CIDR6,2406:840:f700::/40,no-resolve
 IP-CIDR6,2406:840:f800::/42,no-resolve
 IP-CIDR6,2406:840:f840::/43,no-resolve

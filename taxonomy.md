@@ -168,7 +168,7 @@
 
 ### geoip/cn
 
-规则 9284 条；来源：chnroutes2（CC-BY-SA-4.0）、dler（NONE）、gaoyifan（MIT）、sukka（CC-BY-SA-2.0）
+规则 9277 条；来源：chnroutes2（CC-BY-SA-4.0）、dler（NONE）、gaoyifan（MIT）、sukka（CC-BY-SA-2.0）
 
 - upstream/chnroutes2/chnroutes
 - upstream/dler/domestic-ips

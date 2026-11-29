@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "main_commit": "7981dbdc346e35c15a5a41a03532a72a3097eef5",
+  "main_commit": "8c5c2c97e5b75572882ca84d0a5b6adb4d4a9ef0",
   "sources": {
     "dler": {
       "repo": "dler-io/Rules",
@@ -12,8 +12,8 @@
     "sukka": {
       "repo": "SukkaLab/ruleset.skk.moe",
       "branch": "master",
-      "commit": "c1a0638df2e801685c72e6cc4b872afb70ffb387",
-      "committed_at": "2026-11-28T22:46:51Z",
+      "commit": "c27279a15aebf781c16d3c5e6bce34775a060fdb",
+      "committed_at": "2026-11-29T23:07:14Z",
       "license": "AGPL-3.0"
     },
     "v2fly": {
@@ -40,15 +40,15 @@
     "gaoyifan": {
       "repo": "gaoyifan/china-operator-ip",
       "branch": "ip-lists",
-      "commit": "694f2ff3c1517a7e4bfe8f265752afd43f815e54",
-      "committed_at": "2026-11-28T11:01:21Z",
+      "commit": "af583ecc626d2e5c3e763247677320314e8717ff",
+      "committed_at": "2026-11-29T11:06:21Z",
       "license": "MIT"
     },
     "chnroutes2": {
       "repo": "misakaio/chnroutes2",
       "branch": "master",
-      "commit": "7d78fa25063beb6138d864498c313143f0c9cfbe",
-      "committed_at": "2026-11-29T10:00:04Z",
+      "commit": "1864880e2783bc6a78ecfeeddc1a63c2f3bcebcd",
+      "committed_at": "2026-11-29T23:00:03Z",
       "license": "CC-BY-SA-4.0"
     },
     "viewer12": {
@@ -65,7 +65,7 @@
   },
   "totals": {
     "rulesets": 3660,
-    "rules": 544775,
+    "rules": 544682,
     "empty": 3,
     "layers": {
       "upstream": 2179,

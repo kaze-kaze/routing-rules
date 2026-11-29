@@ -1,7 +1,7 @@
 # name: upstream/gaoyifan/chinanet46
 # origin: gaoyifan:chinanet46.txt
 # license: MIT
-# rules: 3230
+# rules: 3206
 IP-CIDR,1.116.0.0/15,no-resolve
 IP-CIDR,1.119.128.0/18,no-resolve
 IP-CIDR,1.119.192.0/21,no-resolve
@@ -1519,7 +1519,6 @@ IP-CIDR,156.107.160.0/23,no-resolve
 IP-CIDR,156.107.170.0/24,no-resolve
 IP-CIDR,156.107.179.0/24,no-resolve
 IP-CIDR,156.107.181.0/24,no-resolve
-IP-CIDR,156.239.237.0/24,no-resolve
 IP-CIDR,157.119.172.0/22,no-resolve
 IP-CIDR,157.119.28.0/22,no-resolve
 IP-CIDR,158.140.255.0/24,no-resolve
@@ -3138,30 +3137,7 @@ IP-CIDR6,240a:4225:3000::/44,no-resolve
 IP-CIDR6,240a:4230::/31,no-resolve
 IP-CIDR6,240a:4242::/31,no-resolve
 IP-CIDR6,240a:6001::/48,no-resolve
-IP-CIDR6,240c:4000::/25,no-resolve
-IP-CIDR6,240c:4080::/28,no-resolve
-IP-CIDR6,240c:4090::/29,no-resolve
-IP-CIDR6,240c:4098::/30,no-resolve
-IP-CIDR6,240c:409c::/31,no-resolve
-IP-CIDR6,240c:409e::/32,no-resolve
-IP-CIDR6,240c:409f:1000::/36,no-resolve
-IP-CIDR6,240c:409f:100::/40,no-resolve
-IP-CIDR6,240c:409f:10::/44,no-resolve
-IP-CIDR6,240c:409f:2000::/35,no-resolve
-IP-CIDR6,240c:409f:200::/39,no-resolve
-IP-CIDR6,240c:409f:20::/43,no-resolve
-IP-CIDR6,240c:409f:4000::/34,no-resolve
-IP-CIDR6,240c:409f:400::/38,no-resolve
-IP-CIDR6,240c:409f:40::/42,no-resolve
-IP-CIDR6,240c:409f:8000::/33,no-resolve
-IP-CIDR6,240c:409f:800::/37,no-resolve
-IP-CIDR6,240c:409f:80::/41,no-resolve
-IP-CIDR6,240c:409f:8::/45,no-resolve
-IP-CIDR6,240c:409f::/46,no-resolve
-IP-CIDR6,240c:40a0::/27,no-resolve
-IP-CIDR6,240c:40c0::/26,no-resolve
-IP-CIDR6,240c:4100::/24,no-resolve
-IP-CIDR6,240c:4200::/23,no-resolve
+IP-CIDR6,240c:4000::/22,no-resolve
 IP-CIDR6,240e:800::/24,no-resolve
 IP-CIDR6,240e:900::/26,no-resolve
 IP-CIDR6,240e:940::/27,no-resolve
