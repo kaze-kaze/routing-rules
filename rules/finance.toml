@@ -13,6 +13,20 @@ v2fly = [
     "category-bank-mm",
     "category-securities-cn",
 ]
+# A new list with one of these match keys becomes a service of this folder as well:
+# services upstream has not sorted into any of its categories.
+names = [
+    "paypal",
+    "mastercard",
+    "visa",
+    "squareup",
+    "eastmoney",
+    "pingan",
+    "everbright",
+    "taikang",
+    "otpbank",
+    "raiffeisenbank",
+]
 
 [bundle.finance]
 services = "global"

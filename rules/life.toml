@@ -19,6 +19,32 @@ v2fly = [
     "category-number-verification-cn",
     "category-mobile-repair",
 ]
+# A new list with one of these match keys becomes a service of this folder as well:
+# services upstream has not sorted into any of its categories.
+names = [
+    "didi",
+    "meituan",
+    "eleme",
+    "ddmaicai",
+    "ctrip",
+    "tongcheng",
+    "mafengwo",
+    "airchina",
+    "hainanairlines",
+    "dangdang",
+    "suning",
+    "vancl",
+    "mogujie",
+    "smzdm",
+    "dewu",
+    "58tongcheng",
+    "ganji",
+    "lianjia",
+    "ziroom",
+    "chinapost",
+    "newegg",
+    "familymart",
+]
 
 [bundle.shopping]
 members = ["upstream/v2fly/category-ecommerce"]

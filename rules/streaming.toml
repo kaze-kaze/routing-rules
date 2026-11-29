@@ -13,6 +13,9 @@ v2fly = [
     "category-acg",
     "category-novel",
 ]
+# A new list with one of these match keys becomes a service of this folder as well:
+# services upstream has not sorted into any of its categories.
+names = ["rumble", "streamable", "kodi", "fzdm"]
 
 # v2fly nests its games category inside the entertainment one; `without` takes it out again.
 [bundle.streaming]

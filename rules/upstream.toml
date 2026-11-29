@@ -29,6 +29,48 @@ drop = ["DOMAIN,7h15.ru1353t.1s.m4d3.by.5ukk4w.skk.moe"]
 # Lists whose name differs from the service they belong to: match key = "service key".
 # The match key is the last part of the list name with only letters and digits kept.
 [aliases]
+# dler
+abematv = "abema"
+applenews = "apple"
+applepush = "apple"
+appletv = "apple-tvplus"
+bbciplayer = "bbc"
+disneyplus = "disney"
+encoretvb = "tvb"
+f1tv = "formula1"
+foxnow = "fox"
+foxplus = "fox"
+letv = "le"
+linetv = "line"
+max = "hbo"
+tencentvideo = "tencent"
+viutv = "viu"
+youtubemusic = "youtube"
+# sukka
+appleservices = "apple"
+sogouinput = "sogou"
+telegramasn = "telegram"
+teleproto = "telegram"
+# Registered ahead for upstreams that are not in the repository yet (acl4ssr, geoip).
+360 = "qihoo360"
+58 = "58tongcheng"
+amazonip = "amazon"
+claude = "anthropic"
+claudeai = "anthropic"
+ehgallery = "ehentai"
+epic = "epicgames"
+f1 = "formula1"
+gemini = "google-gemini"
+hbogohkg = "hbo"
+heytap = "oppo"
+kakaotalk = "kakao"
+mgtvtv = "hunantv"
+mi = "xiaomi"
+netflixip = "netflix"
+nivodtv = "mudvod"
+pdd = "pinduoduo"
+pptvpplive = "pptv"
+wikipedia = "wikimedia"
 
 # Lists that stay in the raw layer on purpose.
 [[keep]]

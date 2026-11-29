@@ -12,6 +12,21 @@ v2fly = [
     "category-forums",
     "category-voip",
 ]
+# A new list with one of these match keys becomes a service of this folder as well:
+# services upstream has not sorted into any of its categories.
+names = [
+    "tumblr",
+    "pinterest",
+    "renren",
+    "nga",
+    "stage1st",
+    "zoom",
+    "tutanota",
+    "dingtalk",
+    "feishu",
+    "lark",
+    "larkglobal",
+]
 
 [bundle.social]
 services = "global"

@@ -6,6 +6,9 @@ title = "AI 服务"
 [draft]
 # A new v2fly list that one of these lists includes becomes a service of this folder.
 v2fly = ["category-ai-!cn", "category-ai-cn", "category-ai-chat-!cn"]
+# A new list with one of these match keys becomes a service of this folder as well:
+# services upstream has not sorted into any of its categories.
+names = ["googlegemini", "appleintelligence"]
 
 [bundle.ai]
 services = "global"

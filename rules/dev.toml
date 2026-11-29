@@ -6,6 +6,19 @@ title = "开发与技术"
 [draft]
 # A new v2fly list that one of these lists includes becomes a service of this folder.
 v2fly = ["category-dev", "category-dev-cn", "category-container"]
+# A new list with one of these match keys becomes a service of this folder as well:
+# services upstream has not sorted into any of its categories.
+names = [
+    "heroku",
+    "netlify",
+    "vercel",
+    "flyio",
+    "sourceforge",
+    "w3schools",
+    "freecodecamp",
+    "laracasts",
+    "nowcoder",
+]
 
 [bundle.dev]
 services = "global"

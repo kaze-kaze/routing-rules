@@ -6,6 +6,53 @@ title = "大厂全家桶"
 [draft]
 # A new v2fly list that one of these lists includes becomes a service of this folder.
 v2fly = ["category-companies"]
+# A new list with one of these match keys becomes a service of this folder as well:
+# services upstream has not sorted into any of its categories.
+names = [
+    "alibaba",
+    "baidu",
+    "bytedance",
+    "huawei",
+    "netease",
+    "jd",
+    "tencent",
+    "xiaomi",
+    "xiaomiiot",
+    "pinduoduo",
+    "qihoo360",
+    "lenovo",
+    "oppo",
+    "vivo",
+    "honor",
+    "meizu",
+    "oneplus",
+    "zte",
+    "dji",
+    "haier",
+    "hisense",
+    "tcl",
+    "gree",
+    "midea",
+    "hikvision",
+    "iflytek",
+    "kingsoft",
+    "sogou",
+    "anker",
+    "tesla",
+    "softbank",
+    "aliyun",
+    "huaweicloud",
+    "qcloud",
+    "ucloud",
+    "qingcloud",
+    "ctyun",
+    "volcengine",
+    "chinamobile",
+    "chinatelecom",
+    "chinaunicom",
+    "chinabroadnet",
+    "chinatower",
+]
 
 # Microsoft download domains that are served from inside China.
 [service.microsoft-cdn]
