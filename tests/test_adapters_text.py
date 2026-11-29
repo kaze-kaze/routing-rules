@@ -57,3 +57,12 @@ class TextAdaptersTest(unittest.TestCase):
         self.assertEqual(set(CAPS), {"surge", "mihomo", "sing-box", "xray"})
         self.assertNotIn(Kind.DOMAIN_REGEX, CAPS["surge"])
         self.assertNotIn(Kind.IP_ASN, CAPS["sing-box"])
+
+    def test_a_rule_set_with_its_own_license_says_so_in_the_header(self):
+        own = RuleSet(name="upstream/t/own", source="t", origin="own.list", license="CC-BY-SA-2.0",
+                      rules=(Rule(Kind.DOMAIN, "a.com"),))
+        for adapter in (surge, mihomo):
+            with self.subTest(adapter=adapter.NAME):
+                text = adapter.emit_all([own], {"t": "MIT"}).files[f"{adapter.NAME}/upstream/t/own.list"].decode()
+                self.assertIn("# license: CC-BY-SA-2.0\n", text)
+                self.assertNotIn("MIT", text)

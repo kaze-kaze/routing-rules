@@ -86,6 +86,7 @@ def build_raw_layer(sources: Sequence[Source], upstream_dir: Path) -> RawLayer:
                     empty.append(name)
                 else:
                     rulesets[name] = RuleSet(name=name, source=source.id, origin=origin,
-                                             rules=result.rules, notes=result.notes)
+                                             rules=result.rules, notes=result.notes,
+                                             license=spec.license)
     return RawLayer(rulesets=tuple(rulesets[name] for name in sorted(rulesets)),
                     empty=tuple(sorted(empty)))

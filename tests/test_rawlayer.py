@@ -72,3 +72,15 @@ class RawLayerTest(unittest.TestCase):
         self.write("t/Provider/Bad\nName.list", "DOMAIN,b.com\n")
         with self.assertRaisesRegex(BuildError, "control character"):
             build_raw_layer([source("t", "surge")], self.up)
+
+    def test_a_rule_set_carries_the_license_of_its_list(self):
+        self.write("t/Provider/Own.list", "DOMAIN,a.com\n")
+        self.write("t/Provider/Other.list", "DOMAIN,b.com\n")
+        src = Source(id="t", repo="o/r", branch="main", license="MIT", license_files=(), lists=(
+            ListSpec(root="Provider", include=("Own.list",), exclude=(), parser="surge",
+                     strip_suffix=".list", license="CC-BY-SA-2.0"),
+            ListSpec(root="Provider", include=("Other.list",), exclude=(), parser="surge", strip_suffix=".list")))
+        raw = build_raw_layer([src], self.up)
+        self.assertEqual([(r.name, r.license) for r in raw.rulesets],
+                         [("upstream/t/other", None), ("upstream/t/own", "CC-BY-SA-2.0")])
+        self.assertEqual([r.license_in({"t": "MIT"}) for r in raw.rulesets], ["MIT", "CC-BY-SA-2.0"])

@@ -219,6 +219,11 @@ class RuleSet:
     origin: str
     rules: tuple[Rule, ...]
     notes: Mapping[str, int] = field(default_factory=dict)
+    license: str | None = None  # set when this rule set's license differs from its source's
+
+    def license_in(self, licenses: Mapping[str, str]) -> str:
+        """The license of this rule set: its own if it has one, else its source's (source id -> license)."""
+        return self.license if self.license is not None else licenses[self.source]
 
     def counts(self) -> dict[str, int]:
         """Kind value -> number of rules; non-zero only, in kind declaration order."""

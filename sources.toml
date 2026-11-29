@@ -21,9 +21,18 @@ license_files = ["LICENSE"]
 [[sources.sukka.lists]]
 root = "List"
 include = ["non_ip/*.conf", "ip/*.conf"]
-exclude = ["*/reject*", "non_ip/my_reject.conf"]   # ad blocking is out of scope
+# reject*: ad blocking is out of scope. china_ip*: listed below with their own license.
+exclude = ["*/reject*", "non_ip/my_reject.conf", "ip/china_ip.conf", "ip/china_ip_ipv6.conf"]
 parser = "surge"
 strip_suffix = ".conf"
+[[sources.sukka.lists]]
+# The header of these two files says "License: CC BY-SA 2.0".
+root = "List"
+include = ["ip/china_ip.conf", "ip/china_ip_ipv6.conf"]
+exclude = []
+parser = "surge"
+strip_suffix = ".conf"
+license = "CC-BY-SA-2.0"
 [[sources.sukka.lists]]
 root = "List"
 include = ["domainset/*.conf"]

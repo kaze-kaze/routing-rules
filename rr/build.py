@@ -74,7 +74,7 @@ def build(repo_root: Path, out_dir: Path, *, main_commit: str | None = None,
     licenses = {source.id: source.license for source in sources}
 
     for rs in raw.rulesets:
-        _write(out_dir, f"standard/{rs.name}.list", dump_standard(rs, license=licenses[rs.source]).encode())
+        _write(out_dir, f"standard/{rs.name}.list", dump_standard(rs, license=rs.license_in(licenses)).encode())
     outputs = {}
     for adapter in ADAPTERS:  # adapters see rule sets only, never the upstream files
         outputs[adapter.NAME] = adapter.emit_all(raw.rulesets, licenses)

@@ -21,6 +21,7 @@ class ListSpec:
     exclude: tuple[str, ...]
     parser: str
     strip_suffix: str
+    license: str | None = None  # only when these files are licensed differently from the rest of the source
 
 
 @dataclass(frozen=True)
@@ -37,16 +38,17 @@ _ID = re.compile(r"[a-z0-9][a-z0-9_-]*")
 _REPO = re.compile(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+")
 _SOURCE_KEYS = ("repo", "branch", "license", "license_files", "lists")
 _LIST_KEYS = ("root", "include", "exclude", "parser", "strip_suffix")
+_LIST_OPTIONAL_KEYS = ("license",)
 
 
-def _check_keys(table: object, keys: Sequence[str], what: str) -> dict:
+def _check_keys(table: object, keys: Sequence[str], what: str, optional: Sequence[str] = ()) -> dict:
     if not isinstance(table, dict):
         raise ValueError(f"{what}: expected a table")
     for key in keys:
         if key not in table:
             raise ValueError(f"{what}: missing key {key!r}")
     for key in table:
-        if key not in keys:
+        if key not in keys and key not in optional:
             raise ValueError(f"{what}: unknown key {key!r}")
     return table
 
@@ -71,7 +73,7 @@ def _inside(path: str, what: str) -> str:
 
 
 def _list_spec(table: object, what: str) -> ListSpec:
-    table = _check_keys(table, _LIST_KEYS, what)
+    table = _check_keys(table, _LIST_KEYS, what, _LIST_OPTIONAL_KEYS)
     parser = _text(table["parser"], f"{what}.parser")
     if parser not in FILE_PARSERS and parser not in DIR_PARSERS:
         raise ValueError(f"{what}: unknown parser {parser!r}")
@@ -81,6 +83,7 @@ def _list_spec(table: object, what: str) -> ListSpec:
         exclude=_texts(table["exclude"], f"{what}.exclude"),
         parser=parser,
         strip_suffix=_text(table["strip_suffix"], f"{what}.strip_suffix", empty_ok=True),
+        license=_text(table["license"], f"{what}.license") if "license" in table else None,
     )
 
 

@@ -58,7 +58,7 @@ def emit_text(adapter: str, rulesets: Sequence[RuleSet], licenses: Mapping[str, 
             continue
         path = f"{adapter}/{rs.name}.list"
         body = "".join(line(rule) + "\n" for rule in kept)
-        out.files[path] = (text_header(rs, licenses[rs.source], len(kept)) + body).encode()
+        out.files[path] = (text_header(rs, rs.license_in(licenses), len(kept)) + body).encode()
         out.refs[rs.name] = {"path": path}
     return out
 

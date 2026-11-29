@@ -35,7 +35,7 @@ def build_catalog(raw: RawLayer, outputs: Mapping[str, AdapterOutput],
             formats[software] = entry
         rulesets.append({
             "name": rs.name, "layer": "upstream", "source": rs.source, "origin": rs.origin,
-            "license": licenses[rs.source], "total": len(rs.rules), "counts": rs.counts(),
+            "license": rs.license_in(licenses), "total": len(rs.rules), "counts": rs.counts(),
             "notes": dict(rs.notes), "formats": formats})
     return {"schema": 1, "rulesets": rulesets, "empty": list(raw.empty)}
 
@@ -70,6 +70,14 @@ def render_sources_md(sources: Sequence[Source], lock: Mapping[str, dict]) -> st
         entry = lock[source.id]
         lines.append(f"| {source.id} | https://github.com/{entry['repo']} | {entry['branch']} | "
                      f"{entry['commit']} | {entry['committed_at']} | {source.license} | {entry['files']} |")
+    own = [(source, spec) for source in sources for spec in source.lists if spec.license is not None]
+    if own:
+        lines += ["", "下面这些文件的许可证和所属上游的其余部分不同：", "",
+                  "| 代号 | 文件 | 许可证 |", "|---|---|---|"]
+        for source, spec in own:
+            prefix = f"{spec.root}/" if spec.root else ""
+            files = "、".join(f"`{prefix}{pattern}`" for pattern in spec.include)
+            lines.append(f"| {source.id} | {files} | {spec.license} |")
     return "\n".join(lines) + "\n"
 
 

@@ -137,3 +137,23 @@ class BuildTest(unittest.TestCase):
         binaries = ["sing-box/upstream/t/mix.srs", "xray/rr-ip.dat", "xray/rr-site.dat"]
         self.assertEqual(files["binaries.sha256"].decode(), "".join(
             f"{hashlib.sha256(files[rel]).hexdigest()}  {rel}\n" for rel in binaries))
+
+    def test_a_list_with_its_own_license_shows_it_everywhere(self):
+        (self.repo / "sources.toml").write_text(SOURCES_TOML.replace('include = ["*.list"]', 'include = ["Mix.list"]') + '''
+[[sources.t.lists]]
+root = ""
+include = ["Asn.list"]
+exclude = []
+parser = "surge"
+strip_suffix = ".list"
+license = "CC-BY-SA-2.0"
+''')
+        out = self.repo / "dist"
+        catalog = build(self.repo, out)
+        self.assertEqual({r["name"]: r["license"] for r in catalog["rulesets"]},
+                         {"upstream/t/asn": "CC-BY-SA-2.0", "upstream/t/mix": "MIT"})
+        for rel in ("standard/upstream/t/asn.list", "surge/upstream/t/asn.list", "mihomo/upstream/t/asn.list"):
+            with self.subTest(rel=rel):
+                self.assertIn("# license: CC-BY-SA-2.0\n", (out / rel).read_text())
+        self.assertIn("# license: MIT\n", (out / "standard/upstream/t/mix.list").read_text())
+        self.assertIn("| t | `Asn.list` | CC-BY-SA-2.0 |", (out / "SOURCES.md").read_text())

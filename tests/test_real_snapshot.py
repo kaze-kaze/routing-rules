@@ -32,6 +32,11 @@ class RealSnapshotTest(unittest.TestCase):
                      "upstream/sukka/ip/ai", "upstream/sukka/domainset/cdn", "upstream/viewer12/overseasai"]:
             self.assertIn(name, by)
 
+    def test_lists_with_their_own_license(self):
+        for name in ("upstream/sukka/ip/china_ip", "upstream/sukka/ip/china_ip_ipv6"):
+            self.assertEqual(self.by[name].license, "CC-BY-SA-2.0")
+        self.assertIsNone(self.by["upstream/sukka/ip/ai"].license)
+
     def test_ad_lists_we_excluded_are_not_included(self):
         self.assertNotIn("upstream/dler/adblock", self.by)
         self.assertEqual([n for n in self.by if n.startswith("upstream/sukka/") and "reject" in n], [])
