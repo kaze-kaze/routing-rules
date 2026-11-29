@@ -73,8 +73,8 @@ def _cmd_build(args: argparse.Namespace) -> int:
               f"see {args.out}/overview.md")
     unverified = {item["ruleset"] for item in catalog["report"]["unverified"]}
     if unverified:
-        print(f"note: {len(unverified)} rule set(s) have exclusions that could not be checked against the "
-              f"IP-ASN or DOMAIN-REGEX rules left in them; see {args.out}/overview.md")
+        print(f"note: {len(unverified)} rule set(s) have exclusions that could not be checked against some of "
+              f"the rules left in them; see {args.out}/overview.md")
     return 0
 
 

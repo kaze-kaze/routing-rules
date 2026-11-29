@@ -223,6 +223,18 @@ class UnverifiableTest(unittest.TestCase):
         self.assertEqual(out.still_matched, ())                         # neither probe nor spelling gives it away
         self.assertEqual(out.unverified, ((Kind.DOMAIN_REGEX, 2, 1),))
 
+    def test_domains_or_networks_excluded_while_logical_rules_remain(self):
+        logical = Rule(Kind.AND, "((DOMAIN-SUFFIX,foo.com),(DEST-PORT,443))")
+        # A logical rule can nest a domain condition or a network condition: either kind of line is in doubt.
+        self.assertEqual(run([Rule(S, "foo.com"), logical], [Rule(S, "foo.com")]).unverified, ((Kind.AND, 1, 1),))
+        self.assertEqual(run([Rule(C4, "10.0.0.0/8"), logical], [Rule(C4, "10.0.0.0/8")]).unverified,
+                         ((Kind.AND, 1, 1),))
+
+    def test_domains_excluded_while_url_patterns_remain(self):
+        url = Rule(Kind.URL_REGEX, r"^https://cdn\.foo\.com/")
+        self.assertEqual(run([Rule(S, "foo.com"), url], [Rule(S, "foo.com")]).unverified, ((Kind.URL_REGEX, 1, 1),))
+        self.assertEqual(run([Rule(C4, "10.0.0.0/8"), url], [Rule(C4, "10.0.0.0/8")]).unverified, ())
+
     def test_nothing_is_reported_when_the_kinds_do_not_meet(self):
         self.assertEqual(run([self.ASN, self.REGEX], [Rule(K, "foo")]).unverified, ())
         self.assertEqual(run([self.ASN], [Rule(S, "foo.com")]).unverified, ())

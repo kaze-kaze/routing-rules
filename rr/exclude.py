@@ -21,9 +21,12 @@ _PROBE_LABEL = "rr-excluded"  # stands for "any subdomain" when a suffix is chec
 _MAX_LABEL = 63  # the limits of a host name, as rr.model checks them
 _MAX_NAME = 253
 # Rules whose reach cannot be worked out here, and the exclusion lines they may defeat:
-# which networks an AS number covers is not known offline, and a regular
-# expression can match names under an excluded domain without spelling it.
-_UNVERIFIABLE = ((Kind.IP_ASN, _NETWORK_KINDS), (Kind.DOMAIN_REGEX, _DOMAIN_KINDS))
+# which networks an AS number covers is not known offline; a regular expression
+# can match names under an excluded domain without spelling it, and one on URLs
+# is not looked at at all; a logical rule may nest a domain or a network condition.
+_UNVERIFIABLE = ((Kind.IP_ASN, _NETWORK_KINDS), (Kind.DOMAIN_REGEX, _DOMAIN_KINDS),
+                 (Kind.URL_REGEX, _DOMAIN_KINDS), (Kind.AND, _DOMAIN_KINDS + _NETWORK_KINDS))
+UNVERIFIABLE_KINDS = tuple(kind for kind, _line_kinds in _UNVERIFIABLE)
 
 
 @dataclass(frozen=True)

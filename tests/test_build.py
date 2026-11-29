@@ -417,8 +417,8 @@ sources = ["upstream/t/other"]
         self.assertEqual(done.returncode, 0, done.stderr)
         self.assertEqual(done.stdout.splitlines(), [
             "built 4 rulesets (1 empty) -> dist",
-            "note: 1 rule set(s) have exclusions that could not be checked against the IP-ASN or DOMAIN-REGEX "
-            "rules left in them; see dist/overview.md"])
+            "note: 1 rule set(s) have exclusions that could not be checked against some of the rules left "
+            "in them; see dist/overview.md"])
         catalog = json.loads((self.repo / "dist/catalog.json").read_text())
         self.assertEqual(catalog["report"]["unverified"], [
             {"ruleset": "misc/mix", "reason": "IP-ASN", "lines": 1, "rules": 2}])
@@ -426,6 +426,17 @@ sources = ["upstream/t/other"]
         for name in ("overview.md", "taxonomy.md"):
             with self.subTest(name=name):
                 self.assertIn(row, (self.repo / "dist" / name).read_text())
+
+    def test_every_kind_of_rule_that_cannot_be_checked_has_its_wording(self):
+        from rr.catalog import render_overview
+        from rr.exclude import UNVERIFIABLE_KINDS
+        self.assertEqual([kind.value for kind in UNVERIFIABLE_KINDS], ["IP-ASN", "DOMAIN-REGEX", "URL-REGEX", "AND"])
+        report = {"marker_rules_dropped": 0, "unused_excludes": [], "leaks": [], "unverified": [
+            {"ruleset": "misc/mix", "reason": kind.value, "lines": 1, "rules": 2} for kind in UNVERIFIABLE_KINDS]}
+        overview = render_overview({"rulesets": [], "empty": [], "report": report}, [])
+        for kind in UNVERIFIABLE_KINDS:
+            with self.subTest(kind=kind.value):
+                self.assertIn(f"（`{kind.value}`） | 1 | 2 |", overview)
 
     def test_a_rule_from_several_lists_names_them_all_in_the_provenance_file(self):
         (self.repo / "upstream/t/Twin.list").write_text("DOMAIN-SUFFIX,example.com\nDOMAIN,twin.example\n")

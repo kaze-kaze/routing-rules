@@ -154,6 +154,8 @@ def _leaks_section(leaks: Sequence[tuple[str, str, str]]) -> list[str]:
 _UNVERIFIED_REASONS = {
     Kind.IP_ASN.value: "排除了网段，但规则集里还有按 AS 号匹配的规则（`IP-ASN`）",
     Kind.DOMAIN_REGEX.value: "排除了域名，但规则集里还有正则规则（`DOMAIN-REGEX`）",
+    Kind.URL_REGEX.value: "排除了域名，但规则集里还有按网址匹配的正则规则（`URL-REGEX`）",
+    Kind.AND.value: "排除了域名或网段，但规则集里还有逻辑规则（`AND`）",
 }
 
 
@@ -162,9 +164,9 @@ def _unverified_section(unverified: Sequence[tuple[str, str, int, int]]) -> list
     lines = ["", "## 排除后核对不了的", ""]
     if not unverified:
         return [*lines, NOTHING]
-    lines += ["排除之后，构建会检查被排除的域名和网段是不是真的不再命中。下面两种规则它查不了：一个 AS 号包含哪些网段，",
-              "离线查不出来；正则可以不写出域名本身就命中它的子域名。所以这些排除不保证生效。",
-              "要保证生效，把那条 `IP-ASN` 或 `DOMAIN-REGEX` 规则也写进同一份排除清单。", "",
+    lines += ["排除之后，构建会检查被排除的域名和网段是不是真的不再命中。下面这几类规则它查不了：一个 AS 号包含哪些网段，",
+              "离线查不出来；正则可以不写出域名本身就命中它的子域名；逻辑规则里可以套着域名或网段条件。所以这些排除不保证生效。",
+              "要保证生效，把“原因”一栏写的那类规则里相关的那一条，也写进同一份排除清单。", "",
               "| 规则集 | 原因 | 排除行 | 这类规则还剩 |", "|---|---|---|---|"]
     lines.extend(f"| {name} | {_UNVERIFIED_REASONS[reason]} | {count} | {rules} |"
                  for name, reason, count, rules in unverified)
