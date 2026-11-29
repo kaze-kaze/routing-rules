@@ -1,0 +1,59 @@
+import unittest
+from rr.adapters import CAPS, mihomo, split_supported, surge
+from rr.model import Kind, Rule, RuleSet, sort_rules
+
+LOGICAL = "((DOMAIN-SUFFIX,sharepoint.com),(SRC-IP,10.0.0.0/8))"
+REGEX = "^re[0-9]+\\.example\\.net$"
+MIX = RuleSet(name="upstream/t/mix", source="t", origin="mix.list", rules=sort_rules([
+    Rule(Kind.DOMAIN, "api.example.com"), Rule(Kind.DOMAIN_SUFFIX, "example.com"),
+    Rule(Kind.DOMAIN_KEYWORD, "exam"), Rule(Kind.DOMAIN_WILDCARD, "dl-*.example.com"),
+    Rule(Kind.DOMAIN_REGEX, REGEX), Rule(Kind.IP_CIDR, "203.0.113.0/24"),
+    Rule(Kind.IP_CIDR6, "2001:db8::/32"), Rule(Kind.IP_ASN, "13335"),
+    Rule(Kind.PROCESS_NAME, "Telegram"), Rule(Kind.USER_AGENT, "Naver TV*"),
+    Rule(Kind.URL_REGEX, "^https?://x"), Rule(Kind.DEST_PORT, "7680"), Rule(Kind.AND, LOGICAL)]))
+REGEX_ONLY = RuleSet(name="upstream/t/re", source="t", origin="re.list",
+                     rules=(Rule(Kind.DOMAIN_REGEX, REGEX),))
+HEAD = "# name: upstream/t/mix\n# origin: t:mix.list\n# license: MIT\n"
+
+
+class TextAdaptersTest(unittest.TestCase):
+    def test_surge_exact_output(self):
+        out = surge.emit_all([MIX], {"t": "MIT"})
+        self.assertEqual(out.files, {"surge/upstream/t/mix.list": (
+            HEAD + "# rules: 12\n"
+            "DOMAIN,api.example.com\nDOMAIN-SUFFIX,example.com\nDOMAIN-KEYWORD,exam\n"
+            "DOMAIN-WILDCARD,dl-*.example.com\n"
+            "IP-CIDR,203.0.113.0/24,no-resolve\nIP-CIDR6,2001:db8::/32,no-resolve\n"
+            "IP-ASN,13335,no-resolve\nPROCESS-NAME,Telegram\nUSER-AGENT,Naver TV*\n"
+            "URL-REGEX,^https?://x\nDEST-PORT,7680\n" f"AND,{LOGICAL}\n").encode()})
+        self.assertEqual(out.refs, {"upstream/t/mix": {"path": "surge/upstream/t/mix.list"}})
+        self.assertEqual(out.omitted, {"upstream/t/mix": {"DOMAIN-REGEX": 1}})
+
+    def test_mihomo_exact_output(self):
+        out = mihomo.emit_all([MIX], {"t": "MIT"})
+        self.assertEqual(out.files, {"mihomo/upstream/t/mix.list": (
+            HEAD + "# rules: 10\n"
+            "DOMAIN,api.example.com\nDOMAIN-SUFFIX,example.com\nDOMAIN-KEYWORD,exam\n"
+            "DOMAIN-WILDCARD,dl-*.example.com\n" f"DOMAIN-REGEX,{REGEX}\n"
+            "IP-CIDR,203.0.113.0/24,no-resolve\nIP-CIDR6,2001:db8::/32,no-resolve\n"
+            "IP-ASN,13335,no-resolve\nPROCESS-NAME,Telegram\nDST-PORT,7680\n").encode()})
+        self.assertEqual(out.omitted, {"upstream/t/mix": {"USER-AGENT": 1, "URL-REGEX": 1, "AND": 1}})
+
+    def test_nothing_expressible_means_no_file_and_no_ref(self):
+        out = surge.emit_all([REGEX_ONLY], {"t": "MIT"})
+        self.assertEqual((out.files, out.refs), ({}, {}))
+        self.assertEqual(out.omitted, {"upstream/t/re": {"DOMAIN-REGEX": 1}})
+
+    def test_fully_supported_ruleset_has_no_omitted_entry(self):
+        out = mihomo.emit_all([REGEX_ONLY], {"t": "MIT"})
+        self.assertEqual(out.omitted, {})
+        self.assertIn("mihomo/upstream/t/re.list", out.files)
+
+    def test_split_supported_and_caps(self):
+        kept, omitted = split_supported(MIX, CAPS["xray"])
+        self.assertEqual(len(kept), 7)
+        self.assertEqual(omitted, {"IP-ASN": 1, "PROCESS-NAME": 1, "USER-AGENT": 1,
+                                   "URL-REGEX": 1, "DEST-PORT": 1, "AND": 1})
+        self.assertEqual(set(CAPS), {"surge", "mihomo", "sing-box", "xray"})
+        self.assertNotIn(Kind.DOMAIN_REGEX, CAPS["surge"])
+        self.assertNotIn(Kind.IP_ASN, CAPS["sing-box"])
