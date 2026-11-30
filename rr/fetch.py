@@ -3,6 +3,10 @@
 This is the only stage that touches the network for upstream content. A
 snapshot is replaced only after the new one has been downloaded and unpacked
 completely, so a failure never leaves a half-written snapshot or lock entry.
+
+What an upstream hands out is not trusted to be of a sensible size: the
+archive, what it unpacks to and the number of files taken from it each have a
+limit (rr.sources.FetchLimits), and a source beyond one is refused by name.
 """
 
 from __future__ import annotations
@@ -32,6 +36,11 @@ Opener = Callable[..., BinaryIO]
 
 _USER_AGENT = "routing-rules"
 _TIMEOUT = 120
+_CHUNK = 64 * 1024
+# Beyond a limit nothing more is kept, but reading goes on up to this many times the limit, so
+# that the error can say how large the thing really is. Past that it only says "more than".
+MEASURED = 4
+_HOW_TO_RAISE = "set limits.{key} for this source in sources.toml if that is right"
 _SHA = re.compile(r"[0-9a-f]{40}")
 _NETWORK_ERRORS = (OSError, http.client.HTTPException)
 
@@ -85,18 +94,51 @@ def _wanted(path: str, source: Source) -> bool:
     return False
 
 
+def _beyond(source: Source, key: str, what: str, size: int, unit: str) -> FetchError:
+    """The error for a source that is beyond one of its limits; size is as far as it was measured."""
+    limit = getattr(source.limits, key)
+    hint = _HOW_TO_RAISE.format(key=key)
+    if size > MEASURED * limit:
+        return FetchError(f"{source.id}: {what} more than {MEASURED * limit} {unit}, and {limit} are allowed; {hint}")
+    return FetchError(f"{source.id}: {what} {size} {unit}, more than the {limit} allowed; {hint}")
+
+
+def _download(response: BinaryIO, out: BinaryIO, source: Source) -> None:
+    """Copy the archive to a file, as far as the source may be large."""
+    limit = source.limits.archive_bytes
+    size = 0
+    while chunk := response.read(_CHUNK):
+        size += len(chunk)
+        if size <= limit:
+            out.write(chunk)
+        elif size > MEASURED * limit:
+            break
+    if size > limit:
+        raise _beyond(source, "archive_bytes", "the archive is", size, "bytes")
+
+
 def extract_snapshot(tar_path: Path, source: Source, dest: Path) -> list[str]:
     """Unpack the declared files of a GitHub tarball into dest.
 
-    Returns the repository-relative paths written, sorted.
+    Returns the repository-relative paths written, sorted. Raises FetchError
+    when the archive unpacks to more, or selects more files, than the source
+    may: every file in an archive is read past, taken or not.
     """
+    limits = source.limits
     written = []
+    unpacked = selected = 0
     try:
         with tarfile.open(tar_path, "r:gz") as tar:
             for member in tar:
+                unpacked += member.size
+                if unpacked > MEASURED * limits.unpacked_bytes:
+                    break
                 _top, _, path = member.name.partition("/")  # drop the '<repo>-<sha>/' directory
                 if not path or member.isdir() or not _wanted(path, source):
                     continue
+                selected += 1
+                if unpacked > limits.unpacked_bytes or selected > limits.files:
+                    continue  # refused already: the rest is only measured
                 if has_control_characters(path):
                     raise FetchError(f"{source.id}: {path!r} has a control character in its path")
                 if not member.isreg():
@@ -111,6 +153,10 @@ def extract_snapshot(tar_path: Path, source: Source, dest: Path) -> list[str]:
                 written.append(clean)
     except (tarfile.TarError, EOFError, OSError) as exc:
         raise FetchError(f"{source.id}: cannot unpack the snapshot: {exc}") from None
+    if unpacked > limits.unpacked_bytes:
+        raise _beyond(source, "unpacked_bytes", "the archive unpacks to", unpacked, "bytes")
+    if selected > limits.files:
+        raise _beyond(source, "files", "the archive selects", selected, "files")
     return sorted(written)
 
 
@@ -143,7 +189,7 @@ def update_source(source: Source, repo_root: Path, lock: dict[str, dict], *,
                 shutil.rmtree(leftover)
         try:
             with opener(request, timeout=_TIMEOUT) as response, tar_path.open("wb") as out:
-                shutil.copyfileobj(response, out)
+                _download(response, out, source)
         except _NETWORK_ERRORS as exc:
             raise FetchError(f"{url}: {exc}") from None
         staging.mkdir()

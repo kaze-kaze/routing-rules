@@ -267,7 +267,7 @@ python3 -m rr verify                   # 用官方 sing-box 和 Xray 检查成�
 python3 -m rr sync-check --baseline DIR  # 拿 dist/ 和线上那一版比较，看能不能不经人看就发布
 ```
 
-- `fetch` 要访问 GitHub 接口，不带令牌容易被限流，可以这样跑：`GITHUB_TOKEN=$(gh auth token) python3 -m rr fetch`。某个上游取不到时，其余的照常更新，命令最后会列出失败的那几个。
+- `fetch` 要访问 GitHub 接口，不带令牌容易被限流，可以这样跑：`GITHUB_TOKEN=$(gh auth token) python3 -m rr fetch`。某个上游取不到时，其余的照常更新，命令最后会列出失败的那几个。每个上游的压缩包、它展开后的总量、从中取用的文件数都有上限（默认 64 MiB、256 MiB、5000 个），超了就不取这个上游，并报出是哪一个、实际多大；确实需要更大时，在 [`sources.toml`](sources.toml) 里给这个来源单独设 `limits`。
 - `draft --check` 只看不写：有清单还没归位时返回 1。
 - `build` 不联网，同样的快照每次构建出来的文件一模一样。不加 `--with-binaries` 就只出文本文件和 Xray 的 `.dat`。配方里写的断言（某个域名必须命中、必须不命中）不满足时构建失败；`verify` 会再用官方 sing-box 把这些断言核对一遍。
 - `build --with-binaries` 和 `verify` 第一次运行会从官方 Release 下载 sing-box 和 Xray（版本和校验值锁在 [`tools.toml`](tools.toml)），放在 `.cache/` 下，只支持 Linux x86-64。

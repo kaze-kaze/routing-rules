@@ -10,8 +10,8 @@ import tempfile
 import unittest
 from unittest import mock
 from rr.cli import main
-from rr.fetch import FetchError, extract_snapshot, resolve_head, spec_hash, update_source
-from rr.sources import ListSpec, Source
+from rr.fetch import MEASURED, FetchError, extract_snapshot, resolve_head, spec_hash, update_source
+from rr.sources import FetchLimits, ListSpec, Source
 
 SRC = Source(id="t", repo="o/r", branch="main", license="MIT", license_files=("LICENSE",),
              lists=(ListSpec(root="Surge/Surge 3/Provider", include=("**/*.list",),
@@ -128,6 +128,81 @@ class UpdateTest(unittest.TestCase):
         for source in different:
             self.assertNotEqual(spec_hash(source), spec_hash(SRC))
 
+    def test_the_limits_do_not_decide_which_files_are_taken(self):
+        tighter = dataclasses.replace(SRC, limits=FetchLimits(archive_bytes=10_000, files=10, unpacked_bytes=10_000))
+        self.assertEqual(spec_hash(tighter), spec_hash(SRC))
+        lock, opener = {}, FakeOpener(SHA1, self.tar_bytes)
+        self.assertTrue(update_source(SRC, self.root, lock, opener=opener, token=None))
+        self.assertFalse(update_source(tighter, self.root, lock, opener=opener, token=None))   # not taken again
+
+    def limited(self, **limits):
+        return dataclasses.replace(SRC, limits=dataclasses.replace(FetchLimits(), **limits))
+
+    def assert_refused(self, source, pattern, tar_bytes=None):
+        """A snapshot that is there stays as it is, and so does its lock entry; nothing is left lying around."""
+        lock = {}
+        update_source(SRC, self.root, lock, opener=FakeOpener(SHA1, self.tar_bytes), token=None)
+        before = dict(lock["t"])
+        opener = FakeOpener(SHA2, self.tar_bytes if tar_bytes is None else tar_bytes)
+        with self.assertRaisesRegex(FetchError, pattern) as caught:
+            update_source(source, self.root, lock, opener=opener, token=None)
+        self.assertTrue(str(caught.exception).startswith("t: "))            # which source
+        self.assertEqual(lock["t"], before)
+        self.assertEqual((self.root / "upstream/t/Surge/Surge 3/Provider/Telegram.list").read_bytes(),
+                         b"DOMAIN-SUFFIX,telegram.org\n")
+        self.assertEqual(sorted(path.name for path in (self.root / ".cache/fetch").iterdir()), [])
+
+    def test_an_archive_larger_than_allowed_is_refused_and_its_size_is_said(self):
+        size = len(self.tar_bytes)
+        self.assert_refused(self.limited(archive_bytes=size - 1),
+                            f"the archive is {size} bytes, more than the {size - 1} allowed.*archive_bytes")
+        self.assertTrue(update_source(self.limited(archive_bytes=size), self.root, {},
+                                      opener=FakeOpener(SHA1, self.tar_bytes), token=None))
+
+    def test_an_endless_archive_is_not_read_to_its_end_to_say_how_large_it_is(self):
+        class Endless(io.RawIOBase):
+            served = 0
+
+            def readable(self):
+                return True
+
+            def readinto(self, buffer):
+                Endless.served += len(buffer)
+                buffer[:] = bytes(len(buffer))
+                return len(buffer)
+
+        class Opener(FakeOpener):
+            def __call__(self, request, timeout=None):
+                if "codeload" in request.full_url:
+                    return io.BufferedReader(Endless())
+                return super().__call__(request, timeout)
+
+        source = self.limited(archive_bytes=100_000)
+        with self.assertRaisesRegex(FetchError, f"t: the archive is more than {MEASURED * 100_000} bytes.*100000"):
+            update_source(source, self.root, {}, opener=Opener(SHA1, b""), token=None)
+        self.assertLess(Endless.served, (MEASURED + 2) * 100_000)
+        self.assertFalse((self.root / "upstream/t").exists())
+
+    def test_more_selected_files_than_allowed_are_refused_and_counted(self):
+        self.assert_refused(self.limited(files=2), "selects 3 files, more than the 2 allowed.*files")
+        self.assertTrue(update_source(self.limited(files=3), self.root, {},
+                                      opener=FakeOpener(SHA1, self.tar_bytes), token=None))
+
+    def test_an_archive_that_unpacks_to_more_than_allowed_is_refused_whatever_is_selected(self):
+        # Everything in the archive is read past on the way to the files that are taken.
+        total = sum(len(data) for data in FILES.values())
+        self.assert_refused(self.limited(unpacked_bytes=total - 1),
+                            f"unpacks to {total} bytes, more than the {total - 1} allowed.*unpacked_bytes")
+        self.assertTrue(update_source(self.limited(unpacked_bytes=total), self.root, {},
+                                      opener=FakeOpener(SHA1, self.tar_bytes), token=None))
+
+    def test_an_archive_that_unpacks_to_far_more_is_not_read_to_its_end(self):
+        make_tar(self.root / "bomb.tar.gz", {**FILES, **{f"junk/{n}.bin": bytes(50_000) for n in range(40)}})
+        bomb = (self.root / "bomb.tar.gz").read_bytes()
+        self.assertLess(len(bomb), 20_000)                                   # 2 MB that travel as a few kB
+        self.assert_refused(self.limited(unpacked_bytes=100_000),
+                            f"unpacks to more than {MEASURED * 100_000} bytes.*100000", tar_bytes=bomb)
+
     def test_same_commit_but_changed_selection_is_fetched_again(self):
         lock, opener = {}, FakeOpener(SHA1, self.tar_bytes)
         update_source(SRC, self.root, lock, opener=opener, token=None)
@@ -241,6 +316,20 @@ class FetchCommandTest(unittest.TestCase):
         self.assertEqual({name: entry["commit"] for name, entry in lock.items()}, {"a": SHA1, "c": SHA2})
         self.assertTrue((self.root / "upstream/a/x.list").is_file())
         self.assertTrue((self.root / "upstream/c/x.list").is_file())
+        self.assertFalse((self.root / "upstream/b").exists())
+
+    def test_a_source_beyond_its_own_limit_is_named_and_the_others_are_still_updated(self):
+        text = (self.root / "sources.toml").read_text()
+        (self.root / "sources.toml").write_text(text.replace(
+            '[[sources.b.lists]]', 'limits = { archive_bytes = 100 }\n[[sources.b.lists]]'))
+        self.assertTrue(100 < len(self.tar_bytes) < 400)
+        code, out, err = self.fetch({"o/a": SHA1, "o/b": SHA1, "o/c": SHA2})
+        self.assertEqual(code, 1)
+        self.assertEqual(out, ["a: updated to 111111111111", "c: updated to 222222222222"])
+        (line,) = err
+        self.assertIn("error: b: b: the archive is ", line)
+        self.assertIn(f"{len(self.tar_bytes)} bytes, more than the 100 allowed", line)
+        self.assertIn("limits.archive_bytes", line)
         self.assertFalse((self.root / "upstream/b").exists())
 
     def test_all_sources_succeeding_returns_zero(self):
