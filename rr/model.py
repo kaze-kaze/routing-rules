@@ -29,6 +29,12 @@ class Kind(enum.StrEnum):
 
 
 KIND_ORDER: dict[Kind, int] = {kind: index for index, kind in enumerate(Kind)}
+NETWORK_KINDS = (Kind.IP_CIDR, Kind.IP_CIDR6)
+# The kinds that match on the address a request goes to. Only these can be no-resolve.
+IP_KINDS = frozenset({*NETWORK_KINDS, Kind.IP_ASN})
+NO_RESOLVE = "no-resolve"  # how the option is spelled, in upstream lists and in the standard format
+# What a line of a Surge list may end in after its value. Only no-resolve on an IP rule is kept.
+RULE_OPTIONS = frozenset({NO_RESOLVE, "extended-matching"})
 
 
 class RuleError(ValueError):
@@ -47,8 +53,21 @@ class ParseError(Exception):
 
 @dataclass(frozen=True, slots=True)
 class Rule:
+    """One rule. str(rule) is its line in the standard format."""
+
     kind: Kind
     value: str
+    # IP kinds only. False: a request that names a host is looked up so that the rule can
+    # be tried on its address. True: the rule is only tried on a request whose address is
+    # already known. So the resolving rule matches every request the other one matches.
+    no_resolve: bool = False
+
+    def __post_init__(self) -> None:
+        if self.no_resolve and self.kind not in IP_KINDS:
+            raise RuleError(f"{self.kind.value} rules cannot be {NO_RESOLVE}")
+
+    def __str__(self) -> str:
+        return f"{self.kind.value},{self.value}{',' + NO_RESOLVE if self.no_resolve else ''}"
 
 
 _LABEL = re.compile(r"[a-z0-9_]([a-z0-9_-]*[a-z0-9_])?")
@@ -133,8 +152,11 @@ def _port(raw: str) -> str:
 
 
 # A logical rule is ((item),(item),...). An item is TYPE,value or an operator
-# followed by another ((...)) group. The value is stored exactly as written;
-# only the structure and the sub-rule types are checked.
+# followed by another ((...)) group. The value is stored exactly as written.
+# The structure and the sub-rule types are checked, and so is the value of
+# every sub-rule whose type is a rule type here: Surge skips a line it cannot
+# read and no other program is given logical rules, so nothing downstream
+# would notice a sub-rule that says nothing.
 _LOGICAL_OPERATORS = frozenset({"AND", "OR", "NOT"})
 _LOGICAL_LEAVES = frozenset({"DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD",
                              "IP-CIDR", "IP-CIDR6", "IP-ASN", "PROCESS-NAME", "USER-AGENT",
@@ -146,6 +168,20 @@ def _expect(text: str, pos: int, char: str) -> int:
     if pos >= len(text) or text[pos] != char:
         raise RuleError(f"invalid logical rule {text!r}: expected {char!r} at position {pos + 1}")
     return pos + 1
+
+
+def _check_sub_rule(text: str, kind: str, written: str) -> None:
+    """A sub-rule of a rule type known here must be a valid rule of that type, options and all."""
+    if kind not in _KINDS:
+        return  # SRC-IP and the like: allowed by name, and not for this library to read
+    value, *options = written.split(",")
+    try:
+        for option in options:
+            if option.strip() not in RULE_OPTIONS:
+                raise RuleError(f"unknown option {option.strip()!r}")
+        _NORMALIZERS[_KINDS[kind]](value)
+    except RuleError as exc:
+        raise RuleError(f"invalid logical rule {text!r}: sub-rule {kind},{written}: {exc}") from None
 
 
 def _logical_item(text: str, pos: int) -> int:
@@ -162,6 +198,7 @@ def _logical_item(text: str, pos: int) -> int:
             pos += 1
         if pos == start:
             raise RuleError(f"invalid logical rule {text!r}: sub-rule {kind} has no value")
+        _check_sub_rule(text, kind, text[start:pos])
     else:
         raise RuleError(f"invalid logical rule {text!r}: sub-rule type {kind!r} is not allowed")
     return _expect(text, pos, ")")
@@ -202,14 +239,18 @@ _NORMALIZERS = {
 }
 
 
-def make_rule(kind: Kind, raw: str) -> Rule:
+_KINDS = {kind.value: kind for kind in Kind}
+
+
+def make_rule(kind: Kind, raw: str, *, no_resolve: bool = False) -> Rule:
     """Normalize and validate one value. Raises RuleError when it is not valid."""
-    return Rule(kind, _NORMALIZERS[kind](raw))
+    return Rule(kind, _NORMALIZERS[kind](raw), no_resolve)
 
 
 def sort_rules(rules: Iterable[Rule]) -> tuple[Rule, ...]:
-    """Drop duplicates and order by (kind declaration order, value)."""
-    return tuple(sorted(set(rules), key=lambda rule: (KIND_ORDER[rule.kind], rule.value)))
+    """Drop duplicates and order by (kind declaration order, value); of the two
+    spellings of one IP rule, the resolving one comes first."""
+    return tuple(sorted(set(rules), key=lambda rule: (KIND_ORDER[rule.kind], rule.value, rule.no_resolve)))
 
 
 @dataclass(frozen=True)

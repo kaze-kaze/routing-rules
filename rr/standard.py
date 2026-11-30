@@ -1,8 +1,9 @@
-"""Read and write the standard format: one 'TYPE,value' rule per line."""
+"""Read and write the standard format: one 'TYPE,value' rule per line. An IP
+rule that must not make a program look a host name up ends in ',no-resolve'."""
 
 from __future__ import annotations
 
-from rr.model import Kind, ParseError, Rule, RuleError, RuleSet, make_rule, sort_rules
+from rr.model import IP_KINDS, NO_RESOLVE, Kind, ParseError, Rule, RuleError, RuleSet, make_rule, sort_rules
 
 _KINDS = {kind.value: kind for kind in Kind}
 
@@ -14,8 +15,23 @@ def dump_standard(rs: RuleSet, *, license: str) -> str:
     else:
         lines += [f"# origin: {rs.source}:{rs.origin}", f"# license: {license}"]
     lines.append(f"# rules: {len(rs.rules)}")
-    lines.extend(f"{rule.kind.value},{rule.value}" for rule in rs.rules)
+    lines.extend(map(str, rs.rules))
     return "\n".join(lines) + "\n"
+
+
+def parse_rule(text: str) -> Rule:
+    """One line of the standard format. Raises RuleError on anything it does not know."""
+    kind_text, comma, value = text.partition(",")
+    if kind_text not in _KINDS:
+        raise RuleError(f"unknown rule type {kind_text!r}")
+    if not comma:
+        raise RuleError(f"missing value after {kind_text!r}")
+    kind, no_resolve = _KINDS[kind_text], False
+    if kind in IP_KINDS:  # no IP value has a comma in it, so what follows one is the option
+        head, option, tail = value.rpartition(",")
+        if option and tail.strip() == NO_RESOLVE:
+            value, no_resolve = head, True
+    return make_rule(kind, value, no_resolve=no_resolve)
 
 
 def load_standard(text: str, where: str) -> tuple[Rule, ...]:
@@ -25,13 +41,8 @@ def load_standard(text: str, where: str) -> tuple[Rule, ...]:
         line = raw_line.strip()
         if not line or line.startswith("#"):
             continue
-        kind_text, comma, value = line.partition(",")
-        if kind_text not in _KINDS:
-            raise ParseError(where, number, f"unknown rule type {kind_text!r}")
-        if not comma:
-            raise ParseError(where, number, f"missing value after {kind_text!r}")
         try:
-            rules.append(make_rule(_KINDS[kind_text], value))
+            rules.append(parse_rule(line))
         except RuleError as exc:
             raise ParseError(where, number, str(exc)) from None
     return sort_rules(rules)

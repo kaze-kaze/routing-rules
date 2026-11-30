@@ -12,7 +12,7 @@
 
 | 大类 | 里面是什么 | 打开文件夹 |
 |---|---|---|
-| `gfw/` 被墙域名 | `gfw` 就是 GFW list | [Surge](https://github.com/kaze-kaze/routing-rules/tree/release/surge/gfw) · [Clash](https://github.com/kaze-kaze/routing-rules/tree/release/mihomo/gfw) |
+| `gfw/` 被墙域名 | `gfw` 是 GFW list 的域名近似版，比原始清单命中得多，见[几件要留意的事](#几件要留意的事) | [Surge](https://github.com/kaze-kaze/routing-rules/tree/release/surge/gfw) · [Clash](https://github.com/kaze-kaze/routing-rules/tree/release/mihomo/gfw) |
 | `cn/` 国内域名 | `cn` 是总表，另有 `apple-cn`、`google-cn`、`tld-cn` | [Surge](https://github.com/kaze-kaze/routing-rules/tree/release/surge/cn) · [Clash](https://github.com/kaze-kaze/routing-rules/tree/release/mihomo/cn) |
 | `proxy/` 国外常用 | `proxy` 是总表，另有 `tld-!cn` | [Surge](https://github.com/kaze-kaze/routing-rules/tree/release/surge/proxy) · [Clash](https://github.com/kaze-kaze/routing-rules/tree/release/mihomo/proxy) |
 | `direct/` 直连与局域网 | `direct` 是要直连的地址，`lan` 是局域网和私有地址 | [Surge](https://github.com/kaze-kaze/routing-rules/tree/release/surge/direct) · [Clash](https://github.com/kaze-kaze/routing-rules/tree/release/mihomo/direct) |
@@ -133,7 +133,7 @@ rules:
 
 | 给谁用 | 文件 | 在哪个分支 |
 |---|---|---|
-| 标准版（一行一条 `类型,值`） | `standard/<名字>.list` | `release` |
+| 标准版（一行一条 `类型,值`，不触发解析的 IP 规则行尾多一个 `,no-resolve`） | `standard/<名字>.list` | `release` |
 | Surge | `surge/<名字>.list` | `release` |
 | mihomo（Clash.Meta） | `mihomo/<名字>.list` | `release` |
 | sing-box 规则集源文件 | `sing-box/<名字>.json` | `release` |
@@ -162,7 +162,7 @@ https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/xray/rr-ip
 - 每个大类有什么、每个全集由什么组成、每份上游清单去了哪里：看 [`taxonomy.md`](https://github.com/kaze-kaze/routing-rules/blob/release/taxonomy.md)。
 - 总共多少份、每个上游贡献多少、每个软件少了哪些类型：看 [`overview.md`](https://github.com/kaze-kaze/routing-rules/blob/release/overview.md)。
 - 每份规则集有多少条、由什么合成、每个软件怎么引用：看 [`catalog.json`](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/catalog.json)。
-- 合成版和全集里每条规则出自哪份上游清单：看 `provenance/<名字>.tsv`，一行一条规则，写着 `类型`、`值`、`出处`。
+- 合成版和全集里每条规则出自哪份上游清单：看 `provenance/<名字>.tsv`，一行一条规则，写着 `类型`、`值`、`出处`；不触发解析的 IP 规则，`值`的末尾带 `,no-resolve`，和标准版里那一行对得上。
 
 ## 自己加减规则
 
@@ -187,6 +187,30 @@ https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/xray/rr-ip
 
 **各个软件支持的规则类型不一样。** 某个软件表达不了的规则不会写进它的文件，所以同一份规则集在不同软件里条数可能不同。少了哪些类型、各多少条，记在 `catalog.json` 里这份规则集对应软件的 `omitted` 下。比如 `upstream/v2fly/openai` 的 Surge 版少 1 条 `DOMAIN-REGEX`。如果一条都表达不了，这个软件就没有这份文件。另外，进程名规则来自各个上游，桌面程序名和安卓包名的写法混在一起，在 sing-box 和 mihomo 里不一定每条都生效；带通配符的进程名（如 `qbittorrent*`）sing-box 表达不了，同样记在 `omitted` 里。
 
+**`gfw/gfw` 是 GFW list 的域名近似版，比原始清单命中得多。** 原始清单是写给浏览器扩展的，规则可以细到某个网址；分流规则只认域名，转换时有两处放宽：
+
+- 带路径的条目放宽成了整个域名。清单里只写了 `w3s.link` 的 `/ipfs` 这一段路径，这里是 `DOMAIN-SUFFIX,w3s.link`：这个域名和它的所有子域名都命中。
+- 白名单例外没有保留。清单收了 `android.com`，又把 `ci.android.com` 列为例外（`@@` 开头的行）；这里只有 `DOMAIN-SUFFIX,android.com`，`ci.android.com` 照样命中。被跳过的白名单行有多少，见 [`overview.md`](https://github.com/kaze-kaze/routing-rules/blob/release/overview.md) 的“解析时没并入的行”（`skipped_whitelist`）。
+
+所以把 `gfw/gfw` 指向代理时，原本被例外的、或者只有个别路径受限的站点，也会整个走代理。这里没有另做例外清单；个别域名不想跟着走，在自己的配置里把它的规则写在 `gfw/gfw` 这一条前面。
+
+**IP 规则带不带 `no-resolve`，跟随上游。** 请求的目标是域名时，Surge 和 Clash 走到一条 IP 规则（`IP-CIDR`、`IP-CIDR6`、`IP-ASN`）会先解析这个域名，再拿解析出的地址来比。规则行尾带 `,no-resolve` 的不触发解析，只对已经知道地址的请求生效。上游的这一行写了 `no-resolve`，这里的文件里就带着；上游没写，这里也不加。只有网段、没有这个选项的清单（`upstream/gaoyifan/…`、`upstream/chnroutes2/…`）按“要解析”算。几家合成一份时，同一个网段只要有一家是要解析的，合成版里就是要解析的那一条。
+
+所以 `geoip/cn`（国内 IP）和 `direct/lan`（局域网）**会触发解析**，用法等同 `GEOIP,CN`：放在域名规则的后面，前面没接住的域名请求走到这里时才解析。想让某一份规则集整份都不触发解析，在引用它的那一行末尾加 `no-resolve`：
+
+```
+# Surge
+RULE-SET,https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/geoip/cn.list,DIRECT,no-resolve
+```
+
+```yaml
+# Clash（mihomo），cn-ip 是 rule-providers 里给它起的名字
+rules:
+  - RULE-SET,cn-ip,DIRECT,no-resolve
+```
+
+依据：Surge 手册的 [Options on the RULE-SET Line](https://manual.nssurge.com/rules/ruleset.html)（加在这一行上的 `no-resolve` 对整份规则集里的每条规则生效）；mihomo 文档的[附加参数 `no-resolve`](https://wiki.metacubex.one/config/rules/#no-resolve) 和[快捷配置](https://wiki.metacubex.one/example/conf/)里的 `RULE-SET,private_ip,直连,no-resolve`。sing-box 和 Xray 没有这个选项，同一个网段的两种写法在它们的文件里是同一条。
+
 ## 上游和许可证
 
 用了哪些上游、各自锁在哪个提交、是什么许可证，见 `release` 分支的 [`SOURCES.md`](https://github.com/kaze-kaze/routing-rules/blob/release/SOURCES.md)。
@@ -206,26 +230,31 @@ https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/xray/rr-ip
 2. 给新出现的清单找位置（就是 `rr draft`），跑全部测试，构建，再用官方 sing-box 和 Xray 核对成品。
 3. 把这一版和线上正在发布的那一版比较。
 4. 没有异常：把新快照提交到 `main`，由 [`build`](.github/workflows/build.yml) 发布到 `release` 和 `release-bin`。全程不需要人。
+5. 最后核对发布有没有跟上，每次运行都做，上游没有变化的那天也做：`main` 的最新提交如果没有一次成功的 `build` 运行，也没有正在排队或运行的，就启动一次 `build` 去发布，并写在这次运行的摘要里。所以哪天推到了 `main`、`build` 却失败了或者没能启动，下一次同步会自己补上。
 
 下面任何一种情况算异常，这一版**不会**自动发布：
 
-- 某个上游来源的原料规则总数，比线上少了 10% 以上，或者多了 30% 以上；
-- 某个全集的规则数，比线上少了 10% 以上，或者多了 30% 以上；
+- 某个上游来源的原料规则，被删掉的超过线上条数的 10%，或者新增的超过线上条数的 30%；
+- 某个全集的规则，被删掉的超过线上条数的 10%，或者新增的超过线上条数的 30%；
+- 某份规则集（不论哪一层）新出现了范围极大的规则：IPv4 前缀短于 /8 的网段、IPv6 前缀短于 /16 的网段、只有一段的域名后缀（整个顶级域，比如 `com`）、不到 3 个字符的关键字、能命中多个互不相干域名的通配符或正则。一条这样的规则不改变条数，却能改变一整个地址族或一整个顶级域的去向。线上同名规则集里已经有的不算，只看新出现的；整份都是新的规则集里的也算，第一次要有人看一眼；
 - 线上有的规则集在这一版里不见了，不论哪一层；或者规则集还在，但给某个软件的文件不再生成了（比如它只剩下 sing-box 表达不了的规则）。已经发布的地址消失，引用它的配置就取不到文件了；
 - 找位置、测试、构建、核对里有一步失败。
 
-前两条里，变化不到 20 条的不算：小的全集只有几条规则，加减一个服务就会超过比例。
+前两条是拿两边的标准文件逐条比出来的增删，不是只看总数：条数差不多、内容却整体换掉了，同样算。增删不到 20 条的不算：小的全集只有几条规则，加减一个服务就会超过比例。线上的版本没有带标准文件时（很早以前的版本）退回只比条数，前三条变成“条数比线上少了 10% 以上，或者多了 30% 以上”，报告开头会写明。
 
 **异常时去哪里看。** `main` 和线上都不动。新快照的提交放在 `sync/pending` 分支上，并开一个标题是“上游同步需要过目”的 PR，正文里是比较报告，或者失败的是哪一步和它输出的末尾；已经有这个 PR 时更新它的正文。这次运行在 Actions 页面上显示为失败。仓库没有允许 Actions 创建 PR 时，开的是一个同名的 issue，里面有从 `sync/pending` 创建 PR 的链接；第二天还异常，就在这个 issue 下面评论。看过之后：
 
-- 只是数字变了，觉得没问题：合并这个 PR，`main` 上的构建会照常发布。
+- 只是增删多了、或者新出现的那条大范围规则确实是上游有意加的，觉得没问题：合并这个 PR，`main` 上的构建会照常发布。
 - 有一步失败了：光合并发布不出去，同一步在 `main` 的构建里也会失败，要先修。
 - 什么都不做也可以：每天都会重新比较一遍，恢复正常后会自动发布，并把 PR 或 issue 关掉。
 - 不要把提交推到 `sync/pending` 上，下一次同步会把这个分支整个覆盖。
+- 同步只更新、评论和关闭它自己开的 PR 和 issue，也就是作者是 `github-actions` 机器人的那些。别人用同一个标题开的 issue、从 fork 里同名分支开的 PR，它不会去动，也不会把报告写进去。
 
-没有异常时也可以看：每次运行的摘要（Actions 页面 → `sync` → 某一次运行）里有完整的比较报告，写着每个来源从哪个提交到了哪个提交、新增和消失的规则集、规则数变化最大的 20 份、新进“待归位”的清单。新清单拿不准放哪时，会记进 `rules/upstream.toml` 的 `[[pending]]`；这不算异常，照常发布，但要有人来归位。
+没有异常时也可以看：每次运行的摘要（Actions 页面 → `sync` → 某一次运行）里有完整的比较报告，写着每个来源从哪个提交到了哪个提交、各自新增和删掉了多少条规则、新增和消失的规则集、增删最多的 20 份规则集、新出现的范围极大的规则、新进“待归位”的清单。有异常时，报告里还列出是哪些规则触发的（太多时只列前面一部分）。新清单拿不准放哪时，会记进 `rules/upstream.toml` 的 `[[pending]]`；这不算异常，照常发布，但要有人来归位。
 
 另外两种情况这次运行会直接结束，不开 PR，下一次再来：取上游失败（网络、限流）时运行失败；同步期间 `main` 有了新提交时放弃这一次，不算失败。
+
+**比较必须有线上的版本可比。** 线上没有 `release` 分支时，同步不会把这一版当成“第一次发布”放行，而是运行失败，并在摘要里说明原因。新仓库第一次要先让 `build` 发布一次：Actions 页面 → `build` → Run workflow（分支选 `main`），或者 `gh workflow run build.yml --ref main`；之后每日同步才有可比的版本。`release` 分支被误删时也一样处理：手动运行一次 `build` 重新发布。
 
 **手动触发一次。** Actions 页面 → `sync` → Run workflow，或者：
 
@@ -245,10 +274,10 @@ python3 -m rr verify                   # 用官方 sing-box 和 Xray 检查成�
 python3 -m rr sync-check --baseline DIR  # 拿 dist/ 和线上那一版比较，看能不能不经人看就发布
 ```
 
-- `fetch` 要访问 GitHub 接口，不带令牌容易被限流，可以这样跑：`GITHUB_TOKEN=$(gh auth token) python3 -m rr fetch`。某个上游取不到时，其余的照常更新，命令最后会列出失败的那几个。
+- `fetch` 要访问 GitHub 接口，不带令牌容易被限流，可以这样跑：`GITHUB_TOKEN=$(gh auth token) python3 -m rr fetch`。某个上游取不到时，其余的照常更新，命令最后会列出失败的那几个。每个上游的压缩包、它展开后的总量、从中取用的文件数都有上限（默认 64 MiB、256 MiB、5000 个），超了就不取这个上游，并报出是哪一个、实际多大；确实需要更大时，在 [`sources.toml`](sources.toml) 里给这个来源单独设 `limits`。
 - `draft --check` 只看不写：有清单还没归位时返回 1。
 - `build` 不联网，同样的快照每次构建出来的文件一模一样。不加 `--with-binaries` 就只出文本文件和 Xray 的 `.dat`。配方里写的断言（某个域名必须命中、必须不命中）不满足时构建失败；`verify` 会再用官方 sing-box 把这些断言核对一遍。
 - `build --with-binaries` 和 `verify` 第一次运行会从官方 Release 下载 sing-box 和 Xray（版本和校验值锁在 [`tools.toml`](tools.toml)），放在 `.cache/` 下，只支持 Linux x86-64。
-- `sync-check` 就是每日同步里做比较的那一步，不联网。`--baseline` 指向一个目录，里面放线上那一版的 `catalog.json` 和 `manifest.json`，比如先 `git fetch origin release`，再把 `git show FETCH_HEAD:catalog.json` 和 `git show FETCH_HEAD:manifest.json` 各存成一个文件；两个文件都没有，表示还没有发布过，直接放行。报告默认打印出来，加 `--report FILE` 就写成文件。退出码 0 是放行，3 是有异常，其他是用法不对或文件读不了。三个阈值可以改：`--max-drop 10`、`--max-growth 30`（百分比）和 `--min-change 20`（条数）。
-- 另有 `sync-message` 和 `sync-note` 两个命令，是给每日同步的工作流用的：前者生成那次提交的提交信息，后者生成 PR 或 issue 的正文。
+- `sync-check` 就是每日同步里做比较的那一步，不联网。`--baseline` 指向一个目录，里面放线上那一版的 `catalog.json`、`manifest.json` 和 `standard/` 目录，比如先 `git fetch origin release`，再 `git archive FETCH_HEAD catalog.json manifest.json standard | tar -x -C DIR`。目录里没有 `standard/` 时只比条数。两个文件都没有时，命令报错退出：没有可以比较的版本；确实还没有发布过、想直接放行，要明确加上 `--first-publish`。报告默认打印出来，加 `--report FILE` 就写成文件。退出码 0 是放行，3 是有异常，其他是用法不对或文件读不了。三个阈值可以改：`--max-drop 10`、`--max-growth 30`（百分比，分别管删掉的和新增的）和 `--min-change 20`（条数）。
+- 另有五个命令是给每日同步的工作流用的：`sync-message` 生成那次提交的提交信息，`sync-note` 生成 PR 或 issue 的正文，`sync-pushed` 判断推送到 `main` 的结果（推上去了、被拒绝了、还是 `main` 被别人动过），`sync-published` 根据 `build` 的运行记录判断 `main` 的最新提交发布了没有，`sync-own` 从一批 PR 或 issue 里挑出同步自己开的那些。
 - 跑测试：`python3 -m unittest discover -s tests -t . -v`

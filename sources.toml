@@ -1,5 +1,10 @@
 # Upstream sources. Order here is the processing order.
 # license = SPDX id, or "NONE" when upstream declares none.
+#
+# A fetch refuses a source whose archive is larger than 64 MiB, unpacks to more
+# than 256 MiB, or selects more than 5000 files. A source that rightly needs
+# more sets its own, with any of the three keys, before its first [[lists]]:
+#   limits = { archive_bytes = 134217728, unpacked_bytes = 536870912, files = 8000 }
 
 [sources.dler]
 repo = "dler-io/Rules"

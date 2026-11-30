@@ -7,7 +7,8 @@ import tempfile
 import unittest
 from unittest import mock
 from rr.build import build
-from rr.publish import PublishError, _add_all, publish
+from rr.cli import main
+from rr.publish import PACKAGE_MISSING, PACKAGE_PRESENT, PublishError, _add_all, package_state, publish
 
 
 def git(*args, cwd=None):
@@ -272,3 +273,46 @@ class PublishRealBuildTest(unittest.TestCase):
         self.assertEqual(lines.count("push"), 1)
         self.assertEqual(sorted(line.split()[2] for line in lines if line != "push"),
                          ["refs/heads/release", "refs/heads/release-bin"])
+
+
+def release(*assets):
+    """A release as the GitHub API describes it."""
+    return {"tag_name": "pkg-abc", "assets": [{"name": name, "state": state, "size": size}
+                                              for name, state, size in assets]}
+
+
+class PackageStateTest(unittest.TestCase):
+    """A release that exists is not yet a package that can be downloaded."""
+
+    def test_the_package_is_there_when_its_file_is_uploaded_and_not_empty(self):
+        self.assertEqual(package_state(release(("pkg-abc.tar.gz", "uploaded", 1234)), "pkg-abc.tar.gz"),
+                         PACKAGE_PRESENT)
+        self.assertEqual(package_state(release(("notes.txt", "uploaded", 5), ("pkg-abc.tar.gz", "uploaded", 9)),
+                                       "pkg-abc.tar.gz"), PACKAGE_PRESENT)
+
+    def test_a_release_without_the_file_or_with_half_of_it_still_needs_it(self):
+        for assets in ((), (("other.tar.gz", "uploaded", 9),), (("pkg-abc.tar.gz", "starter", 0),),
+                       (("pkg-abc.tar.gz", "uploaded", 0),), (("pkg-abc.tar.gz", "open", 1234),)):
+            with self.subTest(assets=assets):
+                self.assertEqual(package_state(release(*assets), "pkg-abc.tar.gz"), PACKAGE_MISSING)
+
+    def test_an_answer_that_is_no_release_is_an_error_not_a_reason_to_upload(self):
+        for broken in ([], "x", {}, {"message": "Not Found"}, {"assets": {}}, {"assets": ["pkg-abc.tar.gz"]}):
+            with self.subTest(broken=broken), self.assertRaises(PublishError):
+                package_state(broken, "pkg-abc.tar.gz")
+
+    def test_the_command_prints_the_word_the_workflow_branches_on(self):
+        import contextlib
+        import io
+        with tempfile.TemporaryDirectory() as tmp:
+            path = pathlib.Path(tmp) / "release.json"
+            for answer, printed in ((release(("pkg-abc.tar.gz", "uploaded", 9)), "present\n"), (release(), "missing\n")):
+                path.write_text(json.dumps(answer))
+                out = io.StringIO()
+                with contextlib.redirect_stdout(out):
+                    code = main(["package-state", "--release", str(path), "--asset", "pkg-abc.tar.gz"])
+                self.assertEqual((code, out.getvalue()), (0, printed))
+            path.write_text("<html>")
+            with contextlib.redirect_stdout(io.StringIO()) as out, contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(main(["package-state", "--release", str(path), "--asset", "pkg-abc.tar.gz"]), 1)
+            self.assertEqual(out.getvalue(), "")

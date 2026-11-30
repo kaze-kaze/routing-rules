@@ -25,6 +25,21 @@ class ListSpec:
 
 
 @dataclass(frozen=True)
+class FetchLimits:
+    """How much the fetch of one source may take in before it is refused.
+
+    The defaults leave room above what the sources hold: measured on
+    2026-11-29, the largest archive is 12.1 MB and unpacks to 35.9 MB, and
+    the most files taken from one source are 1559. A source sets its own in
+    sources.toml, in a `limits` table with any of these three keys.
+    """
+    archive_bytes: int = 64 * 1024 * 1024    # the archive of the repository, as downloaded
+    files: int = 5000                        # files taken into the snapshot
+    # The archive unpacked, all of it: every file in it is read past on the way to the ones taken.
+    unpacked_bytes: int = 256 * 1024 * 1024
+
+
+@dataclass(frozen=True)
 class Source:
     id: str
     repo: str
@@ -32,11 +47,14 @@ class Source:
     license: str
     license_files: tuple[str, ...]
     lists: tuple[ListSpec, ...]
+    limits: FetchLimits = FetchLimits()
 
 
 _ID = re.compile(r"[a-z0-9][a-z0-9_-]*")
 _REPO = re.compile(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+")
 _SOURCE_KEYS = ("repo", "branch", "license", "license_files", "lists")
+_SOURCE_OPTIONAL_KEYS = ("limits",)
+_LIMIT_KEYS = ("archive_bytes", "files", "unpacked_bytes")
 _LIST_KEYS = ("root", "include", "exclude", "parser", "strip_suffix")
 _LIST_OPTIONAL_KEYS = ("license",)
 
@@ -87,6 +105,15 @@ def _list_spec(table: object, what: str) -> ListSpec:
     )
 
 
+def _limits(table: object, what: str) -> FetchLimits:
+    """The limits a source sets for itself; what it does not set stays at the default."""
+    table = _check_keys(table, (), what, _LIMIT_KEYS)
+    for key, value in table.items():
+        if type(value) is not int or value < 1:
+            raise ValueError(f"{what}.{key}: expected a whole number above zero")
+    return FetchLimits(**table)
+
+
 def load_sources(path: Path) -> tuple[Source, ...]:
     """Read sources.toml, in file order. Raises ValueError when it is not valid."""
     with path.open("rb") as handle:
@@ -99,7 +126,7 @@ def load_sources(path: Path) -> tuple[Source, ...]:
         what = f"source {source_id!r}"
         if not _ID.fullmatch(source_id):
             raise ValueError(f"{what}: id must match {_ID.pattern}")
-        table = _check_keys(table, _SOURCE_KEYS, what)
+        table = _check_keys(table, _SOURCE_KEYS, what, _SOURCE_OPTIONAL_KEYS)
         repo = _text(table["repo"], f"{what}.repo")
         if not _REPO.fullmatch(repo):
             raise ValueError(f"{what}.repo: expected 'owner/name', got {repo!r}")
@@ -114,6 +141,7 @@ def load_sources(path: Path) -> tuple[Source, ...]:
                                 for item in _texts(table["license_files"], f"{what}.license_files")),
             lists=tuple(_list_spec(item, f"{what} lists[{index}]")
                         for index, item in enumerate(table["lists"])),
+            limits=_limits(table.get("limits", {}), f"{what}.limits"),
         ))
     return tuple(sources)
 

@@ -7,13 +7,17 @@ works on what is passed in or already on disk: no network, no git.
 
 from __future__ import annotations
 
+import heapq
 import json
 import re
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 
 from rr.catalog import LAYER_LABELS, NOTHING
+from rr.match import Matcher
+from rr.model import Kind, RuleError
+from rr.standard import parse_rule
 
 # Exit codes of `python3 -m rr sync-check`. The workflow branches on them, so
 # ABNORMAL must be a code nothing else exits with: a crash is 1, wrong usage is 2.
@@ -21,7 +25,24 @@ PASS = 0
 ABNORMAL = 3
 
 SHOWN_CHANGES = 20  # rows in the table of the largest changes
-SHOWN_NAMES = 100   # names in a list of rule sets, and problems in the conclusion
+SHOWN_NAMES = 100   # names in a list of rule sets, new wide rules, and problems in the conclusion
+SHOWN_RULES = 10    # rules shown of what came, and of what went, where that was beyond a limit
+SHOWN_SETS = 5      # rule sets named for one new wide rule
+
+# A rule is very wide when it is one of these. One such rule can change where a whole address
+# family or a whole top-level domain goes without moving any count, so a new one is looked at.
+WIDE_IPV4 = 8      # an IPv4 network with a prefix shorter than this
+WIDE_IPV6 = 16     # an IPv6 network with a prefix shorter than this
+WIDE_KEYWORD = 3   # a keyword of fewer characters than this
+WIDE_HITS = 2      # a wildcard or a regular expression that matches this many of the probes
+# Host names that have nothing in common: no registrable domain twice, and two each of the
+# largest top-level domains, so that a pattern for "everything under .com" is seen.
+WIDE_PROBES = ("www.google.com", "store.steampowered.com", "cdn.cloudflare.net", "static.akamaized.net",
+               "en.wikipedia.org", "mirrors.kernel.org", "news.sina.com.cn", "www.gov.cn", "api.github.io",
+               "bbc.co.uk", "shop.rakuten.co.jp", "mail.yandex.ru")
+_KIND_NAMES = frozenset(kind.value for kind in Kind)
+_WIDE_KINDS = frozenset(kind.value for kind in (Kind.IP_CIDR, Kind.IP_CIDR6, Kind.DOMAIN_SUFFIX, Kind.DOMAIN_KEYWORD,
+                                                Kind.DOMAIN_WILDCARD, Kind.DOMAIN_REGEX))
 _LAYERS = dict(LAYER_LABELS)
 
 PENDING_BRANCH = "sync/pending"  # where the workflow puts a sync that a person has to look at
@@ -35,6 +56,15 @@ TAIL_LINES = 40      # of the output of a failed stage that go into the note
 TAIL_WIDTH = 300     # characters of one such line
 NOTE_LIMIT = 60_000  # characters; GitHub refuses a pull request or issue body of more than 65536
 _SUBJECT_WIDTH = 72
+
+# What `python3 -m rr sync-pushed` and `sync-published` print; the workflow branches on these words.
+PUSHED, REFUSED, MOVED = "pushed", "refused", "moved"
+PUBLISHED, UNDERWAY, MISSING = "published", "underway", "missing"
+BUILD_BRANCH = "main"
+BOT = "app/github-actions"  # what gh calls the account the token of a workflow acts as
+# A build started for a pull request tests and never publishes; these two do.
+_PUBLISHING_EVENTS = frozenset({"push", "workflow_dispatch"})
+_COMMIT_ID = re.compile(r"[0-9a-f]{40}")
 
 _ANSI = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]")
 # Nothing that looks like a credential leaves in a note, whatever a failing tool printed.
@@ -66,6 +96,14 @@ class Limits:
             return self.max_growth
         return None
 
+    def removed_beyond(self, old: int, removed: int) -> bool:
+        """True when this many of the old rules being gone is beyond the limit, whatever came instead."""
+        return removed >= self.min_change and removed * 100 > self.max_drop * old
+
+    def added_beyond(self, old: int, added: int) -> bool:
+        """True when this many rules the old ones did not have is beyond the limit, whatever went."""
+        return added >= self.min_change and added * 100 > self.max_growth * old
+
 
 @dataclass(frozen=True)
 class Snapshot:
@@ -90,14 +128,37 @@ class SourceChange:
     new_commit: str | None  # None: this build does not have it
     old_total: int | None   # rules in its raw rule sets; None like the commit
     new_total: int | None
+    added: int | None = None    # rules of its raw rule sets that are new; None when rules were not compared
+    removed: int | None = None  # and those that are gone
 
 
 @dataclass(frozen=True)
 class Change:
-    """A rule set both builds have, with a different number of rules."""
+    """A rule set both builds have, with other rules or a different number of them."""
     name: str
     old: int
     new: int
+    added: int | None = None    # rules only this build has; None when rules were not compared
+    removed: int | None = None  # rules only the published build has
+
+
+@dataclass(frozen=True)
+class Wide:
+    """A very wide rule that is new in this build."""
+    line: str                  # the rule, as its line in the standard format
+    why: str                   # what makes it very wide
+    names: tuple[str, ...]     # the rule sets it is new in, sorted
+    new_sets: frozenset[str]   # those of them the published build does not have at all
+
+
+@dataclass(frozen=True)
+class Churn:
+    """A source or a bundle whose rules came or went beyond a limit."""
+    subject: str                                   # '来源 a' or '全集 ai/ai'
+    added: int
+    removed: int
+    added_sample: tuple[tuple[str, str], ...]      # (rule set, rule), the first SHOWN_RULES
+    removed_sample: tuple[tuple[str, str], ...]
 
 
 @dataclass(frozen=True)
@@ -113,6 +174,9 @@ class Comparison:
     problems: tuple[str, ...]                # what a person has to look at, one sentence each
     # (rule set both builds have, its addresses only the published build has), sorted
     lost: tuple[tuple[str, tuple[str, ...]], ...] = ()
+    contents: bool = False                   # the rules themselves were compared, not only their number
+    wide: tuple[Wide, ...] = ()              # sorted by rule
+    churned: tuple[Churn, ...] = ()          # in the order of the problems they are named in
 
     @property
     def passes(self) -> bool:
@@ -198,9 +262,10 @@ def read_snapshot(catalog: object, manifest: object) -> Snapshot:
 def load_snapshot(directory: Path) -> Snapshot | None:
     """The build whose catalog.json and manifest.json are in a directory.
 
-    None when neither file is there: nothing was published yet. One of the two
-    alone is an error, and so is a file that cannot be used: a baseline that
-    was only half fetched must not look like a first publish.
+    None when neither file is there: there is no such build. Whether that
+    may mean "nothing was published yet" is for the caller to say. One of the
+    two alone is an error, and so is a file that cannot be used: a baseline
+    that was only half fetched must not look like a first publish.
     """
     paths = (directory / "catalog.json", directory / "manifest.json")
     missing = [path for path in paths if not path.is_file()]
@@ -218,6 +283,69 @@ def load_snapshot(directory: Path) -> Snapshot | None:
         return read_snapshot(*loaded)
     except SyncError as exc:
         raise SyncError(f"{directory}: {exc}") from None
+
+
+RuleReader = Callable[[str], frozenset[str]]  # rule set -> its rules, as lines of the standard format
+
+
+def rule_reader(directory: Path, snapshot: Snapshot) -> RuleReader | None:
+    """How to read the rules of a rule set of the build in a directory; None when it has no standard files.
+
+    What is read must be what the catalog of that build describes: a file
+    that is missing, or holds another number of rules, is an error. A
+    baseline that was only half fetched must not look like rules removed.
+    """
+    root = directory / "standard"
+    if not root.is_dir():
+        return None
+
+    def read(name: str) -> frozenset[str]:
+        path = root / f"{name}.list"
+        try:
+            text = path.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError) as exc:
+            raise SyncError(f"{path}: the catalog lists {name}, but its standard file cannot be read: {exc}") from None
+        rules = frozenset(line for line in text.splitlines() if line and not line.startswith("#"))
+        if len(rules) != snapshot.totals[name]:
+            raise SyncError(f"{path}: holds {len(rules)} rules, but the catalog says {name} "
+                            f"has {snapshot.totals[name]}")
+        return rules
+
+    return read
+
+
+def wide_reason(line: str) -> str | None:
+    """Why a rule, given as its line in the standard format, is very wide; None when it is not.
+
+    Judged on the rule alone: networks by their prefix, suffixes and keywords
+    by their length, wildcards and regular expressions by matching them
+    against host names that have nothing in common. A regular expression that
+    cannot be evaluated here is wide: nobody can say what it reaches. Kinds
+    whose reach cannot be told offline at all (an AS number, a logical rule)
+    are never called wide.
+    """
+    kind, comma, value = line.partition(",")
+    if kind not in _KIND_NAMES or not comma:
+        raise SyncError(f"{line!r} is not a rule in the standard format")
+    if kind not in _WIDE_KINDS or (kind == Kind.DOMAIN_SUFFIX.value and "." in value):
+        return None  # most rules end here, unparsed
+    try:
+        rule = parse_rule(line)
+    except RuleError as exc:
+        raise SyncError(f"{line!r} is not a rule in the standard format: {exc}") from None
+    if rule.kind is Kind.IP_CIDR:
+        return f"IPv4 前缀短于 /{WIDE_IPV4}" if int(rule.value.rpartition("/")[2]) < WIDE_IPV4 else None
+    if rule.kind is Kind.IP_CIDR6:
+        return f"IPv6 前缀短于 /{WIDE_IPV6}" if int(rule.value.rpartition("/")[2]) < WIDE_IPV6 else None
+    if rule.kind is Kind.DOMAIN_SUFFIX:
+        return "只有一段的域名后缀，整个顶级域都算"
+    if rule.kind is Kind.DOMAIN_KEYWORD:
+        return f"关键字不到 {WIDE_KEYWORD} 个字符" if len(rule.value) < WIDE_KEYWORD else None
+    matcher = Matcher([rule])
+    if matcher.unevaluated:
+        return "这条正则在这里求不了值，判断不了它能命中什么"
+    hit = [probe for probe in WIDE_PROBES if matcher.hits(probe)]
+    return f"能命中互不相干的域名，比如 {hit[0]} 和 {hit[1]}" if len(hit) >= WIDE_HITS else None
 
 
 def _source_totals(snapshot: Snapshot) -> dict[str, int]:
@@ -257,8 +385,51 @@ def _gone(name: str, baseline: Snapshot, current: Snapshot) -> str:
     return text
 
 
+class _Tally:
+    """Rules that came and went, counted; the first few of each are kept to be shown."""
+
+    def __init__(self) -> None:
+        self.added = self.removed = 0
+        self.added_sample: list[tuple[str, str]] = []
+        self.removed_sample: list[tuple[str, str]] = []
+
+    def count(self, name: str, came: frozenset[str], went: frozenset[str]) -> None:
+        self.added += len(came)
+        self.removed += len(went)
+        for sample, rules in ((self.added_sample, came), (self.removed_sample, went)):
+            room = SHOWN_RULES - len(sample)
+            if room > 0 and rules:
+                sample.extend((name, line) for line in heapq.nsmallest(room, rules))
+
+    def churn(self, subject: str) -> Churn:
+        return Churn(subject, self.added, self.removed, tuple(self.added_sample), tuple(self.removed_sample))
+
+
+def _beyond(subject: str, what: str, old: int, new: int, tally: _Tally, limits: Limits) -> list[str]:
+    """The problems of one source or bundle, judged by the rules that really came and went."""
+    def share(part: int) -> str:
+        # A source whose lists were all empty is published with no rules: there is no share of nothing.
+        return f"是线上 {old} 条的 {part * 100 / old:.2f}%" if old else "线上原来一条也没有"
+
+    problems = []
+    if limits.removed_beyond(old, tally.removed):
+        problems.append(f"{subject} 的{what}被删掉了 {tally.removed} 条，{share(tally.removed)}，"
+                        f"超过 {_percent(limits.max_drop)} 的上限（同时新增 {tally.added} 条，总数 {old} → {new}）")
+    if limits.added_beyond(old, tally.added):
+        problems.append(f"{subject} 的{what}新增了 {tally.added} 条，{share(tally.added)}，"
+                        f"超过 {_percent(limits.max_growth)} 的上限（同时删掉 {tally.removed} 条，总数 {old} → {new}）")
+    return problems
+
+
+def _wide_problem(found: Wide) -> str:
+    names = "、".join(name + ("（新的规则集）" if name in found.new_sets else "") for name in found.names[:SHOWN_SETS])
+    more = f" 等 {len(found.names)} 份规则集" if len(found.names) > SHOWN_SETS else ""
+    return f"新出现了范围极大的规则 {_code(found.line)}（{found.why}）：在 {names}{more}"
+
+
 def compare(baseline: Snapshot | None, current: Snapshot, *, pending: Sequence[tuple[str, str]] = (),
-            limits: Limits = Limits()) -> Comparison:
+            limits: Limits = Limits(), baseline_rules: RuleReader | None = None,
+            current_rules: RuleReader | None = None) -> Comparison:
     """Compare this build with the published one and name what a person has to look at.
 
     A person has to look when the raw rules of one source, or the rules of one
@@ -266,6 +437,14 @@ def compare(baseline: Snapshot | None, current: Snapshot, *, pending: Sequence[t
     layer, or one of the files of a rule set that stays, is not there any
     more: its address would stop working for whoever uses it. pending is what
     the recipes list as waiting for a place.
+
+    With the rules of both builds (see rule_reader) the limits are applied to
+    the rules that really went and came, so a source or a bundle whose content
+    was swapped is seen although its count hardly moved. And every rule that
+    is new in a rule set of any layer is asked whether it is very wide (see
+    wide_reason): one that is has to be looked at, also in a rule set that is
+    new as a whole. Without the rules of the published build only the counts
+    are compared.
     """
     new_totals = _source_totals(current)
     if baseline is None:
@@ -275,36 +454,82 @@ def compare(baseline: Snapshot | None, current: Snapshot, *, pending: Sequence[t
                           changed=(), pending=tuple(pending), problems=())
 
     old_totals = _source_totals(baseline)
-    problems = []
+    both = sorted(set(baseline.totals) & set(current.totals))
+    removed = tuple(sorted(set(baseline.totals) - set(current.totals)))
+    contents = baseline_rules is not None and current_rules is not None
+    per_set: dict[str, _Tally] = {}       # rule set both builds have -> what came and went
+    per_source: dict[str, _Tally] = {}    # source -> the same over its raw rule sets
+    wide: dict[str, tuple[str, list[str]]] = {}  # very wide rule -> (why, the rule sets it is new in)
+    if contents:
+        nothing: frozenset[str] = frozenset()
+        for name in sorted(current.totals):
+            rules = current_rules(name)
+            published = baseline_rules(name) if name in baseline.totals else nothing
+            came, went = rules - published, published - rules
+            for line in came:
+                why = wide_reason(line)
+                if why is not None:
+                    wide.setdefault(line, (why, []))[1].append(name)
+            if name in baseline.totals:
+                per_set[name] = _Tally()
+                per_set[name].count(name, came, went)
+            if current.layers[name] == "upstream":
+                per_source.setdefault(current.sources[name], _Tally()).count(name, came, went)
+        for name in removed:
+            if baseline.layers[name] == "upstream":
+                per_source.setdefault(baseline.sources[name], _Tally()).count(name, nothing, baseline_rules(name))
+
+    problems: list[str] = []
+    churned: list[Churn] = []
+
+    def judge(subject: str, what: str, old: int, new: int, tally: _Tally | None) -> None:
+        # The rules that really came and went are the stricter measure: a count cannot fall by more
+        # rules than were removed. The count alone is what is left when the rules were not compared.
+        found = _beyond(subject, what, old, new, tally, limits) if tally is not None else []
+        if found:
+            churned.append(tally.churn(subject))
+        elif (limit := limits.broken_by(old, new)) is not None:
+            found = [f"{subject} 的{what}{'总数' if what == '原料规则' else '数'}{_moved(old, new)}，"
+                     f"超过 {_percent(limit)} 的上限"]
+        problems.extend(found)
+
     sources = []
     for source in [*new_totals, *(source for source in old_totals if source not in new_totals)]:
         old, new = old_totals.get(source), new_totals.get(source)
+        tally = per_source.get(source, _Tally()) if contents else None
+        known = tally is not None and old is not None and new is not None
         sources.append(SourceChange(source, _repo(source, current, baseline), _commit(source, baseline),
-                                    _commit(source, current), old, new))
-        if old is not None and new is not None and (limit := limits.broken_by(old, new)) is not None:
-            problems.append(f"来源 {source} 的原料规则总数{_moved(old, new)}，超过 {_percent(limit)} 的上限")
+                                    _commit(source, current), old, new,
+                                    tally.added if known else None, tally.removed if known else None))
+        if old is not None and new is not None:
+            judge(f"来源 {source}", "原料规则", old, new, tally)
 
-    both = sorted(set(baseline.totals) & set(current.totals))
     for name in both:
         if baseline.layers[name] == current.layers[name] == "bundle":
-            old, new = baseline.totals[name], current.totals[name]
-            if (limit := limits.broken_by(old, new)) is not None:
-                problems.append(f"全集 {name} 的规则数{_moved(old, new)}，超过 {_percent(limit)} 的上限")
-    removed = tuple(sorted(set(baseline.totals) - set(current.totals)))
+            judge(f"全集 {name}", "规则", baseline.totals[name], current.totals[name], per_set.get(name))
+    found_wide = tuple(Wide(line, why, tuple(names), frozenset(names) - set(baseline.totals))
+                       for line, (why, names) in sorted(wide.items()))
+    problems.extend(map(_wide_problem, found_wide))
     problems.extend(f"规则集 {name} 不见了（{_gone(name, baseline, current)}）" for name in removed)
-    nothing: frozenset[str] = frozenset()
+    nothing_lost: frozenset[str] = frozenset()
     lost = tuple((name, tuple(sorted(gone))) for name in both
-                 if (gone := baseline.artifacts.get(name, nothing) - current.artifacts.get(name, nothing)))
+                 if (gone := baseline.artifacts.get(name, nothing_lost) - current.artifacts.get(name, nothing_lost)))
     problems.extend(f"规则集 {name} 还在，但不再生成这些文件：{'、'.join(addresses)}" for name, addresses in lost)
 
-    changed = [Change(name, baseline.totals[name], current.totals[name]) for name in both
-               if baseline.totals[name] != current.totals[name]]
-    changed.sort(key=lambda change: (-abs(change.new - change.old), change.name))
+    if contents:
+        changed = [Change(name, baseline.totals[name], current.totals[name], tally.added, tally.removed)
+                   for name, tally in per_set.items() if tally.added or tally.removed]
+        changed.sort(key=lambda change: (-(change.added + change.removed), change.name))
+    else:
+        changed = [Change(name, baseline.totals[name], current.totals[name]) for name in both
+                   if baseline.totals[name] != current.totals[name]]
+        changed.sort(key=lambda change: (-abs(change.new - change.old), change.name))
     known = set(baseline.totals) | baseline.empty
     return Comparison(baseline=baseline, current=current, limits=limits, sources=tuple(sources),
                       added=tuple(sorted(set(current.totals) - set(baseline.totals))), removed=removed,
                       changed=tuple(changed), pending=tuple(item for item in pending if item[0] not in known),
-                      problems=tuple(problems), lost=lost)
+                      problems=tuple(problems), lost=lost, contents=contents, wide=found_wide,
+                      churned=tuple(churned))
 
 
 def _code(text: str) -> str:
@@ -373,15 +598,24 @@ def render_report(result: Comparison) -> str:
         if baseline.schema < 2:
             lines += ["", f"线上的目录是第 {baseline.schema} 版，只有原料层，没有全集可以比较："
                           "这次只检查了各来源的规则总数和消失的规则集。"]
+        if not result.contents:
+            lines += ["", "线上的版本没有带标准文件（`standard/`），这次没有逐条比较规则的增删，只比较了条数；"
+                          "也没有检查新出现的范围极大的规则。"]
+        # Two more columns when the rules themselves were compared.
+        came_and_went, two_more = (" 新增 | 删掉 |", "---|---|") if result.contents else ("", "")
         lines += ["", "### 各来源", "", "只统计原料层。", "",
-                  "| 来源 | 上游提交 | 原料规则数 | 变化 |", "|---|---|---|---|"]
+                  f"| 来源 | 上游提交 | 原料规则数 | 变化 |{came_and_went}", "|---|---|---|---|" + two_more]
         for source in result.sources:
             old, new = source.old_total, source.new_total
             if old is None or new is None:
                 count, delta = str(new if old is None else old), "新来源" if old is None else "没有了"
             else:
                 count, delta = (str(new) if old == new else f"{old} → {new}"), _delta(old, new)
-            lines.append(f"| {source.id} | {_commits(source)} | {count} | {delta} |")
+            row = f"| {source.id} | {_commits(source)} | {count} | {delta} |"
+            if result.contents:
+                came, went = ("—" if count is None else count for count in (source.added, source.removed))
+                row += f" {came} | {went} |"
+            lines.append(row)
 
         lines += ["", "### 新增的规则集", ""]
         if result.added:
@@ -405,16 +639,50 @@ def render_report(result: Comparison) -> str:
         else:
             lines.append(NOTHING)
 
-        lines += ["", "### 规则数变化最大的", ""]
+        lines += ["", "### 变化最大的规则集", ""]
         if result.changed:
             shown = result.changed[:SHOWN_CHANGES]
-            cut = f"，下面是变化最大的 {len(shown)} 份" if len(result.changed) > len(shown) else ""
-            lines += [f"两边都有的规则集里，{len(result.changed)} 份的规则数有变化{cut}。", "",
-                      "| 规则集 | 层 | 线上 | 这一版 | 变化 |", "|---|---|---|---|---|"]
-            lines.extend(f"| {_code(change.name)} | {_LAYERS[current.layers[change.name]]} | {change.old} | "
-                         f"{change.new} | {_delta(change.old, change.new)} |" for change in shown)
+            what = "规则有增删" if result.contents else "规则数有变化"
+            cut = f"，下面是{'增删最多' if result.contents else '变化最大'}的 {len(shown)} 份" \
+                if len(result.changed) > len(shown) else ""
+            lines += [f"两边都有的规则集里，{len(result.changed)} 份的{what}{cut}。", "",
+                      f"| 规则集 | 层 | 线上 | 这一版 | 变化 |{came_and_went}", "|---|---|---|---|---|" + two_more]
+            for change in shown:
+                row = (f"| {_code(change.name)} | {_LAYERS[current.layers[change.name]]} | {change.old} | "
+                       f"{change.new} | {_delta(change.old, change.new)} |")
+                lines.append(row + (f" {change.added} | {change.removed} |" if result.contents else ""))
         else:
             lines.append(NOTHING)
+
+        lines += ["", "### 新出现的范围极大的规则", ""]
+        if not result.contents:
+            lines.append("没有检查：线上的版本没有带标准文件，分不出哪些规则是新出现的。")
+        elif result.wide:
+            lines += ["一条这样的规则不改变条数，却能改变一整个地址族或一整个顶级域的去向。"
+                      "下面这些是这一版新出现的；线上同名规则集里已经有的不在其中。", ""]
+            for found in result.wide[:SHOWN_NAMES]:
+                names = "、".join(_code(name) for name in found.names[:SHOWN_SETS])
+                more = f" 等，共 {len(found.names)} 份" if len(found.names) > SHOWN_SETS else ""
+                lines.append(f"- {_code(found.line)}（{found.why}）：{names}{more}")
+            if len(result.wide) > SHOWN_NAMES:
+                lines.append(f"- ……另有 {len(result.wide) - SHOWN_NAMES} 条没有列出")
+        else:
+            lines.append(NOTHING)
+
+        if result.contents:
+            lines += ["", "### 增删超过上限的", ""]
+            if not result.churned:
+                lines.append(NOTHING)
+            for churn in result.churned:
+                lines.append(f"- {churn.subject}：新增 {churn.added} 条，删掉 {churn.removed} 条。")
+                own = churn.subject.partition(" ")[2]  # a bundle is its own rule set; a source has many
+                for label, sample, total in (("新增的", churn.added_sample, churn.added),
+                                             ("删掉的", churn.removed_sample, churn.removed)):
+                    if sample:
+                        shown_rules = "、".join(_code(line) + ("" if name == own else f"（{_code(name)}）")
+                                               for name, line in sample)
+                        more = f"……另有 {total - len(sample)} 条" if total > len(sample) else ""
+                        lines.append(f"  - {label}：{shown_rules}{'，' + more if more else ''}")
 
     lines += ["", "### 新进“待归位”的清单", ""]
     if result.pending:
@@ -432,11 +700,98 @@ def render_report(result: Comparison) -> str:
         lines.extend(f"{number}. {problem}" for number, problem in enumerate(result.problems[:SHOWN_NAMES], start=1))
         if len(result.problems) > SHOWN_NAMES:
             lines += ["", f"……另有 {len(result.problems) - SHOWN_NAMES} 处没有列出，见上面“消失的规则集”一节。"]
-    lines += ["", f"判断标准：某个来源的原料规则总数、或者某个全集的规则数，比线上少了 {_percent(limits.max_drop)} 以上"
-                  f"或多了 {_percent(limits.max_growth)} 以上，并且变化不少于 {limits.min_change} 条"
-                  "（小的清单加减几条就会超过比例，所以条数太少的变化不算）；"
-                  "或者线上有的规则集、或者其中给某个软件的文件，在这一版里不见了，不论哪一层。"]
+    small = f"并且不少于 {limits.min_change} 条（小的清单加减几条就会超过比例，所以条数太少的变化不算）"
+    gone = "或者线上有的规则集、或者其中给某个软件的文件，在这一版里不见了，不论哪一层。"
+    if result.contents:
+        lines += ["", f"判断标准：某个来源的原料规则、或者某个全集的规则，被删掉的超过线上条数的 {_percent(limits.max_drop)}，"
+                      f"或者新增的超过线上条数的 {_percent(limits.max_growth)}，{small}；"
+                      f"或者某份规则集（不论哪一层）新出现了范围极大的规则：IPv4 前缀短于 /{WIDE_IPV4}、"
+                      f"IPv6 前缀短于 /{WIDE_IPV6}、只有一段的域名后缀、不到 {WIDE_KEYWORD} 个字符的关键字、"
+                      "能命中多个互不相干域名的通配符或正则，线上同名规则集里已经有的不算；" + gone]
+    else:
+        lines += ["", f"判断标准：某个来源的原料规则总数、或者某个全集的规则数，比线上少了 {_percent(limits.max_drop)} 以上"
+                      f"或多了 {_percent(limits.max_growth)} 以上，{small}；" + gone]
     return "\n".join(lines) + "\n"
+
+
+def _commit_id(text: object, what: str) -> str:
+    if not isinstance(text, str) or not _COMMIT_ID.fullmatch(text):
+        raise SyncError(f"{what} is not a commit id: {text!r}")
+    return text
+
+
+def push_outcome(*, base: str, commit: str, head: str) -> str:
+    """What became of pushing commit on top of base, judged by where the branch is now.
+
+    A push can arrive although the client is told that it failed, so the
+    answer of the push itself settles nothing. PUSHED: the branch is at the
+    commit. REFUSED: it is where it was. MOVED: somebody else moved it.
+    """
+    base, commit, head = _commit_id(base, "base"), _commit_id(commit, "commit"), _commit_id(head, "head")
+    if base == commit:
+        raise SyncError("the commit to push is the commit it was made on")
+    if head == commit:
+        return PUSHED
+    return REFUSED if head == base else MOVED
+
+
+def publish_state(head: str, listing: object) -> tuple[str, int]:
+    """Whether the newest commit of main has been published, from the runs of the build workflow.
+
+    listing is what the API answers for the runs of that workflow. Returns
+    (state, runs of this commit that ended without success). PUBLISHED: one
+    of them succeeded. UNDERWAY: none did, but one is waiting or running.
+    MISSING: neither, so nothing is going to publish this commit unless a
+    build is started.
+
+    Only runs that publish count: of exactly this commit, on main, and not
+    started for a pull request. The release branch cannot answer the
+    question: a build that changes no product pushes nothing there.
+    """
+    _commit_id(head, "head")
+    runs = listing.get("workflow_runs") if isinstance(listing, dict) else None
+    if not isinstance(runs, list):
+        raise SyncError("the list of build runs is not what the API answers")
+    succeeded = underway = False
+    ended = 0
+    for run in runs:
+        if not isinstance(run, dict) or not all(isinstance(run.get(key), str)
+                                                for key in ("head_sha", "head_branch", "event", "status")):
+            raise SyncError("the list of build runs holds something that is not a run")
+        if run["head_sha"] != head or run["head_branch"] != BUILD_BRANCH or run["event"] not in _PUBLISHING_EVENTS:
+            continue
+        if run["status"] != "completed":
+            underway = True
+        elif run.get("conclusion") == "success":
+            succeeded = True
+        else:
+            ended += 1
+    return (PUBLISHED if succeeded else UNDERWAY if underway else MISSING), ended
+
+
+def own_requests(listing: object, *, title: str | None = None) -> tuple[int, ...]:
+    """The numbers of the pull requests or issues this workflow opened itself, in the order listed.
+
+    listing is what `gh pr list` or `gh issue list` answers with --json
+    number,author and, for pull requests, isCrossRepository, for issues,
+    title. Ours is what the bot of the workflow opened: an issue under the
+    given title, a pull request from a branch of this repository. A title or
+    a branch name alone proves nothing: anybody can open an issue under any
+    title, and a pull request from a fork whose branch has the same name.
+    """
+    if not isinstance(listing, list):
+        raise SyncError("the list of pull requests or issues is not what gh answers")
+    own = []
+    for entry in listing:
+        author = entry.get("author") if isinstance(entry, dict) else None
+        if not isinstance(author, dict) or type(entry.get("number")) is not int:
+            raise SyncError("the list of pull requests or issues holds something that is neither")
+        if title is not None and not isinstance(entry.get("title"), str):
+            raise SyncError("the list of issues does not say what their titles are")
+        if (author.get("is_bot") is True and author.get("login") == BOT and not entry.get("isCrossRepository")
+                and (title is None or entry["title"] == title)):
+            own.append(entry["number"])
+    return tuple(own)
 
 
 def lock_changes(before: Mapping[str, Mapping], after: Mapping[str, Mapping]) -> tuple[SourceChange, ...]:

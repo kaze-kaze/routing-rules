@@ -13,8 +13,10 @@ import sys
 import tempfile
 import unittest
 from rr import publish
-from rr.sync import ABNORMAL, PASS, PENDING_BRANCH, SHOWN_CHANGES, STAGES, Limits
-from tests.test_sync import BASE, C1, C2, RULES_UPSTREAM, catalog, lock, manifest
+from rr.sync import (ABNORMAL, PASS, PENDING_BRANCH, SHOWN_CHANGES, STAGES, WIDE_IPV4, WIDE_IPV6, WIDE_KEYWORD,
+                     Limits)
+from tests.test_sync import (BASE, BY_PERSON, C1, C2, RULES_UPSTREAM, TITLE, catalog, issue, lock, manifest,
+                             pull)
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TEXT = (ROOT / ".github/workflows/sync.yml").read_text(encoding="utf-8")
@@ -142,7 +144,14 @@ class TextTest(unittest.TestCase):
         self.assertEqual(condition("review"), needs_review)
         self.assertEqual(condition("fail"), needs_review)
         self.assertEqual(list(STEPS), ["fetch", "draft", "test", "commit", "build", "verify", "check", "push",
-                                       "close", "review", "fail"])
+                                       "close", "review", "ensure", "fail"])
+
+    def test_whether_main_is_published_is_looked_at_on_every_run(self):
+        # Also when upstream did not move, when a step before it failed, and when a review was asked for:
+        # the run that ends as a failure on purpose comes after it.
+        self.assertEqual(condition("ensure"), "${{ !cancelled() }}")
+        self.assertNotIn("continue-on-error", STEPS["ensure"][0])
+        self.assertIn("PUSHED: ${{ steps.push.outputs.pushed }}", STEPS["ensure"][0])
 
     def test_the_stage_outcomes_reach_the_note(self):
         head = STEPS["review"][0]
@@ -163,8 +172,11 @@ class TextTest(unittest.TestCase):
         self.assertNotIn("main", to_pending)
 
     def test_publishing_is_left_to_the_build_workflow(self):
-        script = STEPS["push"][1]
-        self.assertLess(script.index("git push"), script.index("gh workflow run build.yml --ref main"))
+        # One place starts it: the step that looks whether main is published, which comes after the push.
+        self.assertEqual([step_id for step_id, (_head, script) in STEPS.items() if "gh workflow run" in script],
+                         ["ensure"])
+        self.assertIn("gh workflow run build.yml --ref main", STEPS["ensure"][1])
+        self.assertLess(list(STEPS).index("push"), list(STEPS).index("ensure"))
         self.assertIn("workflow_dispatch:", BUILD)
         for copied in ("rr publish", "gh release", "release-bin"):
             self.assertNotIn(copied, TEXT)
@@ -188,7 +200,7 @@ done
 for word in "$@"; do
   case "$word" in
     fetch) [ -z "${FAKE_FETCH:-}" ] || sh "$FAKE_FETCH"; echo "fetched"; exit 0 ;;
-    draft|unittest|build|verify) echo "played $word"; exit 0 ;;
+    draft|unittest|build|verify|publish) echo "played $word"; exit 0 ;;
   esac
 done
 exec "$REAL_PYTHON" "$@"
@@ -215,8 +227,12 @@ sys.stdout.write(answer)
 """
 
 
-class ScriptTest(unittest.TestCase):
-    """Every step's script, run for real in a repository like the one the runner checks out."""
+class Harness(unittest.TestCase):
+    """What it takes to run the script of a workflow step for real: a repository like the one the
+    runner checks out, a remote that is a local bare repository, and stand-ins for gh and python3."""
+
+    STEPS = STEPS  # of the workflow whose steps are run
+    ENV = ENV
 
     def setUp(self):
         self._tmp = tempfile.TemporaryDirectory()
@@ -260,16 +276,17 @@ class ScriptTest(unittest.TestCase):
             "RUNNER_TEMP": str(self.work), "GITHUB_OUTPUT": str(self.work / "output"),
             "GITHUB_STEP_SUMMARY": str(self.work / "summary"), "GITHUB_REPOSITORY": "o/r",
             "GITHUB_SERVER_URL": "https://github.com", "GITHUB_RUN_ID": "7",
-            "GH_LOG": str(self.work / "gh.log"), "GH_ANSWERS": str(self.work / "answers.json"), **ENV}
+            "GH_LOG": str(self.work / "gh.log"), "GH_ANSWERS": str(self.work / "answers.json"), **self.ENV}
 
     def run_step(self, step_id, **env):
         """Run the script of a step as the runner does. Returns (exit code, what it printed, its outputs)."""
         for name in ("output", "summary"):
             (self.work / name).write_text("")
-        (self.work / "answers.json").write_text(json.dumps(self.answers))
+        # Asked for a list, gh answers with JSON; an empty list when the test says nothing else.
+        (self.work / "answers.json").write_text(json.dumps({"pr list": "[]", "issue list": "[]", **self.answers}))
         (self.work / "gh.log").write_text("")
         script = self.tmp / f"{step_id}.sh"
-        script.write_text(STEPS[step_id][1])
+        script.write_text(self.STEPS[step_id][1])
         result = subprocess.run(["bash", "--noprofile", "--norc", "-e", str(script)], cwd=self.repo,
                                 env={**self.env, **env}, capture_output=True, text=True, stdin=subprocess.DEVNULL)
         outputs = dict(line.split("=", 1) for line in (self.work / "output").read_text().splitlines())
@@ -285,6 +302,10 @@ class ScriptTest(unittest.TestCase):
         found = subprocess.run(["git", "rev-parse", "-q", "--verify", f"refs/heads/{name}"], cwd=self.remote,
                                capture_output=True, text=True, env=GIT_ENV)
         return found.stdout.strip() or None
+
+
+class ScriptTest(Harness):
+    """Every step's script of the sync workflow, run for real."""
 
     def upstream_moves(self):
         """What a fetch that found news leaves in the working tree."""
@@ -376,6 +397,52 @@ class ScriptTest(unittest.TestCase):
         (self.repo / "dist/catalog.json").write_text(json.dumps(catalog(rulesets)))
         (self.repo / "dist/manifest.json").write_text(json.dumps(manifest({"a": C2, "b": C1})))
 
+    def with_rules(self, root, contents):
+        """The catalog, the manifest and the standard files of a build made of these rules, written under root."""
+        (root / "catalog.json").write_text(json.dumps(catalog({name: len(rules) for name, rules in contents.items()})))
+        (root / "manifest.json").write_text(json.dumps(manifest({"a": C1, "b": C1})))
+        for name, rules in contents.items():
+            path = root / "standard" / f"{name}.list"
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(f"# name: {name}\n" + "".join(line + "\n" for line in rules))
+
+    def publish_rules(self, contents):
+        release = self.tmp / "release"
+        git("init", "-q", "-b", "release", str(release), cwd=self.tmp)
+        self.with_rules(release, contents)
+        (release / "surge").mkdir()
+        (release / "surge/other.list").write_text("x\n")     # the rest of a release is not needed and not taken
+        git("add", "-A", cwd=release)
+        git("commit", "-q", "-m", "release: x", cwd=release)
+        git("push", "-q", str(self.remote), "release", cwd=release)
+
+    def test_check_takes_the_published_rules_along_and_compares_rule_by_rule(self):
+        from tests.test_sync import PUBLISHED_RULES, lines
+        self.publish_rules(PUBLISHED_RULES)
+        (self.repo / "dist").mkdir()
+        self.with_rules(self.repo / "dist", {**PUBLISHED_RULES, "ai/openai": lines("fresh", 30)})
+        code, out, outputs = self.run_step("check")
+        self.assertEqual(code, 0, out)
+        self.assertEqual(outputs, {"verdict": "pass"})
+        baseline = self.work / "sync/baseline"
+        self.assertEqual((baseline / "standard/ai/ai.list").read_text().count("\n"), 1001)
+        self.assertFalse((baseline / "surge").exists())
+        self.assertNotIn("没有逐条比较", self.summary())
+        self.assertIn("| `ai/openai` | 合成 | 30 | 30 | 0 | 30 | 30 |", self.summary())
+
+    def test_check_asks_for_a_review_of_one_new_rule_that_is_very_wide(self):
+        from tests.test_sync import PUBLISHED_RULES
+        self.publish_rules(PUBLISHED_RULES)
+        (self.repo / "dist").mkdir()
+        wide = "IP-CIDR6,::/0"                          # instead of another rule: no count moves
+        self.with_rules(self.repo / "dist", {**PUBLISHED_RULES,
+                                             "direct/direct": [*PUBLISHED_RULES["direct/direct"][1:], wide]})
+        code, out, outputs = self.run_step("check")
+        self.assertEqual(code, 0, out)
+        self.assertEqual(outputs, {"verdict": "abnormal"})
+        self.assertIn(f"`{wide}`", self.summary())
+        self.assertIn("范围极大", self.summary())
+
     def test_check_passes_a_build_like_the_published_one(self):
         self.publish_release(BASE)
         self.build_dist({**BASE, "upstream/a/big": 990})
@@ -384,6 +451,7 @@ class ScriptTest(unittest.TestCase):
         self.assertEqual(outputs, {"verdict": "pass"})
         self.assertIn("**放行。**", self.summary())
         self.assertIn("| 1040 → 1030 |", self.summary())
+        self.assertIn("没有逐条比较", self.summary())      # this release has no standard files: counts only
         self.assertEqual(self.summary(), (self.work / "sync/report.md").read_text(encoding="utf-8"))
 
     def test_check_asks_for_a_review_without_failing_the_step(self):
@@ -394,12 +462,19 @@ class ScriptTest(unittest.TestCase):
         self.assertEqual(outputs, {"verdict": "abnormal"})
         self.assertIn("**需要过目，不自动发布。**", self.summary())
 
-    def test_check_passes_when_nothing_is_published_yet(self):
+    def test_check_fails_the_step_when_there_is_no_release_branch_to_compare_with(self):
+        # The branch was deleted, or the repository is new: either way nothing goes out unseen.
         self.build_dist(BASE)
-        code, out, outputs = self.run_step("check")
-        self.assertEqual(code, 0, out)
-        self.assertEqual(outputs, {"verdict": "pass"})
-        self.assertIn("线上还没有发布过", self.summary())
+        code, _out, outputs = self.run_step("check")
+        self.assertNotIn(code, (0, 3))
+        self.assertEqual(outputs, {})                        # no verdict: nothing is pushed, nobody is asked
+        self.assertIn("`release`", self.summary())
+        self.assertIn("没有", self.summary())
+        self.assertIn("build", self.summary())               # what to do about it
+        self.assertFalse((self.work / "sync/report.md").exists())
+
+    def test_the_workflow_never_asks_for_a_first_publish(self):
+        self.assertNotIn("--first-publish", TEXT)
 
     def test_check_fails_the_step_when_the_comparison_cannot_be_made(self):
         self.publish_release(BASE)
@@ -429,11 +504,49 @@ class ScriptTest(unittest.TestCase):
         self.assertEqual(code, 0, out)
         self.assertEqual(outputs, {"pushed": "true"})
         self.assertEqual(self.remote_ref("main"), commit)
-        self.assertEqual([call["args"] for call in self.gh_calls()],
-                         [["workflow", "run", "build.yml", "--ref", "main"]])
-        self.assertEqual(self.gh_calls()[0]["token"], TOKEN)
+        self.assertEqual(self.gh_calls(), [])              # the build is started by the step that follows
         self.assertIn(commit[:12], self.summary())
         self.assertNotIn(TOKEN, out + self.summary())
+
+    def fake_git(self, text):
+        """git as the step sees it; the real one is still there as $REAL_GIT."""
+        path = pathlib.Path(self.env["PATH"].split(os.pathsep)[0]) / "git"
+        path.write_text("#!/bin/sh\n" + text)
+        path.chmod(stat.S_IRWXU)
+        return {"REAL_GIT": shutil.which("git")}
+
+    def test_a_push_that_arrived_although_the_client_was_told_it_failed_counts_as_pushed(self):
+        commit = self.commit()
+        # The server takes the push; the connection breaks before the client hears of it.
+        lost = self.fake_git('for word in "$@"; do\n'
+                             '  if [ "$word" = push ]; then\n'
+                             '    "$REAL_GIT" "$@" || exit 97\n'
+                             '    echo "error: RPC failed; HTTP 502" >&2\n    exit 1\n  fi\ndone\n'
+                             'exec "$REAL_GIT" "$@"\n')
+        code, out, outputs = self.run_step("push", GH_TOKEN=TOKEN, GH_REPO="o/r", BASE=self.base, COMMIT=commit,
+                                           **lost)
+        self.assertEqual(code, 0, out)
+        self.assertEqual(self.remote_ref("main"), commit)
+        self.assertEqual(outputs, {"pushed": "true"})     # so the review is closed and the build is started
+        self.assertIn("RPC failed", out)
+        self.assertIn(commit[:12], self.summary())
+        self.assertNotIn("放弃", self.summary())
+        self.assertNotIn(TOKEN, out + self.summary())
+
+    def test_push_fails_when_nobody_can_say_where_main_is_afterwards(self):
+        commit = self.commit()
+        gone = self.fake_git('for word in "$@"; do\n'
+                             '  [ "$word" != push ] || { echo "fatal: unable to access" >&2; exit 128; }\n'
+                             'done\n'
+                             'count=$(cat "$RUNNER_TEMP/asked" 2>/dev/null || echo 0)\n'
+                             'echo $((count + 1)) > "$RUNNER_TEMP/asked"\n'
+                             '[ "$count" -lt 1 ] || { echo "fatal: unable to access" >&2; exit 128; }\n'
+                             'exec "$REAL_GIT" "$@"\n')
+        code, _out, outputs = self.run_step("push", GH_TOKEN=TOKEN, GH_REPO="o/r", BASE=self.base, COMMIT=commit,
+                                            **gone)
+        self.assertNotEqual(code, 0)
+        self.assertEqual(outputs, {})
+        self.assertNotIn("放弃", self.summary())
 
     def test_push_gives_up_without_failing_when_main_moved(self):
         commit = self.commit()
@@ -479,32 +592,127 @@ class ScriptTest(unittest.TestCase):
         self.assertIn("被拒绝", self.summary())
         self.assertNotIn(TOKEN, out + self.summary())
 
-    def test_push_fails_when_the_build_cannot_be_started(self):
+    # ensure
+
+    def build_runs(self, *items):
+        from tests.test_sync import runs
+        self.answers = {**self.answers, "api": json.dumps(runs(*items))}
+
+    def ensure(self, **env):
+        return self.run_step("ensure", GH_TOKEN=TOKEN, GH_REPO="o/r", **{"PUSHED": "", **env})
+
+    def started(self):
+        return [call["args"] for call in self.gh_calls() if call["args"][0] == "workflow"]
+
+    def test_ensure_asks_for_the_builds_of_the_commit_main_is_at(self):
+        from tests.test_sync import run
+        self.build_runs(run(head=self.base))
+        code, out, _outputs = self.ensure()
+        self.assertEqual(code, 0, out)
+        (asked,) = self.gh_calls()
+        self.assertEqual(asked["args"], [
+            "api", f"repos/o/r/actions/workflows/build.yml/runs?branch=main&head_sha={self.base}&per_page=100"])
+        self.assertEqual(asked["token"], TOKEN)
+        self.assertEqual(self.started(), [])
+        self.assertIn(self.base[:12], self.summary())
+        self.assertIn("已经有成功的 build 运行", self.summary())
+        self.assertNotIn(TOKEN, out + self.summary())
+
+    def test_ensure_leaves_a_build_that_is_waiting_or_running_alone(self):
+        from tests.test_sync import run
+        self.build_runs(run(head=self.base, conclusion="failure"), run(head=self.base, status="queued"))
+        code, out, _outputs = self.ensure()
+        self.assertEqual(code, 0, out)
+        self.assertEqual(self.started(), [])
+        self.assertIn("正在排队或运行", self.summary())
+
+    def test_ensure_starts_the_build_a_failed_one_left_undone_although_upstream_did_not_move(self):
+        from tests.test_sync import run
+        # Yesterday: pushed to main, the build failed. Today: no news upstream.
+        self.build_runs(run(head=self.base, conclusion="failure"), run(head=self.base, conclusion="cancelled"),
+                        run(head="f" * 40), run(head=self.base, event="pull_request"))
+        code, out, _outputs = self.ensure()
+        self.assertEqual(code, 0, out)
+        self.assertEqual(self.started(), [["workflow", "run", "build.yml", "--ref", "main"]])
+        self.assertIn(self.base[:12], self.summary())
+        self.assertIn("2 次 build 运行都没有成功", self.summary())
+        self.assertIn("启动", self.summary())
+
+    def test_ensure_starts_the_build_that_was_never_started(self):
+        self.build_runs()
+        code, out, _outputs = self.ensure()
+        self.assertEqual(code, 0, out)
+        self.assertEqual(self.started(), [["workflow", "run", "build.yml", "--ref", "main"]])
+        self.assertIn("没有找到它的 build 运行", self.summary())
+
+    def test_ensure_starts_the_build_for_the_commit_this_run_pushed(self):
         commit = self.commit()
-        self.answers = {"workflow run": {"exit": 1, "stderr": "HTTP 500\n"}}
-        code, _out, outputs = self.run_step("push", GH_TOKEN=TOKEN, GH_REPO="o/r", BASE=self.base, COMMIT=commit)
+        code, out, outputs = self.run_step("push", GH_TOKEN=TOKEN, GH_REPO="o/r", BASE=self.base, COMMIT=commit)
+        self.assertEqual((code, outputs), (0, {"pushed": "true"}), out)
+        self.build_runs()
+        code, out, _outputs = self.ensure(PUSHED="true")
+        self.assertEqual(code, 0, out)
+        asked, started = self.gh_calls()
+        self.assertIn(f"head_sha={commit}&", asked["args"][1])
+        self.assertEqual(started["args"], ["workflow", "run", "build.yml", "--ref", "main"])
+        self.assertIn(commit[:12], self.summary())
+        self.assertIn("刚推到 main", self.summary())
+
+    def test_ensure_tries_twice_and_fails_when_the_build_cannot_be_started(self):
+        self.build_runs()
+        self.answers["workflow run"] = {"exit": 1, "stderr": "HTTP 500\n"}
+        code, _out, _outputs = self.ensure()
         self.assertNotEqual(code, 0)
-        self.assertEqual(self.remote_ref("main"), commit)
-        self.assertEqual(len(self.gh_calls()), 2)  # tried again once
+        self.assertEqual(len(self.started()), 2)  # tried again once
         self.assertIn("build", self.summary())
         self.assertIn("手动", self.summary())
+
+    def test_ensure_fails_and_starts_nothing_when_the_runs_cannot_be_listed(self):
+        for answer in ({"exit": 1, "stderr": "HTTP 502\n"}, "<html>oops</html>", json.dumps({"message": "Not Found"})):
+            with self.subTest(answer=answer):
+                self.answers = {"api": answer}
+                code, _out, _outputs = self.ensure()
+                self.assertNotEqual(code, 0)
+                self.assertEqual(self.started(), [])
+                self.assertEqual(self.summary(), "")
+
+    def test_ensure_fails_when_it_cannot_tell_where_main_is(self):
+        self.build_runs()
+        elsewhere = self.tmp / "gitconfig-elsewhere"
+        git("config", "--file", str(elsewhere), f"url.file://{self.tmp}/not-there.git.insteadOf", REMOTE_URL,
+            cwd=self.tmp)
+        code, _out, _outputs = self.ensure(GIT_CONFIG_GLOBAL=str(elsewhere))
+        self.assertNotEqual(code, 0)
+        self.assertEqual(self.gh_calls(), [])
 
     # close
 
     def test_close_closes_the_pull_request_and_the_issue_that_asked_for_a_review(self):
-        self.answers = {"pr list": "12\n", "issue list": "30\n31\n"}
+        self.answers = {"pr list": json.dumps([pull(12)]), "issue list": json.dumps([issue(31), issue(30)])}
         code, out, _outputs = self.run_step("close", GH_TOKEN=TOKEN, GH_REPO="o/r", COMMIT="c" * 40)
         self.assertEqual(code, 0, out)
         calls = [call["args"] for call in self.gh_calls()]
-        self.assertEqual(calls[0][:8], ["pr", "list", "--head", "sync/pending", "--base", "main", "--state", "open"])
+        self.assertEqual(calls[0], ["pr", "list", "--head", "sync/pending", "--base", "main", "--state", "open",
+                                    "--json", "number,author,isCrossRepository"])
         self.assertEqual(calls[1][:3], ["pr", "close", "12"])
         self.assertEqual(calls[2][:4], ["issue", "list", "--state", "open"])
-        self.assertIn(f'select(.title == "{ENV["TITLE"]}")', calls[2][-1])
-        self.assertEqual([call[:3] for call in calls[3:]], [["issue", "close", "30"], ["issue", "close", "31"]])
+        self.assertEqual(calls[2][-2:], ["--json", "number,title,author"])
+        self.assertEqual([call[:3] for call in calls[3:]], [["issue", "close", "31"], ["issue", "close", "30"]])
         for call in (calls[1], calls[3], calls[4]):
             self.assertEqual(call[3], "--comment")
             self.assertIn("c" * 12, call[4])
             self.assertIn("自动", call[4])
+
+    def test_close_leaves_alone_what_the_bot_did_not_open(self):
+        # A person's issue with the very same title, a person's pull request from the pending branch,
+        # and a pull request from a fork whose branch has that name.
+        self.answers = {"pr list": json.dumps([pull(13, BY_PERSON), pull(14, BY_PERSON, fork=True), pull(12)]),
+                        "issue list": json.dumps([issue(7, BY_PERSON), issue(30),
+                                                  issue(8, title="Something else")])}
+        code, out, _outputs = self.run_step("close", GH_TOKEN=TOKEN, GH_REPO="o/r", COMMIT="c" * 40)
+        self.assertEqual(code, 0, out)
+        closed = [call["args"][:3] for call in self.gh_calls() if call["args"][1] == "close"]
+        self.assertEqual(closed, [["pr", "close", "12"], ["issue", "close", "30"]])
 
     def test_close_does_nothing_when_nothing_is_open(self):
         code, out, _outputs = self.run_step("close", GH_TOKEN=TOKEN, GH_REPO="o/r", COMMIT="c" * 40)
@@ -560,7 +768,7 @@ class ScriptTest(unittest.TestCase):
 
     def test_review_updates_the_pull_request_that_is_already_open(self):
         commit = self.commit()
-        self.answers = {"pr list": "12\n"}
+        self.answers = {"pr list": json.dumps([pull(12)])}
         code, out, _outputs = self.review(commit)
         self.assertEqual(code, 0, out)
         _listed, patched = self.gh_calls()
@@ -578,7 +786,7 @@ class ScriptTest(unittest.TestCase):
         self.assertEqual(self.remote_ref("sync/pending"), commit)
         _listed, _refused, issues, created = self.gh_calls()
         self.assertEqual(issues["args"][:4], ["issue", "list", "--state", "open"])
-        self.assertIn(f'select(.title == "{ENV["TITLE"]}")', issues["args"][-1])
+        self.assertEqual(issues["args"][-2:], ["--json", "number,title,author"])
         self.assertEqual(created["args"][:4], ["issue", "create", "--title", ENV["TITLE"]])
         self.assertIn("](https://github.com/o/r/compare/main...sync/pending?expand=1)", created["body"])
         self.assertIn("开的是 issue", created["body"])
@@ -586,7 +794,8 @@ class ScriptTest(unittest.TestCase):
 
     def test_review_comments_on_the_issue_that_is_already_open(self):
         commit = self.commit()
-        self.answers = {"pr create": {"exit": 1, "stderr": "not permitted\n"}, "issue list": "9\n"}
+        self.answers = {"pr create": {"exit": 1, "stderr": "not permitted\n"},
+                        "issue list": json.dumps([issue(7, BY_PERSON), issue(9)])}
         code, out, _outputs = self.review(commit)
         self.assertEqual(code, 0, out)
         *_, commented = self.gh_calls()
@@ -595,6 +804,23 @@ class ScriptTest(unittest.TestCase):
         self.assertEqual([call["args"][:2] for call in self.gh_calls()],
                          [["pr", "list"], ["pr", "create"], ["issue", "list"], ["issue", "comment"]])
         self.assertIn("https://github.com/o/r/issues/9", self.summary())
+
+    def test_review_does_not_write_into_a_pull_request_or_an_issue_of_somebody_else(self):
+        commit = self.commit()
+        # Somebody opened a pull request from a fork branch named like the pending one, and an issue
+        # with the title of ours. Neither is where the review is asked for.
+        self.answers = {"pr list": json.dumps([pull(66, BY_PERSON, fork=True), pull(67, BY_PERSON)]),
+                        "pr create": {"exit": 1, "stderr": "not permitted\n"},
+                        "issue list": json.dumps([issue(7, BY_PERSON)]),
+                        "issue create": "https://github.com/o/r/issues/9\n"}
+        code, out, _outputs = self.review(commit)
+        self.assertEqual(code, 0, out)
+        self.assertEqual([call["args"][:2] for call in self.gh_calls()],
+                         [["pr", "list"], ["pr", "create"], ["issue", "list"], ["issue", "create"]])
+        self.assertIn("https://github.com/o/r/issues/9", self.summary())
+
+    def test_the_title_is_the_one_the_tests_of_the_comparison_use(self):
+        self.assertEqual(ENV["TITLE"], TITLE)
 
     def test_review_fails_when_nobody_could_be_told(self):
         commit = self.commit()
@@ -625,15 +851,27 @@ class ReadmeTest(unittest.TestCase):
         (minute, hour), = re.findall(r'- cron: "(\d+) (\d+) \* \* \*"', TEXT)
         self.assertIn(f"每天 UTC {hour}:{minute}（北京时间 {(int(hour) + 8) % 24}:{minute}）", section)
         limits = Limits()
-        self.assertEqual(section.count(f"少了 {limits.max_drop:g}% 以上"), 2)    # a source, and a bundle
-        self.assertEqual(section.count(f"多了 {limits.max_growth:g}% 以上"), 2)
-        self.assertIn(f"变化不到 {limits.min_change} 条的不算", section)
-        self.assertIn(f"规则数变化最大的 {SHOWN_CHANGES} 份", section)
+        self.assertEqual(section.count(f"被删掉的超过线上条数的 {limits.max_drop:g}%"), 2)    # a source, and a bundle
+        self.assertEqual(section.count(f"新增的超过线上条数的 {limits.max_growth:g}%"), 2)
+        self.assertIn(f"条数比线上少了 {limits.max_drop:g}% 以上，或者多了 {limits.max_growth:g}% 以上", section)
+        self.assertIn(f"增删不到 {limits.min_change} 条的不算", section)
+        self.assertIn(f"增删最多的 {SHOWN_CHANGES} 份规则集", section)
+        for wide in (f"IPv4 前缀短于 /{WIDE_IPV4} 的网段", f"IPv6 前缀短于 /{WIDE_IPV6} 的网段",
+                     f"不到 {WIDE_KEYWORD} 个字符的关键字", "只有一段的域名后缀", "线上同名规则集里已经有的不算"):
+            self.assertIn(wide, section)
         self.assertIn(f"`{PENDING_BRANCH}`", section)
         self.assertIn(f"“{ENV['TITLE']}”", section)
         self.assertIn("gh workflow run sync.yml", section)
+        self.assertIn("没有一次成功的 `build` 运行，也没有正在排队或运行的", section)   # what the ensure step acts on
+        self.assertIn("新仓库第一次要先让 `build` 发布一次", section)                     # a baseline is required
+        self.assertIn("gh workflow run build.yml --ref main", section)
         local = readme[readme.index("\n## 本地怎么跑\n"):]
+        self.assertIn("只更新、评论和关闭它自己开的 PR 和 issue", section)
+        for command in ("sync-message", "sync-note", "sync-pushed", "sync-published", "sync-own"):
+            self.assertIn(f"`{command}`", local)
         self.assertIn("python3 -m rr sync-check --baseline DIR", local)
+        self.assertIn("git archive FETCH_HEAD catalog.json manifest.json standard", local)
         self.assertIn(f"`--max-drop {limits.max_drop:g}`、`--max-growth {limits.max_growth:g}`", local)
         self.assertIn(f"`--min-change {limits.min_change}`", local)
         self.assertIn(f"退出码 {PASS} 是放行，{ABNORMAL} 是有异常", local)
+        self.assertIn("`--first-publish`", local)

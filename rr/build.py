@@ -58,13 +58,17 @@ def _binary_checksums(out_dir: Path) -> bytes:
 
 
 def _provenance(built: Built) -> bytes:
-    """One 'TYPE<TAB>value<TAB>origin[,origin...]' line per rule, in the order of the standard file."""
+    """One 'TYPE<TAB>value<TAB>origin[,origin...]' line per rule, in the order of the standard file.
+
+    The first two columns joined by a comma are the line of the standard
+    file: the value of a no-resolve rule ends in ',no-resolve' here too.
+    """
     lines = []
     for rule in built.ruleset.rules:
         if "\t" in rule.value:
             raise BuildError(f"{built.ruleset.name}: {rule.kind.value},{rule.value!r} has a tab in it, "
                              "so it cannot be written to a provenance file")
-        lines.append(f"{rule.kind.value}\t{rule.value}\t{','.join(built.origins[rule])}\n")
+        lines.append(f"{str(rule).replace(',', chr(9), 1)}\t{','.join(built.origins[rule])}\n")
     return "".join(lines).encode()
 
 

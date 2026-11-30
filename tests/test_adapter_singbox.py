@@ -2,7 +2,7 @@ import json
 import unittest
 from rr.adapters import singbox
 from rr.model import Kind, Rule, RuleSet, sort_rules
-from tests.test_adapters_text import MERGED, MIX, REGEX
+from tests.test_adapters_text import BOTH, MERGED, MIX, REGEX
 
 ASN_ONLY = RuleSet(name="upstream/t/asn", source="t", origin="asn.list", rules=(Rule(Kind.IP_ASN, "13335"),))
 PORTS = RuleSet(name="upstream/t/ports", source="t", origin="ports.list", rules=sort_rules([
@@ -59,3 +59,30 @@ class SingboxTest(unittest.TestCase):
         out = singbox.emit_all([MERGED], {})
         self.assertEqual(out.refs["streaming/netflix"], {"path": "sing-box/streaming/netflix.json",
                                                          "binary": "sing-box/streaming/netflix.srs"})
+
+
+class NoResolveTest(unittest.TestCase):
+    """sing-box has no such option: the two spellings of a network are one entry."""
+
+    def networks(self, rs):
+        return json.loads(singbox.emit_all([rs], {"t": "MIT"}).files[f"sing-box/{rs.name}.json"])["rules"][0]["ip_cidr"]
+
+    def test_a_raw_list_keeps_its_networks_as_upstream_wrote_them_each_once(self):
+        self.assertEqual(self.networks(BOTH), ["10.0.0.0/25", "10.0.0.128/25", "2001:db8::/32"])
+        out = singbox.emit_all([BOTH], {"t": "MIT"})
+        self.assertEqual(out.omitted, {"upstream/t/both": {"IP-ASN": 2}})
+
+    def test_above_the_raw_layer_networks_are_collapsed_across_the_two_spellings(self):
+        # What the merge leaves: collapsed within each spelling, so a neighbour of the other spelling stays apart.
+        merged = RuleSet(name="geoip/x", source="", origin="", layer="merged", credits=(("t", "MIT"),),
+                         rules=sort_rules([Rule(Kind.IP_CIDR, "10.0.0.0/25"), Rule(Kind.IP_CIDR, "10.0.0.128/25", True),
+                                           Rule(Kind.IP_CIDR, "10.9.0.0/16", True), Rule(Kind.IP_CIDR, "10.9.1.0/24"),
+                                           Rule(Kind.IP_CIDR6, "2001:db8::/33"),
+                                           Rule(Kind.IP_CIDR6, "2001:db8:8000::/33", True)]))
+        self.assertEqual(self.networks(merged), ["10.0.0.0/24", "10.9.0.0/16", "2001:db8::/32"])
+
+    def test_a_rule_set_in_one_spelling_only_is_written_as_it_is(self):
+        for flag in (False, True):
+            rules = sort_rules([Rule(Kind.IP_CIDR, "10.0.0.0/25", flag), Rule(Kind.IP_CIDR, "10.0.0.128/25", flag)])
+            raw = RuleSet(name="upstream/t/one", source="t", origin="one.list", rules=rules)
+            self.assertEqual(self.networks(raw), ["10.0.0.0/25", "10.0.0.128/25"])

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import functools
+import json
 import os
 import sys
 import urllib.request
@@ -14,12 +15,13 @@ from rr.build import build
 from rr.draft import draft, load_graphs, write_draft
 from rr.fetch import FetchError, update_source
 from rr.model import ParseError
-from rr.publish import PublishError, publish
+from rr.publish import PublishError, package_state, publish
 from rr.rawlayer import BuildError, build_raw_layer
 from rr.recipes import load_recipes
 from rr.sources import dump_lock, load_lock, load_sources
 from rr.sync import (ABNORMAL, OUTCOMES, PASS, STAGES, Limits, SyncError, commit_message, compare, load_snapshot,
-                     lock_changes, render_report, review_note)
+                     lock_changes, own_requests, publish_state, push_outcome, render_report, review_note,
+                     rule_reader)
 from rr.tools import ToolError, compile_srs, ensure_tools
 from rr.verify import verify
 
@@ -114,15 +116,36 @@ def _cmd_publish(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_package_state(args: argparse.Namespace) -> int:
+    try:
+        release = json.loads(Path(args.release).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise PublishError(f"{args.release}: cannot be read: {exc}") from None
+    print(package_state(release, args.asset))
+    return 0
+
+
 def _cmd_sync_check(args: argparse.Namespace) -> int:
     out = Path(args.out)
     current = load_snapshot(out)
     if current is None:
         raise SyncError(f"{out} has no catalog.json and manifest.json; run `python3 -m rr build` first")
-    baseline = load_snapshot(Path(args.baseline))  # None: nothing is published yet
+    baseline = load_snapshot(Path(args.baseline))
+    if baseline is None and not args.first_publish:
+        # A release branch that was deleted must not pass for a repository that never published:
+        # the build would go out with nothing to compare it with.
+        raise SyncError(f"{args.baseline} has no catalog.json and manifest.json: there is no baseline to compare "
+                        "with. If nothing was ever published, publish once with the build workflow, or pass "
+                        "--first-publish")
+    # The rules themselves are compared when the baseline came with its standard files.
+    baseline_rules = rule_reader(Path(args.baseline), baseline) if baseline is not None else None
+    current_rules = rule_reader(out, current)
+    if baseline_rules is not None and current_rules is None:
+        raise SyncError(f"{out} has no standard files to compare with those of the baseline; "
+                        "run `python3 -m rr build` first")
     pending = load_recipes(Path.cwd() / "rules").pending
-    result = compare(baseline, current, pending=pending, limits=Limits(
-        max_drop=args.max_drop, max_growth=args.max_growth, min_change=args.min_change))
+    result = compare(baseline, current, pending=pending, baseline_rules=baseline_rules, current_rules=current_rules,
+                     limits=Limits(max_drop=args.max_drop, max_growth=args.max_growth, min_change=args.min_change))
     report = render_report(result)
     if args.report:
         Path(args.report).parent.mkdir(parents=True, exist_ok=True)
@@ -158,6 +181,32 @@ def _cmd_sync_note(args: argparse.Namespace) -> int:
     print(review_note(outcomes=dict(args.stage or ()), logs=logs, updates=updates, run_url=args.run_url,
                       pr_url=args.pr_url,
                       report=report.read_text(encoding="utf-8") if report and report.is_file() else None), end="")
+    return 0
+
+
+def _cmd_sync_pushed(args: argparse.Namespace) -> int:
+    print(push_outcome(base=args.base, commit=args.commit, head=args.head))
+    return 0
+
+
+def _answer(path: str) -> object:
+    """What gh answered, saved as JSON by the workflow."""
+    try:
+        return json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise SyncError(f"{path}: cannot be read: {exc}") from None
+
+
+def _cmd_sync_published(args: argparse.Namespace) -> int:
+    state, ended = publish_state(args.head, _answer(args.runs))
+    print(state, ended)
+    return 0
+
+
+def _cmd_sync_own(args: argparse.Namespace) -> int:
+    numbers = own_requests(_answer(args.listing), title=args.title)
+    for number in numbers[:1] if args.first else numbers:
+        print(number)
     return 0
 
 
@@ -214,22 +263,34 @@ def main(argv: Sequence[str] | None = None) -> int:
     publish_cmd.add_argument("--out", default="dist", metavar="DIR", help="directory to publish (default: dist)")
     publish_cmd.set_defaults(run=_cmd_publish)
 
+    package = commands.add_parser(
+        "package-state", help="print whether a GitHub release holds its package file: present or missing")
+    package.add_argument("--release", required=True, metavar="FILE",
+                         help="the release, as the GitHub API describes it (JSON)")
+    package.add_argument("--asset", required=True, metavar="NAME", help="the file name of the package")
+    package.set_defaults(run=_cmd_package_state)
+
     defaults = Limits()
     check = commands.add_parser(
         "sync-check", help="compare a build with the published one: may it be published unseen?",
         description="Exit code 0: nothing a person has to look at. 3: a person has to look, the report says at "
                     "what. Anything else: the comparison could not be made.")
     check.add_argument("--baseline", required=True, metavar="DIR",
-                       help="directory with catalog.json and manifest.json of the published build; "
-                            "when neither is there, nothing is published yet and the build passes")
+                       help="directory with catalog.json and manifest.json of the published build, and with its "
+                            "standard/ directory when the rules themselves are to be compared")
+    check.add_argument("--first-publish", action="store_true",
+                       help="let a build pass when the baseline directory has neither file, because nothing "
+                            "was ever published; without this option a missing baseline is an error")
     check.add_argument("--out", default="dist", metavar="DIR", help="the build to check (default: dist)")
     check.add_argument("--report", metavar="FILE", help="write the report here as Markdown instead of printing it")
     check.add_argument("--max-drop", type=_percent, default=defaults.max_drop, metavar="PERCENT",
-                       help="a source or a bundle may lose this share of its rules (default: %(default)g)")
+                       help="a source or a bundle may lose this share of its published rules "
+                            "(default: %(default)g)")
     check.add_argument("--max-growth", type=_percent, default=defaults.max_growth, metavar="PERCENT",
-                       help="a source or a bundle may grow by this share (default: %(default)g)")
+                       help="a source or a bundle may get new rules up to this share of its published ones "
+                            "(default: %(default)g)")
     check.add_argument("--min-change", type=_count, default=defaults.min_change, metavar="RULES",
-                       help="a change of fewer rules than this never counts (default: %(default)s)")
+                       help="fewer rules than this, gone or new, never count (default: %(default)s)")
     check.set_defaults(run=_cmd_sync_check)
 
     message = commands.add_parser("sync-message", help="print the message of the commit a sync makes")
@@ -248,6 +309,32 @@ def main(argv: Sequence[str] | None = None) -> int:
                       help="where a pull request can be opened from the pending branch; "
                            "for a note that goes into an issue")
     note.set_defaults(run=_cmd_sync_note)
+
+    pushed = commands.add_parser(
+        "sync-pushed", help="print what became of the push a sync made: pushed, refused or moved")
+    pushed.add_argument("--base", required=True, metavar="SHA", help="the commit of main the sync started from")
+    pushed.add_argument("--commit", required=True, metavar="SHA", help="the commit the sync pushed")
+    pushed.add_argument("--head", required=True, metavar="SHA", help="the commit main is at now")
+    pushed.set_defaults(run=_cmd_sync_pushed)
+
+    published = commands.add_parser(
+        "sync-published", help="print whether a commit of main was published: published, underway or missing",
+        description="Prints the state and the number of build runs of the commit that ended without success.")
+    published.add_argument("--head", required=True, metavar="SHA", help="the commit main is at")
+    published.add_argument("--runs", required=True, metavar="FILE",
+                           help="the runs of the build workflow, as the GitHub API lists them (JSON)")
+    published.set_defaults(run=_cmd_sync_published)
+
+    own = commands.add_parser(
+        "sync-own", help="print the numbers of the pull requests or issues the sync opened itself",
+        description="Ours is what the bot of the workflow opened: an issue under the given title, a pull request "
+                    "from a branch of this repository.")
+    own.add_argument("--listing", required=True, metavar="FILE",
+                     help="what `gh pr list --json number,author,isCrossRepository` or "
+                          "`gh issue list --json number,title,author` answered")
+    own.add_argument("--title", metavar="TITLE", help="for issues: the title the sync opens them under")
+    own.add_argument("--first", action="store_true", help="print the first one only")
+    own.set_defaults(run=_cmd_sync_own)
 
     args = parser.parse_args(argv)
     try:

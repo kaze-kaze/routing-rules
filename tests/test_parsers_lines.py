@@ -12,8 +12,8 @@ SURGE = "\r\n".join([
     "URL-REGEX,^https?://a\\.example\\.com/x,y", "DEST-PORT,7680", f"AND,{LOGICAL}", ""])
 WANT = sort_rules([
     Rule(Kind.DOMAIN_SUFFIX, "telegram.org"), Rule(Kind.DOMAIN, "api.telegram.org"),
-    Rule(Kind.IP_CIDR, "91.108.4.0/22"), Rule(Kind.IP_CIDR6, "2001:67c:4e8::/48"),
-    Rule(Kind.IP_ASN, "62041"), Rule(Kind.DOMAIN_KEYWORD, "telegram"),
+    Rule(Kind.IP_CIDR, "91.108.4.0/22", True), Rule(Kind.IP_CIDR6, "2001:67c:4e8::/48", True),
+    Rule(Kind.IP_ASN, "62041", True), Rule(Kind.DOMAIN_KEYWORD, "telegram"),
     Rule(Kind.DOMAIN_WILDCARD, "dl-*.mypikpak.com"),
     Rule(Kind.DOMAIN_REGEX, "^re[0-9]+\\.example\\.net$"), Rule(Kind.PROCESS_NAME, "Telegram"),
     Rule(Kind.USER_AGENT, "Naver TV*"), Rule(Kind.URL_REGEX, "^https?://a\\.example\\.com/x,y"),
@@ -40,6 +40,12 @@ class SurgeTest(unittest.TestCase):
             with self.subTest(text=text), self.assertRaises(ParseError):
                 surge.parse(text, "t:x.list")
 
+    def test_a_logical_rule_with_a_bad_sub_rule_is_an_error_with_its_location(self):
+        with self.assertRaises(ParseError) as cm:
+            surge.parse("DOMAIN,a.com\nAND,((DEST-PORT,invalid),(DOMAIN,a.com))\n", "t:x.list")
+        self.assertIn("t:x.list:2: ", str(cm.exception))
+        self.assertIn("DEST-PORT,invalid", str(cm.exception))
+
     def test_trailing_options_are_not_part_of_the_value(self):
         text = ("PROCESS-NAME,Thunder,extended-matching\n"
                 "URL-REGEX,^a{1,3}$,extended-matching\n"
@@ -48,6 +54,25 @@ class SurgeTest(unittest.TestCase):
         self.assertEqual(surge.parse(text, "t:x.list").rules, sort_rules([
             Rule(Kind.PROCESS_NAME, "Thunder"), Rule(Kind.URL_REGEX, "^a{1,3}$"),
             Rule(Kind.DOMAIN_REGEX, "^b{2,3}\\.example\\.com$"), Rule(Kind.USER_AGENT, "Foo*")]))
+
+    def test_no_resolve_is_kept_on_ip_rules_exactly_as_upstream_wrote_it(self):
+        # The two lists of one upstream differ in nothing but this: one resolves, the other does not.
+        resolving = "IP-CIDR,24.199.123.28/32\nIP-CIDR6,2001:db8::/32\nIP-ASN,14061\n"
+        literal = ("IP-CIDR,24.199.123.28/32,no-resolve\nIP-CIDR6,2001:db8::/32 , no-resolve\n"
+                   "IP-ASN,14061,extended-matching,no-resolve\n")
+        self.assertEqual(surge.parse(resolving, "t:x.list").rules, (
+            Rule(Kind.IP_CIDR, "24.199.123.28/32"), Rule(Kind.IP_CIDR6, "2001:db8::/32"), Rule(Kind.IP_ASN, "14061")))
+        self.assertEqual(surge.parse(literal, "t:x.list").rules, (
+            Rule(Kind.IP_CIDR, "24.199.123.28/32", True), Rule(Kind.IP_CIDR6, "2001:db8::/32", True),
+            Rule(Kind.IP_ASN, "14061", True)))
+        # Both spellings in one list are two rules.
+        both = surge.parse("IP-CIDR,10.0.0.0/8,no-resolve\nIP-CIDR,10.0.0.0/8\n", "t:x.list").rules
+        self.assertEqual(both, (Rule(Kind.IP_CIDR, "10.0.0.0/8"), Rule(Kind.IP_CIDR, "10.0.0.0/8", True)))
+
+    def test_no_resolve_on_a_rule_that_is_not_about_addresses_is_dropped_as_before(self):
+        text = "DOMAIN,a.com,no-resolve\nPROCESS-NAME,Thunder,no-resolve\nDEST-PORT,80,no-resolve\n"
+        self.assertEqual(surge.parse(text, "t:x.list").rules, sort_rules([
+            Rule(Kind.DOMAIN, "a.com"), Rule(Kind.PROCESS_NAME, "Thunder"), Rule(Kind.DEST_PORT, "80")]))
 
     def test_unknown_options_on_process_name_and_user_agent_are_errors(self):
         cases = {"USER-AGENT,Foo*,PROXY\n": "t:x.list:1: unknown option 'PROXY'",
@@ -76,6 +101,12 @@ class OtherLineParsersTest(unittest.TestCase):
                          (Rule(Kind.IP_CIDR, "1.0.1.0/24"), Rule(Kind.IP_CIDR6, "2001:250::/35")))
         with self.assertRaises(ParseError):
             cidr.parse("4134\n", "t:asns.txt")
+
+    def test_a_plain_network_list_knows_no_option_so_its_networks_resolve(self):
+        rules = cidr.parse("1.0.1.0/24\n2001:250::/35\n", "t:china.txt").rules
+        self.assertEqual([rule.no_resolve for rule in rules], [False, False])
+        with self.assertRaises(ParseError):
+            cidr.parse("1.0.1.0/24,no-resolve\n", "t:china.txt")
 
     def test_registry(self):
         self.assertLessEqual({"surge", "domainset", "dnsmasq", "cidr"}, set(FILE_PARSERS))

@@ -6,7 +6,7 @@ from __future__ import annotations
 import json
 from collections.abc import Mapping, Sequence
 
-from rr.adapters import CAPS, AdapterOutput, count_omitted, is_pattern, split_supported
+from rr.adapters import CAPS, AdapterOutput, count_omitted, is_pattern, split_supported, without_no_resolve
 from rr.model import Kind, Rule, RuleSet
 from rr.wildcard import wildcard_to_regex
 
@@ -50,7 +50,7 @@ def emit_all(rulesets: Sequence[RuleSet], licenses: Mapping[str, str]) -> Adapte
         if not kept:
             continue
         path = f"{NAME}/{rs.name}.json"
-        text = json.dumps(_document(kept), ensure_ascii=False, indent=2) + "\n"
+        text = json.dumps(_document(without_no_resolve(rs, kept)), ensure_ascii=False, indent=2) + "\n"
         out.files[path] = text.encode()
         out.refs[rs.name] = {"path": path, "binary": f"{NAME}/{rs.name}.srs"}
     return out

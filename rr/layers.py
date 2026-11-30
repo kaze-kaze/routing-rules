@@ -43,7 +43,7 @@ class Layers:
 
 
 def _line(rule: Rule) -> str:
-    return f"{rule.kind.value},{rule.value}"
+    return str(rule)
 
 
 def _reconcile(raw_names: frozenset[str], recipes: Recipes, custom: Custom,

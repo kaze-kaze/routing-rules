@@ -9,8 +9,10 @@ import tempfile
 import unittest
 from rr.build import build
 from rr.cli import main
-from rr.sync import (ABNORMAL, PASS, PENDING_BRANCH, STAGES, Limits, SyncError, commit_message, compare,
-                     load_snapshot, lock_changes, read_snapshot, render_report, review_note)
+from rr.sync import (ABNORMAL, BOT, MISSING, MOVED, PASS, PENDING_BRANCH, PUBLISHED, PUSHED, REFUSED, SHOWN_RULES,
+                     STAGES, UNDERWAY, WIDE_IPV4, WIDE_IPV6, WIDE_KEYWORD, Limits, SyncError, commit_message, compare,
+                     load_snapshot, lock_changes, own_requests, publish_state, push_outcome, read_snapshot,
+                     render_report, review_note, rule_reader, wide_reason)
 
 C1, C2, C3 = "1" * 40, "2" * 40, "3" * 40
 RULES_UPSTREAM = '''[draft]
@@ -324,6 +326,247 @@ class CompareTest(unittest.TestCase):
         self.assertTrue(result.passes)  # waiting for a place is reported, it does not hold anything back
 
 
+def lines(prefix, count, start=0):
+    return [f"DOMAIN,{prefix}{number}.example" for number in range(start, start + count)]
+
+
+def build_of(contents):
+    """A build from its rules: rule set -> lines. Returns (snapshot, how to read the rules of a rule set)."""
+    snap = snapshot({name: len(rules) for name, rules in contents.items()})
+    return snap, lambda name: frozenset(contents[name])
+
+
+# What is published in the tests below: two lists of source a, one of source b, a service and two bundles.
+PUBLISHED_RULES = {"upstream/a/big": lines("big", 1000), "upstream/a/small": lines("small", 40),
+                   "upstream/b/only": lines("only", 500), "ai/openai": lines("openai", 30),
+                   "ai/ai": lines("ai", 1000), "direct/direct": [*lines("direct", 299), "IP-CIDR,10.0.0.0/8"]}
+
+
+class ContentTest(unittest.TestCase):
+    """With the standard files of both builds the comparison sees which rules came and went,
+    not only how many there are."""
+
+    def compare(self, changes, **kwargs):
+        old, old_rules = build_of(PUBLISHED_RULES)
+        new, new_rules = build_of({**PUBLISHED_RULES, **changes})
+        return compare(old, new, baseline_rules=old_rules, current_rules=new_rules, **kwargs)
+
+    def test_the_same_rules_pass_and_nothing_is_listed(self):
+        result = self.compare({})
+        self.assertTrue(result.contents)
+        self.assertEqual((result.problems, result.changed, result.wide, result.churned), ((), (), (), ()))
+
+    def test_a_bundle_whose_rules_were_swapped_is_caught_although_its_count_did_not_move(self):
+        swapped = [*lines("ai", 890), *lines("other", 110)]                # 110 of 1000 gone, 110 others instead
+        result = self.compare({"ai/ai": swapped})
+        (problem,) = result.problems
+        self.assertIn("全集 ai/ai ", problem)
+        self.assertIn("删掉了 110 条", problem)
+        self.assertIn("11.00%", problem)
+        self.assertIn("10%", problem)
+        self.assertIn("1000 → 1000", problem)
+        (change,) = result.changed
+        self.assertEqual((change.name, change.old, change.new, change.added, change.removed),
+                         ("ai/ai", 1000, 1000, 110, 110))
+
+    def test_a_source_whose_rules_were_swapped_is_caught_too(self):
+        # source a: 1040 rules, 105 of one list replaced by 105 others
+        result = self.compare({"upstream/a/big": [*lines("big", 895), *lines("new", 105)]})
+        (problem,) = result.problems
+        self.assertIn("来源 a ", problem)
+        self.assertIn("删掉了 105 条", problem)
+        self.assertIn("10.10%", problem)
+        source = result.sources[0]
+        self.assertEqual((source.id, source.old_total, source.new_total, source.added, source.removed),
+                         ("a", 1040, 1040, 105, 105))
+
+    def test_a_source_that_had_no_rules_at_all_is_reported_when_it_gets_many(self):
+        # Every list of source c was empty in the published build: it is known there, with no rules.
+        commits = {"a": C1, "b": C1, "c": C1}
+        contents = {**PUBLISHED_RULES, "upstream/c/fresh": lines("fresh", 25)}
+        published = snapshot({name: len(rules) for name, rules in PUBLISHED_RULES.items()}, commits)
+        built = snapshot({name: len(rules) for name, rules in contents.items()}, commits)
+        result = compare(published, built, baseline_rules=lambda name: frozenset(PUBLISHED_RULES[name]),
+                         current_rules=lambda name: frozenset(contents[name]))
+        (problem,) = result.problems
+        self.assertIn("来源 c ", problem)
+        self.assertIn("新增了 25 条", problem)
+        self.assertIn("线上原来一条也没有", problem)          # there is no share of nothing to give
+        self.assertIn("来源 c", render_report(result))
+
+    def test_what_was_added_counts_against_the_growth_limit_whatever_was_removed(self):
+        # +301 and -300: the count moves by one, the content by a third
+        result = self.compare({"ai/ai": [*lines("ai", 700), *lines("other", 301)]})
+        self.assertEqual(len(result.problems), 2)
+        removed, added = result.problems
+        self.assertIn("删掉了 300 条", removed)
+        self.assertIn("新增了 301 条", added)
+        self.assertIn("30.10%", added)
+        self.assertIn("30%", added)
+
+    def test_the_limits_are_shares_of_the_published_rules_and_exactly_at_the_limit_is_fine(self):
+        self.assertEqual(self.compare({"ai/ai": [*lines("ai", 900), *lines("other", 100)]}).problems, ())
+        self.assertEqual(len(self.compare({"ai/ai": [*lines("ai", 899), *lines("other", 101)]}).problems), 1)
+        self.assertEqual(self.compare({"ai/ai": [*lines("ai", 1000), *lines("other", 300)]}).problems, ())
+        self.assertEqual(len(self.compare({"ai/ai": [*lines("ai", 1000), *lines("other", 301)]}).problems), 1)
+
+    def test_fewer_than_twenty_rules_either_way_never_count(self):
+        # a third of the service list swapped: 10 rules
+        small = {"upstream/a/small": [*lines("small", 21), *lines("new", 19)], "ai/openai": lines("x", 30)}
+        self.assertEqual(self.compare(small).problems, ())
+        tiny = {**PUBLISHED_RULES, "direct/direct": lines("direct", 40)}
+        old, old_rules = build_of(tiny)
+        for swapped, problems in ((19, 0), (20, 1)):
+            new, new_rules = build_of({**tiny, "direct/direct": [*lines("direct", 40 - swapped), *lines("n", swapped)]})
+            result = compare(old, new, baseline_rules=old_rules, current_rules=new_rules)
+            self.assertEqual(len(result.problems), problems * 2, swapped)   # 20 of 40 is beyond both limits
+
+    def test_the_limits_can_be_set(self):
+        swapped = {"ai/ai": [*lines("ai", 950), *lines("other", 50)]}
+        self.assertEqual(self.compare(swapped).problems, ())
+        self.assertEqual(len(self.compare(swapped, limits=Limits(max_drop=4, max_growth=4)).problems), 2)
+        self.assertEqual(self.compare(swapped, limits=Limits(max_drop=4, max_growth=4, min_change=51)).problems, ())
+
+    def test_a_merged_rule_set_may_change_as_it_likes_and_is_listed_with_what_came_and_went(self):
+        result = self.compare({"ai/openai": lines("fresh", 30)})
+        self.assertEqual(result.problems, ())
+        self.assertEqual([(c.name, c.added, c.removed) for c in result.changed], [("ai/openai", 30, 30)])
+
+    def test_changes_are_listed_by_how_many_rules_came_and_went(self):
+        result = self.compare({"ai/ai": [*lines("ai", 995), *lines("o", 5)],          # 5 + 5
+                               "ai/openai": [*lines("openai", 30), *lines("o", 7)],    # 7 + 0
+                               "upstream/b/only": lines("only", 480)})                 # 0 + 20
+        self.assertEqual([c.name for c in result.changed], ["upstream/b/only", "ai/ai", "ai/openai"])
+
+    def test_a_list_that_is_gone_or_new_counts_for_its_source(self):
+        contents = {name: rules for name, rules in PUBLISHED_RULES.items() if name != "upstream/a/small"}
+        old, old_rules = build_of(PUBLISHED_RULES)
+        new, new_rules = build_of({**contents, "upstream/a/fresh": lines("fresh", 400)})
+        result = compare(old, new, baseline_rules=old_rules, current_rules=new_rules)
+        source = result.sources[0]
+        self.assertEqual((source.added, source.removed), (400, 40))
+        self.assertEqual(len([p for p in result.problems if p.startswith("来源 a ")]), 1)    # 400 of 1040 added
+
+    def test_what_went_and_came_is_kept_for_the_report_cut_short(self):
+        result = self.compare({"ai/ai": [*lines("ai", 700), *lines("other", 301)]})
+        (churn,) = result.churned
+        self.assertEqual((churn.subject, churn.added, churn.removed), ("全集 ai/ai", 301, 300))
+        self.assertEqual(len(churn.added_sample), SHOWN_RULES)
+        self.assertEqual(len(churn.removed_sample), SHOWN_RULES)
+        self.assertEqual(churn.added_sample[0], ("ai/ai", "DOMAIN,other0.example"))
+        self.assertEqual(churn.removed_sample[0], ("ai/ai", "DOMAIN,ai700.example"))
+
+    # rules that are new and very wide
+
+    def test_one_new_rule_that_takes_a_whole_address_family_is_caught_although_no_count_moved(self):
+        wide = "IP-CIDR6,::/0"
+        result = self.compare({"upstream/a/big": [*lines("big", 999), wide],
+                               "direct/direct": [*PUBLISHED_RULES["direct/direct"][1:], wide]})
+        (problem,) = result.problems
+        self.assertIn(f"`{wide}`", problem)
+        self.assertIn("direct/direct", problem)
+        self.assertIn("upstream/a/big", problem)
+        self.assertIn(f"/{WIDE_IPV6}", problem)
+        self.assertEqual([(found.line, found.names) for found in result.wide],
+                         [(wide, ("direct/direct", "upstream/a/big"))])
+        self.assertFalse(result.passes)
+
+    def test_a_wide_rule_that_is_published_already_in_that_rule_set_is_left_alone(self):
+        wide = "DOMAIN-SUFFIX,google"
+        published = {**PUBLISHED_RULES, "ai/ai": [*lines("ai", 999), wide]}
+        old, old_rules = build_of(published)
+        new, new_rules = build_of({**published, "ai/openai": [*lines("openai", 29), wide]})
+        self.assertTrue(compare(old, old, baseline_rules=old_rules, current_rules=old_rules).passes)
+        result = compare(old, new, baseline_rules=old_rules, current_rules=new_rules)
+        self.assertEqual([(found.line, found.names) for found in result.wide], [(wide, ("ai/openai",))])
+        self.assertEqual(len(result.problems), 1)
+
+    def test_a_wide_rule_in_a_rule_set_that_is_new_altogether_is_reported_as_well(self):
+        result = self.compare({"upstream/a/fresh": ["DOMAIN-SUFFIX,cn", "DOMAIN,a.example"]})
+        (found,) = result.wide
+        self.assertEqual((found.line, found.names, found.new_sets), ("DOMAIN-SUFFIX,cn", ("upstream/a/fresh",),
+                                                                     frozenset({"upstream/a/fresh"})))
+        (problem,) = result.problems
+        self.assertIn("新的规则集", problem)
+
+    def test_what_counts_as_very_wide(self):
+        wide = [f"IP-CIDR,0.0.0.0/{WIDE_IPV4 - 1}", "IP-CIDR,128.0.0.0/1,no-resolve", "IP-CIDR,0.0.0.0/0",
+                f"IP-CIDR6,2000::/{WIDE_IPV6 - 1}", "IP-CIDR6,::/0,no-resolve", "DOMAIN-SUFFIX,com",
+                "DOMAIN-SUFFIX,xn--fiqs8s", "DOMAIN-KEYWORD," + "a" * (WIDE_KEYWORD - 1), "DOMAIN-KEYWORD,-",
+                "DOMAIN-WILDCARD,*", "DOMAIN-WILDCARD,*.com", "DOMAIN-WILDCARD,*.*", "DOMAIN-WILDCARD,www.*",
+                "DOMAIN-REGEX,.*", "DOMAIN-REGEX,\\.com$", "DOMAIN-REGEX,^[a-z0-9.-]+$", "DOMAIN-REGEX,o",
+                "DOMAIN-REGEX,^\\pL+$"]                       # cannot be evaluated here: nobody knows its reach
+        narrow = [f"IP-CIDR,10.0.0.0/{WIDE_IPV4}", "IP-CIDR,1.2.3.4/32,no-resolve", f"IP-CIDR6,2400::/{WIDE_IPV6}",
+                  "IP-CIDR6,2001:db8::/32", "DOMAIN-SUFFIX,example.com", "DOMAIN-SUFFIX,com.cn", "DOMAIN,com",
+                  "DOMAIN-KEYWORD," + "a" * WIDE_KEYWORD, "DOMAIN-KEYWORD,google", "DOMAIN-WILDCARD,*.example.com",
+                  "DOMAIN-WILDCARD,cdn-*.google.com", "DOMAIN-REGEX,^cdn[0-9]+\\.example\\.com$",
+                  "DOMAIN-REGEX,(^|\\.)google\\.[a-z]+$", "IP-ASN,13335", "PROCESS-NAME,*", "USER-AGENT,*",
+                  "DEST-PORT,1-65535", "URL-REGEX,.*", "AND,((DOMAIN-SUFFIX,com),(DEST-PORT,443))"]
+        for line in wide:
+            with self.subTest(wide=line):
+                self.assertIsInstance(wide_reason(line), str)
+        for line in narrow:
+            with self.subTest(narrow=line):
+                self.assertIsNone(wide_reason(line))
+        self.assertIn(f"/{WIDE_IPV4}", wide_reason(wide[0]))
+        self.assertIn(f"{WIDE_KEYWORD} 个字符", wide_reason("DOMAIN-KEYWORD,a"))
+        self.assertIn("www.google.com", wide_reason("DOMAIN-WILDCARD,*.com"))
+
+    def test_a_line_that_is_no_rule_is_an_error(self):
+        for line in ("GEOIP,CN", "IP-CIDR,nope", "DOMAIN-SUFFIX"):
+            with self.subTest(line=line), self.assertRaises(SyncError):
+                wide_reason(line)
+
+    # without the standard files
+
+    def test_without_the_rules_of_the_published_build_only_the_counts_are_compared(self):
+        old, _old_rules = build_of(PUBLISHED_RULES)
+        swapped = [*lines("ai", 890), *lines("other", 109), "IP-CIDR6,::/0"]
+        new, new_rules = build_of({**PUBLISHED_RULES, "ai/ai": swapped})
+        for readers in ({}, {"current_rules": new_rules}):
+            result = compare(old, new, **readers)
+            self.assertFalse(result.contents)
+            self.assertEqual((result.problems, result.wide, result.churned), ((), (), ()))
+        fewer = snapshot({**{name: len(rules) for name, rules in PUBLISHED_RULES.items()}, "ai/ai": 500})
+        self.assertEqual(len(compare(old, fewer).problems), 1)                              # the counts still are
+
+    def test_the_count_alone_is_still_judged_when_the_rules_are_there(self):
+        # 1000 -> 880: all of it removals, so the two ways of counting agree and it is one problem, not two
+        (problem,) = self.compare({"ai/ai": lines("ai", 880)}).problems
+        self.assertIn("删掉了 120 条", problem)
+        self.assertIn("1000 → 880", problem)
+
+
+class RuleReaderTest(unittest.TestCase):
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.dir = pathlib.Path(self._tmp.name)
+        self.addCleanup(self._tmp.cleanup)
+
+    def put(self, name, text):
+        path = self.dir / "standard" / f"{name}.list"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+
+    def test_a_build_without_standard_files_has_no_rules_to_read(self):
+        self.assertIsNone(rule_reader(self.dir, snapshot(BASE)))
+
+    def test_the_rules_of_a_rule_set_are_the_lines_of_its_standard_file(self):
+        self.put("ai/openai", "# name: ai/openai\n# rules: 3\nDOMAIN,a.com\nIP-CIDR,10.0.0.0/8,no-resolve\n\n"
+                              "URL-REGEX,^https://a/#x\n")
+        read = rule_reader(self.dir, snapshot({"ai/openai": 3}))
+        self.assertEqual(read("ai/openai"), frozenset({"DOMAIN,a.com", "IP-CIDR,10.0.0.0/8,no-resolve",
+                                                       "URL-REGEX,^https://a/#x"}))
+
+    def test_a_file_that_is_missing_or_does_not_hold_what_the_catalog_says_is_an_error(self):
+        self.put("ai/openai", "DOMAIN,a.com\nDOMAIN,b.com\n")
+        read = rule_reader(self.dir, snapshot({"ai/openai": 3, "ai/ai": 5}))
+        with self.assertRaisesRegex(SyncError, "ai/openai.*2.*3"):     # half a file must not look like removals
+            read("ai/openai")
+        with self.assertRaisesRegex(SyncError, "ai/ai"):
+            read("ai/ai")
+
+
 class ReportTest(unittest.TestCase):
     def report(self, new, base=BASE, old_commits=None, new_commits=None, **kwargs):
         return render_report(compare(snapshot(base, old_commits), snapshot(new, new_commits), **kwargs))
@@ -348,7 +591,7 @@ class ReportTest(unittest.TestCase):
         new = {key: total for key, total in BASE.items() if key != "ai/openai"} | {"upstream/a/new": 7}
         text = self.report(new)
         added = text[text.index("### 新增的规则集"):text.index("### 消失的规则集")]
-        removed = text[text.index("### 消失的规则集"):text.index("### 规则数变化最大的")]
+        removed = text[text.index("### 消失的规则集"):text.index("### 变化最大的规则集")]
         self.assertIn("`upstream/a/new`（原料，7 条）", added)
         self.assertIn("`ai/openai`（合成，线上 30 条）", removed)
         self.assertNotIn("ai/openai", added)
@@ -356,7 +599,7 @@ class ReportTest(unittest.TestCase):
     def test_files_that_are_gone_are_named_under_their_rule_set(self):
         text = render_report(compare(snapshot(BASE, formats={"ai/openai": EVERY_PROGRAM}),
                                      snapshot(changed(openai=29), formats={"ai/openai": FEWER_PROGRAMS})))
-        section = text[text.index("### 规则集还在、但不再生成的文件"):text.index("### 规则数变化最大的")]
+        section = text[text.index("### 规则集还在、但不再生成的文件"):text.index("### 变化最大的规则集")]
         self.assertIn("- `ai/openai`：`sing-box/ai/openai.json`、`sing-box/ai/openai.srs`、`xray/rr-ip.dat:ai/openai`",
                       section)
         conclusion = text[text.index("### 结论"):]
@@ -368,14 +611,14 @@ class ReportTest(unittest.TestCase):
         self.assertIn("### 新增的规则集\n\n（无）\n", text)
         self.assertIn("### 消失的规则集\n\n（无）\n", text)
         self.assertIn("### 规则集还在、但不再生成的文件\n\n（无）\n", text)
-        self.assertIn("### 规则数变化最大的\n\n（无）\n", text)
+        self.assertIn("### 变化最大的规则集\n\n（无）\n", text)
         self.assertIn("### 新进“待归位”的清单\n\n（无）\n", text)
 
     def test_the_largest_changes_are_a_table_cut_at_twenty(self):
         base = {f"upstream/a/l{index:02}": 100 for index in range(30)}
         new = {name: 100 + index for index, name in enumerate(sorted(base))}
         text = self.report(new, base)
-        table = text[text.index("### 规则数变化最大的"):text.index("### 新进“待归位”的清单")]
+        table = text[text.index("### 变化最大的规则集"):text.index("### 新进“待归位”的清单")]
         self.assertIn("29 份", table)                       # l00 did not change
         self.assertEqual(table.count("| `upstream/a/"), 20)
         self.assertIn("| `upstream/a/l29` | 原料 | 100 | 129 | +29（+29.00%） |", table)
@@ -419,6 +662,69 @@ class ReportTest(unittest.TestCase):
         self.assertIn("100. ", conclusion)
         self.assertNotIn("101. ", conclusion)
         self.assertIn("另有 31 处", conclusion)
+
+    def content_report(self, changes, **kwargs):
+        old, old_rules = build_of(PUBLISHED_RULES)
+        new, new_rules = build_of({**PUBLISHED_RULES, **changes})
+        return render_report(compare(old, new, baseline_rules=old_rules, current_rules=new_rules, **kwargs))
+
+    def test_without_the_standard_files_the_report_says_that_only_counts_were_compared(self):
+        text = self.report(BASE)
+        self.assertIn("没有逐条比较", text)
+        self.assertIn("### 新出现的范围极大的规则\n\n没有检查", text)
+        self.assertNotIn("### 增删超过上限的", text)
+        self.assertNotIn("没有逐条比较", self.content_report({}))
+
+    def test_with_them_sources_and_rule_sets_show_what_came_and_went(self):
+        text = self.content_report({"upstream/a/big": [*lines("big", 990), *lines("new", 3)],
+                                    "ai/openai": lines("fresh", 30)})
+        self.assertIn("| 来源 | 上游提交 | 原料规则数 | 变化 | 新增 | 删掉 |", text)
+        self.assertIn("| 1040 → 1033 | -7（-0.67%） | 3 | 10 |", text)
+        table = text[text.index("### 变化最大的规则集"):text.index("### 新出现的范围极大的规则")]
+        self.assertIn("| 规则集 | 层 | 线上 | 这一版 | 变化 | 新增 | 删掉 |", table)
+        self.assertIn("| `ai/openai` | 合成 | 30 | 30 | 0 | 30 | 30 |", table)
+        self.assertIn("| `upstream/a/big` | 原料 | 1000 | 993 | -7（-0.70%） | 3 | 10 |", table)
+        self.assertLess(table.index("ai/openai"), table.index("upstream/a/big"))   # more came and went
+        self.assertIn("### 新出现的范围极大的规则\n\n（无）\n", text)
+        self.assertIn("**放行。**", text)
+
+    def test_new_wide_rules_are_listed_with_why_and_where(self):
+        sets = {f"upstream/a/w{index:02}": ["DOMAIN-SUFFIX,com", "DOMAIN,a.example"] for index in range(12)}
+        text = self.content_report({**sets, "direct/direct": [*PUBLISHED_RULES["direct/direct"], "IP-CIDR,0.0.0.0/1"]})
+        section = text[text.index("### 新出现的范围极大的规则"):text.index("### 增删超过上限的")]
+        self.assertIn("- `IP-CIDR,0.0.0.0/1`（IPv4 前缀短于 /8）：`direct/direct`", section)
+        self.assertIn("- `DOMAIN-SUFFIX,com`（", section)
+        self.assertIn("`upstream/a/w00`", section)
+        self.assertIn("共 12 份", section)
+        self.assertNotIn("upstream/a/w11", section)                       # the names are cut short
+        conclusion = text[text.index("### 结论"):]
+        self.assertIn("**需要过目，不自动发布。** 共 2 处", conclusion)
+        self.assertIn("范围极大", conclusion)
+
+    def test_very_many_new_wide_rules_are_cut(self):
+        many = [f"DOMAIN-SUFFIX,tld{index}" for index in range(150)]
+        text = self.content_report({"upstream/a/fresh": many})
+        section = text[text.index("### 新出现的范围极大的规则"):text.index("### 增删超过上限的")]
+        self.assertEqual(section.count("- `DOMAIN-SUFFIX,tld"), 100)
+        self.assertIn("另有 50 条", section)
+
+    def test_what_went_beyond_a_limit_is_shown_with_some_of_its_rules(self):
+        text = self.content_report({"ai/ai": [*lines("ai", 700), *lines("other", 301)]})
+        section = text[text.index("### 增删超过上限的"):text.index("### 新进“待归位”的清单")]
+        self.assertIn("全集 ai/ai", section)
+        self.assertIn("新增 301 条", section)
+        self.assertIn("删掉 300 条", section)
+        self.assertIn("`DOMAIN,other0.example`", section)
+        self.assertIn("`DOMAIN,ai700.example`", section)
+        self.assertEqual(section.count("`DOMAIN,other"), SHOWN_RULES)
+        self.assertIn(f"另有 {301 - SHOWN_RULES} 条", section)
+        self.assertIn("### 增删超过上限的\n\n（无）\n", self.content_report({}))
+
+    def test_the_explanation_of_what_counts_names_the_new_checks(self):
+        conclusion = self.content_report({})
+        conclusion = conclusion[conclusion.index("### 结论"):]
+        for words in ("被删掉的", "新增的", "范围极大", f"/{WIDE_IPV4}", f"/{WIDE_IPV6}", f"{WIDE_KEYWORD} 个字符"):
+            self.assertIn(words, conclusion)
 
     def test_nothing_published_yet(self):
         text = render_report(compare(None, snapshot(BASE, {"a": C1, "b": C2})))
@@ -486,11 +792,89 @@ class SyncCheckCommandTest(unittest.TestCase):
         self.assertIn("全集 ai/ai ", out)
         self.assertIn("**需要过目，不自动发布。**", (self.root / "report.md").read_text(encoding="utf-8"))
 
-    def test_nothing_published_yet_passes(self):
+    def test_without_a_baseline_the_comparison_is_refused(self):
+        # A release branch that was deleted by mistake must not look like a repository that never published.
         self.put("dist", BASE)
+        for baseline in (None, "empty"):
+            if baseline:
+                (self.root / "baseline").mkdir()
+            code, out, err = self.run_check()
+            self.assertEqual(code, 1)
+            self.assertNotIn("pass", out)
+            self.assertIn("error:", err)
+            self.assertIn("baseline", err)
+            self.assertIn("--first-publish", err)
+            self.assertFalse((self.root / "report.md").exists())
+
+    def test_a_first_publish_has_to_be_asked_for_by_name(self):
+        self.put("dist", BASE)
+        code, out, _err = self.run_check("--first-publish")
+        self.assertEqual(code, 0)
+        self.assertIn("sync-check: pass", out)
+        self.assertIn("线上还没有发布过", (self.root / "report.md").read_text(encoding="utf-8"))
+
+    def test_asking_for_a_first_publish_does_not_switch_the_comparison_off(self):
+        self.put("baseline", BASE)
+        self.put("dist", changed(ai=500))
+        code, _out, _err = self.run_check("--first-publish")
+        self.assertEqual(code, 3)
+        self.assertIn("全集 ai/ai ", (self.root / "report.md").read_text(encoding="utf-8"))
+        # And half a baseline stays an error.
+        (self.root / "baseline/manifest.json").unlink()
+        self.assertEqual(self.run_check("--first-publish")[0], 1)
+
+    def put_rules(self, where, contents):
+        """A build with its standard files: rule set -> lines."""
+        self.put(where, {name: len(rules) for name, rules in contents.items()})
+        for name, rules in contents.items():
+            path = self.root / where / "standard" / f"{name}.list"
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(f"# name: {name}\n# rules: {len(rules)}\n" + "".join(line + "\n" for line in rules))
+
+    def test_with_the_standard_files_of_both_builds_the_rules_themselves_are_compared(self):
+        self.put_rules("baseline", PUBLISHED_RULES)
+        self.put_rules("dist", PUBLISHED_RULES)
+        code, out, err = self.run_check()
+        self.assertEqual((code, err), (0, ""))
+        report = (self.root / "report.md").read_text(encoding="utf-8")
+        self.assertNotIn("没有逐条比较", report)
+        # One line of a list and of a bundle is another: no count moves, and it does not pass.
+        wide = "IP-CIDR6,::/0"
+        self.put_rules("dist", {**PUBLISHED_RULES, "upstream/a/big": [*lines("big", 999), wide],
+                                "direct/direct": [*PUBLISHED_RULES["direct/direct"][1:], wide]})
+        code, out, _err = self.run_check()
+        self.assertEqual(code, 3)
+        self.assertIn(wide, out)
+        report = (self.root / "report.md").read_text(encoding="utf-8")
+        self.assertIn(f"- `{wide}`（IPv6 前缀短于 /{WIDE_IPV6}）：`direct/direct`、`upstream/a/big`", report)
+
+    def test_a_published_build_without_standard_files_is_compared_by_its_counts_and_the_report_says_so(self):
+        self.put("baseline", {name: len(rules) for name, rules in PUBLISHED_RULES.items()})
+        self.put_rules("dist", {**PUBLISHED_RULES, "direct/direct": [*PUBLISHED_RULES["direct/direct"][1:],
+                                                                    "IP-CIDR6,::/0"]})
         code, _out, _err = self.run_check()
         self.assertEqual(code, 0)
-        self.assertIn("线上还没有发布过", (self.root / "report.md").read_text(encoding="utf-8"))
+        self.assertIn("没有逐条比较", (self.root / "report.md").read_text(encoding="utf-8"))
+
+    def test_standard_files_that_do_not_fit_their_catalog_are_an_error(self):
+        self.put_rules("baseline", PUBLISHED_RULES)
+        self.put_rules("dist", PUBLISHED_RULES)
+        (self.root / "baseline/standard/ai/ai.list").write_text("DOMAIN,half.example\n")     # half fetched
+        code, _out, err = self.run_check()
+        self.assertEqual(code, 1)
+        self.assertIn("ai/ai", err)
+        self.put_rules("baseline", PUBLISHED_RULES)
+        (self.root / "dist/standard/ai/openai.list").unlink()
+        code, _out, err = self.run_check()
+        self.assertEqual(code, 1)
+        self.assertIn("ai/openai", err)
+
+    def test_a_build_without_standard_files_cannot_be_checked_against_a_baseline_that_has_them(self):
+        self.put_rules("baseline", PUBLISHED_RULES)
+        self.put("dist", {name: len(rules) for name, rules in PUBLISHED_RULES.items()})
+        code, _out, err = self.run_check()
+        self.assertEqual(code, 1)
+        self.assertIn("standard", err)
 
     def test_a_missing_build_is_an_error_and_neither_pass_nor_problem(self):
         self.put("baseline", BASE)
@@ -511,6 +895,8 @@ class SyncCheckCommandTest(unittest.TestCase):
 
     def test_wrong_usage_is_an_error(self):
         self.put("dist", BASE)
+        self.put("baseline", BASE)
+        self.assertEqual(self.run_check()[0], 0)
         for extra in (["--max-drop", "ten"], ["--max-growth", "-1"], ["--min-change", "1.5"], ["--nonsense"]):
             with self.subTest(extra=extra):
                 code, _out, _err = self.run_check(*extra)
@@ -537,6 +923,7 @@ class SyncCheckCommandTest(unittest.TestCase):
 
     def test_the_report_directory_is_made_when_it_is_missing(self):
         self.put("dist", BASE)
+        self.put("baseline", BASE)
         out, err = io.StringIO(), io.StringIO()
         with contextlib.chdir(self.root), contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
             code = main(["sync-check", "--baseline", "baseline", "--out", "dist", "--report", "deep/er/report.md"])
@@ -559,7 +946,7 @@ class RealCatalogTest(unittest.TestCase):
             (repo / "sources.lock.json").write_text(json.dumps({"t": {
                 "repo": "o/r", "branch": "main", "commit": C1, "committed_at": "2026-11-24T14:55:41Z",
                 "files": 2}}))
-            (repo / "upstream/t/Mix.list").write_text("DOMAIN-SUFFIX,example.com\n")
+            (repo / "upstream/t/Mix.list").write_text("DOMAIN-SUFFIX,example.com\nIP-CIDR,10.0.0.0/8,no-resolve\n")
             (repo / "upstream/t/Empty.list").write_text("# nothing\n")
             (repo / "rules/upstream.toml").write_text(
                 RULES_UPSTREAM + '\n[[keep]]\nmatch = ["upstream/t/empty"]\nwhy = "test"\n')
@@ -568,10 +955,17 @@ class RealCatalogTest(unittest.TestCase):
                 '[service.mix]\nregion = "global"\nsources = ["upstream/t/mix"]\n')
             build(repo, repo / "dist", main_commit="c" * 40)
             snap = load_snapshot(repo / "dist")
+            # The standard files the build writes are what the comparison reads rule by rule.
+            read = rule_reader(repo / "dist", snap)
+            rules = {name: read(name) for name in snap.totals}
+            same = compare(snap, snap, baseline_rules=read, current_rules=read)
+        self.assertEqual(rules, dict.fromkeys(snap.totals, frozenset({"DOMAIN-SUFFIX,example.com",
+                                                                     "IP-CIDR,10.0.0.0/8,no-resolve"})))
+        self.assertTrue(same.contents and same.passes)
         self.assertEqual(snap.schema, 2)
         self.assertEqual(snap.main_commit, "c" * 40)
         self.assertEqual(snap.layers, {"misc/all": "bundle", "misc/mix": "merged", "upstream/t/mix": "upstream"})
-        self.assertEqual(snap.totals, {"misc/all": 1, "misc/mix": 1, "upstream/t/mix": 1})
+        self.assertEqual(snap.totals, {"misc/all": 2, "misc/mix": 2, "upstream/t/mix": 2})
         self.assertEqual(snap.sources, {"upstream/t/mix": "t"})
         self.assertEqual(snap.empty, frozenset({"upstream/t/empty"}))
         self.assertEqual(snap.commits, {"t": ("o/r", C1)})
@@ -777,3 +1171,167 @@ class ReviewNoteTest(unittest.TestCase):
                     code, _out, err = self.note_command(pathlib.Path(tmp), "--stage", stage, "--logs", ".")
                     self.assertEqual(code, 2)
                     self.assertIn("--stage", err)
+
+
+class PushOutcomeTest(unittest.TestCase):
+    """After a push that reported an error, where main is now says what became of it."""
+
+    def test_main_at_the_commit_means_the_push_arrived_whatever_the_client_was_told(self):
+        self.assertEqual(push_outcome(base=C1, commit=C2, head=C2), PUSHED)
+
+    def test_main_where_it_was_means_the_push_was_refused(self):
+        self.assertEqual(push_outcome(base=C1, commit=C2, head=C1), REFUSED)
+
+    def test_main_anywhere_else_means_somebody_else_moved_it(self):
+        self.assertEqual(push_outcome(base=C1, commit=C2, head=C3), MOVED)
+
+    def test_what_is_not_a_commit_id_is_an_error_not_a_guess(self):
+        for base, commit, head in [(C1, C2, ""), (C1, C2, "main"), ("", C2, C2), (C1, C2[:12], C2), (C1, C1, C1)]:
+            with self.subTest(base=base, commit=commit, head=head), self.assertRaises(SyncError):
+                push_outcome(base=base, commit=commit, head=head)
+
+    def test_the_command_prints_the_word_the_workflow_branches_on(self):
+        for head, word in ((C2, "pushed"), (C1, "refused"), (C3, "moved")):
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                code = main(["sync-pushed", "--base", C1, "--commit", C2, "--head", head])
+            self.assertEqual((code, out.getvalue()), (0, word + "\n"))
+        with contextlib.redirect_stdout(io.StringIO()) as out, contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(main(["sync-pushed", "--base", C1, "--commit", C2, "--head", ""]), 1)
+        self.assertEqual(out.getvalue(), "")
+
+
+def run(head=C2, status="completed", conclusion="success", event="workflow_dispatch", branch="main", **more):
+    """One run of the build workflow, as the API lists it."""
+    return {"id": 1, "head_sha": head, "head_branch": branch, "event": event, "status": status,
+            "conclusion": conclusion if status == "completed" else None, **more}
+
+
+def runs(*items):
+    return {"total_count": len(items), "workflow_runs": list(items)}
+
+
+class PublishStateTest(unittest.TestCase):
+    """Has the newest commit of main been published? The runs of the build workflow say."""
+
+    def test_a_successful_build_of_the_commit_means_it_is_published(self):
+        self.assertEqual(publish_state(C2, runs(run())), (PUBLISHED, 0))
+        self.assertEqual(publish_state(C2, runs(run(event="push"))), (PUBLISHED, 0))
+        # An earlier failure, or a rerun still going, does not take that back.
+        self.assertEqual(publish_state(C2, runs(run(conclusion="failure"), run(), run(status="queued"))),
+                         (PUBLISHED, 1))
+
+    def test_a_build_that_is_waiting_or_running_is_left_to_finish(self):
+        for status in ("queued", "in_progress", "pending", "requested", "waiting"):
+            with self.subTest(status=status):
+                self.assertEqual(publish_state(C2, runs(run(status=status))), (UNDERWAY, 0))
+        self.assertEqual(publish_state(C2, runs(run(conclusion="failure"), run(status="queued"))), (UNDERWAY, 1))
+
+    def test_no_run_at_all_means_nothing_ever_started_to_publish_it(self):
+        self.assertEqual(publish_state(C2, runs()), (MISSING, 0))
+
+    def test_runs_that_ended_any_other_way_do_not_count_and_are_counted(self):
+        ended = [run(conclusion=conclusion) for conclusion in ("failure", "cancelled", "timed_out", "skipped",
+                                                              "startup_failure", "action_required", "neutral")]
+        self.assertEqual(publish_state(C2, runs(*ended)), (MISSING, len(ended)))
+
+    def test_only_builds_of_this_commit_on_main_that_could_publish_count(self):
+        others = [run(head=C1), run(head=C3, status="in_progress"),          # another commit
+                  run(event="pull_request"), run(event="pull_request", status="queued"),  # never publishes
+                  run(branch="sync/pending"), run(branch="review-fixes", status="queued")]
+        self.assertEqual(publish_state(C2, runs(*others)), (MISSING, 0))
+        self.assertEqual(publish_state(C2, runs(*others, run(event="push"))), (PUBLISHED, 0))
+
+    def test_an_answer_that_is_not_a_list_of_runs_is_an_error_not_a_reason_to_build(self):
+        for broken in ([], {}, {"message": "Not Found"}, {"workflow_runs": {}}, {"workflow_runs": ["x"]},
+                       {"workflow_runs": [{"head_sha": C2}]}, {"workflow_runs": [run(status=7)]}, "<html>"):
+            with self.subTest(broken=broken), self.assertRaises(SyncError):
+                publish_state(C2, broken)
+        with self.assertRaises(SyncError):
+            publish_state("main", runs())
+
+    def test_the_command_prints_the_state_and_how_many_runs_ended_without_success(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = pathlib.Path(tmp) / "runs.json"
+            for answer, printed in ((runs(run()), "published 0\n"), (runs(run(status="queued")), "underway 0\n"),
+                                    (runs(run(conclusion="failure"), run(conclusion="cancelled")), "missing 2\n")):
+                path.write_text(json.dumps(answer))
+                out = io.StringIO()
+                with contextlib.redirect_stdout(out):
+                    code = main(["sync-published", "--head", C2, "--runs", str(path)])
+                self.assertEqual((code, out.getvalue()), (0, printed))
+            for text in ("<html>rate limited</html>", "", json.dumps({"message": "Bad credentials"})):
+                path.write_text(text)
+                with contextlib.redirect_stdout(io.StringIO()) as out, contextlib.redirect_stderr(io.StringIO()):
+                    self.assertEqual(main(["sync-published", "--head", C2, "--runs", str(path)]), 1)
+                self.assertEqual(out.getvalue(), "")
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(main(["sync-published", "--head", C2, "--runs", str(path.with_name("none"))]), 1)
+
+
+TITLE = "上游同步需要过目"
+BY_BOT = {"is_bot": True, "login": BOT}
+BY_PERSON = {"is_bot": False, "login": "somebody"}
+
+
+def issue(number, author=BY_BOT, title=TITLE):
+    """An issue as `gh issue list --json number,title,author` lists it."""
+    return {"number": number, "title": title, "author": author}
+
+
+def pull(number, author=BY_BOT, fork=False):
+    """A pull request as `gh pr list --json number,author,isCrossRepository` lists it."""
+    return {"number": number, "author": author, "isCrossRepository": fork}
+
+
+class OwnRequestsTest(unittest.TestCase):
+    """The workflow closes, updates and comments on what it opened itself, and on nothing else."""
+
+    def test_an_issue_is_ours_when_the_bot_opened_it_under_the_title(self):
+        self.assertEqual(own_requests([issue(31), issue(30)], title=TITLE), (31, 30))
+
+    def test_an_issue_somebody_else_opened_under_the_same_title_is_not_touched(self):
+        listing = [issue(7, BY_PERSON), issue(8, {"is_bot": True, "login": "app/dependabot"}),
+                   issue(9, {"is_bot": False, "login": BOT}),           # a person who took that name
+                   issue(10, {"is_bot": False, "login": "github-actions"}), issue(30)]
+        self.assertEqual(own_requests(listing, title=TITLE), (30,))
+
+    def test_an_issue_of_the_bot_under_another_title_is_not_touched(self):
+        self.assertEqual(own_requests([issue(5, title="上游同步需要过目 "), issue(6, title="Something else")],
+                                      title=TITLE), ())
+
+    def test_a_pull_request_is_ours_when_the_bot_opened_it_from_this_repository(self):
+        listing = [pull(12), pull(13, BY_PERSON),                       # a person opened one from the same branch
+                   pull(14, BY_PERSON, fork=True), pull(15, fork=True)]  # a branch of the same name in a fork
+        self.assertEqual(own_requests(listing), (12,))
+
+    def test_nothing_listed_is_nothing_ours(self):
+        self.assertEqual(own_requests([]), ())
+        self.assertEqual(own_requests([], title=TITLE), ())
+
+    def test_an_answer_that_is_not_such_a_list_is_an_error_not_an_empty_list(self):
+        for broken in ({}, None, "12", [12], [{"number": "12", "author": BY_BOT}], [{"number": 12}],
+                       [{"number": 12, "author": "app/github-actions"}], [{"author": BY_BOT}]):
+            with self.subTest(broken=broken), self.assertRaises(SyncError):
+                own_requests(broken)
+        with self.assertRaises(SyncError):                 # asked by title, answered without titles
+            own_requests([pull(12)], title=TITLE)
+
+    def test_the_command_prints_the_numbers_one_per_line_or_only_the_first(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = pathlib.Path(tmp) / "list.json"
+            path.write_text(json.dumps([issue(7, BY_PERSON), issue(31), issue(30)]))
+            for extra, printed in (((), "31\n30\n"), (("--first",), "31\n")):
+                out = io.StringIO()
+                with contextlib.redirect_stdout(out):
+                    code = main(["sync-own", "--listing", str(path), "--title", TITLE, *extra])
+                self.assertEqual((code, out.getvalue()), (0, printed))
+            path.write_text(json.dumps([pull(13, BY_PERSON), pull(12)]))
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                self.assertEqual(main(["sync-own", "--listing", str(path), "--first"]), 0)
+            self.assertEqual(out.getvalue(), "12\n")
+            path.write_text("")                                         # gh failed half way
+            with contextlib.redirect_stdout(io.StringIO()) as out, contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(main(["sync-own", "--listing", str(path)]), 1)
+            self.assertEqual(out.getvalue(), "")

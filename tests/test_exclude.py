@@ -1,3 +1,4 @@
+import ipaddress
 import itertools
 import random
 import re
@@ -5,7 +6,7 @@ import time
 import unittest
 from rr.exclude import apply_excludes, regex_names, wildcard_witness
 from rr.match import Matcher, parse_probe
-from rr.merge import tag
+from rr.merge import merge, tag
 from rr.model import Kind, Rule
 
 D, S, K, W, R = Kind.DOMAIN, Kind.DOMAIN_SUFFIX, Kind.DOMAIN_KEYWORD, Kind.DOMAIN_WILDCARD, Kind.DOMAIN_REGEX
@@ -88,6 +89,70 @@ class ExcludeTest(unittest.TestCase):
         out = apply_excludes({Rule(C4, "10.0.0.0/8"): both}, [Rule(C4, "10.1.0.0/16")])
         self.assertEqual(len(out.rules), 8)
         self.assertEqual(set(out.rules.values()), {both})
+
+    def test_a_network_is_cut_out_of_both_spellings_and_every_piece_keeps_its_own(self):
+        out = run([Rule(C4, "10.0.0.0/15"), Rule(C4, "10.8.0.0/16", True), Rule(C6, "2001:db8::/32", True)],
+                  [Rule(C4, "10.0.0.0/16"), Rule(C4, "10.8.0.0/17")])
+        self.assertEqual(list(out.rules), [Rule(C4, "10.1.0.0/16"), Rule(C4, "10.8.128.0/17", True),
+                                           Rule(C6, "2001:db8::/32", True)])
+        self.assertEqual((out.removed, out.unused), (2, ()))
+
+    def test_whether_an_exclusion_line_says_no_resolve_makes_no_difference(self):
+        rules = [Rule(C4, "10.0.0.0/15"), Rule(C4, "10.8.0.0/16", True), Rule(C6, "2001:db8::/32"),
+                 Rule(Kind.IP_ASN, "13335"), Rule(Kind.IP_ASN, "62041", True)]
+        plain = [Rule(C4, "10.0.0.0/8"), Rule(C6, "2001:db8::/33"), Rule(Kind.IP_ASN, "13335"),
+                 Rule(Kind.IP_ASN, "62041"), Rule(Kind.IP_ASN, "1"), Rule(C4, "192.0.2.0/24")]
+        literal = [Rule(line.kind, line.value, True) for line in plain]
+        self.assertEqual(list(run(rules, plain).rules), [Rule(C6, "2001:db8:8000::/33")])
+        self.assertEqual(run(rules, literal).rules, run(rules, plain).rules)
+        self.assertEqual(run(rules, [*plain, *literal]).rules, run(rules, plain).rules)
+        self.assertEqual((run(rules, plain).removed, run(rules, literal).removed), (5, 5))
+        # A line that removed nothing is reported the way it was written.
+        self.assertEqual(run(rules, plain).unused, (Rule(Kind.IP_ASN, "1"), Rule(C4, "192.0.2.0/24")))
+        self.assertEqual(run(rules, literal).unused, (Rule(Kind.IP_ASN, "1", True), Rule(C4, "192.0.2.0/24", True)))
+
+    def test_a_no_resolve_piece_that_a_resolving_one_now_covers_goes_and_leaves_its_origin(self):
+        # Before the cut the /8 reaches beyond the /9. After it, it says nothing the /9 does not.
+        rules = {Rule(C4, "10.0.0.0/8", True): ("upstream/x/wide",), Rule(C4, "10.0.0.0/9"): ("upstream/x/half",)}
+        out = apply_excludes(rules, [Rule(C4, "10.128.0.0/9")])
+        self.assertEqual(out.rules, {Rule(C4, "10.0.0.0/9"): ("upstream/x/half", "upstream/x/wide")})
+        # A resolving piece is never dropped for a no-resolve one: it matches requests the other does not.
+        rules = {Rule(C4, "10.0.0.0/8"): ("upstream/x/wide",), Rule(C4, "10.128.0.0/10", True): ("upstream/x/part",),
+                 Rule(C4, "11.0.0.0/8", True): ("upstream/x/other",)}
+        out = apply_excludes(rules, [Rule(C4, "10.0.0.0/9")])
+        self.assertEqual(out.rules, {Rule(C4, "10.128.0.0/9"): ("upstream/x/part", "upstream/x/wide"),
+                                     Rule(C4, "11.0.0.0/8", True): ("upstream/x/other",)})
+
+    def test_random_cuts_leave_exactly_the_addresses_outside_the_excluded_networks_in_each_spelling(self):
+        chance = random.Random(20261130)
+        base = ipaddress.ip_network("10.0.0.0/21")
+
+        def network():
+            prefix = chance.randint(base.prefixlen, 30)
+            offset = chance.randrange(base.num_addresses) >> (32 - prefix) << (32 - prefix)
+            return ipaddress.ip_network((int(base.network_address) + offset, prefix))
+
+        def addresses(rules, *, resolving_only=False):
+            found = set()
+            for rule in rules:
+                if not (resolving_only and rule.no_resolve):
+                    net = ipaddress.ip_network(rule.value)
+                    found.update(range(int(net.network_address), int(net.broadcast_address) + 1))
+            return found
+
+        for _round in range(300):
+            rules = merge([tag([Rule(C4, str(network()), chance.random() < 0.5)
+                                for _rule in range(chance.randint(1, 12))], X)])
+            holes = [Rule(C4, str(network()), chance.random() < 0.5) for _hole in range(chance.randint(1, 4))]
+            out = apply_excludes(rules, holes)
+            with self.subTest(rules=list(map(str, rules)), holes=list(map(str, holes))):
+                gone = addresses(holes)
+                self.assertEqual(addresses(out.rules), addresses(rules) - gone)
+                self.assertEqual(addresses(out.rules, resolving_only=True),
+                                 addresses(rules, resolving_only=True) - gone)
+                resolving = [ipaddress.ip_network(rule.value) for rule in out.rules if not rule.no_resolve]
+                self.assertFalse([rule for rule in out.rules if rule.no_resolve
+                                  and any(ipaddress.ip_network(rule.value).subnet_of(net) for net in resolving)])
 
     def test_many_exclusions_on_a_large_set_stay_fast(self):
         rules = [Rule(S, f"site{n}.example.com") for n in range(100_000)]
@@ -302,6 +367,10 @@ class UnverifiableTest(unittest.TestCase):
         self.assertEqual(out.unverified, ((Kind.DOMAIN_KEYWORD, 1, 1),))    # the suffix line only
         # An exact domain is one name: a keyword either matches it, which fails, or it does not.
         self.assertEqual(run([Rule(K, "cdn")], [Rule(D, "x.foo.com")]).unverified, ())
+
+    def test_an_as_number_left_in_either_spelling_is_reported(self):
+        out = run([Rule(C4, "91.108.4.0/22"), Rule(Kind.IP_ASN, "62041", True)], [Rule(C4, "91.108.4.0/24")])
+        self.assertEqual(out.unverified, ((Kind.IP_ASN, 1, 1),))
 
     def test_nothing_is_reported_when_the_kinds_do_not_meet(self):
         self.assertEqual(run([self.ASN, self.REGEX], [Rule(K, "foo")]).unverified, ())

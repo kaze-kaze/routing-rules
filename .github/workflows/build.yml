@@ -44,6 +44,7 @@ jobs:
       - run: python3 -m rr build --with-binaries --main-commit "$GITHUB_SHA"
       - run: python3 -m rr verify
       - name: Publish branches and a binary package
+        id: publish
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -62,20 +63,42 @@ jobs:
           # release branch, not off this run's output, so a rerun after a failed
           # upload still makes the package and a rerun after a good one does not.
           tag="pkg-${GITHUB_SHA::12}"
+          asset="$tag.tar.gz"
           subject=$(gh api "repos/${GITHUB_REPOSITORY}/commits/heads/release" \
             --jq '.commit.message | split("\n")[0]')
           if [ "$subject" != "release: $GITHUB_SHA" ]; then
             echo "the release branch was not published from $GITHUB_SHA; no package"
             exit 0
           fi
-          if gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/${tag}" >/dev/null 2>&1; then
-            echo "package $tag already exists"
-            exit 0
+          # A release, or only its tag, can be left behind without the file by a run that died
+          # half way: the file is what is looked for. "Not there" and "could not tell" are two
+          # answers, and only the first one is a reason to make anything.
+          found=0
+          gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${tag}" \
+            > "$RUNNER_TEMP/release.json" 2> "$RUNNER_TEMP/release.err" || found=$?
+          if [ "$found" -eq 0 ]; then
+            state=$(python3 -m rr package-state --release "$RUNNER_TEMP/release.json" --asset "$asset")
+            if [ "$state" = "present" ]; then
+              echo "package $tag already exists"
+              exit 0
+            fi
+            echo "release $tag is there without its package; uploading it"
+          elif grep -q "HTTP 404" "$RUNNER_TEMP/release.err"; then
+            state=none
+          else
+            cat "$RUNNER_TEMP/release.err" >&2
+            echo "cannot tell whether package $tag exists" >&2
+            exit 1
           fi
           (cd dist && find . \( -name '*.srs' -o -name '*.dat' \) -print0 | sort -z \
-            | tar --null -czf "$RUNNER_TEMP/$tag.tar.gz" --files-from=-)
-          gh release create "$tag" "$RUNNER_TEMP/$tag.tar.gz" \
-            --title "$tag" --notes "Binary rule files built from $GITHUB_SHA" --target "$GITHUB_SHA"
+            | tar --null -czf "$RUNNER_TEMP/$asset" --files-from=-)
+          if [ "$state" = "none" ]; then
+            # On a tag that is there without a release, this makes the release for that tag.
+            gh release create "$tag" "$RUNNER_TEMP/$asset" \
+              --title "$tag" --notes "Binary rule files built from $GITHUB_SHA" --target "$GITHUB_SHA"
+          else
+            gh release upload "$tag" "$RUNNER_TEMP/$asset" --clobber
+          fi
           gh release list --limit 200 --json tagName,createdAt \
             --jq '[.[] | select(.tagName | startswith("pkg-"))] | sort_by(.createdAt) | reverse | .[30:][].tagName' \
             | while read -r old; do gh release delete "$old" --yes --cleanup-tag; done
