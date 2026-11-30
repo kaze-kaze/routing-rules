@@ -1,5 +1,5 @@
 # name: geoip/isp/googlecn
 # sources: gaoyifan (MIT)
 # rules: 2
-IP-CIDR,203.208.32.0/19,no-resolve
-IP-CIDR6,2401:3800::/32,no-resolve
+IP-CIDR,203.208.32.0/19
+IP-CIDR6,2401:3800::/32

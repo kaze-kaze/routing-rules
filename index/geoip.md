@@ -10,7 +10,7 @@
 
 | 规则集 | 内容 | 规则数 | Surge | Clash | sing-box |
 |---|---|--:|:-:|:-:|:-:|
-| `geoip/cn` | 7 份上游清单 | 9,277 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/geoip/cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/geoip/cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/geoip/cn.srs) |
+| `geoip/cn` | 7 份上游清单 | 10,133 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/geoip/cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/geoip/cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/geoip/cn.srs) |
 
 ## <a name="cn"></a>🐼 国内（7）
 

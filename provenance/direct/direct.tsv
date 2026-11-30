@@ -254,7 +254,7 @@ DOMAIN-KEYWORD	readcube	upstream/sukka/non_ip/direct
 DOMAIN-KEYWORD	sciencedirect	upstream/sukka/non_ip/direct
 DOMAIN-KEYWORD	wanfangdata	upstream/sukka/non_ip/direct
 DOMAIN-KEYWORD	westlawchina	upstream/sukka/non_ip/direct
-IP-CIDR	100.64.0.0/10	upstream/dler/special
+IP-CIDR	100.64.0.0/10,no-resolve	upstream/dler/special
 PROCESS-NAME	BaiduNetdisk_mac	upstream/sukka/non_ip/direct
 PROCESS-NAME	BitComet	upstream/sukka/non_ip/direct
 PROCESS-NAME	ClashX	upstream/sukka/non_ip/direct

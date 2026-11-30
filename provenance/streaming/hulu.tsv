@@ -53,8 +53,8 @@ DOMAIN-SUFFIX	payhulu.com	upstream/v2fly/hulu
 DOMAIN-SUFFIX	registerhulu.com	upstream/v2fly/hulu
 DOMAIN-SUFFIX	thehulubraintrust.com	upstream/v2fly/hulu
 DOMAIN-SUFFIX	wwwhuluplus.com	upstream/v2fly/hulu
-IP-CIDR	199.200.48.0/22	upstream/dler/media/hulu
-IP-CIDR	199.60.116.0/24	upstream/dler/media/hulu
-IP-CIDR	208.91.156.0/22	upstream/dler/media/hulu
-IP-CIDR	8.28.124.0/23	upstream/dler/media/hulu
-IP-CIDR6	2620:100:3000::/40	upstream/dler/media/hulu
+IP-CIDR	199.200.48.0/22,no-resolve	upstream/dler/media/hulu
+IP-CIDR	199.60.116.0/24,no-resolve	upstream/dler/media/hulu
+IP-CIDR	208.91.156.0/22,no-resolve	upstream/dler/media/hulu
+IP-CIDR	8.28.124.0/23,no-resolve	upstream/dler/media/hulu
+IP-CIDR6	2620:100:3000::/40,no-resolve	upstream/dler/media/hulu

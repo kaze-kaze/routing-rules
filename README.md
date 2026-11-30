@@ -2,7 +2,7 @@
 
 # <a name="top"></a>📚 规则总目录
 
-**3,660** 份规则集 · **544,682** 条规则 · **8** 家上游 · 每天自动同步
+**3,660** 份规则集 · **545,538** 条规则 · **8** 家上游 · 每天自动同步
 
 [怎么引用](#use) · [全集](#bundles) · [按大类找](#folders) · [上游原样](#upstream) · [其他文件](#more)
 
@@ -44,7 +44,7 @@
 | 🚀 `proxy/tld-!cn` | 1 份上游清单 | 829 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/proxy/tld-!cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/proxy/tld-!cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/proxy/tld-!cn.srs) |
 | 🏠 `direct/direct` | 2 份上游清单 | 301 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/direct/direct.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/direct/direct.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/direct/direct.srs) |
 | 🏠 `direct/lan` | 4 份上游清单 | 164 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/direct/lan.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/direct/lan.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/direct/lan.srs) |
-| 🧭 `geoip/cn` | 7 份上游清单 | 9,277 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/geoip/cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/geoip/cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/geoip/cn.srs) |
+| 🧭 `geoip/cn` | 7 份上游清单 | 10,133 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/geoip/cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/geoip/cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/geoip/cn.srs) |
 | 🤖 `ai/ai` | 24 个服务 + 8 份上游清单 | 1,093 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/ai/ai.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/ai/ai.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/ai/ai.srs) |
 | 🤖 `ai/ai-cn` | 5 个服务 + 1 份上游清单 | 129 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/ai/ai-cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/ai/ai-cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/ai/ai-cn.srs) |
 | 🎬 `streaming/streaming` | 109 个服务 + 6 份上游清单 | 1,982 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/streaming/streaming.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/streaming/streaming.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/streaming/streaming.srs) |

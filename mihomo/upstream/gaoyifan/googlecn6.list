@@ -2,4 +2,4 @@
 # origin: gaoyifan:googlecn6.txt
 # license: MIT
 # rules: 1
-IP-CIDR6,2401:3800::/32,no-resolve
+IP-CIDR6,2401:3800::/32

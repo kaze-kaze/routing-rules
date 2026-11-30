@@ -3,8 +3,8 @@
 # license: AGPL-3.0
 # rules: 6
 DOMAIN,7h15.ru1353t.1s.m4d3.by.5ukk4w.skk.moe
-IP-ASN,211157,no-resolve
-IP-ASN,44907,no-resolve
-IP-ASN,59930,no-resolve
-IP-ASN,62014,no-resolve
-IP-ASN,62041,no-resolve
+IP-ASN,211157
+IP-ASN,44907
+IP-ASN,59930
+IP-ASN,62014
+IP-ASN,62041

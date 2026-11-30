@@ -258,7 +258,7 @@ DOMAIN-KEYWORD,readcube
 DOMAIN-KEYWORD,sciencedirect
 DOMAIN-KEYWORD,wanfangdata
 DOMAIN-KEYWORD,westlawchina
-IP-CIDR,100.64.0.0/10
+IP-CIDR,100.64.0.0/10,no-resolve
 PROCESS-NAME,BaiduNetdisk_mac
 PROCESS-NAME,BitComet
 PROCESS-NAME,ClashX

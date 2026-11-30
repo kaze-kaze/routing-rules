@@ -27957,9 +27957,9 @@
         }
       ],
       "license": "CC-BY-SA-2.0 + CC-BY-SA-4.0 + MIT + NONE",
-      "total": 9277,
+      "total": 10133,
       "counts": {
-        "IP-CIDR": 5833,
+        "IP-CIDR": 6689,
         "IP-CIDR6": 3444
       },
       "excluded": 0,
