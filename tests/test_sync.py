@@ -380,6 +380,20 @@ class ContentTest(unittest.TestCase):
         self.assertEqual((source.id, source.old_total, source.new_total, source.added, source.removed),
                          ("a", 1040, 1040, 105, 105))
 
+    def test_a_source_that_had_no_rules_at_all_is_reported_when_it_gets_many(self):
+        # Every list of source c was empty in the published build: it is known there, with no rules.
+        commits = {"a": C1, "b": C1, "c": C1}
+        contents = {**PUBLISHED_RULES, "upstream/c/fresh": lines("fresh", 25)}
+        published = snapshot({name: len(rules) for name, rules in PUBLISHED_RULES.items()}, commits)
+        built = snapshot({name: len(rules) for name, rules in contents.items()}, commits)
+        result = compare(published, built, baseline_rules=lambda name: frozenset(PUBLISHED_RULES[name]),
+                         current_rules=lambda name: frozenset(contents[name]))
+        (problem,) = result.problems
+        self.assertIn("来源 c ", problem)
+        self.assertIn("新增了 25 条", problem)
+        self.assertIn("线上原来一条也没有", problem)          # there is no share of nothing to give
+        self.assertIn("来源 c", render_report(result))
+
     def test_what_was_added_counts_against_the_growth_limit_whatever_was_removed(self):
         # +301 and -300: the count moves by one, the content by a third
         result = self.compare({"ai/ai": [*lines("ai", 700), *lines("other", 301)]})

@@ -407,15 +407,17 @@ class _Tally:
 
 def _beyond(subject: str, what: str, old: int, new: int, tally: _Tally, limits: Limits) -> list[str]:
     """The problems of one source or bundle, judged by the rules that really came and went."""
+    def share(part: int) -> str:
+        # A source whose lists were all empty is published with no rules: there is no share of nothing.
+        return f"是线上 {old} 条的 {part * 100 / old:.2f}%" if old else "线上原来一条也没有"
+
     problems = []
     if limits.removed_beyond(old, tally.removed):
-        problems.append(f"{subject} 的{what}被删掉了 {tally.removed} 条，是线上 {old} 条的 "
-                        f"{tally.removed * 100 / old:.2f}%，超过 {_percent(limits.max_drop)} 的上限"
-                        f"（同时新增 {tally.added} 条，总数 {old} → {new}）")
+        problems.append(f"{subject} 的{what}被删掉了 {tally.removed} 条，{share(tally.removed)}，"
+                        f"超过 {_percent(limits.max_drop)} 的上限（同时新增 {tally.added} 条，总数 {old} → {new}）")
     if limits.added_beyond(old, tally.added):
-        problems.append(f"{subject} 的{what}新增了 {tally.added} 条，是线上 {old} 条的 "
-                        f"{tally.added * 100 / old:.2f}%，超过 {_percent(limits.max_growth)} 的上限"
-                        f"（同时删掉 {tally.removed} 条，总数 {old} → {new}）")
+        problems.append(f"{subject} 的{what}新增了 {tally.added} 条，{share(tally.added)}，"
+                        f"超过 {_percent(limits.max_growth)} 的上限（同时删掉 {tally.removed} 条，总数 {old} → {new}）")
     return problems
 
 
