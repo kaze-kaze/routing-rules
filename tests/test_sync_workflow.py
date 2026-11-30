@@ -13,7 +13,8 @@ import sys
 import tempfile
 import unittest
 from rr import publish
-from rr.sync import ABNORMAL, PASS, PENDING_BRANCH, SHOWN_CHANGES, STAGES, Limits
+from rr.sync import (ABNORMAL, PASS, PENDING_BRANCH, SHOWN_CHANGES, STAGES, WIDE_IPV4, WIDE_IPV6, WIDE_KEYWORD,
+                     Limits)
 from tests.test_sync import BASE, C1, C2, RULES_UPSTREAM, catalog, lock, manifest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -386,6 +387,52 @@ class ScriptTest(unittest.TestCase):
         (self.repo / "dist/catalog.json").write_text(json.dumps(catalog(rulesets)))
         (self.repo / "dist/manifest.json").write_text(json.dumps(manifest({"a": C2, "b": C1})))
 
+    def with_rules(self, root, contents):
+        """The catalog, the manifest and the standard files of a build made of these rules, written under root."""
+        (root / "catalog.json").write_text(json.dumps(catalog({name: len(rules) for name, rules in contents.items()})))
+        (root / "manifest.json").write_text(json.dumps(manifest({"a": C1, "b": C1})))
+        for name, rules in contents.items():
+            path = root / "standard" / f"{name}.list"
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(f"# name: {name}\n" + "".join(line + "\n" for line in rules))
+
+    def publish_rules(self, contents):
+        release = self.tmp / "release"
+        git("init", "-q", "-b", "release", str(release), cwd=self.tmp)
+        self.with_rules(release, contents)
+        (release / "surge").mkdir()
+        (release / "surge/other.list").write_text("x\n")     # the rest of a release is not needed and not taken
+        git("add", "-A", cwd=release)
+        git("commit", "-q", "-m", "release: x", cwd=release)
+        git("push", "-q", str(self.remote), "release", cwd=release)
+
+    def test_check_takes_the_published_rules_along_and_compares_rule_by_rule(self):
+        from tests.test_sync import PUBLISHED_RULES, lines
+        self.publish_rules(PUBLISHED_RULES)
+        (self.repo / "dist").mkdir()
+        self.with_rules(self.repo / "dist", {**PUBLISHED_RULES, "ai/openai": lines("fresh", 30)})
+        code, out, outputs = self.run_step("check")
+        self.assertEqual(code, 0, out)
+        self.assertEqual(outputs, {"verdict": "pass"})
+        baseline = self.work / "sync/baseline"
+        self.assertEqual((baseline / "standard/ai/ai.list").read_text().count("\n"), 1001)
+        self.assertFalse((baseline / "surge").exists())
+        self.assertNotIn("没有逐条比较", self.summary())
+        self.assertIn("| `ai/openai` | 合成 | 30 | 30 | 0 | 30 | 30 |", self.summary())
+
+    def test_check_asks_for_a_review_of_one_new_rule_that_is_very_wide(self):
+        from tests.test_sync import PUBLISHED_RULES
+        self.publish_rules(PUBLISHED_RULES)
+        (self.repo / "dist").mkdir()
+        wide = "IP-CIDR6,::/0"                          # instead of another rule: no count moves
+        self.with_rules(self.repo / "dist", {**PUBLISHED_RULES,
+                                             "direct/direct": [*PUBLISHED_RULES["direct/direct"][1:], wide]})
+        code, out, outputs = self.run_step("check")
+        self.assertEqual(code, 0, out)
+        self.assertEqual(outputs, {"verdict": "abnormal"})
+        self.assertIn(f"`{wide}`", self.summary())
+        self.assertIn("范围极大", self.summary())
+
     def test_check_passes_a_build_like_the_published_one(self):
         self.publish_release(BASE)
         self.build_dist({**BASE, "upstream/a/big": 990})
@@ -394,6 +441,7 @@ class ScriptTest(unittest.TestCase):
         self.assertEqual(outputs, {"verdict": "pass"})
         self.assertIn("**放行。**", self.summary())
         self.assertIn("| 1040 → 1030 |", self.summary())
+        self.assertIn("没有逐条比较", self.summary())      # this release has no standard files: counts only
         self.assertEqual(self.summary(), (self.work / "sync/report.md").read_text(encoding="utf-8"))
 
     def test_check_asks_for_a_review_without_failing_the_step(self):
@@ -763,10 +811,14 @@ class ReadmeTest(unittest.TestCase):
         (minute, hour), = re.findall(r'- cron: "(\d+) (\d+) \* \* \*"', TEXT)
         self.assertIn(f"每天 UTC {hour}:{minute}（北京时间 {(int(hour) + 8) % 24}:{minute}）", section)
         limits = Limits()
-        self.assertEqual(section.count(f"少了 {limits.max_drop:g}% 以上"), 2)    # a source, and a bundle
-        self.assertEqual(section.count(f"多了 {limits.max_growth:g}% 以上"), 2)
-        self.assertIn(f"变化不到 {limits.min_change} 条的不算", section)
-        self.assertIn(f"规则数变化最大的 {SHOWN_CHANGES} 份", section)
+        self.assertEqual(section.count(f"被删掉的超过线上条数的 {limits.max_drop:g}%"), 2)    # a source, and a bundle
+        self.assertEqual(section.count(f"新增的超过线上条数的 {limits.max_growth:g}%"), 2)
+        self.assertIn(f"条数比线上少了 {limits.max_drop:g}% 以上，或者多了 {limits.max_growth:g}% 以上", section)
+        self.assertIn(f"增删不到 {limits.min_change} 条的不算", section)
+        self.assertIn(f"增删最多的 {SHOWN_CHANGES} 份规则集", section)
+        for wide in (f"IPv4 前缀短于 /{WIDE_IPV4} 的网段", f"IPv6 前缀短于 /{WIDE_IPV6} 的网段",
+                     f"不到 {WIDE_KEYWORD} 个字符的关键字", "只有一段的域名后缀", "线上同名规则集里已经有的不算"):
+            self.assertIn(wide, section)
         self.assertIn(f"`{PENDING_BRANCH}`", section)
         self.assertIn(f"“{ENV['TITLE']}”", section)
         self.assertIn("gh workflow run sync.yml", section)
@@ -777,6 +829,7 @@ class ReadmeTest(unittest.TestCase):
         for command in ("sync-message", "sync-note", "sync-pushed", "sync-published"):
             self.assertIn(f"`{command}`", local)
         self.assertIn("python3 -m rr sync-check --baseline DIR", local)
+        self.assertIn("git archive FETCH_HEAD catalog.json manifest.json standard", local)
         self.assertIn(f"`--max-drop {limits.max_drop:g}`、`--max-growth {limits.max_growth:g}`", local)
         self.assertIn(f"`--min-change {limits.min_change}`", local)
         self.assertIn(f"退出码 {PASS} 是放行，{ABNORMAL} 是有异常", local)

@@ -20,7 +20,7 @@ from rr.rawlayer import BuildError, build_raw_layer
 from rr.recipes import load_recipes
 from rr.sources import dump_lock, load_lock, load_sources
 from rr.sync import (ABNORMAL, OUTCOMES, PASS, STAGES, Limits, SyncError, commit_message, compare, load_snapshot,
-                     lock_changes, publish_state, push_outcome, render_report, review_note)
+                     lock_changes, publish_state, push_outcome, render_report, review_note, rule_reader)
 from rr.tools import ToolError, compile_srs, ensure_tools
 from rr.verify import verify
 
@@ -127,9 +127,15 @@ def _cmd_sync_check(args: argparse.Namespace) -> int:
         raise SyncError(f"{args.baseline} has no catalog.json and manifest.json: there is no baseline to compare "
                         "with. If nothing was ever published, publish once with the build workflow, or pass "
                         "--first-publish")
+    # The rules themselves are compared when the baseline came with its standard files.
+    baseline_rules = rule_reader(Path(args.baseline), baseline) if baseline is not None else None
+    current_rules = rule_reader(out, current)
+    if baseline_rules is not None and current_rules is None:
+        raise SyncError(f"{out} has no standard files to compare with those of the baseline; "
+                        "run `python3 -m rr build` first")
     pending = load_recipes(Path.cwd() / "rules").pending
-    result = compare(baseline, current, pending=pending, limits=Limits(
-        max_drop=args.max_drop, max_growth=args.max_growth, min_change=args.min_change))
+    result = compare(baseline, current, pending=pending, baseline_rules=baseline_rules, current_rules=current_rules,
+                     limits=Limits(max_drop=args.max_drop, max_growth=args.max_growth, min_change=args.min_change))
     report = render_report(result)
     if args.report:
         Path(args.report).parent.mkdir(parents=True, exist_ok=True)
@@ -242,18 +248,21 @@ def main(argv: Sequence[str] | None = None) -> int:
         description="Exit code 0: nothing a person has to look at. 3: a person has to look, the report says at "
                     "what. Anything else: the comparison could not be made.")
     check.add_argument("--baseline", required=True, metavar="DIR",
-                       help="directory with catalog.json and manifest.json of the published build")
+                       help="directory with catalog.json and manifest.json of the published build, and with its "
+                            "standard/ directory when the rules themselves are to be compared")
     check.add_argument("--first-publish", action="store_true",
                        help="let a build pass when the baseline directory has neither file, because nothing "
                             "was ever published; without this option a missing baseline is an error")
     check.add_argument("--out", default="dist", metavar="DIR", help="the build to check (default: dist)")
     check.add_argument("--report", metavar="FILE", help="write the report here as Markdown instead of printing it")
     check.add_argument("--max-drop", type=_percent, default=defaults.max_drop, metavar="PERCENT",
-                       help="a source or a bundle may lose this share of its rules (default: %(default)g)")
+                       help="a source or a bundle may lose this share of its published rules "
+                            "(default: %(default)g)")
     check.add_argument("--max-growth", type=_percent, default=defaults.max_growth, metavar="PERCENT",
-                       help="a source or a bundle may grow by this share (default: %(default)g)")
+                       help="a source or a bundle may get new rules up to this share of its published ones "
+                            "(default: %(default)g)")
     check.add_argument("--min-change", type=_count, default=defaults.min_change, metavar="RULES",
-                       help="a change of fewer rules than this never counts (default: %(default)s)")
+                       help="fewer rules than this, gone or new, never count (default: %(default)s)")
     check.set_defaults(run=_cmd_sync_check)
 
     message = commands.add_parser("sync-message", help="print the message of the commit a sync makes")

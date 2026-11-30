@@ -125,8 +125,13 @@ jobs:
             exit 1  # not being able to tell is an error too
           fi
           git fetch -q --depth 1 origin refs/heads/release
-          git show FETCH_HEAD:catalog.json > "$work/baseline/catalog.json"
-          git show FETCH_HEAD:manifest.json > "$work/baseline/manifest.json"
+          # With the standard files the comparison sees which rules came and went, not only how many
+          # there are. A release from before they were published has none: then the counts have to do.
+          paths=(catalog.json manifest.json)
+          if git cat-file -e FETCH_HEAD:standard 2> /dev/null; then
+            paths+=(standard)
+          fi
+          git archive FETCH_HEAD "${paths[@]}" | tar -x -C "$work/baseline"
           code=0
           python3 -m rr sync-check --baseline "$work/baseline" --out dist --report "$work/report.md" || code=$?
           if [ -f "$work/report.md" ]; then
