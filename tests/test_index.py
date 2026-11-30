@@ -36,8 +36,8 @@ def bundle(name, members, **more):
                  sources=[{"id": "a", "license": "MIT"}], **more)
 
 
-def upstream(name, **more):
-    return entry(name, "upstream", "upstream", source=name.split("/")[1], **more)
+def upstream(name, license="MIT", **more):
+    return entry(name, "upstream", "upstream", source=name.split("/")[1], license=license, **more)
 
 
 def links(text):
@@ -55,15 +55,16 @@ CATALOG = {
         {"id": "upstream", "title": "原料层", "services": 0, "bundles": []},
     ],
     "rulesets": sorted([
-        bundle("ai/ai", ["ai/moo", "ai/openai", "upstream/small/apple@cn"], total=1300),
+        # the last member is what custom/add/ai/ai.list puts in: rules of our own, not a rule set
+        bundle("ai/ai", ["ai/moo", "ai/openai", "upstream/small/apple@cn", "custom/add/ai/ai"], total=1300),
         bundle("ai/everything", ["ai/ai", "ai/deepseek"], total=1305),
         service("ai/openai", "global", ["a", "b"], total=1234),
         service("ai/moo", "global", ["a"], total=2, mihomo=False, singbox=False),
         service("ai/deepseek", "cn", ["a"], total=5),
         service("ai/tld-!cn", "none", ["b"], total=7),
-        upstream("upstream/small/apple@cn", total=3),
-        upstream("upstream/small/media/netflix", total=4, surge=False),
-        upstream("upstream/ghost/x"),
+        upstream("upstream/small/apple@cn", "NONE", total=3),
+        upstream("upstream/small/media/netflix", "CC-BY-SA-2.0", total=4, surge=False),
+        upstream("upstream/ghost/x"), upstream("upstream/zeta/x"), upstream("upstream/yak/x"),  # not in the manifest
         *(upstream(f"upstream/big/{name}") for name in BIG),
     ], key=lambda item: item["name"]),
     "empty": [],
@@ -92,7 +93,8 @@ class RenderIndexTest(unittest.TestCase):
             "README.md", "index/ai.md", "index/misc.md", "index/extra.md",
             "index/upstream/big.md", "index/upstream/big/0-9.md", "index/upstream/big/a.md",
             "index/upstream/big/b.md", "index/upstream/big/other.md",
-            "index/upstream/small.md", "index/upstream/ghost.md"]))
+            "index/upstream/small.md", "index/upstream/ghost.md", "index/upstream/yak.md",
+            "index/upstream/zeta.md"]))
         for path, text in self.pages.items():
             with self.subTest(path=path):
                 self.assertTrue(text.endswith("\n"))
@@ -129,8 +131,8 @@ class RenderIndexTest(unittest.TestCase):
     def test_a_bundle_says_what_it_is_made_of(self):
         for path, start in (("README.md", "| 🤖 `ai/ai` |"), ("index/ai.md", "| `ai/ai` |")):
             with self.subTest(path=path):
-                self.assertIn(f"{start} 2 个服务 + 1 份上游清单 | 1,300 | [.list]({RAW}/release/surge/ai/ai.list) |",
-                              self.pages[path])
+                self.assertIn(f"{start} 2 个服务 + 1 份上游清单 + 自己加的规则 | 1,300 | "
+                              f"[.list]({RAW}/release/surge/ai/ai.list) |", self.pages[path])
         self.assertIn("| `ai/everything` | 1 个服务 + 1 个全集 | 1,305 |", self.pages["index/ai.md"])
 
     def test_services_are_grouped_into_abroad_china_and_undecided(self):
@@ -150,18 +152,23 @@ class RenderIndexTest(unittest.TestCase):
                      "| 📁 **别的** | `extra/` | 0 | 0 | [全部 0 份 →](index/extra.md) |",
                      f"| `big` | [o/big](https://github.com/o/big) | MIT | {SPLIT_ABOVE + 1} | {SPLIT_ABOVE + 1} | "
                      f"[全部 {SPLIT_ABOVE + 1} 份 →](index/upstream/big.md) |",
-                     "| `small` | [o/small](https://github.com/o/small) | 未声明 | 2 | 7 | "
+                     "| `small` | [o/small](https://github.com/o/small) | 未声明 · CC-BY-SA-2.0 | 2 | 7 | "
                      "[全部 2 份 →](index/upstream/small.md) |",
-                     "| `ghost` | — | — | 1 | 1 | [全部 1 份 →](index/upstream/ghost.md) |"]:
+                     "| `ghost` | — | MIT | 1 | 1 | [全部 1 份 →](index/upstream/ghost.md) |"]:
             with self.subTest(line=line):
                 self.assertIn(line, front)
         self.assertNotIn("原料层", front.split("按大类找")[2].split("上游原样")[0])  # upstream is not a folder row
+
+    def test_sources_come_in_the_order_of_the_manifest_and_then_by_name(self):
+        front = self.pages["README.md"]
+        positions = [front.index(f"| `{source}` |") for source in ("big", "small", "ghost", "yak", "zeta")]
+        self.assertEqual(positions, sorted(positions))
 
     def test_the_front_page_counts_what_is_published(self):
         front = self.pages["README.md"]
         rules = sum(item["total"] for item in CATALOG["rulesets"])
         self.assertGreater(rules, 1000)
-        self.assertIn(f"**{len(CATALOG['rulesets'])}** 份规则集 · **{rules:,}** 条规则 · **3** 家上游", front)
+        self.assertIn(f"**{len(CATALOG['rulesets'])}** 份规则集 · **{rules:,}** 条规则 · **5** 家上游", front)
 
     def test_the_front_page_says_how_an_address_is_written(self):
         front = self.pages["README.md"]
@@ -188,8 +195,12 @@ class RenderIndexTest(unittest.TestCase):
     def test_a_small_source_is_one_page(self):
         page = self.pages["index/upstream/small.md"]
         self.assertIn("[← 总目录](../../README.md)", page)
-        self.assertIn("[o/small](https://github.com/o/small)", page)
-        self.assertIn("未声明", page)
+        self.assertIn("来自 [o/small](https://github.com/o/small)，许可证：未声明；"
+                      "其中 1 份是 CC-BY-SA-2.0，见 [`SOURCES.md`](../../SOURCES.md)。共 2 份", page)
+
+    def test_a_source_whose_lists_all_have_its_license_says_it_once(self):
+        self.assertIn("来自 [o/big](https://github.com/o/big)，许可证：MIT。共", self.pages["index/upstream/big.md"])
+        self.assertIn("\n许可证：MIT。共 1 份", self.pages["index/upstream/ghost.md"])
 
     def test_a_folder_without_rule_sets_and_a_source_the_manifest_does_not_know_still_get_a_page(self):
         self.assertIn("[← 总目录](../README.md)", self.pages["index/misc.md"])
@@ -228,6 +239,12 @@ class RenderIndexTest(unittest.TestCase):
                 with self.subTest(path=path, needle=needle):
                     self.assertNotIn(needle, text)
         self.assertEqual(self.pages, render_index(CATALOG, MANIFEST, repo="o/r"))
+
+    def test_another_commit_of_ours_or_of_an_upstream_changes_no_page(self):
+        later = {"schema": 1, "main_commit": "d" * 40, "tools": {"sing-box": "9.9.9"}, "sources": {
+            source: {**info, "commit": "2" * 40, "committed_at": "2027-01-02T03:04:05Z", "branch": "next"}
+            for source, info in MANIFEST["sources"].items()}}
+        self.assertEqual(self.pages, render_index(CATALOG, later, repo="o/r"))
 
     def test_the_repository_is_ours_unless_told_otherwise(self):
         front = render_index(CATALOG, MANIFEST)["README.md"]
@@ -296,14 +313,22 @@ class RealIndexTest(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertLess(len(text.encode()), 400_000)
 
-    def test_the_one_big_source_is_split_and_the_others_are_not(self):
+    def test_the_one_big_source_is_split(self):
         self.assertIn("index/upstream/v2fly/a.md", self.pages)
         self.assertIn("index/upstream/v2fly/0-9.md", self.pages)
         self.assertNotIn("`upstream/v2fly/", self.pages["index/upstream/v2fly.md"])
         self.assertIn("| `upstream/v2fly/openai` |", self.pages["index/upstream/v2fly/o.md"])
         self.assertIn("| `upstream/dler/media/netflix` |", self.pages["index/upstream/dler.md"])
-        self.assertEqual([path for path in self.pages if path.startswith("index/upstream/") and path.count("/") == 3
-                          and not path.startswith("index/upstream/v2fly/")], [])
+
+    def test_no_page_carries_a_date(self):
+        for path, text in self.pages.items():
+            with self.subTest(path=path):
+                self.assertIsNone(re.search(r"\d{4}-\d{2}-\d{2}", text))
+
+    def test_lists_with_their_own_license_are_pointed_out(self):
+        page = self.pages["index/upstream/sukka.md"]
+        self.assertIn("许可证：AGPL-3.0；其中 2 份是 CC-BY-SA-2.0，见 [`SOURCES.md`](../../SOURCES.md)。", page)
+        self.assertIn("| AGPL-3.0 · CC-BY-SA-2.0 |", self.pages["README.md"])
 
 
 if __name__ == "__main__":

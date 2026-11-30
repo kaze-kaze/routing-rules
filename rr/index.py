@@ -55,10 +55,14 @@ def _links(item: Mapping, repo: str) -> str:
 
 def _made_of(item: Mapping, layers: Mapping[str, str]) -> str:
     """What a bundle is the union of, in a few words."""
-    kinds = [layers.get(member, "upstream" if member.startswith("upstream/") else "merged")
+    # A member that is not a rule set: an upstream list with nothing in it, or the
+    # rules custom/add/ puts into this bundle ('custom/add/<name>').
+    kinds = [layers.get(member, "upstream" if member.startswith("upstream/") else "own")
              for member in item.get("members", ())]
     parts = [f"{kinds.count(layer)} {unit}" for layer, unit in
              (("merged", "个服务"), ("bundle", "个全集"), ("upstream", "份上游清单")) if kinds.count(layer)]
+    if "own" in kinds:
+        parts.append("自己加的规则")
     return " + ".join(parts) or "—"
 
 
@@ -162,7 +166,9 @@ def _front(repo: str, rulesets: Sequence[Mapping], folders: Sequence[Mapping],
         "|---|---|---|--:|--:|---|",
     ]
     for source, lists in by_source.items():
-        lines.append(f"| `{source}` | {_repo_link(sources.get(source))} | {_license(sources.get(source))} | "
+        licenses = " · ".join(_license_name(license)
+                              for license, _count in _licenses(sources.get(source), lists)) or "—"
+        lines.append(f"| `{source}` | {_repo_link(sources.get(source))} | {licenses} | "
                      f"{len(lists):,} | {sum(item['total'] for item in lists):,} | "
                      f"[全部 {len(lists):,} 份 →](index/upstream/{source}.md) |")
     lines += [
@@ -194,10 +200,30 @@ def _repo_link(source: Mapping | None) -> str:
     return f"[{source['repo']}](https://github.com/{source['repo']})" if source else "—"
 
 
-def _license(source: Mapping | None) -> str:
-    if not source:
-        return "—"
-    return "未声明" if source["license"] == "NONE" else source["license"]
+def _license_name(license: str) -> str:
+    return "未声明" if license == "NONE" else license
+
+
+def _licenses(source: Mapping | None, lists: Sequence[Mapping]) -> list[tuple[str, int]]:
+    """The licenses of a source's lists, (license, number of lists under it): the source's own first,
+    then the ones single lists carry instead, by name."""
+    carried = [item["license"] for item in lists if item.get("license")]
+    own = source["license"] if source else None
+    return [(license, carried.count(license))
+            for license in [*([own] if own else []), *sorted(set(carried) - {own})]]
+
+
+def _origin(source: Mapping | None, lists: Sequence[Mapping], sources_md: str) -> str:
+    """Where the lists of a source come from and under which license, as the start of a sentence."""
+    text = f"来自 {_repo_link(source)}，" if source else ""
+    licenses = _licenses(source, lists)
+    if not licenses:
+        return text
+    text += f"许可证：{_license_name(licenses[0][0])}"
+    if len(licenses) > 1:
+        others = "、".join(f"{count:,} 份是 {_license_name(license)}" for license, count in licenses[1:])
+        text += f"；其中 {others}，见 [`SOURCES.md`]({sources_md})"
+    return text + "。"
 
 
 def _folder_page(folder: Mapping, items: Sequence[Mapping], layers: Mapping[str, str], repo: str,
@@ -244,7 +270,7 @@ def _source_pages(source: str, lists: Sequence[Mapping], info: Mapping | None, r
     path = f"index/upstream/{source}.md"
     home = f"[← 总目录](../../{FRONT})"
     title = f"{UPSTREAM_ICON} 上游原样 · {source}"
-    origin = f"来自 {_repo_link(info)}，许可证：{_license(info)}。" if info else ""
+    origin = _origin(info, lists, "../../SOURCES.md")
     if len(lists) <= SPLIT_ABOVE:
         return {path: _page([
             home, "", f'# <a name="top"></a>{title}', "",
