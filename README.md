@@ -12,7 +12,7 @@
 
 | 大类 | 里面是什么 | 打开文件夹 |
 |---|---|---|
-| `gfw/` 被墙域名 | `gfw` 就是 GFW list | [Surge](https://github.com/kaze-kaze/routing-rules/tree/release/surge/gfw) · [Clash](https://github.com/kaze-kaze/routing-rules/tree/release/mihomo/gfw) |
+| `gfw/` 被墙域名 | `gfw` 是 GFW list 的域名近似版，比原始清单命中得多，见[几件要留意的事](#几件要留意的事) | [Surge](https://github.com/kaze-kaze/routing-rules/tree/release/surge/gfw) · [Clash](https://github.com/kaze-kaze/routing-rules/tree/release/mihomo/gfw) |
 | `cn/` 国内域名 | `cn` 是总表，另有 `apple-cn`、`google-cn`、`tld-cn` | [Surge](https://github.com/kaze-kaze/routing-rules/tree/release/surge/cn) · [Clash](https://github.com/kaze-kaze/routing-rules/tree/release/mihomo/cn) |
 | `proxy/` 国外常用 | `proxy` 是总表，另有 `tld-!cn` | [Surge](https://github.com/kaze-kaze/routing-rules/tree/release/surge/proxy) · [Clash](https://github.com/kaze-kaze/routing-rules/tree/release/mihomo/proxy) |
 | `direct/` 直连与局域网 | `direct` 是要直连的地址，`lan` 是局域网和私有地址 | [Surge](https://github.com/kaze-kaze/routing-rules/tree/release/surge/direct) · [Clash](https://github.com/kaze-kaze/routing-rules/tree/release/mihomo/direct) |
@@ -186,6 +186,13 @@ https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/xray/rr-ip
 **名字里带 `@` 的规则集，在 Xray 里的分类名不一样。** Xray 会把 `@` 后面的内容当成属性筛选，所以分类名里的 `@` 都换成了 `_at_`。比如 `upstream/v2fly/apple@cn`，在 Xray 里要写 `ext:rr-site.dat:upstream/v2fly/apple_at_cn`。拿不准就以 `catalog.json` 里这份规则集的 `xray` → `tag` 为准。其他软件的文件名不受影响。
 
 **各个软件支持的规则类型不一样。** 某个软件表达不了的规则不会写进它的文件，所以同一份规则集在不同软件里条数可能不同。少了哪些类型、各多少条，记在 `catalog.json` 里这份规则集对应软件的 `omitted` 下。比如 `upstream/v2fly/openai` 的 Surge 版少 1 条 `DOMAIN-REGEX`。如果一条都表达不了，这个软件就没有这份文件。另外，进程名规则来自各个上游，桌面程序名和安卓包名的写法混在一起，在 sing-box 和 mihomo 里不一定每条都生效；带通配符的进程名（如 `qbittorrent*`）sing-box 表达不了，同样记在 `omitted` 里。
+
+**`gfw/gfw` 是 GFW list 的域名近似版，比原始清单命中得多。** 原始清单是写给浏览器扩展的，规则可以细到某个网址；分流规则只认域名，转换时有两处放宽：
+
+- 带路径的条目放宽成了整个域名。清单里只写了 `w3s.link` 的 `/ipfs` 这一段路径，这里是 `DOMAIN-SUFFIX,w3s.link`：这个域名和它的所有子域名都命中。
+- 白名单例外没有保留。清单收了 `android.com`，又把 `ci.android.com` 列为例外（`@@` 开头的行）；这里只有 `DOMAIN-SUFFIX,android.com`，`ci.android.com` 照样命中。被跳过的白名单行有多少，见 [`overview.md`](https://github.com/kaze-kaze/routing-rules/blob/release/overview.md) 的“解析时没并入的行”（`skipped_whitelist`）。
+
+所以把 `gfw/gfw` 指向代理时，原本被例外的、或者只有个别路径受限的站点，也会整个走代理。这里没有另做例外清单；个别域名不想跟着走，在自己的配置里把它的规则写在 `gfw/gfw` 这一条前面。
 
 **IP 规则带不带 `no-resolve`，跟随上游。** 请求的目标是域名时，Surge 和 Clash 走到一条 IP 规则（`IP-CIDR`、`IP-CIDR6`、`IP-ASN`）会先解析这个域名，再拿解析出的地址来比。规则行尾带 `,no-resolve` 的不触发解析，只对已经知道地址的请求生效。上游的这一行写了 `no-resolve`，这里的文件里就带着；上游没写，这里也不加。只有网段、没有这个选项的清单（`upstream/gaoyifan/…`、`upstream/chnroutes2/…`）按“要解析”算。几家合成一份时，同一个网段只要有一家是要解析的，合成版里就是要解析的那一条。
 
