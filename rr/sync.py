@@ -61,6 +61,7 @@ _SUBJECT_WIDTH = 72
 PUSHED, REFUSED, MOVED = "pushed", "refused", "moved"
 PUBLISHED, UNDERWAY, MISSING = "published", "underway", "missing"
 BUILD_BRANCH = "main"
+BOT = "app/github-actions"  # what gh calls the account the token of a workflow acts as
 # A build started for a pull request tests and never publishes; these two do.
 _PUBLISHING_EVENTS = frozenset({"push", "workflow_dispatch"})
 _COMMIT_ID = re.compile(r"[0-9a-f]{40}")
@@ -764,6 +765,31 @@ def publish_state(head: str, listing: object) -> tuple[str, int]:
         else:
             ended += 1
     return (PUBLISHED if succeeded else UNDERWAY if underway else MISSING), ended
+
+
+def own_requests(listing: object, *, title: str | None = None) -> tuple[int, ...]:
+    """The numbers of the pull requests or issues this workflow opened itself, in the order listed.
+
+    listing is what `gh pr list` or `gh issue list` answers with --json
+    number,author and, for pull requests, isCrossRepository, for issues,
+    title. Ours is what the bot of the workflow opened: an issue under the
+    given title, a pull request from a branch of this repository. A title or
+    a branch name alone proves nothing: anybody can open an issue under any
+    title, and a pull request from a fork whose branch has the same name.
+    """
+    if not isinstance(listing, list):
+        raise SyncError("the list of pull requests or issues is not what gh answers")
+    own = []
+    for entry in listing:
+        author = entry.get("author") if isinstance(entry, dict) else None
+        if not isinstance(author, dict) or type(entry.get("number")) is not int:
+            raise SyncError("the list of pull requests or issues holds something that is neither")
+        if title is not None and not isinstance(entry.get("title"), str):
+            raise SyncError("the list of issues does not say what their titles are")
+        if (author.get("is_bot") is True and author.get("login") == BOT and not entry.get("isCrossRepository")
+                and (title is None or entry["title"] == title)):
+            own.append(entry["number"])
+    return tuple(own)
 
 
 def lock_changes(before: Mapping[str, Mapping], after: Mapping[str, Mapping]) -> tuple[SourceChange, ...]:

@@ -9,10 +9,10 @@ import tempfile
 import unittest
 from rr.build import build
 from rr.cli import main
-from rr.sync import (ABNORMAL, MISSING, MOVED, PASS, PENDING_BRANCH, PUBLISHED, PUSHED, REFUSED, SHOWN_RULES, STAGES,
-                     UNDERWAY, WIDE_IPV4, WIDE_IPV6, WIDE_KEYWORD, Limits, SyncError, commit_message, compare,
-                     load_snapshot, lock_changes, publish_state, push_outcome, read_snapshot, render_report,
-                     review_note, rule_reader, wide_reason)
+from rr.sync import (ABNORMAL, BOT, MISSING, MOVED, PASS, PENDING_BRANCH, PUBLISHED, PUSHED, REFUSED, SHOWN_RULES,
+                     STAGES, UNDERWAY, WIDE_IPV4, WIDE_IPV6, WIDE_KEYWORD, Limits, SyncError, commit_message, compare,
+                     load_snapshot, lock_changes, own_requests, publish_state, push_outcome, read_snapshot,
+                     render_report, review_note, rule_reader, wide_reason)
 
 C1, C2, C3 = "1" * 40, "2" * 40, "3" * 40
 RULES_UPSTREAM = '''[draft]
@@ -1253,3 +1253,71 @@ class PublishStateTest(unittest.TestCase):
                 self.assertEqual(out.getvalue(), "")
             with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
                 self.assertEqual(main(["sync-published", "--head", C2, "--runs", str(path.with_name("none"))]), 1)
+
+
+TITLE = "上游同步需要过目"
+BY_BOT = {"is_bot": True, "login": BOT}
+BY_PERSON = {"is_bot": False, "login": "somebody"}
+
+
+def issue(number, author=BY_BOT, title=TITLE):
+    """An issue as `gh issue list --json number,title,author` lists it."""
+    return {"number": number, "title": title, "author": author}
+
+
+def pull(number, author=BY_BOT, fork=False):
+    """A pull request as `gh pr list --json number,author,isCrossRepository` lists it."""
+    return {"number": number, "author": author, "isCrossRepository": fork}
+
+
+class OwnRequestsTest(unittest.TestCase):
+    """The workflow closes, updates and comments on what it opened itself, and on nothing else."""
+
+    def test_an_issue_is_ours_when_the_bot_opened_it_under_the_title(self):
+        self.assertEqual(own_requests([issue(31), issue(30)], title=TITLE), (31, 30))
+
+    def test_an_issue_somebody_else_opened_under_the_same_title_is_not_touched(self):
+        listing = [issue(7, BY_PERSON), issue(8, {"is_bot": True, "login": "app/dependabot"}),
+                   issue(9, {"is_bot": False, "login": BOT}),           # a person who took that name
+                   issue(10, {"is_bot": False, "login": "github-actions"}), issue(30)]
+        self.assertEqual(own_requests(listing, title=TITLE), (30,))
+
+    def test_an_issue_of_the_bot_under_another_title_is_not_touched(self):
+        self.assertEqual(own_requests([issue(5, title="上游同步需要过目 "), issue(6, title="Something else")],
+                                      title=TITLE), ())
+
+    def test_a_pull_request_is_ours_when_the_bot_opened_it_from_this_repository(self):
+        listing = [pull(12), pull(13, BY_PERSON),                       # a person opened one from the same branch
+                   pull(14, BY_PERSON, fork=True), pull(15, fork=True)]  # a branch of the same name in a fork
+        self.assertEqual(own_requests(listing), (12,))
+
+    def test_nothing_listed_is_nothing_ours(self):
+        self.assertEqual(own_requests([]), ())
+        self.assertEqual(own_requests([], title=TITLE), ())
+
+    def test_an_answer_that_is_not_such_a_list_is_an_error_not_an_empty_list(self):
+        for broken in ({}, None, "12", [12], [{"number": "12", "author": BY_BOT}], [{"number": 12}],
+                       [{"number": 12, "author": "app/github-actions"}], [{"author": BY_BOT}]):
+            with self.subTest(broken=broken), self.assertRaises(SyncError):
+                own_requests(broken)
+        with self.assertRaises(SyncError):                 # asked by title, answered without titles
+            own_requests([pull(12)], title=TITLE)
+
+    def test_the_command_prints_the_numbers_one_per_line_or_only_the_first(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = pathlib.Path(tmp) / "list.json"
+            path.write_text(json.dumps([issue(7, BY_PERSON), issue(31), issue(30)]))
+            for extra, printed in (((), "31\n30\n"), (("--first",), "31\n")):
+                out = io.StringIO()
+                with contextlib.redirect_stdout(out):
+                    code = main(["sync-own", "--listing", str(path), "--title", TITLE, *extra])
+                self.assertEqual((code, out.getvalue()), (0, printed))
+            path.write_text(json.dumps([pull(13, BY_PERSON), pull(12)]))
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                self.assertEqual(main(["sync-own", "--listing", str(path), "--first"]), 0)
+            self.assertEqual(out.getvalue(), "12\n")
+            path.write_text("")                                         # gh failed half way
+            with contextlib.redirect_stdout(io.StringIO()) as out, contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(main(["sync-own", "--listing", str(path)]), 1)
+            self.assertEqual(out.getvalue(), "")

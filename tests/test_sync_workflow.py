@@ -15,7 +15,8 @@ import unittest
 from rr import publish
 from rr.sync import (ABNORMAL, PASS, PENDING_BRANCH, SHOWN_CHANGES, STAGES, WIDE_IPV4, WIDE_IPV6, WIDE_KEYWORD,
                      Limits)
-from tests.test_sync import BASE, C1, C2, RULES_UPSTREAM, catalog, lock, manifest
+from tests.test_sync import (BASE, BY_PERSON, C1, C2, RULES_UPSTREAM, TITLE, catalog, issue, lock, manifest,
+                             pull)
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TEXT = (ROOT / ".github/workflows/sync.yml").read_text(encoding="utf-8")
@@ -277,7 +278,8 @@ class ScriptTest(unittest.TestCase):
         """Run the script of a step as the runner does. Returns (exit code, what it printed, its outputs)."""
         for name in ("output", "summary"):
             (self.work / name).write_text("")
-        (self.work / "answers.json").write_text(json.dumps(self.answers))
+        # Asked for a list, gh answers with JSON; an empty list when the test says nothing else.
+        (self.work / "answers.json").write_text(json.dumps({"pr list": "[]", "issue list": "[]", **self.answers}))
         (self.work / "gh.log").write_text("")
         script = self.tmp / f"{step_id}.sh"
         script.write_text(STEPS[step_id][1])
@@ -678,19 +680,31 @@ class ScriptTest(unittest.TestCase):
     # close
 
     def test_close_closes_the_pull_request_and_the_issue_that_asked_for_a_review(self):
-        self.answers = {"pr list": "12\n", "issue list": "30\n31\n"}
+        self.answers = {"pr list": json.dumps([pull(12)]), "issue list": json.dumps([issue(31), issue(30)])}
         code, out, _outputs = self.run_step("close", GH_TOKEN=TOKEN, GH_REPO="o/r", COMMIT="c" * 40)
         self.assertEqual(code, 0, out)
         calls = [call["args"] for call in self.gh_calls()]
-        self.assertEqual(calls[0][:8], ["pr", "list", "--head", "sync/pending", "--base", "main", "--state", "open"])
+        self.assertEqual(calls[0], ["pr", "list", "--head", "sync/pending", "--base", "main", "--state", "open",
+                                    "--json", "number,author,isCrossRepository"])
         self.assertEqual(calls[1][:3], ["pr", "close", "12"])
         self.assertEqual(calls[2][:4], ["issue", "list", "--state", "open"])
-        self.assertIn(f'select(.title == "{ENV["TITLE"]}")', calls[2][-1])
-        self.assertEqual([call[:3] for call in calls[3:]], [["issue", "close", "30"], ["issue", "close", "31"]])
+        self.assertEqual(calls[2][-2:], ["--json", "number,title,author"])
+        self.assertEqual([call[:3] for call in calls[3:]], [["issue", "close", "31"], ["issue", "close", "30"]])
         for call in (calls[1], calls[3], calls[4]):
             self.assertEqual(call[3], "--comment")
             self.assertIn("c" * 12, call[4])
             self.assertIn("自动", call[4])
+
+    def test_close_leaves_alone_what_the_bot_did_not_open(self):
+        # A person's issue with the very same title, a person's pull request from the pending branch,
+        # and a pull request from a fork whose branch has that name.
+        self.answers = {"pr list": json.dumps([pull(13, BY_PERSON), pull(14, BY_PERSON, fork=True), pull(12)]),
+                        "issue list": json.dumps([issue(7, BY_PERSON), issue(30),
+                                                  issue(8, title="Something else")])}
+        code, out, _outputs = self.run_step("close", GH_TOKEN=TOKEN, GH_REPO="o/r", COMMIT="c" * 40)
+        self.assertEqual(code, 0, out)
+        closed = [call["args"][:3] for call in self.gh_calls() if call["args"][1] == "close"]
+        self.assertEqual(closed, [["pr", "close", "12"], ["issue", "close", "30"]])
 
     def test_close_does_nothing_when_nothing_is_open(self):
         code, out, _outputs = self.run_step("close", GH_TOKEN=TOKEN, GH_REPO="o/r", COMMIT="c" * 40)
@@ -746,7 +760,7 @@ class ScriptTest(unittest.TestCase):
 
     def test_review_updates_the_pull_request_that_is_already_open(self):
         commit = self.commit()
-        self.answers = {"pr list": "12\n"}
+        self.answers = {"pr list": json.dumps([pull(12)])}
         code, out, _outputs = self.review(commit)
         self.assertEqual(code, 0, out)
         _listed, patched = self.gh_calls()
@@ -764,7 +778,7 @@ class ScriptTest(unittest.TestCase):
         self.assertEqual(self.remote_ref("sync/pending"), commit)
         _listed, _refused, issues, created = self.gh_calls()
         self.assertEqual(issues["args"][:4], ["issue", "list", "--state", "open"])
-        self.assertIn(f'select(.title == "{ENV["TITLE"]}")', issues["args"][-1])
+        self.assertEqual(issues["args"][-2:], ["--json", "number,title,author"])
         self.assertEqual(created["args"][:4], ["issue", "create", "--title", ENV["TITLE"]])
         self.assertIn("](https://github.com/o/r/compare/main...sync/pending?expand=1)", created["body"])
         self.assertIn("开的是 issue", created["body"])
@@ -772,7 +786,8 @@ class ScriptTest(unittest.TestCase):
 
     def test_review_comments_on_the_issue_that_is_already_open(self):
         commit = self.commit()
-        self.answers = {"pr create": {"exit": 1, "stderr": "not permitted\n"}, "issue list": "9\n"}
+        self.answers = {"pr create": {"exit": 1, "stderr": "not permitted\n"},
+                        "issue list": json.dumps([issue(7, BY_PERSON), issue(9)])}
         code, out, _outputs = self.review(commit)
         self.assertEqual(code, 0, out)
         *_, commented = self.gh_calls()
@@ -781,6 +796,23 @@ class ScriptTest(unittest.TestCase):
         self.assertEqual([call["args"][:2] for call in self.gh_calls()],
                          [["pr", "list"], ["pr", "create"], ["issue", "list"], ["issue", "comment"]])
         self.assertIn("https://github.com/o/r/issues/9", self.summary())
+
+    def test_review_does_not_write_into_a_pull_request_or_an_issue_of_somebody_else(self):
+        commit = self.commit()
+        # Somebody opened a pull request from a fork branch named like the pending one, and an issue
+        # with the title of ours. Neither is where the review is asked for.
+        self.answers = {"pr list": json.dumps([pull(66, BY_PERSON, fork=True), pull(67, BY_PERSON)]),
+                        "pr create": {"exit": 1, "stderr": "not permitted\n"},
+                        "issue list": json.dumps([issue(7, BY_PERSON)]),
+                        "issue create": "https://github.com/o/r/issues/9\n"}
+        code, out, _outputs = self.review(commit)
+        self.assertEqual(code, 0, out)
+        self.assertEqual([call["args"][:2] for call in self.gh_calls()],
+                         [["pr", "list"], ["pr", "create"], ["issue", "list"], ["issue", "create"]])
+        self.assertIn("https://github.com/o/r/issues/9", self.summary())
+
+    def test_the_title_is_the_one_the_tests_of_the_comparison_use(self):
+        self.assertEqual(ENV["TITLE"], TITLE)
 
     def test_review_fails_when_nobody_could_be_told(self):
         commit = self.commit()
@@ -826,7 +858,8 @@ class ReadmeTest(unittest.TestCase):
         self.assertIn("新仓库第一次要先让 `build` 发布一次", section)                     # a baseline is required
         self.assertIn("gh workflow run build.yml --ref main", section)
         local = readme[readme.index("\n## 本地怎么跑\n"):]
-        for command in ("sync-message", "sync-note", "sync-pushed", "sync-published"):
+        self.assertIn("只更新、评论和关闭它自己开的 PR 和 issue", section)
+        for command in ("sync-message", "sync-note", "sync-pushed", "sync-published", "sync-own"):
             self.assertIn(f"`{command}`", local)
         self.assertIn("python3 -m rr sync-check --baseline DIR", local)
         self.assertIn("git archive FETCH_HEAD catalog.json manifest.json standard", local)

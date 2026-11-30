@@ -190,11 +190,15 @@ jobs:
           COMMIT: ${{ steps.commit.outputs.commit }}
         run: |
           set -euo pipefail
+          work="$RUNNER_TEMP/sync"
           why="今天的同步已经自动放行，推到了 main（${COMMIT::12}），这里不用再看了。"
-          gh pr list --head "$PENDING" --base main --state open --json number --jq '.[].number' \
+          # Only what this workflow opened itself is closed: a title or a branch name alone proves nothing.
+          gh pr list --head "$PENDING" --base main --state open --json number,author,isCrossRepository \
+            > "$work/pulls.json"
+          python3 -m rr sync-own --listing "$work/pulls.json" \
             | while read -r number; do gh pr close "$number" --comment "$why"; done
-          gh issue list --state open --limit 200 --json number,title \
-            --jq ".[] | select(.title == \"$TITLE\") | .number" \
+          gh issue list --state open --limit 1000 --json number,title,author > "$work/issues.json"
+          python3 -m rr sync-own --listing "$work/issues.json" --title "$TITLE" \
             | while read -r number; do gh issue close "$number" --comment "$why"; done
 
       - name: Ask for a review
@@ -221,15 +225,20 @@ jobs:
               --run-url "$site/actions/runs/$GITHUB_RUN_ID" "$@"
           }
           note > "$work/pull.md"
-          number=$(gh pr list --head "$PENDING" --base main --state open --json number --jq '.[0].number // empty')
+          # The pull request, and further down the issue, are the ones this workflow opened itself. One of
+          # somebody else, from a fork branch of the same name or under the same title, is never written to.
+          gh pr list --head "$PENDING" --base main --state open --json number,author,isCrossRepository \
+            > "$work/pulls.json"
+          number=$(python3 -m rr sync-own --listing "$work/pulls.json" --first)
           if [ -n "$number" ]; then
             gh api --silent --method PATCH "repos/$GITHUB_REPOSITORY/pulls/$number" -F "body=@$work/pull.md"
             where="$site/pull/$number"
           elif ! where=$(gh pr create --base main --head "$PENDING" --title "$TITLE" --body-file "$work/pull.md"); then
-            # Most likely the repository does not let Actions open pull requests: an issue asks for one.
+            # Most likely the repository does not let Actions open pull requests, or somebody opened one
+            # from the pending branch already: an issue asks for a look.
             note --pr-url "$site/compare/main...$PENDING?expand=1" > "$work/issue.md"
-            number=$(gh issue list --state open --limit 200 --json number,title \
-              --jq "[.[] | select(.title == \"$TITLE\")][0].number // empty")
+            gh issue list --state open --limit 1000 --json number,title,author > "$work/issues.json"
+            number=$(python3 -m rr sync-own --listing "$work/issues.json" --title "$TITLE" --first)
             if [ -n "$number" ]; then
               gh issue comment "$number" --body-file "$work/issue.md" > /dev/null
               where="$site/issues/$number"

@@ -20,7 +20,8 @@ from rr.rawlayer import BuildError, build_raw_layer
 from rr.recipes import load_recipes
 from rr.sources import dump_lock, load_lock, load_sources
 from rr.sync import (ABNORMAL, OUTCOMES, PASS, STAGES, Limits, SyncError, commit_message, compare, load_snapshot,
-                     lock_changes, publish_state, push_outcome, render_report, review_note, rule_reader)
+                     lock_changes, own_requests, publish_state, push_outcome, render_report, review_note,
+                     rule_reader)
 from rr.tools import ToolError, compile_srs, ensure_tools
 from rr.verify import verify
 
@@ -179,13 +180,24 @@ def _cmd_sync_pushed(args: argparse.Namespace) -> int:
     return 0
 
 
-def _cmd_sync_published(args: argparse.Namespace) -> int:
+def _answer(path: str) -> object:
+    """What gh answered, saved as JSON by the workflow."""
     try:
-        listing = json.loads(Path(args.runs).read_text(encoding="utf-8"))
+        return json.loads(Path(path).read_text(encoding="utf-8"))
     except (OSError, ValueError) as exc:
-        raise SyncError(f"{args.runs}: cannot be read: {exc}") from None
-    state, ended = publish_state(args.head, listing)
+        raise SyncError(f"{path}: cannot be read: {exc}") from None
+
+
+def _cmd_sync_published(args: argparse.Namespace) -> int:
+    state, ended = publish_state(args.head, _answer(args.runs))
     print(state, ended)
+    return 0
+
+
+def _cmd_sync_own(args: argparse.Namespace) -> int:
+    numbers = own_requests(_answer(args.listing), title=args.title)
+    for number in numbers[:1] if args.first else numbers:
+        print(number)
     return 0
 
 
@@ -296,6 +308,17 @@ def main(argv: Sequence[str] | None = None) -> int:
     published.add_argument("--runs", required=True, metavar="FILE",
                            help="the runs of the build workflow, as the GitHub API lists them (JSON)")
     published.set_defaults(run=_cmd_sync_published)
+
+    own = commands.add_parser(
+        "sync-own", help="print the numbers of the pull requests or issues the sync opened itself",
+        description="Ours is what the bot of the workflow opened: an issue under the given title, a pull request "
+                    "from a branch of this repository.")
+    own.add_argument("--listing", required=True, metavar="FILE",
+                     help="what `gh pr list --json number,author,isCrossRepository` or "
+                          "`gh issue list --json number,title,author` answered")
+    own.add_argument("--title", metavar="TITLE", help="for issues: the title the sync opens them under")
+    own.add_argument("--first", action="store_true", help="print the first one only")
+    own.set_defaults(run=_cmd_sync_own)
 
     args = parser.parse_args(argv)
     try:

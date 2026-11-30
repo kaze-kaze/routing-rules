@@ -241,6 +241,7 @@ rules:
 - 有一步失败了：光合并发布不出去，同一步在 `main` 的构建里也会失败，要先修。
 - 什么都不做也可以：每天都会重新比较一遍，恢复正常后会自动发布，并把 PR 或 issue 关掉。
 - 不要把提交推到 `sync/pending` 上，下一次同步会把这个分支整个覆盖。
+- 同步只更新、评论和关闭它自己开的 PR 和 issue，也就是作者是 `github-actions` 机器人的那些。别人用同一个标题开的 issue、从 fork 里同名分支开的 PR，它不会去动，也不会把报告写进去。
 
 没有异常时也可以看：每次运行的摘要（Actions 页面 → `sync` → 某一次运行）里有完整的比较报告，写着每个来源从哪个提交到了哪个提交、各自新增和删掉了多少条规则、新增和消失的规则集、增删最多的 20 份规则集、新出现的范围极大的规则、新进“待归位”的清单。有异常时，报告里还列出是哪些规则触发的（太多时只列前面一部分）。新清单拿不准放哪时，会记进 `rules/upstream.toml` 的 `[[pending]]`；这不算异常，照常发布，但要有人来归位。
 
@@ -271,5 +272,5 @@ python3 -m rr sync-check --baseline DIR  # 拿 dist/ 和线上那一版比较，
 - `build` 不联网，同样的快照每次构建出来的文件一模一样。不加 `--with-binaries` 就只出文本文件和 Xray 的 `.dat`。配方里写的断言（某个域名必须命中、必须不命中）不满足时构建失败；`verify` 会再用官方 sing-box 把这些断言核对一遍。
 - `build --with-binaries` 和 `verify` 第一次运行会从官方 Release 下载 sing-box 和 Xray（版本和校验值锁在 [`tools.toml`](tools.toml)），放在 `.cache/` 下，只支持 Linux x86-64。
 - `sync-check` 就是每日同步里做比较的那一步，不联网。`--baseline` 指向一个目录，里面放线上那一版的 `catalog.json`、`manifest.json` 和 `standard/` 目录，比如先 `git fetch origin release`，再 `git archive FETCH_HEAD catalog.json manifest.json standard | tar -x -C DIR`。目录里没有 `standard/` 时只比条数。两个文件都没有时，命令报错退出：没有可以比较的版本；确实还没有发布过、想直接放行，要明确加上 `--first-publish`。报告默认打印出来，加 `--report FILE` 就写成文件。退出码 0 是放行，3 是有异常，其他是用法不对或文件读不了。三个阈值可以改：`--max-drop 10`、`--max-growth 30`（百分比，分别管删掉的和新增的）和 `--min-change 20`（条数）。
-- 另有四个命令是给每日同步的工作流用的：`sync-message` 生成那次提交的提交信息，`sync-note` 生成 PR 或 issue 的正文，`sync-pushed` 判断推送到 `main` 的结果（推上去了、被拒绝了、还是 `main` 被别人动过），`sync-published` 根据 `build` 的运行记录判断 `main` 的最新提交发布了没有。
+- 另有五个命令是给每日同步的工作流用的：`sync-message` 生成那次提交的提交信息，`sync-note` 生成 PR 或 issue 的正文，`sync-pushed` 判断推送到 `main` 的结果（推上去了、被拒绝了、还是 `main` 被别人动过），`sync-published` 根据 `build` 的运行记录判断 `main` 的最新提交发布了没有，`sync-own` 从一批 PR 或 issue 里挑出同步自己开的那些。
 - 跑测试：`python3 -m unittest discover -s tests -t . -v`
