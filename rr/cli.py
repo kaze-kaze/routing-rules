@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import functools
+import json
 import os
 import sys
 import urllib.request
@@ -19,7 +20,7 @@ from rr.rawlayer import BuildError, build_raw_layer
 from rr.recipes import load_recipes
 from rr.sources import dump_lock, load_lock, load_sources
 from rr.sync import (ABNORMAL, OUTCOMES, PASS, STAGES, Limits, SyncError, commit_message, compare, load_snapshot,
-                     lock_changes, render_report, review_note)
+                     lock_changes, publish_state, push_outcome, render_report, review_note)
 from rr.tools import ToolError, compile_srs, ensure_tools
 from rr.verify import verify
 
@@ -161,6 +162,21 @@ def _cmd_sync_note(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_sync_pushed(args: argparse.Namespace) -> int:
+    print(push_outcome(base=args.base, commit=args.commit, head=args.head))
+    return 0
+
+
+def _cmd_sync_published(args: argparse.Namespace) -> int:
+    try:
+        listing = json.loads(Path(args.runs).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise SyncError(f"{args.runs}: cannot be read: {exc}") from None
+    state, ended = publish_state(args.head, listing)
+    print(state, ended)
+    return 0
+
+
 def _stage(text: str) -> tuple[str, str]:
     """'build=failure' -> ('build', 'failure'). A step that did not run may come with no outcome at all."""
     name, separator, outcome = text.partition("=")
@@ -248,6 +264,21 @@ def main(argv: Sequence[str] | None = None) -> int:
                       help="where a pull request can be opened from the pending branch; "
                            "for a note that goes into an issue")
     note.set_defaults(run=_cmd_sync_note)
+
+    pushed = commands.add_parser(
+        "sync-pushed", help="print what became of the push a sync made: pushed, refused or moved")
+    pushed.add_argument("--base", required=True, metavar="SHA", help="the commit of main the sync started from")
+    pushed.add_argument("--commit", required=True, metavar="SHA", help="the commit the sync pushed")
+    pushed.add_argument("--head", required=True, metavar="SHA", help="the commit main is at now")
+    pushed.set_defaults(run=_cmd_sync_pushed)
+
+    published = commands.add_parser(
+        "sync-published", help="print whether a commit of main was published: published, underway or missing",
+        description="Prints the state and the number of build runs of the commit that ended without success.")
+    published.add_argument("--head", required=True, metavar="SHA", help="the commit main is at")
+    published.add_argument("--runs", required=True, metavar="FILE",
+                           help="the runs of the build workflow, as the GitHub API lists them (JSON)")
+    published.set_defaults(run=_cmd_sync_published)
 
     args = parser.parse_args(argv)
     try:

@@ -9,8 +9,9 @@ import tempfile
 import unittest
 from rr.build import build
 from rr.cli import main
-from rr.sync import (ABNORMAL, PASS, PENDING_BRANCH, STAGES, Limits, SyncError, commit_message, compare,
-                     load_snapshot, lock_changes, read_snapshot, render_report, review_note)
+from rr.sync import (ABNORMAL, MISSING, MOVED, PASS, PENDING_BRANCH, PUBLISHED, PUSHED, REFUSED, STAGES, UNDERWAY,
+                     Limits, SyncError, commit_message, compare, load_snapshot, lock_changes, publish_state,
+                     push_outcome, read_snapshot, render_report, review_note)
 
 C1, C2, C3 = "1" * 40, "2" * 40, "3" * 40
 RULES_UPSTREAM = '''[draft]
@@ -777,3 +778,99 @@ class ReviewNoteTest(unittest.TestCase):
                     code, _out, err = self.note_command(pathlib.Path(tmp), "--stage", stage, "--logs", ".")
                     self.assertEqual(code, 2)
                     self.assertIn("--stage", err)
+
+
+class PushOutcomeTest(unittest.TestCase):
+    """After a push that reported an error, where main is now says what became of it."""
+
+    def test_main_at_the_commit_means_the_push_arrived_whatever_the_client_was_told(self):
+        self.assertEqual(push_outcome(base=C1, commit=C2, head=C2), PUSHED)
+
+    def test_main_where_it_was_means_the_push_was_refused(self):
+        self.assertEqual(push_outcome(base=C1, commit=C2, head=C1), REFUSED)
+
+    def test_main_anywhere_else_means_somebody_else_moved_it(self):
+        self.assertEqual(push_outcome(base=C1, commit=C2, head=C3), MOVED)
+
+    def test_what_is_not_a_commit_id_is_an_error_not_a_guess(self):
+        for base, commit, head in [(C1, C2, ""), (C1, C2, "main"), ("", C2, C2), (C1, C2[:12], C2), (C1, C1, C1)]:
+            with self.subTest(base=base, commit=commit, head=head), self.assertRaises(SyncError):
+                push_outcome(base=base, commit=commit, head=head)
+
+    def test_the_command_prints_the_word_the_workflow_branches_on(self):
+        for head, word in ((C2, "pushed"), (C1, "refused"), (C3, "moved")):
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                code = main(["sync-pushed", "--base", C1, "--commit", C2, "--head", head])
+            self.assertEqual((code, out.getvalue()), (0, word + "\n"))
+        with contextlib.redirect_stdout(io.StringIO()) as out, contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(main(["sync-pushed", "--base", C1, "--commit", C2, "--head", ""]), 1)
+        self.assertEqual(out.getvalue(), "")
+
+
+def run(head=C2, status="completed", conclusion="success", event="workflow_dispatch", branch="main", **more):
+    """One run of the build workflow, as the API lists it."""
+    return {"id": 1, "head_sha": head, "head_branch": branch, "event": event, "status": status,
+            "conclusion": conclusion if status == "completed" else None, **more}
+
+
+def runs(*items):
+    return {"total_count": len(items), "workflow_runs": list(items)}
+
+
+class PublishStateTest(unittest.TestCase):
+    """Has the newest commit of main been published? The runs of the build workflow say."""
+
+    def test_a_successful_build_of_the_commit_means_it_is_published(self):
+        self.assertEqual(publish_state(C2, runs(run())), (PUBLISHED, 0))
+        self.assertEqual(publish_state(C2, runs(run(event="push"))), (PUBLISHED, 0))
+        # An earlier failure, or a rerun still going, does not take that back.
+        self.assertEqual(publish_state(C2, runs(run(conclusion="failure"), run(), run(status="queued"))),
+                         (PUBLISHED, 1))
+
+    def test_a_build_that_is_waiting_or_running_is_left_to_finish(self):
+        for status in ("queued", "in_progress", "pending", "requested", "waiting"):
+            with self.subTest(status=status):
+                self.assertEqual(publish_state(C2, runs(run(status=status))), (UNDERWAY, 0))
+        self.assertEqual(publish_state(C2, runs(run(conclusion="failure"), run(status="queued"))), (UNDERWAY, 1))
+
+    def test_no_run_at_all_means_nothing_ever_started_to_publish_it(self):
+        self.assertEqual(publish_state(C2, runs()), (MISSING, 0))
+
+    def test_runs_that_ended_any_other_way_do_not_count_and_are_counted(self):
+        ended = [run(conclusion=conclusion) for conclusion in ("failure", "cancelled", "timed_out", "skipped",
+                                                              "startup_failure", "action_required", "neutral")]
+        self.assertEqual(publish_state(C2, runs(*ended)), (MISSING, len(ended)))
+
+    def test_only_builds_of_this_commit_on_main_that_could_publish_count(self):
+        others = [run(head=C1), run(head=C3, status="in_progress"),          # another commit
+                  run(event="pull_request"), run(event="pull_request", status="queued"),  # never publishes
+                  run(branch="sync/pending"), run(branch="review-fixes", status="queued")]
+        self.assertEqual(publish_state(C2, runs(*others)), (MISSING, 0))
+        self.assertEqual(publish_state(C2, runs(*others, run(event="push"))), (PUBLISHED, 0))
+
+    def test_an_answer_that_is_not_a_list_of_runs_is_an_error_not_a_reason_to_build(self):
+        for broken in ([], {}, {"message": "Not Found"}, {"workflow_runs": {}}, {"workflow_runs": ["x"]},
+                       {"workflow_runs": [{"head_sha": C2}]}, {"workflow_runs": [run(status=7)]}, "<html>"):
+            with self.subTest(broken=broken), self.assertRaises(SyncError):
+                publish_state(C2, broken)
+        with self.assertRaises(SyncError):
+            publish_state("main", runs())
+
+    def test_the_command_prints_the_state_and_how_many_runs_ended_without_success(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = pathlib.Path(tmp) / "runs.json"
+            for answer, printed in ((runs(run()), "published 0\n"), (runs(run(status="queued")), "underway 0\n"),
+                                    (runs(run(conclusion="failure"), run(conclusion="cancelled")), "missing 2\n")):
+                path.write_text(json.dumps(answer))
+                out = io.StringIO()
+                with contextlib.redirect_stdout(out):
+                    code = main(["sync-published", "--head", C2, "--runs", str(path)])
+                self.assertEqual((code, out.getvalue()), (0, printed))
+            for text in ("<html>rate limited</html>", "", json.dumps({"message": "Bad credentials"})):
+                path.write_text(text)
+                with contextlib.redirect_stdout(io.StringIO()) as out, contextlib.redirect_stderr(io.StringIO()):
+                    self.assertEqual(main(["sync-published", "--head", C2, "--runs", str(path)]), 1)
+                self.assertEqual(out.getvalue(), "")
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(main(["sync-published", "--head", C2, "--runs", str(path.with_name("none"))]), 1)

@@ -3,7 +3,8 @@ name: sync
 # Once a day: take new upstream snapshots, build from them, and compare the
 # result with what is published. A build that looks like the published one is
 # pushed to main and published by the build workflow. Anything else waits on
-# a branch of its own for a person to look at it, and this run fails.
+# a branch of its own for a person to look at it, and this run fails. Every
+# run also makes sure that the newest commit of main did get published.
 
 on:
   schedule:
@@ -30,7 +31,7 @@ jobs:
       contents: write        # push to main and to the pending branch
       pull-requests: write   # open, update and close the pull request that asks for a review
       issues: write          # the same with an issue, where Actions may not open pull requests
-      actions: write         # start the build workflow, which publishes
+      actions: write         # start the build workflow, which publishes, and read its runs
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -133,7 +134,7 @@ jobs:
             *) exit "$code" ;;
           esac
 
-      - name: Push to main and start the build
+      - name: Push to main
         id: push
         if: steps.check.outputs.verdict == 'pass'
         env:
@@ -147,26 +148,28 @@ jobs:
           # Never forced: the commit only goes in on top of the main this run started from.
           head=$(git ls-remote "$remote" refs/heads/main | cut -f1)
           if [ "$head" != "$BASE" ] || ! git push -q "$remote" "$COMMIT:refs/heads/main"; then
+            # A push can arrive although the client is told that it failed: where main is now decides.
             head=$(git ls-remote "$remote" refs/heads/main | cut -f1)
-            if [ -n "$head" ] && [ "$head" != "$BASE" ]; then
-              echo "main 在这次同步期间有了新的提交（现在是 ${head::12}），这一次放弃，不算失败。下一次同步会在新的 main 上重做。" \
-                >> "$GITHUB_STEP_SUMMARY"
-              exit 0
-            fi
-            echo "推送到 main 被拒绝了，而 main 并没有动过。请检查 main 的分支保护是否允许 Actions 推送。" >> "$GITHUB_STEP_SUMMARY"
-            exit 1
+            case "$(python3 -m rr sync-pushed --base "$BASE" --commit "$COMMIT" --head "$head")" in
+              pushed)
+                echo "推送时报了错，但 main 已经是这次的提交了，按已经推送处理。" >> "$GITHUB_STEP_SUMMARY"
+                ;;
+              moved)
+                echo "main 在这次同步期间有了新的提交（现在是 ${head::12}），这一次放弃，不算失败。下一次同步会在新的 main 上重做。" \
+                  >> "$GITHUB_STEP_SUMMARY"
+                exit 0
+                ;;
+              refused)
+                echo "推送到 main 被拒绝了，而 main 并没有动过。请检查 main 的分支保护是否允许 Actions 推送。" >> "$GITHUB_STEP_SUMMARY"
+                exit 1
+                ;;
+              *)
+                exit 1
+                ;;
+            esac
           fi
           echo "pushed=true" >> "$GITHUB_OUTPUT"
-          # A push made with this token starts no workflow, so the one that publishes is started by hand.
-          if ! gh workflow run build.yml --ref main; then
-            sleep 20
-            if ! gh workflow run build.yml --ref main; then
-              echo "已经推送到 main（${COMMIT::12}），但没能启动 build 去发布。请手动运行一次 build（分支选 main）。" \
-                >> "$GITHUB_STEP_SUMMARY"
-              exit 1
-            fi
-          fi
-          echo "已经推送到 main（${COMMIT::12}），并启动了 build 去发布。" >> "$GITHUB_STEP_SUMMARY"
+          echo "已经推送到 main（${COMMIT::12}）。" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Close a review that is no longer needed
         id: close
@@ -226,6 +229,60 @@ jobs:
             fi
           fi
           echo "这次同步没有自动发布，等人过目：$where" >> "$GITHUB_STEP_SUMMARY"
+
+      # On every run, whatever happened above: the newest commit of main must not stay unpublished.
+      # A push made with this token starts no workflow, so the build that publishes is started here.
+      # So is one that failed, or was replaced while it waited, on an earlier day: a day without
+      # upstream changes catches up as well.
+      - name: Make sure the newest commit of main is published
+        id: ensure
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PUSHED: ${{ steps.push.outputs.pushed }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/sync"
+          mkdir -p "$work"
+          head=$(git ls-remote "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" refs/heads/main \
+            | cut -f1)
+          # The runs of the build workflow are asked, not the release branch: a build that changes
+          # no product pushes nothing there, so the commit named there may rightly stay behind.
+          gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/build.yml/runs?branch=main&head_sha=${head}&per_page=100" \
+            > "$work/runs.json"
+          read -r state ended <<< "$(python3 -m rr sync-published --head "$head" --runs "$work/runs.json")"
+          case "$state" in
+            published)
+              echo "发布没有落下：main 的最新提交（${head::12}）已经有成功的 build 运行。" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+              ;;
+            underway)
+              echo "main 的最新提交（${head::12}）的 build 正在排队或运行，由它去发布。" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+              ;;
+            missing)
+              ;;
+            *)
+              exit 1
+              ;;
+          esac
+          if [ "$PUSHED" = "true" ]; then
+            why="刚推到 main 的提交（${head::12}）"
+          elif [ "$ended" -gt 0 ]; then
+            why="main 的最新提交（${head::12}）还没有发布成功：它的 ${ended} 次 build 运行都没有成功，也没有正在排队或运行的"
+          else
+            why="main 的最新提交（${head::12}）还没有发布：没有找到它的 build 运行"
+          fi
+          if ! gh workflow run build.yml --ref main; then
+            sleep 20
+            if ! gh workflow run build.yml --ref main; then
+              echo "${why}。没能启动 build 去发布，请手动运行一次 build（分支选 main）；不处理的话，下一次同步会再试。" \
+                >> "$GITHUB_STEP_SUMMARY"
+              exit 1
+            fi
+          fi
+          echo "${why}。已经启动了 build 去发布。" >> "$GITHUB_STEP_SUMMARY"
 
       - name: End as a failed run, so that it stands out
         id: fail

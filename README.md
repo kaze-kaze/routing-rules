@@ -223,6 +223,7 @@ rules:
 2. 给新出现的清单找位置（就是 `rr draft`），跑全部测试，构建，再用官方 sing-box 和 Xray 核对成品。
 3. 把这一版和线上正在发布的那一版比较。
 4. 没有异常：把新快照提交到 `main`，由 [`build`](.github/workflows/build.yml) 发布到 `release` 和 `release-bin`。全程不需要人。
+5. 最后核对发布有没有跟上，每次运行都做，上游没有变化的那天也做：`main` 的最新提交如果没有一次成功的 `build` 运行，也没有正在排队或运行的，就启动一次 `build` 去发布，并写在这次运行的摘要里。所以哪天推到了 `main`、`build` 却失败了或者没能启动，下一次同步会自己补上。
 
 下面任何一种情况算异常，这一版**不会**自动发布：
 
@@ -267,5 +268,5 @@ python3 -m rr sync-check --baseline DIR  # 拿 dist/ 和线上那一版比较，
 - `build` 不联网，同样的快照每次构建出来的文件一模一样。不加 `--with-binaries` 就只出文本文件和 Xray 的 `.dat`。配方里写的断言（某个域名必须命中、必须不命中）不满足时构建失败；`verify` 会再用官方 sing-box 把这些断言核对一遍。
 - `build --with-binaries` 和 `verify` 第一次运行会从官方 Release 下载 sing-box 和 Xray（版本和校验值锁在 [`tools.toml`](tools.toml)），放在 `.cache/` 下，只支持 Linux x86-64。
 - `sync-check` 就是每日同步里做比较的那一步，不联网。`--baseline` 指向一个目录，里面放线上那一版的 `catalog.json` 和 `manifest.json`，比如先 `git fetch origin release`，再把 `git show FETCH_HEAD:catalog.json` 和 `git show FETCH_HEAD:manifest.json` 各存成一个文件；两个文件都没有，表示还没有发布过，直接放行。报告默认打印出来，加 `--report FILE` 就写成文件。退出码 0 是放行，3 是有异常，其他是用法不对或文件读不了。三个阈值可以改：`--max-drop 10`、`--max-growth 30`（百分比）和 `--min-change 20`（条数）。
-- 另有 `sync-message` 和 `sync-note` 两个命令，是给每日同步的工作流用的：前者生成那次提交的提交信息，后者生成 PR 或 issue 的正文。
+- 另有四个命令是给每日同步的工作流用的：`sync-message` 生成那次提交的提交信息，`sync-note` 生成 PR 或 issue 的正文，`sync-pushed` 判断推送到 `main` 的结果（推上去了、被拒绝了、还是 `main` 被别人动过），`sync-published` 根据 `build` 的运行记录判断 `main` 的最新提交发布了没有。
 - 跑测试：`python3 -m unittest discover -s tests -t . -v`

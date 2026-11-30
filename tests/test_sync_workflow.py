@@ -142,7 +142,14 @@ class TextTest(unittest.TestCase):
         self.assertEqual(condition("review"), needs_review)
         self.assertEqual(condition("fail"), needs_review)
         self.assertEqual(list(STEPS), ["fetch", "draft", "test", "commit", "build", "verify", "check", "push",
-                                       "close", "review", "fail"])
+                                       "close", "review", "ensure", "fail"])
+
+    def test_whether_main_is_published_is_looked_at_on_every_run(self):
+        # Also when upstream did not move, when a step before it failed, and when a review was asked for:
+        # the run that ends as a failure on purpose comes after it.
+        self.assertEqual(condition("ensure"), "${{ !cancelled() }}")
+        self.assertNotIn("continue-on-error", STEPS["ensure"][0])
+        self.assertIn("PUSHED: ${{ steps.push.outputs.pushed }}", STEPS["ensure"][0])
 
     def test_the_stage_outcomes_reach_the_note(self):
         head = STEPS["review"][0]
@@ -163,8 +170,11 @@ class TextTest(unittest.TestCase):
         self.assertNotIn("main", to_pending)
 
     def test_publishing_is_left_to_the_build_workflow(self):
-        script = STEPS["push"][1]
-        self.assertLess(script.index("git push"), script.index("gh workflow run build.yml --ref main"))
+        # One place starts it: the step that looks whether main is published, which comes after the push.
+        self.assertEqual([step_id for step_id, (_head, script) in STEPS.items() if "gh workflow run" in script],
+                         ["ensure"])
+        self.assertIn("gh workflow run build.yml --ref main", STEPS["ensure"][1])
+        self.assertLess(list(STEPS).index("push"), list(STEPS).index("ensure"))
         self.assertIn("workflow_dispatch:", BUILD)
         for copied in ("rr publish", "gh release", "release-bin"):
             self.assertNotIn(copied, TEXT)
@@ -429,11 +439,49 @@ class ScriptTest(unittest.TestCase):
         self.assertEqual(code, 0, out)
         self.assertEqual(outputs, {"pushed": "true"})
         self.assertEqual(self.remote_ref("main"), commit)
-        self.assertEqual([call["args"] for call in self.gh_calls()],
-                         [["workflow", "run", "build.yml", "--ref", "main"]])
-        self.assertEqual(self.gh_calls()[0]["token"], TOKEN)
+        self.assertEqual(self.gh_calls(), [])              # the build is started by the step that follows
         self.assertIn(commit[:12], self.summary())
         self.assertNotIn(TOKEN, out + self.summary())
+
+    def fake_git(self, text):
+        """git as the step sees it; the real one is still there as $REAL_GIT."""
+        path = pathlib.Path(self.env["PATH"].split(os.pathsep)[0]) / "git"
+        path.write_text("#!/bin/sh\n" + text)
+        path.chmod(stat.S_IRWXU)
+        return {"REAL_GIT": shutil.which("git")}
+
+    def test_a_push_that_arrived_although_the_client_was_told_it_failed_counts_as_pushed(self):
+        commit = self.commit()
+        # The server takes the push; the connection breaks before the client hears of it.
+        lost = self.fake_git('for word in "$@"; do\n'
+                             '  if [ "$word" = push ]; then\n'
+                             '    "$REAL_GIT" "$@" || exit 97\n'
+                             '    echo "error: RPC failed; HTTP 502" >&2\n    exit 1\n  fi\ndone\n'
+                             'exec "$REAL_GIT" "$@"\n')
+        code, out, outputs = self.run_step("push", GH_TOKEN=TOKEN, GH_REPO="o/r", BASE=self.base, COMMIT=commit,
+                                           **lost)
+        self.assertEqual(code, 0, out)
+        self.assertEqual(self.remote_ref("main"), commit)
+        self.assertEqual(outputs, {"pushed": "true"})     # so the review is closed and the build is started
+        self.assertIn("RPC failed", out)
+        self.assertIn(commit[:12], self.summary())
+        self.assertNotIn("放弃", self.summary())
+        self.assertNotIn(TOKEN, out + self.summary())
+
+    def test_push_fails_when_nobody_can_say_where_main_is_afterwards(self):
+        commit = self.commit()
+        gone = self.fake_git('for word in "$@"; do\n'
+                             '  [ "$word" != push ] || { echo "fatal: unable to access" >&2; exit 128; }\n'
+                             'done\n'
+                             'count=$(cat "$RUNNER_TEMP/asked" 2>/dev/null || echo 0)\n'
+                             'echo $((count + 1)) > "$RUNNER_TEMP/asked"\n'
+                             '[ "$count" -lt 1 ] || { echo "fatal: unable to access" >&2; exit 128; }\n'
+                             'exec "$REAL_GIT" "$@"\n')
+        code, _out, outputs = self.run_step("push", GH_TOKEN=TOKEN, GH_REPO="o/r", BASE=self.base, COMMIT=commit,
+                                            **gone)
+        self.assertNotEqual(code, 0)
+        self.assertEqual(outputs, {})
+        self.assertNotIn("放弃", self.summary())
 
     def test_push_gives_up_without_failing_when_main_moved(self):
         commit = self.commit()
@@ -479,15 +527,98 @@ class ScriptTest(unittest.TestCase):
         self.assertIn("被拒绝", self.summary())
         self.assertNotIn(TOKEN, out + self.summary())
 
-    def test_push_fails_when_the_build_cannot_be_started(self):
+    # ensure
+
+    def build_runs(self, *items):
+        from tests.test_sync import runs
+        self.answers = {**self.answers, "api": json.dumps(runs(*items))}
+
+    def ensure(self, **env):
+        return self.run_step("ensure", GH_TOKEN=TOKEN, GH_REPO="o/r", **{"PUSHED": "", **env})
+
+    def started(self):
+        return [call["args"] for call in self.gh_calls() if call["args"][0] == "workflow"]
+
+    def test_ensure_asks_for_the_builds_of_the_commit_main_is_at(self):
+        from tests.test_sync import run
+        self.build_runs(run(head=self.base))
+        code, out, _outputs = self.ensure()
+        self.assertEqual(code, 0, out)
+        (asked,) = self.gh_calls()
+        self.assertEqual(asked["args"], [
+            "api", f"repos/o/r/actions/workflows/build.yml/runs?branch=main&head_sha={self.base}&per_page=100"])
+        self.assertEqual(asked["token"], TOKEN)
+        self.assertEqual(self.started(), [])
+        self.assertIn(self.base[:12], self.summary())
+        self.assertIn("已经有成功的 build 运行", self.summary())
+        self.assertNotIn(TOKEN, out + self.summary())
+
+    def test_ensure_leaves_a_build_that_is_waiting_or_running_alone(self):
+        from tests.test_sync import run
+        self.build_runs(run(head=self.base, conclusion="failure"), run(head=self.base, status="queued"))
+        code, out, _outputs = self.ensure()
+        self.assertEqual(code, 0, out)
+        self.assertEqual(self.started(), [])
+        self.assertIn("正在排队或运行", self.summary())
+
+    def test_ensure_starts_the_build_a_failed_one_left_undone_although_upstream_did_not_move(self):
+        from tests.test_sync import run
+        # Yesterday: pushed to main, the build failed. Today: no news upstream.
+        self.build_runs(run(head=self.base, conclusion="failure"), run(head=self.base, conclusion="cancelled"),
+                        run(head="f" * 40), run(head=self.base, event="pull_request"))
+        code, out, _outputs = self.ensure()
+        self.assertEqual(code, 0, out)
+        self.assertEqual(self.started(), [["workflow", "run", "build.yml", "--ref", "main"]])
+        self.assertIn(self.base[:12], self.summary())
+        self.assertIn("2 次 build 运行都没有成功", self.summary())
+        self.assertIn("启动", self.summary())
+
+    def test_ensure_starts_the_build_that_was_never_started(self):
+        self.build_runs()
+        code, out, _outputs = self.ensure()
+        self.assertEqual(code, 0, out)
+        self.assertEqual(self.started(), [["workflow", "run", "build.yml", "--ref", "main"]])
+        self.assertIn("没有找到它的 build 运行", self.summary())
+
+    def test_ensure_starts_the_build_for_the_commit_this_run_pushed(self):
         commit = self.commit()
-        self.answers = {"workflow run": {"exit": 1, "stderr": "HTTP 500\n"}}
-        code, _out, outputs = self.run_step("push", GH_TOKEN=TOKEN, GH_REPO="o/r", BASE=self.base, COMMIT=commit)
+        code, out, outputs = self.run_step("push", GH_TOKEN=TOKEN, GH_REPO="o/r", BASE=self.base, COMMIT=commit)
+        self.assertEqual((code, outputs), (0, {"pushed": "true"}), out)
+        self.build_runs()
+        code, out, _outputs = self.ensure(PUSHED="true")
+        self.assertEqual(code, 0, out)
+        asked, started = self.gh_calls()
+        self.assertIn(f"head_sha={commit}&", asked["args"][1])
+        self.assertEqual(started["args"], ["workflow", "run", "build.yml", "--ref", "main"])
+        self.assertIn(commit[:12], self.summary())
+        self.assertIn("刚推到 main", self.summary())
+
+    def test_ensure_tries_twice_and_fails_when_the_build_cannot_be_started(self):
+        self.build_runs()
+        self.answers["workflow run"] = {"exit": 1, "stderr": "HTTP 500\n"}
+        code, _out, _outputs = self.ensure()
         self.assertNotEqual(code, 0)
-        self.assertEqual(self.remote_ref("main"), commit)
-        self.assertEqual(len(self.gh_calls()), 2)  # tried again once
+        self.assertEqual(len(self.started()), 2)  # tried again once
         self.assertIn("build", self.summary())
         self.assertIn("手动", self.summary())
+
+    def test_ensure_fails_and_starts_nothing_when_the_runs_cannot_be_listed(self):
+        for answer in ({"exit": 1, "stderr": "HTTP 502\n"}, "<html>oops</html>", json.dumps({"message": "Not Found"})):
+            with self.subTest(answer=answer):
+                self.answers = {"api": answer}
+                code, _out, _outputs = self.ensure()
+                self.assertNotEqual(code, 0)
+                self.assertEqual(self.started(), [])
+                self.assertEqual(self.summary(), "")
+
+    def test_ensure_fails_when_it_cannot_tell_where_main_is(self):
+        self.build_runs()
+        elsewhere = self.tmp / "gitconfig-elsewhere"
+        git("config", "--file", str(elsewhere), f"url.file://{self.tmp}/not-there.git.insteadOf", REMOTE_URL,
+            cwd=self.tmp)
+        code, _out, _outputs = self.ensure(GIT_CONFIG_GLOBAL=str(elsewhere))
+        self.assertNotEqual(code, 0)
+        self.assertEqual(self.gh_calls(), [])
 
     # close
 
@@ -632,7 +763,10 @@ class ReadmeTest(unittest.TestCase):
         self.assertIn(f"`{PENDING_BRANCH}`", section)
         self.assertIn(f"“{ENV['TITLE']}”", section)
         self.assertIn("gh workflow run sync.yml", section)
+        self.assertIn("没有一次成功的 `build` 运行，也没有正在排队或运行的", section)   # what the ensure step acts on
         local = readme[readme.index("\n## 本地怎么跑\n"):]
+        for command in ("sync-message", "sync-note", "sync-pushed", "sync-published"):
+            self.assertIn(f"`{command}`", local)
         self.assertIn("python3 -m rr sync-check --baseline DIR", local)
         self.assertIn(f"`--max-drop {limits.max_drop:g}`、`--max-growth {limits.max_growth:g}`", local)
         self.assertIn(f"`--min-change {limits.min_change}`", local)

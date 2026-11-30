@@ -36,6 +36,14 @@ TAIL_WIDTH = 300     # characters of one such line
 NOTE_LIMIT = 60_000  # characters; GitHub refuses a pull request or issue body of more than 65536
 _SUBJECT_WIDTH = 72
 
+# What `python3 -m rr sync-pushed` and `sync-published` print; the workflow branches on these words.
+PUSHED, REFUSED, MOVED = "pushed", "refused", "moved"
+PUBLISHED, UNDERWAY, MISSING = "published", "underway", "missing"
+BUILD_BRANCH = "main"
+# A build started for a pull request tests and never publishes; these two do.
+_PUBLISHING_EVENTS = frozenset({"push", "workflow_dispatch"})
+_COMMIT_ID = re.compile(r"[0-9a-f]{40}")
+
 _ANSI = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]")
 # Nothing that looks like a credential leaves in a note, whatever a failing tool printed.
 _SECRETS = ((re.compile(r"://[^/@\s]+@"), "://<credentials>@"),
@@ -437,6 +445,61 @@ def render_report(result: Comparison) -> str:
                   "（小的清单加减几条就会超过比例，所以条数太少的变化不算）；"
                   "或者线上有的规则集、或者其中给某个软件的文件，在这一版里不见了，不论哪一层。"]
     return "\n".join(lines) + "\n"
+
+
+def _commit_id(text: object, what: str) -> str:
+    if not isinstance(text, str) or not _COMMIT_ID.fullmatch(text):
+        raise SyncError(f"{what} is not a commit id: {text!r}")
+    return text
+
+
+def push_outcome(*, base: str, commit: str, head: str) -> str:
+    """What became of pushing commit on top of base, judged by where the branch is now.
+
+    A push can arrive although the client is told that it failed, so the
+    answer of the push itself settles nothing. PUSHED: the branch is at the
+    commit. REFUSED: it is where it was. MOVED: somebody else moved it.
+    """
+    base, commit, head = _commit_id(base, "base"), _commit_id(commit, "commit"), _commit_id(head, "head")
+    if base == commit:
+        raise SyncError("the commit to push is the commit it was made on")
+    if head == commit:
+        return PUSHED
+    return REFUSED if head == base else MOVED
+
+
+def publish_state(head: str, listing: object) -> tuple[str, int]:
+    """Whether the newest commit of main has been published, from the runs of the build workflow.
+
+    listing is what the API answers for the runs of that workflow. Returns
+    (state, runs of this commit that ended without success). PUBLISHED: one
+    of them succeeded. UNDERWAY: none did, but one is waiting or running.
+    MISSING: neither, so nothing is going to publish this commit unless a
+    build is started.
+
+    Only runs that publish count: of exactly this commit, on main, and not
+    started for a pull request. The release branch cannot answer the
+    question: a build that changes no product pushes nothing there.
+    """
+    _commit_id(head, "head")
+    runs = listing.get("workflow_runs") if isinstance(listing, dict) else None
+    if not isinstance(runs, list):
+        raise SyncError("the list of build runs is not what the API answers")
+    succeeded = underway = False
+    ended = 0
+    for run in runs:
+        if not isinstance(run, dict) or not all(isinstance(run.get(key), str)
+                                                for key in ("head_sha", "head_branch", "event", "status")):
+            raise SyncError("the list of build runs holds something that is not a run")
+        if run["head_sha"] != head or run["head_branch"] != BUILD_BRANCH or run["event"] not in _PUBLISHING_EVENTS:
+            continue
+        if run["status"] != "completed":
+            underway = True
+        elif run.get("conclusion") == "success":
+            succeeded = True
+        else:
+            ended += 1
+    return (PUBLISHED if succeeded else UNDERWAY if underway else MISSING), ended
 
 
 def lock_changes(before: Mapping[str, Mapping], after: Mapping[str, Mapping]) -> tuple[SourceChange, ...]:
