@@ -133,7 +133,7 @@ rules:
 
 | 给谁用 | 文件 | 在哪个分支 |
 |---|---|---|
-| 标准版（一行一条 `类型,值`） | `standard/<名字>.list` | `release` |
+| 标准版（一行一条 `类型,值`，不触发解析的 IP 规则行尾多一个 `,no-resolve`） | `standard/<名字>.list` | `release` |
 | Surge | `surge/<名字>.list` | `release` |
 | mihomo（Clash.Meta） | `mihomo/<名字>.list` | `release` |
 | sing-box 规则集源文件 | `sing-box/<名字>.json` | `release` |
@@ -162,7 +162,7 @@ https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/xray/rr-ip
 - 每个大类有什么、每个全集由什么组成、每份上游清单去了哪里：看 [`taxonomy.md`](https://github.com/kaze-kaze/routing-rules/blob/release/taxonomy.md)。
 - 总共多少份、每个上游贡献多少、每个软件少了哪些类型：看 [`overview.md`](https://github.com/kaze-kaze/routing-rules/blob/release/overview.md)。
 - 每份规则集有多少条、由什么合成、每个软件怎么引用：看 [`catalog.json`](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/catalog.json)。
-- 合成版和全集里每条规则出自哪份上游清单：看 `provenance/<名字>.tsv`，一行一条规则，写着 `类型`、`值`、`出处`。
+- 合成版和全集里每条规则出自哪份上游清单：看 `provenance/<名字>.tsv`，一行一条规则，写着 `类型`、`值`、`出处`；不触发解析的 IP 规则，`值`的末尾带 `,no-resolve`，和标准版里那一行对得上。
 
 ## 自己加减规则
 
@@ -186,6 +186,23 @@ https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/xray/rr-ip
 **名字里带 `@` 的规则集，在 Xray 里的分类名不一样。** Xray 会把 `@` 后面的内容当成属性筛选，所以分类名里的 `@` 都换成了 `_at_`。比如 `upstream/v2fly/apple@cn`，在 Xray 里要写 `ext:rr-site.dat:upstream/v2fly/apple_at_cn`。拿不准就以 `catalog.json` 里这份规则集的 `xray` → `tag` 为准。其他软件的文件名不受影响。
 
 **各个软件支持的规则类型不一样。** 某个软件表达不了的规则不会写进它的文件，所以同一份规则集在不同软件里条数可能不同。少了哪些类型、各多少条，记在 `catalog.json` 里这份规则集对应软件的 `omitted` 下。比如 `upstream/v2fly/openai` 的 Surge 版少 1 条 `DOMAIN-REGEX`。如果一条都表达不了，这个软件就没有这份文件。另外，进程名规则来自各个上游，桌面程序名和安卓包名的写法混在一起，在 sing-box 和 mihomo 里不一定每条都生效；带通配符的进程名（如 `qbittorrent*`）sing-box 表达不了，同样记在 `omitted` 里。
+
+**IP 规则带不带 `no-resolve`，跟随上游。** 请求的目标是域名时，Surge 和 Clash 走到一条 IP 规则（`IP-CIDR`、`IP-CIDR6`、`IP-ASN`）会先解析这个域名，再拿解析出的地址来比。规则行尾带 `,no-resolve` 的不触发解析，只对已经知道地址的请求生效。上游的这一行写了 `no-resolve`，这里的文件里就带着；上游没写，这里也不加。只有网段、没有这个选项的清单（`upstream/gaoyifan/…`、`upstream/chnroutes2/…`）按“要解析”算。几家合成一份时，同一个网段只要有一家是要解析的，合成版里就是要解析的那一条。
+
+所以 `geoip/cn`（国内 IP）和 `direct/lan`（局域网）**会触发解析**，用法等同 `GEOIP,CN`：放在域名规则的后面，前面没接住的域名请求走到这里时才解析。想让某一份规则集整份都不触发解析，在引用它的那一行末尾加 `no-resolve`：
+
+```
+# Surge
+RULE-SET,https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/geoip/cn.list,DIRECT,no-resolve
+```
+
+```yaml
+# Clash（mihomo），cn-ip 是 rule-providers 里给它起的名字
+rules:
+  - RULE-SET,cn-ip,DIRECT,no-resolve
+```
+
+依据：Surge 手册的 [Options on the RULE-SET Line](https://manual.nssurge.com/rules/ruleset.html)（加在这一行上的 `no-resolve` 对整份规则集里的每条规则生效）；mihomo 文档的[附加参数 `no-resolve`](https://wiki.metacubex.one/config/rules/#no-resolve) 和[快捷配置](https://wiki.metacubex.one/example/conf/)里的 `RULE-SET,private_ip,直连,no-resolve`。sing-box 和 Xray 没有这个选项，同一个网段的两种写法在它们的文件里是同一条。
 
 ## 上游和许可证
 

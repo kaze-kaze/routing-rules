@@ -8,6 +8,7 @@ import tempfile
 import unittest
 from rr.build import COMPLETE, MARKER, build
 from rr.rawlayer import BuildError
+from rr.standard import load_standard
 
 SOURCES_TOML = '''
 [sources.t]
@@ -134,7 +135,7 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(catalog["rulesets"][3]["layer"], "upstream")
         self.assertEqual((out / "provenance/misc/mix.tsv").read_text(),
                          "DOMAIN-SUFFIX\texample.com\tupstream/t/mix\n"
-                         "IP-CIDR\t203.0.113.0/24\tupstream/t/mix\n"
+                         "IP-CIDR\t203.0.113.0/24,no-resolve\tupstream/t/mix\n"
                          "USER-AGENT\tNaver TV*\tupstream/t/mix\n")
         self.assertEqual(catalog["rulesets"][3], {
             "name": "upstream/t/mix", "layer": "upstream", "folder": "upstream", "source": "t", "origin": "Mix.list",
@@ -453,5 +454,57 @@ sources = ["upstream/t/other"]
         self.assertEqual((out / "provenance/misc/mix.tsv").read_text(),
                          "DOMAIN\ttwin.example\tupstream/t/twin\n"
                          "DOMAIN-SUFFIX\texample.com\tupstream/t/mix,upstream/t/twin\n"
-                         "IP-CIDR\t203.0.113.0/24\tupstream/t/mix\n"
+                         "IP-CIDR\t203.0.113.0/24,no-resolve\tupstream/t/mix\n"
                          "USER-AGENT\tNaver TV*\tupstream/t/mix\n")
+
+    def test_no_resolve_follows_upstream_through_every_file_of_a_build(self):
+        # Two lists of one service: the same network in both spellings, a no-resolve network inside a
+        # resolving one, neighbours in different spellings, and an AS number in both spellings.
+        (self.repo / "upstream/t/Mix.list").write_text(
+            "DOMAIN-SUFFIX,example.com\nIP-CIDR,203.0.113.0/24,no-resolve\nIP-CIDR,198.51.100.0/25,no-resolve\n"
+            "IP-CIDR,192.0.2.0/25\nIP-CIDR6,2001:db8::/32,no-resolve\nIP-ASN,13335,no-resolve\n")
+        (self.repo / "upstream/t/Twin.list").write_text(
+            "IP-CIDR,203.0.113.0/24\nIP-CIDR,198.51.100.0/24\nIP-CIDR,192.0.2.128/25,no-resolve\n"
+            "IP-CIDR6,2001:db8:1::/48,no-resolve\nIP-ASN,13335\n")
+        (self.repo / "rules/misc.toml").write_text(RULES_MISC.replace(
+            'sources = ["upstream/t/mix"]', 'sources = ["upstream/t/mix", "upstream/t/twin"]'))
+        (self.repo / "custom/exclude/misc").mkdir(parents=True)
+        (self.repo / "custom/exclude/misc/all.list").write_text("IP-CIDR,192.0.2.0/24,no-resolve\n")
+        out = self.repo / "dist"
+        catalog = build(self.repo, out)
+        by = {entry["name"]: entry for entry in catalog["rulesets"]}
+        rules = ("DOMAIN-SUFFIX,example.com\nIP-CIDR,192.0.2.0/25\nIP-CIDR,192.0.2.128/25,no-resolve\n"
+                 "IP-CIDR,198.51.100.0/24\nIP-CIDR,203.0.113.0/24\nIP-CIDR6,2001:db8::/32,no-resolve\nIP-ASN,13335\n")
+        head = "# name: misc/mix\n# sources: t (MIT)\n# rules: 7\n"
+        self.assertEqual((out / "standard/misc/mix.list").read_text(),
+                         "# name: misc/mix\n# layer: merged\n# sources: t (MIT)\n# rules: 7\n" + rules)
+        self.assertEqual((out / "surge/misc/mix.list").read_text(), head + rules)
+        self.assertEqual((out / "mihomo/misc/mix.list").read_text(), head + rules)
+        self.assertEqual((out / "provenance/misc/mix.tsv").read_text(),
+                         "DOMAIN-SUFFIX\texample.com\tupstream/t/mix\n"
+                         "IP-CIDR\t192.0.2.0/25\tupstream/t/mix\n"
+                         "IP-CIDR\t192.0.2.128/25,no-resolve\tupstream/t/twin\n"
+                         "IP-CIDR\t198.51.100.0/24\tupstream/t/mix,upstream/t/twin\n"
+                         "IP-CIDR\t203.0.113.0/24\tupstream/t/mix,upstream/t/twin\n"
+                         "IP-CIDR6\t2001:db8::/32,no-resolve\tupstream/t/mix,upstream/t/twin\n"
+                         "IP-ASN\t13335\tupstream/t/mix,upstream/t/twin\n")
+        self.assertEqual((by["misc/mix"]["total"], by["misc/mix"]["counts"]),
+                         (7, {"DOMAIN-SUFFIX": 1, "IP-CIDR": 4, "IP-CIDR6": 1, "IP-ASN": 1}))
+        # The raw layer is the upstream list, option and all.
+        self.assertEqual((out / "standard/upstream/t/twin.list").read_text().split("# rules: 5\n")[1],
+                         "IP-CIDR,192.0.2.128/25,no-resolve\nIP-CIDR,198.51.100.0/24\nIP-CIDR,203.0.113.0/24\n"
+                         "IP-CIDR6,2001:db8:1::/48,no-resolve\nIP-ASN,13335\n")
+        self.assertEqual(by["upstream/t/twin"]["counts"], {"IP-CIDR": 3, "IP-CIDR6": 1, "IP-ASN": 1})
+        # sing-box has no such option: one entry per network, collapsed across the two spellings.
+        self.assertEqual(json.loads((out / "sing-box/misc/mix.json").read_text())["rules"], [
+            {"domain_suffix": ["example.com"],
+             "ip_cidr": ["192.0.2.0/24", "198.51.100.0/24", "203.0.113.0/24", "2001:db8::/32"]}])
+        # An excluded network goes in both spellings, however the exclusion line is spelled.
+        bundle = (out / "standard/misc/all.list").read_text()
+        self.assertNotIn("192.0.2.", bundle)
+        self.assertIn("IP-CIDR,198.51.100.0/24\n", bundle)
+        self.assertEqual(by["misc/all"]["excluded"], 2)
+        # Every file with rules in it can be read back, and says how many lines it has.
+        for path in sorted(out.glob("standard/**/*.list")):
+            text = path.read_text()
+            self.assertEqual(len(load_standard(text, str(path))), int(text.split("# rules: ")[1].split("\n")[0]))

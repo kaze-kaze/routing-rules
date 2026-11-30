@@ -11,8 +11,9 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from rr.match import parse_probe
-from rr.model import Kind, Rule, RuleError, make_rule
+from rr.model import Kind, Rule, RuleError
 from rr.names import match_key
+from rr.standard import parse_rule
 
 # The folders of the merged and bundle layers, in display order.
 FOLDERS = ("gfw", "cn", "proxy", "direct", "geoip", "ai", "streaming", "social", "games", "dev",
@@ -265,11 +266,11 @@ def _load_folder(folder: str, data: dict) -> Folder:
 def _marker(reader: _Reader, text: object) -> Rule:
     if not isinstance(text, str):
         reader.fail(f"[markers] drop: {text!r} is not a string")
-    kind, comma, value = text.partition(",")
+    kind, comma, _value = text.partition(",")
     if kind not in _KINDS or not comma:
         reader.fail(f"[markers] drop: {text!r} is not a rule in the standard format (TYPE,value)")
     try:
-        return make_rule(_KINDS[kind], value)
+        return parse_rule(text)
     except RuleError as exc:
         reader.fail(f"[markers] drop: {text!r}: {exc}")
 

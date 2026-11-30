@@ -10,11 +10,11 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 
 from rr.match import Matcher, parse_probe
-from rr.merge import Origins
-from rr.model import Kind, Rule, sort_rules
+from rr.merge import Network, Origins, covering, network_key
+from rr.model import NETWORK_KINDS, Kind, Rule, sort_rules
 from rr.wildcard import wildcard_to_regex
 
-_NETWORK_KINDS = (Kind.IP_CIDR, Kind.IP_CIDR6)
+_NETWORK_KINDS = NETWORK_KINDS
 _DOMAIN_KINDS = (Kind.DOMAIN, Kind.DOMAIN_SUFFIX)
 _PROBE_LABEL = "rr-excluded"  # stands for "any subdomain" when a suffix is checked
 _MAX_LABEL = 63  # the limits of a host name, as rr.model checks them
@@ -42,7 +42,7 @@ class Excluded:
     unverified: tuple[tuple[Kind, int, int], ...] = ()
 
 
-def _span(network: ipaddress.IPv4Network | ipaddress.IPv6Network) -> tuple[int, int]:
+def _span(network: Network) -> tuple[int, int]:
     return int(network.network_address), int(network.broadcast_address)
 
 
@@ -51,32 +51,42 @@ def _cut_networks(rules: Origins, lines: Sequence[Rule], kind: Kind,
     """Take the excluded networks of one family out of the rules of that family.
 
     Returns (what is left, how many of the given rules were dropped or cut).
-    A line is used when it overlaps one of the given rules.
+    A line is used when it overlaps one of the given rules. An excluded
+    network is cut out of resolving and no-resolve rules alike, whichever way
+    the line itself is spelled; every piece keeps the spelling of its rule.
     """
     given = [(rule, ipaddress.ip_network(rule.value)) for rule in rules if rule.kind is kind]
     holes = [(line, ipaddress.ip_network(line.value)) for line in lines]
     hole_spans = [(line, *_span(hole)) for line, hole in holes]
     touched = 0
-    left: dict[ipaddress.IPv4Network | ipaddress.IPv6Network, set[str]] = {}
+    left: dict[tuple[Network, bool], set[str]] = {}
     for rule, network in given:
         first, last = _span(network)
         hit = [line for line, hole_first, hole_last in hole_spans if hole_first <= last and first <= hole_last]
         if hit:
             touched += 1
             used.update(hit)
-        left.setdefault(network, set()).update(rules[rule])
+        left.setdefault((network, rule.no_resolve), set()).update(rules[rule])
     for _line, hole in holes:
         hole_first, hole_last = _span(hole)
-        for network in list(left):
+        for network, no_resolve in list(left):
             first, last = _span(network)
             if hole_last < first or last < hole_first:
                 continue
-            origins = left.pop(network)
+            origins = left.pop((network, no_resolve))
             if hole_first <= first and last <= hole_last:
                 continue  # inside the excluded network: gone as a whole
             for piece in network.address_exclude(hole):  # it covers the excluded network: cut it out
-                left.setdefault(piece, set()).update(origins)
-    return {Rule(kind, str(network)): tuple(sorted(origins)) for network, origins in left.items()}, touched
+                left.setdefault((piece, no_resolve), set()).update(origins)
+    # As in a merge: a no-resolve network inside a resolving one says nothing more. A cut can
+    # leave such a piece behind; it goes, and its origins stay with the network that covers it.
+    resolving = {network_key(network): origins for (network, no_resolve), origins in left.items() if not no_resolve}
+    for network in [network for network, no_resolve in left if no_resolve]:
+        cover = covering(network, resolving)
+        if cover is not None:
+            cover.update(left.pop((network, True)))
+    return {Rule(kind, str(network), no_resolve): tuple(sorted(origins))
+            for (network, no_resolve), origins in left.items()}, touched
 
 
 def _label_prefixes(pattern: str) -> dict[int, str]:
@@ -316,7 +326,12 @@ def apply_excludes(rules: Origins, excludes: Sequence[Rule]) -> Excluded:
     """Remove what the exclusion lines name, then check that they took effect."""
     suffixes = {line.value for line in excludes if line.kind is Kind.DOMAIN_SUFFIX}
     exact = {line.value for line in excludes if line.kind is Kind.DOMAIN}
-    verbatim = {line for line in excludes if line.kind not in _DOMAIN_KINDS + _NETWORK_KINDS}
+    # Written the same: the kind and the value. Whether a line says no-resolve never matters,
+    # so an AS number is removed in both spellings, like a network.
+    verbatim: dict[tuple[Kind, str], list[Rule]] = {}
+    for line in excludes:
+        if line.kind not in _DOMAIN_KINDS + _NETWORK_KINDS:
+            verbatim.setdefault((line.kind, line.value), []).append(line)
     used: set[Rule] = set()
     removed = 0
     left: dict[Rule, tuple[str, ...]] = {}
@@ -337,8 +352,8 @@ def apply_excludes(rules: Origins, excludes: Sequence[Rule]) -> Excluded:
                     if parent in suffixes:
                         used.add(Rule(Kind.DOMAIN_SUFFIX, parent))
                         gone = True
-        elif rule in verbatim:
-            used.add(rule)
+        elif (rule.kind, rule.value) in verbatim:
+            used.update(verbatim[rule.kind, rule.value])
             gone = True
         if gone:
             removed += 1

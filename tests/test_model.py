@@ -77,6 +77,44 @@ class MakeRuleTest(unittest.TestCase):
             make_rule(Kind.AND, "((DOMAIN,a.com),(NOT,((GEOIP,CN))))")
 
 
+class NoResolveTest(unittest.TestCase):
+    """Whether an IP rule may make the program look a host name up is part of the rule."""
+
+    IP = [(Kind.IP_CIDR, "10.0.0.0/8"), (Kind.IP_CIDR6, "2001:db8::/32"), (Kind.IP_ASN, "13335")]
+
+    def test_an_ip_rule_resolves_unless_it_says_no_resolve(self):
+        for kind, value in self.IP:
+            with self.subTest(kind=kind):
+                plain, literal = make_rule(kind, value), make_rule(kind, value, no_resolve=True)
+                self.assertFalse(plain.no_resolve)
+                self.assertTrue(literal.no_resolve)
+                self.assertEqual(plain, Rule(kind, value))
+                self.assertNotEqual(plain, literal)             # two rules: they match different requests
+                self.assertEqual(len({plain, literal, Rule(kind, value, True)}), 2)
+
+    def test_no_other_kind_can_be_no_resolve(self):
+        for kind, value in [(D, "a.com"), (S, "a.com"), (K, "a"), (W, "*.a.com"), (R, "^a$"),
+                            (Kind.PROCESS_NAME, "a"), (Kind.USER_AGENT, "a"), (Kind.URL_REGEX, "^a"),
+                            (Kind.DEST_PORT, "80"), (Kind.AND, "((DOMAIN,a.com),(DEST-PORT,80))")]:
+            with self.subTest(kind=kind):
+                with self.assertRaises(RuleError):
+                    make_rule(kind, value, no_resolve=True)
+                with self.assertRaises(RuleError):
+                    Rule(kind, value, True)
+
+    def test_a_rule_prints_as_its_line_in_the_standard_format(self):
+        self.assertEqual(str(Rule(Kind.IP_CIDR, "10.0.0.0/8")), "IP-CIDR,10.0.0.0/8")
+        self.assertEqual(str(Rule(Kind.IP_CIDR, "10.0.0.0/8", True)), "IP-CIDR,10.0.0.0/8,no-resolve")
+        self.assertEqual(str(Rule(Kind.IP_ASN, "13335", True)), "IP-ASN,13335,no-resolve")
+        self.assertEqual(str(Rule(S, "a.com")), "DOMAIN-SUFFIX,a.com")
+
+    def test_the_two_spellings_of_one_network_sort_next_to_each_other_the_resolving_one_first(self):
+        rules = [Rule(Kind.IP_CIDR, "10.0.0.0/8", True), Rule(Kind.IP_CIDR, "9.0.0.0/8", True),
+                 Rule(Kind.IP_CIDR, "10.0.0.0/8"), Rule(Kind.IP_CIDR, "10.0.0.0/8", True)]
+        self.assertEqual(sort_rules(rules), (Rule(Kind.IP_CIDR, "10.0.0.0/8"), Rule(Kind.IP_CIDR, "10.0.0.0/8", True),
+                                             Rule(Kind.IP_CIDR, "9.0.0.0/8", True)))
+
+
 class SortAndSetTest(unittest.TestCase):
     RULES = [Rule(Kind.IP_CIDR, "1.0.0.0/8"), Rule(S, "b.com"), Rule(D, "z.com"),
              Rule(S, "a.com"), Rule(S, "b.com")]
@@ -89,6 +127,11 @@ class SortAndSetTest(unittest.TestCase):
         rs = RuleSet(name="upstream/x/y", source="x", origin="y.list", rules=sort_rules(self.RULES))
         self.assertEqual(rs.counts(), {"DOMAIN": 1, "DOMAIN-SUFFIX": 2, "IP-CIDR": 1})
         self.assertEqual(list(rs.counts()), ["DOMAIN", "DOMAIN-SUFFIX", "IP-CIDR"])
+
+    def test_counts_are_per_rule_so_both_spellings_of_a_network_count(self):
+        rs = RuleSet(name="upstream/x/y", source="x", origin="y.list", rules=sort_rules([
+            Rule(Kind.IP_CIDR, "1.0.0.0/8"), Rule(Kind.IP_CIDR, "1.0.0.0/8", True), Rule(Kind.IP_ASN, "1", True)]))
+        self.assertEqual(rs.counts(), {"IP-CIDR": 2, "IP-ASN": 1})
 
     def test_parse_error_message(self):
         self.assertEqual(str(ParseError("dler:x.list", 2, "unknown rule type 'GEOIP'")),

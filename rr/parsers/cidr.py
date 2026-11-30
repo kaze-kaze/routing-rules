@@ -1,4 +1,7 @@
-"""Plain network lists: one IPv4 or IPv6 network per line."""
+"""Plain network lists: one IPv4 or IPv6 network per line.
+
+Such a list has no options. Its networks are rules that resolve: the list is
+used like a GEOIP rule, to decide by the address a host name leads to."""
 
 from __future__ import annotations
 

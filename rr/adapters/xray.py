@@ -15,7 +15,7 @@ from __future__ import annotations
 import ipaddress
 from collections.abc import Mapping, Sequence
 
-from rr.adapters import CAPS, AdapterOutput, split_supported
+from rr.adapters import CAPS, AdapterOutput, split_supported, without_no_resolve
 from rr.model import Kind, Rule, RuleSet
 from rr.rawlayer import BuildError
 from rr.wildcard import wildcard_to_regex
@@ -84,6 +84,7 @@ def emit_all(rulesets: Sequence[RuleSet], licenses: Mapping[str, str]) -> Adapte
         kept, omitted = split_supported(rs, CAPS[NAME])
         if omitted:
             out.omitted[rs.name] = omitted
+        kept = without_no_resolve(rs, kept)  # Xray has no such option
         domains = [_domain(rule) for rule in kept if rule.kind in _DOMAIN_TYPES]
         networks = [_cidr(rule) for rule in kept if rule.kind in _IP_KINDS]
         ref = {}

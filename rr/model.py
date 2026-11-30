@@ -29,6 +29,10 @@ class Kind(enum.StrEnum):
 
 
 KIND_ORDER: dict[Kind, int] = {kind: index for index, kind in enumerate(Kind)}
+NETWORK_KINDS = (Kind.IP_CIDR, Kind.IP_CIDR6)
+# The kinds that match on the address a request goes to. Only these can be no-resolve.
+IP_KINDS = frozenset({*NETWORK_KINDS, Kind.IP_ASN})
+NO_RESOLVE = "no-resolve"  # how the option is spelled, in upstream lists and in the standard format
 
 
 class RuleError(ValueError):
@@ -47,8 +51,21 @@ class ParseError(Exception):
 
 @dataclass(frozen=True, slots=True)
 class Rule:
+    """One rule. str(rule) is its line in the standard format."""
+
     kind: Kind
     value: str
+    # IP kinds only. False: a request that names a host is looked up so that the rule can
+    # be tried on its address. True: the rule is only tried on a request whose address is
+    # already known. So the resolving rule matches every request the other one matches.
+    no_resolve: bool = False
+
+    def __post_init__(self) -> None:
+        if self.no_resolve and self.kind not in IP_KINDS:
+            raise RuleError(f"{self.kind.value} rules cannot be {NO_RESOLVE}")
+
+    def __str__(self) -> str:
+        return f"{self.kind.value},{self.value}{',' + NO_RESOLVE if self.no_resolve else ''}"
 
 
 _LABEL = re.compile(r"[a-z0-9_]([a-z0-9_-]*[a-z0-9_])?")
@@ -202,14 +219,15 @@ _NORMALIZERS = {
 }
 
 
-def make_rule(kind: Kind, raw: str) -> Rule:
+def make_rule(kind: Kind, raw: str, *, no_resolve: bool = False) -> Rule:
     """Normalize and validate one value. Raises RuleError when it is not valid."""
-    return Rule(kind, _NORMALIZERS[kind](raw))
+    return Rule(kind, _NORMALIZERS[kind](raw), no_resolve)
 
 
 def sort_rules(rules: Iterable[Rule]) -> tuple[Rule, ...]:
-    """Drop duplicates and order by (kind declaration order, value)."""
-    return tuple(sorted(set(rules), key=lambda rule: (KIND_ORDER[rule.kind], rule.value)))
+    """Drop duplicates and order by (kind declaration order, value); of the two
+    spellings of one IP rule, the resolving one comes first."""
+    return tuple(sorted(set(rules), key=lambda rule: (KIND_ORDER[rule.kind], rule.value, rule.no_resolve)))
 
 
 @dataclass(frozen=True)

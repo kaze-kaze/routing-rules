@@ -1,6 +1,6 @@
 import unittest
-from rr.model import Kind, ParseError, Rule, RuleSet, sort_rules
-from rr.standard import dump_standard, load_standard
+from rr.model import Kind, ParseError, Rule, RuleError, RuleSet, sort_rules
+from rr.standard import dump_standard, load_standard, parse_rule
 
 LOGICAL = "((DOMAIN-SUFFIX,sharepoint.com),(SRC-IP,10.0.0.0/8))"
 RS = RuleSet(name="upstream/dler/telegram", source="dler",
@@ -32,6 +32,41 @@ class StandardTest(unittest.TestCase):
             load_standard("DOMAIN-SUFFIX,exa mple.com\n", "std:x")
         with self.assertRaises(ParseError):
             load_standard("DOMAIN-SUFFIX\n", "std:x")
+
+
+class NoResolveTest(unittest.TestCase):
+    """An IP rule that must not make the program look a name up ends in ',no-resolve'."""
+
+    RULES = sort_rules([Rule(Kind.IP_CIDR, "10.0.0.0/8"), Rule(Kind.IP_CIDR, "10.0.0.0/8", True),
+                        Rule(Kind.IP_CIDR6, "2001:db8::/32", True), Rule(Kind.IP_ASN, "13335"),
+                        Rule(Kind.IP_ASN, "62041", True), Rule(Kind.URL_REGEX, "^https://a/x,no-resolve")])
+    LINES = ("IP-CIDR,10.0.0.0/8\nIP-CIDR,10.0.0.0/8,no-resolve\nIP-CIDR6,2001:db8::/32,no-resolve\n"
+             "IP-ASN,13335\nIP-ASN,62041,no-resolve\nURL-REGEX,^https://a/x,no-resolve\n")
+
+    def test_dump_writes_the_option_and_counts_every_line(self):
+        rs = RuleSet(name="upstream/x/ip", source="x", origin="ip.list", rules=self.RULES)
+        self.assertEqual(dump_standard(rs, license="MIT"),
+                         "# name: upstream/x/ip\n# layer: upstream\n# origin: x:ip.list\n# license: MIT\n"
+                         "# rules: 6\n" + self.LINES)
+
+    def test_round_trip_keeps_the_option(self):
+        self.assertEqual(load_standard(self.LINES, "x"), self.RULES)
+        self.assertEqual([str(rule) + "\n" for rule in load_standard(self.LINES, "x")],
+                         self.LINES.splitlines(keepends=True))
+
+    def test_the_option_belongs_to_ip_rules_only_and_nothing_else_may_follow_one(self):
+        for bad in ["DOMAIN-SUFFIX,a.com,no-resolve", "DEST-PORT,80,no-resolve", "IP-CIDR,10.0.0.0/8,extended-matching",
+                    "IP-CIDR,10.0.0.0/8,no-resolve,no-resolve", "IP-ASN,13335,", "IP-CIDR,10.0.0.0/8,NO-RESOLVE"]:
+            with self.subTest(bad=bad), self.assertRaises(ParseError):
+                load_standard(bad + "\n", "std:x")
+
+    def test_one_line(self):
+        self.assertEqual(parse_rule("IP-CIDR,10.0.0.0/8,no-resolve"), Rule(Kind.IP_CIDR, "10.0.0.0/8", True))
+        self.assertEqual(parse_rule("IP-CIDR, 10.0.0.0/8 "), Rule(Kind.IP_CIDR, "10.0.0.0/8"))
+        self.assertEqual(parse_rule("DOMAIN,A.com"), Rule(Kind.DOMAIN, "a.com"))
+        for bad, message in [("GEOIP,CN", "unknown rule type 'GEOIP'"), ("DOMAIN", "missing value after 'DOMAIN'")]:
+            with self.subTest(bad=bad), self.assertRaisesRegex(RuleError, message):
+                parse_rule(bad)
 
 
 MERGED = RuleSet(name="streaming/netflix", source="", origin="", layer="merged",

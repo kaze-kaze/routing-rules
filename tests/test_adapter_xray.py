@@ -1,9 +1,9 @@
 import unittest
 from rr.adapters import xray
-from rr.model import Kind, Rule, RuleSet
+from rr.model import Kind, Rule, RuleSet, sort_rules
 from rr.rawlayer import BuildError
 from tests.test_adapter_singbox import ASN_ONLY
-from tests.test_adapters_text import MERGED, MIX, REGEX
+from tests.test_adapters_text import BOTH, MERGED, MIX, REGEX
 
 
 def varint(data, i):
@@ -87,3 +87,15 @@ class XrayTest(unittest.TestCase):
         out = xray.emit_all([MERGED], {})
         self.assertEqual(out.refs["streaming/netflix"], {"site": {"file": "rr-site.dat", "tag": "streaming/netflix"},
                                                          "ip": {"file": "rr-ip.dat", "tag": "streaming/netflix"}})
+
+    def test_the_two_spellings_of_a_network_are_one_entry(self):
+        halves = [Rule(Kind.IP_CIDR, "10.0.0.0/25"), Rule(Kind.IP_CIDR, "10.0.0.128/25", True)]
+        merged = RuleSet(name="geoip/x", source="", origin="", layer="merged", credits=(("t", "MIT"),),
+                         rules=sort_rules(halves))
+        out = xray.emit_all([BOTH, merged], {"t": "MIT"})
+        ip = decode(out.files["xray/rr-ip.dat"], lambda d: (d[1], d[2]))
+        self.assertEqual(ip, [
+            ("GEOIP/X", [(bytes([10, 0, 0, 0]), 24)]),                                  # collapsed above the raw layer
+            ("UPSTREAM/T/BOTH", [(bytes([10, 0, 0, 0]), 25), (bytes([10, 0, 0, 128]), 25),
+                                 (bytes.fromhex("20010db8" + "00" * 12), 32)])])
+        self.assertEqual(out.omitted["upstream/t/both"], {"IP-ASN": 2})

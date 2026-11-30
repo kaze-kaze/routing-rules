@@ -7,10 +7,11 @@ catalog can show what is missing where.
 
 from __future__ import annotations
 
+import ipaddress
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
 
-from rr.model import Kind, Rule, RuleSet
+from rr.model import NETWORK_KINDS, Kind, Rule, RuleSet, sort_rules
 
 
 @dataclass
@@ -38,6 +39,27 @@ def split_supported(rs: RuleSet, caps: frozenset[Kind]) -> tuple[tuple[Rule, ...
     kept = tuple(rule for rule in rs.rules if rule.kind in caps)
     omitted = {kind: count for kind, count in rs.counts().items() if Kind(kind) not in caps}
     return kept, omitted
+
+
+def without_no_resolve(rs: RuleSet, rules: Sequence[Rule]) -> tuple[Rule, ...]:
+    """The given rules of a rule set for a program that has no no-resolve option.
+
+    Such a program matches a network the same way however it is spelled, so
+    the two spellings are one entry: what comes out is what the rule set would
+    hold had the option never been read. In the raw layer that is the list as
+    upstream wrote it, every network once. Above it networks are kept
+    collapsed, and now across the two spellings as well.
+    """
+    if not any(rule.no_resolve for rule in rules):
+        return tuple(rules)
+    plain = {Rule(rule.kind, rule.value) for rule in rules}
+    if rs.layer != "upstream":
+        for kind in NETWORK_KINDS:
+            networks = [rule for rule in plain if rule.kind is kind]
+            plain.difference_update(networks)
+            plain.update(Rule(kind, str(network)) for network in ipaddress.collapse_addresses(
+                ipaddress.ip_network(rule.value) for rule in networks))
+    return sort_rules(plain)
 
 
 def is_pattern(value: str) -> bool:

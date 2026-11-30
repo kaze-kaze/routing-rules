@@ -1,9 +1,11 @@
+import ipaddress
 import pathlib
 import re
 import unittest
 from rr.custom import load_custom
 from rr.draft import draft
 from rr.layers import build_layers
+from rr.merge import covering, network_key
 from rr.model import Kind, Rule
 from rr.parsers.v2fly import include_graph
 from rr.rawlayer import build_raw_layer
@@ -151,3 +153,24 @@ class RealLayersTest(unittest.TestCase):
         names = {folder.id: folder.names for folder in self.recipes.folders}
         self.assertIn("x", names["companies"])
         self.assertIn("wikimedia", names["scholar"])
+
+    def test_the_china_table_and_the_private_networks_resolve_like_a_geoip_rule(self):
+        cn = [rule for rule in self.by["geoip/cn"].ruleset.rules if rule.kind in (Kind.IP_CIDR, Kind.IP_CIDR6)]
+        resolving = [rule for rule in cn if not rule.no_resolve]
+        self.assertGreater(len(resolving), 5000)
+        self.assertGreater(len(resolving), 0.9 * len(cn))
+        lan = self.by["direct/lan"].ruleset.rules
+        for network in ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"):
+            self.assertIn(Rule(Kind.IP_CIDR, network), lan)
+        self.assertEqual([rule for rule in lan if rule.no_resolve], [])
+
+    def test_a_no_resolve_network_never_repeats_what_a_resolving_one_of_its_rule_set_says(self):
+        for built in self.layers.built:
+            rules = built.ruleset.rules
+            for kind in (Kind.IP_CIDR, Kind.IP_CIDR6):
+                resolving = {network_key(ipaddress.ip_network(rule.value)): rule for rule in rules
+                             if rule.kind is kind and not rule.no_resolve}
+                for rule in rules:
+                    if rule.kind is kind and rule.no_resolve:
+                        self.assertIsNone(covering(ipaddress.ip_network(rule.value), resolving),
+                                          (built.ruleset.name, rule))

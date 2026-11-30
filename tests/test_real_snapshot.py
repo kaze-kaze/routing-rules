@@ -40,3 +40,24 @@ class RealSnapshotTest(unittest.TestCase):
     def test_ad_lists_we_excluded_are_not_included(self):
         self.assertNotIn("upstream/dler/adblock", self.by)
         self.assertEqual([n for n in self.by if n.startswith("upstream/sukka/") and "reject" in n], [])
+
+    def test_no_resolve_is_what_upstream_wrote(self):
+        by = self.by
+        ip = (Kind.IP_CIDR, Kind.IP_CIDR6, Kind.IP_ASN)
+
+        def spellings(name):
+            return {rule.no_resolve for rule in by[name].rules if rule.kind in ip}
+
+        # One upstream publishes the same list twice; the option is the whole difference between the two.
+        self.assertEqual(spellings("upstream/viewer12/overseasai"), {True})
+        self.assertEqual(spellings("upstream/viewer12/overseasai_resolve"), {False})
+        self.assertEqual({(rule.kind, rule.value) for rule in by["upstream/viewer12/overseasai"].rules},
+                         {(rule.kind, rule.value) for rule in by["upstream/viewer12/overseasai_resolve"].rules})
+        # Lists made to decide by the address a name leads to: the China tables and the private networks.
+        for name in ("upstream/sukka/ip/china_ip", "upstream/sukka/ip/china_ip_ipv6", "upstream/sukka/ip/lan",
+                     "upstream/dler/lan", "upstream/gaoyifan/china", "upstream/gaoyifan/china6",
+                     "upstream/chnroutes2/chnroutes"):
+            with self.subTest(name=name):
+                self.assertEqual(spellings(name), {False})
+        # And one whose author says no-resolve on every line.
+        self.assertEqual(spellings("upstream/dler/domestic-ips"), {True})

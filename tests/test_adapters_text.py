@@ -7,8 +7,8 @@ REGEX = "^re[0-9]+\\.example\\.net$"
 MIX = RuleSet(name="upstream/t/mix", source="t", origin="mix.list", rules=sort_rules([
     Rule(Kind.DOMAIN, "api.example.com"), Rule(Kind.DOMAIN_SUFFIX, "example.com"),
     Rule(Kind.DOMAIN_KEYWORD, "exam"), Rule(Kind.DOMAIN_WILDCARD, "dl-*.example.com"),
-    Rule(Kind.DOMAIN_REGEX, REGEX), Rule(Kind.IP_CIDR, "203.0.113.0/24"),
-    Rule(Kind.IP_CIDR6, "2001:db8::/32"), Rule(Kind.IP_ASN, "13335"),
+    Rule(Kind.DOMAIN_REGEX, REGEX), Rule(Kind.IP_CIDR, "203.0.113.0/24", True),
+    Rule(Kind.IP_CIDR6, "2001:db8::/32", True), Rule(Kind.IP_ASN, "13335", True),
     Rule(Kind.PROCESS_NAME, "Telegram"), Rule(Kind.USER_AGENT, "Naver TV*"),
     Rule(Kind.URL_REGEX, "^https?://x"), Rule(Kind.DEST_PORT, "7680"), Rule(Kind.AND, LOGICAL)]))
 REGEX_ONLY = RuleSet(name="upstream/t/re", source="t", origin="re.list",
@@ -16,7 +16,12 @@ REGEX_ONLY = RuleSet(name="upstream/t/re", source="t", origin="re.list",
 HEAD = "# name: upstream/t/mix\n# origin: t:mix.list\n# license: MIT\n"
 MERGED = RuleSet(name="streaming/netflix", source="", origin="", layer="merged",
                  credits=(("dler", "NONE"), ("v2fly", "MIT")),
-                 rules=sort_rules([Rule(Kind.DOMAIN_SUFFIX, "netflix.com"), Rule(Kind.IP_CIDR, "45.57.0.0/17")]))
+                 rules=sort_rules([Rule(Kind.DOMAIN_SUFFIX, "netflix.com"), Rule(Kind.IP_CIDR, "45.57.0.0/17", True)]))
+# One upstream list in which some networks resolve and some do not, and one network is written both ways.
+BOTH = RuleSet(name="upstream/t/both", source="t", origin="both.list", rules=sort_rules([
+    Rule(Kind.IP_CIDR, "10.0.0.0/25"), Rule(Kind.IP_CIDR, "10.0.0.0/25", True),
+    Rule(Kind.IP_CIDR, "10.0.0.128/25", True), Rule(Kind.IP_CIDR6, "2001:db8::/32"),
+    Rule(Kind.IP_ASN, "13335"), Rule(Kind.IP_ASN, "62041", True)]))
 
 
 class TextAdaptersTest(unittest.TestCase):
@@ -41,6 +46,16 @@ class TextAdaptersTest(unittest.TestCase):
             "IP-CIDR,203.0.113.0/24,no-resolve\nIP-CIDR6,2001:db8::/32,no-resolve\n"
             "IP-ASN,13335,no-resolve\nPROCESS-NAME,Telegram\nDST-PORT,7680\n").encode()})
         self.assertEqual(out.omitted, {"upstream/t/mix": {"USER-AGENT": 1, "URL-REGEX": 1, "AND": 1}})
+
+    def test_no_resolve_is_written_only_where_the_rule_says_so(self):
+        head = "# name: upstream/t/both\n# origin: t:both.list\n# license: MIT\n# rules: 6\n"
+        body = ("IP-CIDR,10.0.0.0/25\nIP-CIDR,10.0.0.0/25,no-resolve\nIP-CIDR,10.0.0.128/25,no-resolve\n"
+                "IP-CIDR6,2001:db8::/32\nIP-ASN,13335\nIP-ASN,62041,no-resolve\n")
+        for adapter in (surge, mihomo):
+            with self.subTest(adapter=adapter.NAME):
+                out = adapter.emit_all([BOTH], {"t": "MIT"})
+                self.assertEqual(out.files[f"{adapter.NAME}/upstream/t/both.list"].decode(), head + body)
+                self.assertEqual(out.omitted, {})
 
     def test_nothing_expressible_means_no_file_and_no_ref(self):
         out = surge.emit_all([REGEX_ONLY], {"t": "MIT"})
