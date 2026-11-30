@@ -200,7 +200,7 @@ done
 for word in "$@"; do
   case "$word" in
     fetch) [ -z "${FAKE_FETCH:-}" ] || sh "$FAKE_FETCH"; echo "fetched"; exit 0 ;;
-    draft|unittest|build|verify) echo "played $word"; exit 0 ;;
+    draft|unittest|build|verify|publish) echo "played $word"; exit 0 ;;
   esac
 done
 exec "$REAL_PYTHON" "$@"
@@ -227,8 +227,12 @@ sys.stdout.write(answer)
 """
 
 
-class ScriptTest(unittest.TestCase):
-    """Every step's script, run for real in a repository like the one the runner checks out."""
+class Harness(unittest.TestCase):
+    """What it takes to run the script of a workflow step for real: a repository like the one the
+    runner checks out, a remote that is a local bare repository, and stand-ins for gh and python3."""
+
+    STEPS = STEPS  # of the workflow whose steps are run
+    ENV = ENV
 
     def setUp(self):
         self._tmp = tempfile.TemporaryDirectory()
@@ -272,7 +276,7 @@ class ScriptTest(unittest.TestCase):
             "RUNNER_TEMP": str(self.work), "GITHUB_OUTPUT": str(self.work / "output"),
             "GITHUB_STEP_SUMMARY": str(self.work / "summary"), "GITHUB_REPOSITORY": "o/r",
             "GITHUB_SERVER_URL": "https://github.com", "GITHUB_RUN_ID": "7",
-            "GH_LOG": str(self.work / "gh.log"), "GH_ANSWERS": str(self.work / "answers.json"), **ENV}
+            "GH_LOG": str(self.work / "gh.log"), "GH_ANSWERS": str(self.work / "answers.json"), **self.ENV}
 
     def run_step(self, step_id, **env):
         """Run the script of a step as the runner does. Returns (exit code, what it printed, its outputs)."""
@@ -282,7 +286,7 @@ class ScriptTest(unittest.TestCase):
         (self.work / "answers.json").write_text(json.dumps({"pr list": "[]", "issue list": "[]", **self.answers}))
         (self.work / "gh.log").write_text("")
         script = self.tmp / f"{step_id}.sh"
-        script.write_text(STEPS[step_id][1])
+        script.write_text(self.STEPS[step_id][1])
         result = subprocess.run(["bash", "--noprofile", "--norc", "-e", str(script)], cwd=self.repo,
                                 env={**self.env, **env}, capture_output=True, text=True, stdin=subprocess.DEVNULL)
         outputs = dict(line.split("=", 1) for line in (self.work / "output").read_text().splitlines())
@@ -298,6 +302,10 @@ class ScriptTest(unittest.TestCase):
         found = subprocess.run(["git", "rev-parse", "-q", "--verify", f"refs/heads/{name}"], cwd=self.remote,
                                capture_output=True, text=True, env=GIT_ENV)
         return found.stdout.strip() or None
+
+
+class ScriptTest(Harness):
+    """Every step's script of the sync workflow, run for real."""
 
     def upstream_moves(self):
         """What a fetch that found news leaves in the working tree."""

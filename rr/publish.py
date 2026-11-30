@@ -26,8 +26,29 @@ _GIT = ("git",
 _CREDENTIALS = re.compile(r"://[^/@\s]+@")
 
 
+# What `python3 -m rr package-state` prints; the build workflow branches on these words.
+PACKAGE_PRESENT, PACKAGE_MISSING = "present", "missing"
+
+
 class PublishError(Exception):
     """git failed. The message never contains the remote address, which may carry a token."""
+
+
+def package_state(release: object, asset: str) -> str:
+    """Whether a GitHub release, as the API describes it, holds the package file.
+
+    PACKAGE_PRESENT only for a file of that name that is uploaded completely
+    and is not empty. A release, or a tag, can be left behind without it by a
+    run that died half way; that it exists says nothing about the file.
+    """
+    assets = release.get("assets") if isinstance(release, dict) else None
+    if not isinstance(assets, list) or not all(isinstance(item, dict) for item in assets):
+        raise PublishError("what was read is not a release as the GitHub API describes one")
+    for item in assets:
+        size = item.get("size")
+        if item.get("name") == asset and item.get("state") == "uploaded" and type(size) is int and size > 0:
+            return PACKAGE_PRESENT
+    return PACKAGE_MISSING
 
 
 def _git_env() -> dict[str, str]:

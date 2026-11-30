@@ -15,7 +15,7 @@ from rr.build import build
 from rr.draft import draft, load_graphs, write_draft
 from rr.fetch import FetchError, update_source
 from rr.model import ParseError
-from rr.publish import PublishError, publish
+from rr.publish import PublishError, package_state, publish
 from rr.rawlayer import BuildError, build_raw_layer
 from rr.recipes import load_recipes
 from rr.sources import dump_lock, load_lock, load_sources
@@ -113,6 +113,15 @@ def _cmd_publish(args: argparse.Namespace) -> int:
     # The remote may carry an access token: it is never printed.
     published = publish(Path(args.out), args.remote, main_commit=args.main_commit)
     print("published" if published else "unchanged")
+    return 0
+
+
+def _cmd_package_state(args: argparse.Namespace) -> int:
+    try:
+        release = json.loads(Path(args.release).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise PublishError(f"{args.release}: cannot be read: {exc}") from None
+    print(package_state(release, args.asset))
     return 0
 
 
@@ -253,6 +262,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     publish_cmd.add_argument("--main-commit", required=True, metavar="SHA", help="commit the products were built from")
     publish_cmd.add_argument("--out", default="dist", metavar="DIR", help="directory to publish (default: dist)")
     publish_cmd.set_defaults(run=_cmd_publish)
+
+    package = commands.add_parser(
+        "package-state", help="print whether a GitHub release holds its package file: present or missing")
+    package.add_argument("--release", required=True, metavar="FILE",
+                         help="the release, as the GitHub API describes it (JSON)")
+    package.add_argument("--asset", required=True, metavar="NAME", help="the file name of the package")
+    package.set_defaults(run=_cmd_package_state)
 
     defaults = Limits()
     check = commands.add_parser(
