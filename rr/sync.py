@@ -206,9 +206,10 @@ def read_snapshot(catalog: object, manifest: object) -> Snapshot:
 def load_snapshot(directory: Path) -> Snapshot | None:
     """The build whose catalog.json and manifest.json are in a directory.
 
-    None when neither file is there: nothing was published yet. One of the two
-    alone is an error, and so is a file that cannot be used: a baseline that
-    was only half fetched must not look like a first publish.
+    None when neither file is there: there is no such build. Whether that
+    may mean "nothing was published yet" is for the caller to say. One of the
+    two alone is an error, and so is a file that cannot be used: a baseline
+    that was only half fetched must not look like a first publish.
     """
     paths = (directory / "catalog.json", directory / "manifest.json")
     missing = [path for path in paths if not path.is_file()]

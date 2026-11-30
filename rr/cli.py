@@ -120,7 +120,13 @@ def _cmd_sync_check(args: argparse.Namespace) -> int:
     current = load_snapshot(out)
     if current is None:
         raise SyncError(f"{out} has no catalog.json and manifest.json; run `python3 -m rr build` first")
-    baseline = load_snapshot(Path(args.baseline))  # None: nothing is published yet
+    baseline = load_snapshot(Path(args.baseline))
+    if baseline is None and not args.first_publish:
+        # A release branch that was deleted must not pass for a repository that never published:
+        # the build would go out with nothing to compare it with.
+        raise SyncError(f"{args.baseline} has no catalog.json and manifest.json: there is no baseline to compare "
+                        "with. If nothing was ever published, publish once with the build workflow, or pass "
+                        "--first-publish")
     pending = load_recipes(Path.cwd() / "rules").pending
     result = compare(baseline, current, pending=pending, limits=Limits(
         max_drop=args.max_drop, max_growth=args.max_growth, min_change=args.min_change))
@@ -236,8 +242,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         description="Exit code 0: nothing a person has to look at. 3: a person has to look, the report says at "
                     "what. Anything else: the comparison could not be made.")
     check.add_argument("--baseline", required=True, metavar="DIR",
-                       help="directory with catalog.json and manifest.json of the published build; "
-                            "when neither is there, nothing is published yet and the build passes")
+                       help="directory with catalog.json and manifest.json of the published build")
+    check.add_argument("--first-publish", action="store_true",
+                       help="let a build pass when the baseline directory has neither file, because nothing "
+                            "was ever published; without this option a missing baseline is an error")
     check.add_argument("--out", default="dist", metavar="DIR", help="the build to check (default: dist)")
     check.add_argument("--report", metavar="FILE", help="write the report here as Markdown instead of printing it")
     check.add_argument("--max-drop", type=_percent, default=defaults.max_drop, metavar="PERCENT",

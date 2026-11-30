@@ -487,11 +487,36 @@ class SyncCheckCommandTest(unittest.TestCase):
         self.assertIn("全集 ai/ai ", out)
         self.assertIn("**需要过目，不自动发布。**", (self.root / "report.md").read_text(encoding="utf-8"))
 
-    def test_nothing_published_yet_passes(self):
+    def test_without_a_baseline_the_comparison_is_refused(self):
+        # A release branch that was deleted by mistake must not look like a repository that never published.
         self.put("dist", BASE)
-        code, _out, _err = self.run_check()
+        for baseline in (None, "empty"):
+            if baseline:
+                (self.root / "baseline").mkdir()
+            code, out, err = self.run_check()
+            self.assertEqual(code, 1)
+            self.assertNotIn("pass", out)
+            self.assertIn("error:", err)
+            self.assertIn("baseline", err)
+            self.assertIn("--first-publish", err)
+            self.assertFalse((self.root / "report.md").exists())
+
+    def test_a_first_publish_has_to_be_asked_for_by_name(self):
+        self.put("dist", BASE)
+        code, out, _err = self.run_check("--first-publish")
         self.assertEqual(code, 0)
+        self.assertIn("sync-check: pass", out)
         self.assertIn("线上还没有发布过", (self.root / "report.md").read_text(encoding="utf-8"))
+
+    def test_asking_for_a_first_publish_does_not_switch_the_comparison_off(self):
+        self.put("baseline", BASE)
+        self.put("dist", changed(ai=500))
+        code, _out, _err = self.run_check("--first-publish")
+        self.assertEqual(code, 3)
+        self.assertIn("全集 ai/ai ", (self.root / "report.md").read_text(encoding="utf-8"))
+        # And half a baseline stays an error.
+        (self.root / "baseline/manifest.json").unlink()
+        self.assertEqual(self.run_check("--first-publish")[0], 1)
 
     def test_a_missing_build_is_an_error_and_neither_pass_nor_problem(self):
         self.put("baseline", BASE)
@@ -512,6 +537,8 @@ class SyncCheckCommandTest(unittest.TestCase):
 
     def test_wrong_usage_is_an_error(self):
         self.put("dist", BASE)
+        self.put("baseline", BASE)
+        self.assertEqual(self.run_check()[0], 0)
         for extra in (["--max-drop", "ten"], ["--max-growth", "-1"], ["--min-change", "1.5"], ["--nonsense"]):
             with self.subTest(extra=extra):
                 code, _out, _err = self.run_check(*extra)
@@ -538,6 +565,7 @@ class SyncCheckCommandTest(unittest.TestCase):
 
     def test_the_report_directory_is_made_when_it_is_missing(self):
         self.put("dist", BASE)
+        self.put("baseline", BASE)
         out, err = io.StringIO(), io.StringIO()
         with contextlib.chdir(self.root), contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
             code = main(["sync-check", "--baseline", "baseline", "--out", "dist", "--report", "deep/er/report.md"])

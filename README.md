@@ -245,6 +245,8 @@ rules:
 
 另外两种情况这次运行会直接结束，不开 PR，下一次再来：取上游失败（网络、限流）时运行失败；同步期间 `main` 有了新提交时放弃这一次，不算失败。
 
+**比较必须有线上的版本可比。** 线上没有 `release` 分支时，同步不会把这一版当成“第一次发布”放行，而是运行失败，并在摘要里说明原因。新仓库第一次要先让 `build` 发布一次：Actions 页面 → `build` → Run workflow（分支选 `main`），或者 `gh workflow run build.yml --ref main`；之后每日同步才有可比的版本。`release` 分支被误删时也一样处理：手动运行一次 `build` 重新发布。
+
 **手动触发一次。** Actions 页面 → `sync` → Run workflow，或者：
 
 ```bash
@@ -267,6 +269,6 @@ python3 -m rr sync-check --baseline DIR  # 拿 dist/ 和线上那一版比较，
 - `draft --check` 只看不写：有清单还没归位时返回 1。
 - `build` 不联网，同样的快照每次构建出来的文件一模一样。不加 `--with-binaries` 就只出文本文件和 Xray 的 `.dat`。配方里写的断言（某个域名必须命中、必须不命中）不满足时构建失败；`verify` 会再用官方 sing-box 把这些断言核对一遍。
 - `build --with-binaries` 和 `verify` 第一次运行会从官方 Release 下载 sing-box 和 Xray（版本和校验值锁在 [`tools.toml`](tools.toml)），放在 `.cache/` 下，只支持 Linux x86-64。
-- `sync-check` 就是每日同步里做比较的那一步，不联网。`--baseline` 指向一个目录，里面放线上那一版的 `catalog.json` 和 `manifest.json`，比如先 `git fetch origin release`，再把 `git show FETCH_HEAD:catalog.json` 和 `git show FETCH_HEAD:manifest.json` 各存成一个文件；两个文件都没有，表示还没有发布过，直接放行。报告默认打印出来，加 `--report FILE` 就写成文件。退出码 0 是放行，3 是有异常，其他是用法不对或文件读不了。三个阈值可以改：`--max-drop 10`、`--max-growth 30`（百分比）和 `--min-change 20`（条数）。
+- `sync-check` 就是每日同步里做比较的那一步，不联网。`--baseline` 指向一个目录，里面放线上那一版的 `catalog.json` 和 `manifest.json`，比如先 `git fetch origin release`，再把 `git show FETCH_HEAD:catalog.json` 和 `git show FETCH_HEAD:manifest.json` 各存成一个文件。两个文件都没有时，命令报错退出：没有可以比较的版本；确实还没有发布过、想直接放行，要明确加上 `--first-publish`。报告默认打印出来，加 `--report FILE` 就写成文件。退出码 0 是放行，3 是有异常，其他是用法不对或文件读不了。三个阈值可以改：`--max-drop 10`、`--max-growth 30`（百分比）和 `--min-change 20`（条数）。
 - 另有四个命令是给每日同步的工作流用的：`sync-message` 生成那次提交的提交信息，`sync-note` 生成 PR 或 issue 的正文，`sync-pushed` 判断推送到 `main` 的结果（推上去了、被拒绝了、还是 `main` 被别人动过），`sync-published` 根据 `build` 的运行记录判断 `main` 的最新提交发布了没有。
 - 跑测试：`python3 -m unittest discover -s tests -t . -v`

@@ -404,12 +404,19 @@ class ScriptTest(unittest.TestCase):
         self.assertEqual(outputs, {"verdict": "abnormal"})
         self.assertIn("**需要过目，不自动发布。**", self.summary())
 
-    def test_check_passes_when_nothing_is_published_yet(self):
+    def test_check_fails_the_step_when_there_is_no_release_branch_to_compare_with(self):
+        # The branch was deleted, or the repository is new: either way nothing goes out unseen.
         self.build_dist(BASE)
-        code, out, outputs = self.run_step("check")
-        self.assertEqual(code, 0, out)
-        self.assertEqual(outputs, {"verdict": "pass"})
-        self.assertIn("线上还没有发布过", self.summary())
+        code, _out, outputs = self.run_step("check")
+        self.assertNotIn(code, (0, 3))
+        self.assertEqual(outputs, {})                        # no verdict: nothing is pushed, nobody is asked
+        self.assertIn("`release`", self.summary())
+        self.assertIn("没有", self.summary())
+        self.assertIn("build", self.summary())               # what to do about it
+        self.assertFalse((self.work / "sync/report.md").exists())
+
+    def test_the_workflow_never_asks_for_a_first_publish(self):
+        self.assertNotIn("--first-publish", TEXT)
 
     def test_check_fails_the_step_when_the_comparison_cannot_be_made(self):
         self.publish_release(BASE)
@@ -764,6 +771,8 @@ class ReadmeTest(unittest.TestCase):
         self.assertIn(f"“{ENV['TITLE']}”", section)
         self.assertIn("gh workflow run sync.yml", section)
         self.assertIn("没有一次成功的 `build` 运行，也没有正在排队或运行的", section)   # what the ensure step acts on
+        self.assertIn("新仓库第一次要先让 `build` 发布一次", section)                     # a baseline is required
+        self.assertIn("gh workflow run build.yml --ref main", section)
         local = readme[readme.index("\n## 本地怎么跑\n"):]
         for command in ("sync-message", "sync-note", "sync-pushed", "sync-published"):
             self.assertIn(f"`{command}`", local)
@@ -771,3 +780,4 @@ class ReadmeTest(unittest.TestCase):
         self.assertIn(f"`--max-drop {limits.max_drop:g}`、`--max-growth {limits.max_growth:g}`", local)
         self.assertIn(f"`--min-change {limits.min_change}`", local)
         self.assertIn(f"退出码 {PASS} 是放行，{ABNORMAL} 是有异常", local)
+        self.assertIn("`--first-publish`", local)

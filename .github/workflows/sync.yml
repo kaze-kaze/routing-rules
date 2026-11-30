@@ -113,16 +113,20 @@ jobs:
           set -euo pipefail
           work="$RUNNER_TEMP/sync"
           mkdir -p "$work/baseline"
-          # No release branch means nothing is published yet. Not being able to tell is an error.
+          # A repository that publishes has a release branch. Without one there is nothing to compare
+          # with, and a branch deleted by mistake must not turn this build into a first publish.
           found=0
           git ls-remote --exit-code origin refs/heads/release > /dev/null || found=$?
-          if [ "$found" -eq 0 ]; then
-            git fetch -q --depth 1 origin refs/heads/release
-            git show FETCH_HEAD:catalog.json > "$work/baseline/catalog.json"
-            git show FETCH_HEAD:manifest.json > "$work/baseline/manifest.json"
-          elif [ "$found" -ne 2 ]; then
+          if [ "$found" -eq 2 ]; then
+            echo "线上没有 \`release\` 分支，没有可以比较的版本，这次同步不发布。如果是新仓库：先手动运行一次 build（分支选 main）发布第一版。如果这个分支是被误删的：先把它恢复，或者同样手动运行一次 build 重新发布。" \
+              >> "$GITHUB_STEP_SUMMARY"
             exit 1
+          elif [ "$found" -ne 0 ]; then
+            exit 1  # not being able to tell is an error too
           fi
+          git fetch -q --depth 1 origin refs/heads/release
+          git show FETCH_HEAD:catalog.json > "$work/baseline/catalog.json"
+          git show FETCH_HEAD:manifest.json > "$work/baseline/manifest.json"
           code=0
           python3 -m rr sync-check --baseline "$work/baseline" --out dist --report "$work/report.md" || code=$?
           if [ -f "$work/report.md" ]; then
