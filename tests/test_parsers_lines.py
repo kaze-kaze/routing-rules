@@ -40,6 +40,12 @@ class SurgeTest(unittest.TestCase):
             with self.subTest(text=text), self.assertRaises(ParseError):
                 surge.parse(text, "t:x.list")
 
+    def test_a_logical_rule_with_a_bad_sub_rule_is_an_error_with_its_location(self):
+        with self.assertRaises(ParseError) as cm:
+            surge.parse("DOMAIN,a.com\nAND,((DEST-PORT,invalid),(DOMAIN,a.com))\n", "t:x.list")
+        self.assertIn("t:x.list:2: ", str(cm.exception))
+        self.assertIn("DEST-PORT,invalid", str(cm.exception))
+
     def test_trailing_options_are_not_part_of_the_value(self):
         text = ("PROCESS-NAME,Thunder,extended-matching\n"
                 "URL-REGEX,^a{1,3}$,extended-matching\n"

@@ -61,3 +61,9 @@ class RealSnapshotTest(unittest.TestCase):
                 self.assertEqual(spellings(name), {False})
         # And one whose author says no-resolve on every line.
         self.assertEqual(spellings("upstream/dler/domestic-ips"), {True})
+
+    def test_the_logical_rules_upstream_writes_today_all_pass_the_check_of_their_sub_rules(self):
+        logical = {name: [rule for rule in rs.rules if rule.kind is Kind.AND] for name, rs in self.by.items()}
+        self.assertTrue(logical["upstream/dler/common-port"])           # NOT and a port, many times over
+        self.assertGreater(len(logical["upstream/sukka/non_ip/cloudmounter"]), 10)   # domains, a process, SRC-IP
+        self.assertGreater(sum(map(len, logical.values())), 40)

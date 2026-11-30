@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from rr.model import IP_KINDS, NO_RESOLVE, Kind, ParseError, RuleError, make_rule, sort_rules
+from rr.model import IP_KINDS, NO_RESOLVE, RULE_OPTIONS, Kind, ParseError, RuleError, make_rule, sort_rules
 from rr.parsers import ParseResult, numbered_lines
 
 _COMMENTS = ("#", "//", ";")
@@ -10,7 +10,7 @@ _KINDS = {kind.value: kind for kind in Kind}
 # no-resolve on an IP rule decides which requests the rule matches, so it is kept as
 # upstream wrote it. It means nothing on any other rule and is dropped there, as is
 # extended-matching everywhere: that one is about how one program reads a request.
-_OPTIONS = frozenset({NO_RESOLVE, "extended-matching"})
+_OPTIONS = RULE_OPTIONS
 # A regular expression may contain commas, so only known options at the very end are cut off.
 _REGEX_KINDS = frozenset({Kind.DOMAIN_REGEX, Kind.URL_REGEX})
 

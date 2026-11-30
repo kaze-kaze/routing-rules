@@ -70,6 +70,40 @@ class MakeRuleTest(unittest.TestCase):
             with self.subTest(bad=bad), self.assertRaises(RuleError):
                 make_rule(Kind.AND, bad)
 
+    def test_the_value_of_a_sub_rule_is_checked_like_that_of_a_rule_of_its_type(self):
+        # Surge skips a line it cannot read and the other programs get no logical rules at all,
+        # so nothing downstream would notice a port that is no port.
+        for bad in ["((DEST-PORT,invalid),(DOMAIN,a.com))", "((DEST-PORT,70000),(DOMAIN,a.com))",
+                    "((DEST-PORT,2000-1000))", "((IP-CIDR,300.0.0.0/8),(DEST-PORT,443))",
+                    "((IP-CIDR,10.0.0.1/8),(DEST-PORT,443))", "((IP-CIDR6,10.0.0.0/8))", "((IP-CIDR,2001:db8::/32))",
+                    "((IP-ASN,x1))", "((IP-ASN,0))", "((DOMAIN-SUFFIX,exa mple.com))", "((DOMAIN,a..b))",
+                    "((DOMAIN-KEYWORD,has space))", "((DOMAIN-WILDCARD,bad pattern*))", "((PROCESS-NAME, ))",
+                    "((NOT,((DEST-PORT,http))))", "((OR,((DOMAIN,a.com),(IP-CIDR,nope))),(DEST-PORT,443))",
+                    "((DOMAIN,a.com),(NOT,((OR,((DEST-PORT,1),(DEST-PORT,0))))))"]:
+            with self.subTest(bad=bad), self.assertRaises(RuleError):
+                make_rule(Kind.AND, bad)
+        with self.assertRaisesRegex(RuleError, r"sub-rule DEST-PORT,invalid: invalid port 'invalid'"):
+            make_rule(Kind.AND, "((DEST-PORT,invalid),(DOMAIN,a.com))")
+
+    def test_a_sub_rule_may_carry_the_options_a_rule_may_and_is_kept_as_written(self):
+        for good in ["((IP-CIDR,10.0.0.0/8,no-resolve),(DEST-PORT,443))", "((IP-ASN,AS13335,no-resolve))",
+                     "((DOMAIN,a.com,extended-matching),(DEST-PORT,443))",
+                     "((DOMAIN-SUFFIX,SharePoint.com),(DEST-PORT,1000-2000))",   # not rewritten, only checked
+                     "((DOMAIN-SUFFIX, sharepoint.com),(PROCESS-NAME,*CloudMounter))"]:
+            with self.subTest(good=good):
+                self.assertEqual(make_rule(Kind.AND, good).value, good)
+        for bad in ["((IP-CIDR,10.0.0.0/8,nope))", "((DOMAIN,a.com,b.com))", "((DEST-PORT,443,))"]:
+            with self.subTest(bad=bad), self.assertRaises(RuleError):
+                make_rule(Kind.AND, bad)
+
+    def test_a_sub_rule_of_a_type_that_is_no_rule_type_here_only_needs_a_value(self):
+        for good in ["((DOMAIN,a.com),(SRC-IP,10.0.0.0/8))", "((DOMAIN,a.com),(SRC-IP,192.168.1.110))",
+                     "((SRC-IP,anything that is written there))"]:
+            with self.subTest(good=good):
+                self.assertEqual(make_rule(Kind.AND, good).value, good)
+        with self.assertRaises(RuleError):
+            make_rule(Kind.AND, "((SRC-IP,))")
+
     def test_logical_rule_error_names_the_sub_rule_type(self):
         with self.assertRaisesRegex(RuleError, "'FOO'"):
             make_rule(Kind.AND, "((FOO,bar),(NOPE,1))")

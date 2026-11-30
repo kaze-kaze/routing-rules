@@ -33,6 +33,8 @@ NETWORK_KINDS = (Kind.IP_CIDR, Kind.IP_CIDR6)
 # The kinds that match on the address a request goes to. Only these can be no-resolve.
 IP_KINDS = frozenset({*NETWORK_KINDS, Kind.IP_ASN})
 NO_RESOLVE = "no-resolve"  # how the option is spelled, in upstream lists and in the standard format
+# What a line of a Surge list may end in after its value. Only no-resolve on an IP rule is kept.
+RULE_OPTIONS = frozenset({NO_RESOLVE, "extended-matching"})
 
 
 class RuleError(ValueError):
@@ -150,8 +152,11 @@ def _port(raw: str) -> str:
 
 
 # A logical rule is ((item),(item),...). An item is TYPE,value or an operator
-# followed by another ((...)) group. The value is stored exactly as written;
-# only the structure and the sub-rule types are checked.
+# followed by another ((...)) group. The value is stored exactly as written.
+# The structure and the sub-rule types are checked, and so is the value of
+# every sub-rule whose type is a rule type here: Surge skips a line it cannot
+# read and no other program is given logical rules, so nothing downstream
+# would notice a sub-rule that says nothing.
 _LOGICAL_OPERATORS = frozenset({"AND", "OR", "NOT"})
 _LOGICAL_LEAVES = frozenset({"DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD",
                              "IP-CIDR", "IP-CIDR6", "IP-ASN", "PROCESS-NAME", "USER-AGENT",
@@ -163,6 +168,20 @@ def _expect(text: str, pos: int, char: str) -> int:
     if pos >= len(text) or text[pos] != char:
         raise RuleError(f"invalid logical rule {text!r}: expected {char!r} at position {pos + 1}")
     return pos + 1
+
+
+def _check_sub_rule(text: str, kind: str, written: str) -> None:
+    """A sub-rule of a rule type known here must be a valid rule of that type, options and all."""
+    if kind not in _KINDS:
+        return  # SRC-IP and the like: allowed by name, and not for this library to read
+    value, *options = written.split(",")
+    try:
+        for option in options:
+            if option.strip() not in RULE_OPTIONS:
+                raise RuleError(f"unknown option {option.strip()!r}")
+        _NORMALIZERS[_KINDS[kind]](value)
+    except RuleError as exc:
+        raise RuleError(f"invalid logical rule {text!r}: sub-rule {kind},{written}: {exc}") from None
 
 
 def _logical_item(text: str, pos: int) -> int:
@@ -179,6 +198,7 @@ def _logical_item(text: str, pos: int) -> int:
             pos += 1
         if pos == start:
             raise RuleError(f"invalid logical rule {text!r}: sub-rule {kind} has no value")
+        _check_sub_rule(text, kind, text[start:pos])
     else:
         raise RuleError(f"invalid logical rule {text!r}: sub-rule type {kind!r} is not allowed")
     return _expect(text, pos, ")")
@@ -217,6 +237,9 @@ _NORMALIZERS = {
     Kind.DEST_PORT: _port,
     Kind.AND: _logical,
 }
+
+
+_KINDS = {kind.value: kind for kind in Kind}
 
 
 def make_rule(kind: Kind, raw: str, *, no_resolve: bool = False) -> Rule:
