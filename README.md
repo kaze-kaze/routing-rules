@@ -6,7 +6,9 @@
 
 ## 规则目录
 
-点“Surge”或“Clash”进到那个大类的文件夹，里面一个 `.list` 文件就是一份规则集。
+**每一份规则集都带链接的完整目录，看[规则总目录](https://github.com/kaze-kaze/routing-rules/blob/release/README.md)**：全集、各个大类的每一个服务、每家上游的每一份清单都在里面，点开就是可以直接引用的地址。
+
+下面是各个大类的入口。点“Surge”或“Clash”进到那个大类的文件夹，里面一个 `.list` 文件就是一份规则集。
 
 | 大类 | 里面是什么 | 打开文件夹 |
 |---|---|---|
@@ -30,7 +32,7 @@
 | `misc/` 还没归类 | 还没有归进上面各类的服务 | [Surge](https://github.com/kaze-kaze/routing-rules/tree/release/surge/misc) · [Clash](https://github.com/kaze-kaze/routing-rules/tree/release/mihomo/misc) |
 | `upstream/` 上游原样 | 每家上游的每份清单各一份，不合并，按来源分文件夹，如 `upstream/v2fly/openai` | [Surge](https://github.com/kaze-kaze/routing-rules/tree/release/surge/upstream) · [Clash](https://github.com/kaze-kaze/routing-rules/tree/release/mihomo/upstream) |
 
-全部规则集的清单、每个全集由什么组成，看 [`taxonomy.md`](https://github.com/kaze-kaze/routing-rules/blob/release/taxonomy.md)。
+每个全集由什么组成，看 [`taxonomy.md`](https://github.com/kaze-kaze/routing-rules/blob/release/taxonomy.md)。
 
 ## 怎么引用
 
@@ -156,6 +158,7 @@ https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/xray/rr-ip
 
 都在 `release` 分支：
 
+- 要某一份规则集的地址：看[规则总目录](https://github.com/kaze-kaze/routing-rules/blob/release/README.md)，每份规则集一行，带各个软件的链接；它下面的 `index/` 是各个大类和各家上游的分页。
 - 每个大类有什么、每个全集由什么组成、每份上游清单去了哪里：看 [`taxonomy.md`](https://github.com/kaze-kaze/routing-rules/blob/release/taxonomy.md)。
 - 总共多少份、每个上游贡献多少、每个软件少了哪些类型：看 [`overview.md`](https://github.com/kaze-kaze/routing-rules/blob/release/overview.md)。
 - 每份规则集有多少条、由什么合成、每个软件怎么引用：看 [`catalog.json`](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/catalog.json)。

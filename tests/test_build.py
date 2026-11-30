@@ -91,7 +91,7 @@ class BuildTest(unittest.TestCase):
         catalog = build(self.repo, out, main_commit="abc")
         self.assertEqual(sorted(tree(out)), sorted([
             MARKER, COMPLETE, "SOURCES.md", "binaries.sha256", "catalog.json", "manifest.json", "overview.md",
-            "taxonomy.md",
+            "taxonomy.md", "README.md", "index/misc.md", "index/upstream/t.md",
             "standard/upstream/t/asn.list", "standard/upstream/t/mix.list",
             "standard/misc/all.list", "standard/misc/mix.list",
             "surge/upstream/t/asn.list", "surge/upstream/t/mix.list", "surge/misc/all.list", "surge/misc/mix.list",
@@ -100,6 +100,12 @@ class BuildTest(unittest.TestCase):
             "provenance/misc/all.tsv", "provenance/misc/mix.tsv",
             "xray/rr-site.dat", "xray/rr-ip.dat"]))
         self.assertEqual(json.loads((out / "catalog.json").read_text()), catalog)
+        front = (out / "README.md").read_text()
+        for link in ("(index/misc.md)", "(index/upstream/t.md)"):
+            with self.subTest(link=link):
+                self.assertIn(link, front)
+        self.assertIn("| `misc/mix` |", (out / "index/misc.md").read_text())
+        self.assertIn("| `upstream/t/asn` |", (out / "index/upstream/t.md").read_text())
         self.assertEqual(catalog["schema"], 2)
         self.assertEqual(catalog["folders"], [
             {"id": "misc", "title": "还没归类", "services": 1, "bundles": ["misc/all"]},

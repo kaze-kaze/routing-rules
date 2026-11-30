@@ -13,6 +13,7 @@ from rr.adapters import mihomo, singbox, surge, xray
 from rr.catalog import (build_catalog, build_manifest, provenance_path, render_overview, render_sources_md,
                         render_taxonomy)
 from rr.custom import load_custom
+from rr.index import render_index
 from rr.layers import Built, build_layers
 from rr.rawlayer import BuildError, build_raw_layer
 from rr.recipes import load_recipes
@@ -115,6 +116,8 @@ def build(repo_root: Path, out_dir: Path, *, main_commit: str | None = None,
     _write(out_dir, "SOURCES.md", render_sources_md(sources, lock).encode())
     _write(out_dir, "overview.md", render_overview(catalog, sources).encode())
     _write(out_dir, "taxonomy.md", render_taxonomy(recipes, layers, raw).encode())
+    for rel, text in render_index(catalog, manifest).items():  # README.md and index/: every rule set, with links
+        _write(out_dir, rel, text.encode())
     _write(out_dir, "binaries.sha256", _binary_checksums(out_dir))
     # Last of all: a directory without this file is a build that did not finish.
     _write(out_dir, COMPLETE, b"binaries\n" if compile_srs is not None else b"text-only\n")
