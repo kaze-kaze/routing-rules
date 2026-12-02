@@ -9,8 +9,8 @@
   },
   "chnroutes2": {
     "branch": "master",
-    "commit": "b4bb8d27fd36cd8bbdaa41cd978f657a74de6f06",
-    "committed_at": "2026-12-02T08:00:04Z",
+    "commit": "705f0616da3525a67da537733002dc59fbe20b51",
+    "committed_at": "2026-12-02T09:00:03Z",
     "files": 2,
     "repo": "misakaio/chnroutes2",
     "spec": "c1970ac5c315d22a17cb7cc6e2829df06735ec531081d9a25bdeb0db08ae79ba"
@@ -49,9 +49,9 @@
   },
   "v2fly": {
     "branch": "master",
-    "commit": "f813b2be01ed574b8ab05a964f5fbb8ac6985a4b",
-    "committed_at": "2026-12-02T04:16:29Z",
-    "files": 1561,
+    "commit": "f3813aaebe12433cbbe0489cdc0fdec72e677aa7",
+    "committed_at": "2026-12-02T09:22:07Z",
+    "files": 1562,
     "repo": "v2fly/domain-list-community",
     "spec": "9de8d3425d2f310fb1f9942124af393ad22aeedcd72e7841fc7b2a0bed97af11"
   },

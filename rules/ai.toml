@@ -149,3 +149,7 @@ sources = ["upstream/v2fly/xiaomi-ai"]
 [service.youmind]
 region = "global"
 sources = ["upstream/v2fly/youmind"]
+
+[service.meta-ai]
+region = "global"
+sources = ["upstream/v2fly/meta-ai"]
