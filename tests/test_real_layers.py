@@ -105,7 +105,7 @@ class RealLayersTest(unittest.TestCase):
     def test_no_marker_of_an_upstream_author_is_left_above_the_raw_layer(self):
         # Markers are dropped by exact value. This looks for their shape instead, so that
         # a spelling upstream starts to use tomorrow is noticed here and not in a rule set.
-        marker = re.compile(r"m[a4]d[e3][._]by[._](5ukk4w|sukkaw)")
+        marker = re.compile(r"m[a4]d[e3][._]by[._][s5]ukk[a4]w")
         left = sorted({f"{built.ruleset.name}: {rule.kind.value},{rule.value}"
                        for built in self.layers.built for rule in built.ruleset.rules if marker.search(rule.value)})
         self.assertEqual(left, [])
