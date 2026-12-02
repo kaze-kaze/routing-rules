@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "main_commit": "c92606c7b68ae5180fcba5388354d203537d4516",
+  "main_commit": "17ebee49b70c1b7f3eba64272943d501b914c5bd",
   "sources": {
     "dler": {
       "repo": "dler-io/Rules",
@@ -19,8 +19,8 @@
     "v2fly": {
       "repo": "v2fly/domain-list-community",
       "branch": "master",
-      "commit": "f813b2be01ed574b8ab05a964f5fbb8ac6985a4b",
-      "committed_at": "2026-12-02T04:16:29Z",
+      "commit": "f3813aaebe12433cbbe0489cdc0fdec72e677aa7",
+      "committed_at": "2026-12-02T09:22:07Z",
       "license": "MIT"
     },
     "gfwlist": {
@@ -47,8 +47,8 @@
     "chnroutes2": {
       "repo": "misakaio/chnroutes2",
       "branch": "master",
-      "commit": "b4bb8d27fd36cd8bbdaa41cd978f657a74de6f06",
-      "committed_at": "2026-12-02T08:00:04Z",
+      "commit": "705f0616da3525a67da537733002dc59fbe20b51",
+      "committed_at": "2026-12-02T09:00:03Z",
       "license": "CC-BY-SA-4.0"
     },
     "viewer12": {
@@ -64,12 +64,12 @@
     "xray": "26.11.9"
   },
   "totals": {
-    "rulesets": 3667,
-    "rules": 555704,
+    "rulesets": 3669,
+    "rules": 555747,
     "empty": 3,
     "layers": {
-      "upstream": 2185,
-      "merged": 1436,
+      "upstream": 2186,
+      "merged": 1437,
       "bundle": 46
     }
   }

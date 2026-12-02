@@ -1,7 +1,7 @@
 # name: ai/ai
 # layer: bundle
 # sources: dler (NONE), sukka (AGPL-3.0), v2fly (MIT), viewer12 (GPL-2.0)
-# rules: 1224
+# rules: 1228
 DOMAIN,account.jetbrains.com
 DOMAIN,accounts.spacex.ai
 DOMAIN,ai-gateway.vercel.sh
@@ -168,11 +168,13 @@ DOMAIN-SUFFIX,abacus.ai
 DOMAIN-SUFFIX,agentclientprotocol.com
 DOMAIN-SUFFIX,ai.azure.com
 DOMAIN-SUFFIX,ai.com
+DOMAIN-SUFFIX,ai.meta.com
 DOMAIN-SUFFIX,ai.studio
 DOMAIN-SUFFIX,ai21.com
 DOMAIN-SUFFIX,ai21labs.com
 DOMAIN-SUFFIX,aicode.googleapis.com
 DOMAIN-SUFFIX,aida.googleapis.com
+DOMAIN-SUFFIX,aidemos.meta.com
 DOMAIN-SUFFIX,aiplatform.eu.rep.googleapis.com
 DOMAIN-SUFFIX,aiplatform.googleapis.com
 DOMAIN-SUFFIX,aiplatform.mtls.googleapis.com
@@ -432,6 +434,7 @@ DOMAIN-SUFFIX,link.com
 DOMAIN-SUFFIX,liquid.ai
 DOMAIN-SUFFIX,litellm.ai
 DOMAIN-SUFFIX,liveperson.net
+DOMAIN-SUFFIX,llama.com
 DOMAIN-SUFFIX,llamaindex.ai
 DOMAIN-SUFFIX,lmnt.com
 DOMAIN-SUFFIX,lmstudio.ai
@@ -608,6 +611,7 @@ DOMAIN-SUFFIX,v0.dev
 DOMAIN-SUFFIX,vast.ai
 DOMAIN-SUFFIX,vellum.ai
 DOMAIN-SUFFIX,venmo.com
+DOMAIN-SUFFIX,vibes.ai
 DOMAIN-SUFFIX,viggle.ai
 DOMAIN-SUFFIX,voice.ai
 DOMAIN-SUFFIX,voyageai.com

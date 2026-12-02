@@ -80,7 +80,7 @@ bd8dfdba0cebcc4778d615e365dcc9a616aa82d68a6f396384df90ffef29ad25  sing-box/adult
 ee8453a0f1a7876b3bf341baaeb06c8c48160f2f12ea32d1abd21e9a89f85184  sing-box/adult/yunlaopo.srs
 a1b6435f26bbf1383724251f8d4bfa941e939d090ad1f34a0798d61bc3681d12  sing-box/adult/zhimeishe.srs
 50102721cf52932e703ed3d8ad91ebb5fbe2fb91d4d3b989c9fb3c7aec337893  sing-box/ai/ai-cn.srs
-433b945c54dd4276935399b284f31000eb6a6745582d9674f1766cd9d8a65db7  sing-box/ai/ai.srs
+71c5cc436d3cc27db20cc553a129a9345eeae2bd819a8aa717c77434ab963091  sing-box/ai/ai.srs
 75692a78a8ce5a1b0c0058b70e7c115b2a8539a4b145a964db692f2197c86881  sing-box/ai/anthropic.srs
 a84bac352ec7761e5b52fa2522b8ad9c8d08a754751dad3b3447d81cf988d82a  sing-box/ai/apple-intelligence.srs
 7dc72a5a7901b6d7bf828fda815de99d1dba02874aca006394e2846e5fd99a71  sing-box/ai/askdiandian.srs
@@ -102,6 +102,7 @@ f0929b68ade358317b11ad18e84eb63d3add551af2dcecc4898971eb6290c865  sing-box/ai/gr
 9bc12f9d4caaadd45cf8b2e4c640fdcc2e599cd169441d4d7021ca67510b4f9a  sing-box/ai/jetbrains-ai.srs
 6f5454ae54a9e2dbf4866595bf55389111002a3b559a155c9ad7fa2a174206d2  sing-box/ai/liveperson.srs
 26502963e9a81df3fa0da5e91fd251fe020c363b7390ea50d15168135ce3e714  sing-box/ai/manus.srs
+27c7c104156b255814befceae8478f8d171ce8872c19d3da7e032bd1f51a8b40  sing-box/ai/meta-ai.srs
 347e916a62aeac6932bdc84bac952dfcbdb65f71462a8da428fd4987c164e166  sing-box/ai/openai.srs
 b39dc6166314f3789723c8c6cb234f2939c6e82fb3328af41fc9b2aa42eb09cb  sing-box/ai/perplexity.srs
 cd7419e8e7a47ab2e3ed9ec972f2ef51ae22eaa63a3befd0d75e966a723a0790  sing-box/ai/poe.srs
@@ -213,7 +214,7 @@ b4bc99e100e376ad93e86092cfd50cc4b9f2d2f7b26c97709ef6bb4503842123  sing-box/compa
 a6875d15117d6b0b3c10cda646994e84f707aa7fd2c67193205d8537718cf822  sing-box/companies/mdn.srs
 bce8da98546dc15af1ff1eae38333643d2a2a06f1e098e39fcc612dd968132e9  sing-box/companies/megafon.srs
 bc3336231d885e6685e11baa14e74a23bc665fa178825433f05379d7faea9d68  sing-box/companies/meizu.srs
-8da082f35747e97f627cc1ff7a72b08190cb629820e0dfbd92cf70d09279d314  sing-box/companies/meta.srs
+30b4b90104b7040d67053ad4591b362cc4f29e1b4d6b9d9baa99831a3dc05b92  sing-box/companies/meta.srs
 6ca836f378f3533c50e0884ee3a0db9cd7adb8ee70c97920fd49a3e8465f8b18  sing-box/companies/microsoft-cdn.srs
 83d9844954ee760afce473127e5c918f320f3d0eeb130bc3fa8044cd56c1ebee  sing-box/companies/microsoft.srs
 d99ebef1d740dd85a831dcca1a268ff7796918de3535254bc5ba0fd7a5262a61  sing-box/companies/midea.srs
@@ -1186,7 +1187,7 @@ e2aefe42a229cacb527c65dec5c41cc4b07de932187be147482afb0dc71ffb19  sing-box/news/
 866cb5343eab3c45eff41e5e880de2890f18e90c2cb238ff2860c5709d4629a3  sing-box/news/yomiuri.srs
 eb88c8a40b3a02cd36747e33558420905e8b8f3cbf88c1ad3f12451fd4b8c1b8  sing-box/news/zaobao.srs
 f95bdb0cce95cfc5b1b58cb31ebaf6b3fe3668a5f9cc9c86bd8780b2295249bf  sing-box/news/zee.srs
-013735d80ac05870b2b418621c00efdf4988808911890e5b409236a6c7f267e4  sing-box/proxy/proxy.srs
+389650efae1d91c8cf90308210c7a72918f659cb54ae20a5ad1cb5db7c9943af  sing-box/proxy/proxy.srs
 ce9bfd6a604a71613c8b3ad52f88b7dfa0a2843daa675fd9f9b9b7bbfabad4b8  sing-box/proxy/tld-!cn.srs
 bd3286ff34dc4bb99bcf929ce3d514c8062ba2ecd5650b7891aed0657cb5d2e9  sing-box/scholar/17zuoye.srs
 f634aab8b4dd322aa61401905cd3930185401fb2f406f7503da73bfba6eadd2d  sing-box/scholar/annas-archive.srs
@@ -1926,11 +1927,11 @@ eb6f80f25b094defa242eaee8d52577974c75f439aeb646d4c78fd818348ff31  sing-box/upstr
 ce4c58ecb60458b2490db1af38730de8c9b894eab8978cb47ab90637afa307d7  sing-box/upstream/v2fly/category-ads.srs
 5b6d523f23ea7ec9d99a5d30d23ef4f7b0d66fbd93a271495c34bca63f6806a6  sing-box/upstream/v2fly/category-ads@ads.srs
 a124c00405de0e4284e34cff74611a768589756e7708b57d99af9a6bc3271531  sing-box/upstream/v2fly/category-ads@telemetry.srs
-4eb7301e3731b08e87f54ea803c61520d846486fc29f7d2b576244cd946b0d8d  sing-box/upstream/v2fly/category-ai-!cn.srs
+307533432c2f945d43454091e98fa7a5b6106040a9404a2e632a93441746cfc2  sing-box/upstream/v2fly/category-ai-!cn.srs
 cda34f258bca8fb8d258c5c4623e517cff9029e8acc4a925bc13fea371dec52d  sing-box/upstream/v2fly/category-ai-!cn@!cn.srs
 d3baf74fb001e3116582d2ad6fb5c8cd91b9e2c69334b419d67e4ca43d6d6b0d  sing-box/upstream/v2fly/category-ai-!cn@ads.srs
 a8b9b8ca22ec6679b29ff29b87bce1310f4e7941bacbdfc946f345218872eb23  sing-box/upstream/v2fly/category-ai-!cn@telemetry.srs
-4eb7301e3731b08e87f54ea803c61520d846486fc29f7d2b576244cd946b0d8d  sing-box/upstream/v2fly/category-ai-chat-!cn.srs
+307533432c2f945d43454091e98fa7a5b6106040a9404a2e632a93441746cfc2  sing-box/upstream/v2fly/category-ai-chat-!cn.srs
 cda34f258bca8fb8d258c5c4623e517cff9029e8acc4a925bc13fea371dec52d  sing-box/upstream/v2fly/category-ai-chat-!cn@!cn.srs
 d3baf74fb001e3116582d2ad6fb5c8cd91b9e2c69334b419d67e4ca43d6d6b0d  sing-box/upstream/v2fly/category-ai-chat-!cn@ads.srs
 a8b9b8ca22ec6679b29ff29b87bce1310f4e7941bacbdfc946f345218872eb23  sing-box/upstream/v2fly/category-ai-chat-!cn@telemetry.srs
@@ -1965,7 +1966,7 @@ d9db279122d5bbea2d7a6c1454232b71ab95153a0d80219a97f798b83aa4888a  sing-box/upstr
 7144ac34ca3312e023f11bd008504346d02965601e643302440f41092f76c082  sing-box/upstream/v2fly/category-collaborate-cn.srs
 7b292804e63b4fb39f46177af225383e10668c94600ca718ce63f12306a2621c  sing-box/upstream/v2fly/category-communication.srs
 9b306e66c297cab962f086736906fdb6fa086783dc0ca4e0799551ca9a4bdf01  sing-box/upstream/v2fly/category-communication@ads.srs
-7c050c11d8a12ec477eb4ce83b60bf004b8bb76e86c1e222a476d14e45424ba7  sing-box/upstream/v2fly/category-companies.srs
+aa7bf439aaa438f3ea88d0b3492c482388723069ec0080a97b3cbb7f945f168f  sing-box/upstream/v2fly/category-companies.srs
 f49b220be65747d8d251336f5ebfe51b8fad4e191389101dc0e38e0493a76f61  sing-box/upstream/v2fly/category-companies@!cn.srs
 0e06012f3bdd9c5b8117eff41e9e407f0c59ad893dcc65c28c66021e21d3b3b0  sing-box/upstream/v2fly/category-companies@ads.srs
 948b552eaad77cb08e921f9ff9ee1568258bf4c6fdc8549c139f95f2ab5bdb42  sing-box/upstream/v2fly/category-companies@cn.srs
@@ -2456,7 +2457,7 @@ d63fb69896ea3f4fda22409917e973a81985266d540b940727d7cc63c99bfbe8  sing-box/upstr
 7b12d667ce7b0dc7b6f3d9d3ad978f9ee908206b13a07ad4bdc0df01aa30e169  sing-box/upstream/v2fly/geetest.srs
 b24646d8c4bf131cc33d838789066e0d1f57c91f936ab0e751d99944ffde2562  sing-box/upstream/v2fly/gemfury.srs
 218bb204de57b3b679b6cc067ab7bec56a3c6bffcf234992c3307fe6477a4728  sing-box/upstream/v2fly/genotek-ru.srs
-cd98ebf050ac9e8908b7b5c0252450597865ed1a4ee4cd2eb95c015ad42d83b6  sing-box/upstream/v2fly/geolocation-!cn.srs
+3728af6ffe7aac9222e5ecdf9fd0c896dd637134e38816294774195ba6d0d6c9  sing-box/upstream/v2fly/geolocation-!cn.srs
 59eab7af8fc12b895bbba44537bbed90a51175d65d28be92e790cbd23b7a5f1f  sing-box/upstream/v2fly/geolocation-!cn@!cn.srs
 8bdde0fc3cc79508e1a5f6a9b886b483987a86a2abe5cc87c741d866e8e86493  sing-box/upstream/v2fly/geolocation-!cn@ads.srs
 8948955cb3bf279d2285d0bed86c2f6202843229e88a323cdd4f8914389acc65  sing-box/upstream/v2fly/geolocation-!cn@cn.srs
@@ -2840,7 +2841,8 @@ b7e8a4a211a06f98cedb84173557dbcef031f1ea5af605017ca6f51dab37b5ef  sing-box/upstr
 93f06a86360899b347e4e92ccfce28da77099b81fa91bdcbc7143d70c236b30a  sing-box/upstream/v2fly/meituan.srs
 bc3336231d885e6685e11baa14e74a23bc665fa178825433f05379d7faea9d68  sing-box/upstream/v2fly/meizu.srs
 39ccfcfbc8617efe47a6563904e6d5ccdbb6fe1c0252cc08440894232870ef5e  sing-box/upstream/v2fly/messenger.srs
-8da082f35747e97f627cc1ff7a72b08190cb629820e0dfbd92cf70d09279d314  sing-box/upstream/v2fly/meta.srs
+27c7c104156b255814befceae8478f8d171ce8872c19d3da7e032bd1f51a8b40  sing-box/upstream/v2fly/meta-ai.srs
+30b4b90104b7040d67053ad4591b362cc4f29e1b4d6b9d9baa99831a3dc05b92  sing-box/upstream/v2fly/meta.srs
 56322ea71fd3b7086f9924c78f9bd31a13b4223fab46cdd60b3f9eab9a460f86  sing-box/upstream/v2fly/meta@ads.srs
 a8c5a80f79bc4e6c486206287a5d5585b3857eabf77e5a5b7747ca87a99c27ec  sing-box/upstream/v2fly/metabrainz.srs
 3d275c008214b56bd905d29a8ec4ea806b713a5636cb940b04ee73513beee339  sing-box/upstream/v2fly/metacritic.srs
@@ -3662,4 +3664,4 @@ fce61209daa8b3b939b0509e6fe1bf3d3add6541ca7e7399dbd045a162244839  sing-box/upstr
 13f3646ee7ffbdc880d8f5d34806e4d2dfa97709e29bbd7e3500d980e14ed7f6  sing-box/upstream/viewer12/overseasai_custom.srs
 3e30145e3471b81a962fbd5929fffe493a722d0ebe9e90bde7db56bf659265c6  sing-box/upstream/viewer12/overseasai_resolve.srs
 675f445af10abf5f395ba4c5fc944809d9af23f776aa5bd10cb214b89598ebd4  xray/rr-ip.dat
-b469d3781559ef76e825817c7fe46da61906b8cc5f44659e56e8c1f4cb95357a  xray/rr-site.dat
+3d5c82f6c65fae48a1cdb97a4b5b9665945d3ebc32a7d816cb3c2bf6cfd5ec10  xray/rr-site.dat

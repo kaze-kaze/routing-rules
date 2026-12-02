@@ -10,7 +10,7 @@
 
 | 规则集 | 内容 | 规则数 | Surge | Clash | sing-box |
 |---|---|--:|:-:|:-:|:-:|
-| `proxy/proxy` | 4 份上游清单 | 27,062 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/proxy/proxy.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/proxy/proxy.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/proxy/proxy.srs) |
+| `proxy/proxy` | 4 份上游清单 | 27,065 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/proxy/proxy.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/proxy/proxy.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/proxy/proxy.srs) |
 | `proxy/tld-!cn` | 1 份上游清单 | 829 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/proxy/tld-!cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/proxy/tld-!cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/proxy/tld-!cn.srs) |
 
 ---

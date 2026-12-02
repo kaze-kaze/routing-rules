@@ -1,0 +1,8 @@
+DOMAIN-SUFFIX	ai.meta.com	upstream/v2fly/meta-ai
+DOMAIN-SUFFIX	aidemos.meta.com	upstream/v2fly/meta-ai
+DOMAIN-SUFFIX	llama.com	upstream/v2fly/meta-ai
+DOMAIN-SUFFIX	meta.ai	upstream/v2fly/meta-ai
+DOMAIN-SUFFIX	metaaiusercontent.com	upstream/v2fly/meta-ai
+DOMAIN-SUFFIX	metaaivm.com	upstream/v2fly/meta-ai
+DOMAIN-SUFFIX	muse.ai	upstream/v2fly/meta-ai
+DOMAIN-SUFFIX	vibes.ai	upstream/v2fly/meta-ai

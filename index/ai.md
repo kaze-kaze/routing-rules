@@ -2,7 +2,7 @@
 
 # <a name="top"></a>🤖 AI 服务
 
-文件夹 `ai/`，共 31 份规则集：[全集 2](#bundles) · [国外 24](#global) · [国内 5](#cn)。
+文件夹 `ai/`，共 32 份规则集：[全集 2](#bundles) · [国外 25](#global) · [国内 5](#cn)。
 
 ## <a name="bundles"></a>⭐ 全集（2）
 
@@ -10,10 +10,10 @@
 
 | 规则集 | 内容 | 规则数 | Surge | Clash | sing-box |
 |---|---|--:|:-:|:-:|:-:|
-| `ai/ai` | 24 个服务 + 8 份上游清单 | 1,224 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/ai/ai.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/ai/ai.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/ai/ai.srs) |
+| `ai/ai` | 25 个服务 + 8 份上游清单 | 1,228 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/ai/ai.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/ai/ai.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/ai/ai.srs) |
 | `ai/ai-cn` | 5 个服务 + 1 份上游清单 | 133 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/ai/ai-cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/ai/ai-cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/ai/ai-cn.srs) |
 
-## <a name="global"></a>🌍 国外（24）
+## <a name="global"></a>🌍 国外（25）
 
 | 规则集 | 规则数 | Surge | Clash | sing-box | 来源 |
 |---|--:|:-:|:-:|:-:|---|
@@ -35,6 +35,7 @@
 | `ai/jetbrains-ai` | 3 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/ai/jetbrains-ai.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/ai/jetbrains-ai.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/ai/jetbrains-ai.srs) | v2fly |
 | `ai/liveperson` | 2 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/ai/liveperson.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/ai/liveperson.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/ai/liveperson.srs) | v2fly |
 | `ai/manus` | 2 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/ai/manus.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/ai/manus.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/ai/manus.srs) | v2fly |
+| `ai/meta-ai` | 8 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/ai/meta-ai.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/ai/meta-ai.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/ai/meta-ai.srs) | v2fly |
 | `ai/openai` | 25 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/ai/openai.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/ai/openai.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/ai/openai.srs) | v2fly |
 | `ai/perplexity` | 5 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/ai/perplexity.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/ai/perplexity.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/ai/perplexity.srs) | v2fly |
 | `ai/poe` | 2 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/ai/poe.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/ai/poe.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/ai/poe.srs) | v2fly |

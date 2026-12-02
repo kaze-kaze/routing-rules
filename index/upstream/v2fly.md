@@ -2,7 +2,7 @@
 
 # <a name="top"></a>📦 上游原样 · v2fly
 
-来自 [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community)，许可证：MIT。共 2,027 份，都是上游清单原样转换来的，不做合并。按名字的第一个字符分页。
+来自 [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community)，许可证：MIT。共 2,028 份，都是上游清单原样转换来的，不做合并。按名字的第一个字符分页。
 
 | 首字符 | 规则集 | 目录 |
 |---|--:|---|
@@ -19,7 +19,7 @@
 | `j` | 33 | [打开 →](v2fly/j.md) |
 | `k` | 47 | [打开 →](v2fly/k.md) |
 | `l` | 54 | [打开 →](v2fly/l.md) |
-| `m` | 122 | [打开 →](v2fly/m.md) |
+| `m` | 123 | [打开 →](v2fly/m.md) |
 | `n` | 60 | [打开 →](v2fly/n.md) |
 | `o` | 50 | [打开 →](v2fly/o.md) |
 | `p` | 76 | [打开 →](v2fly/p.md) |

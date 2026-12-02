@@ -1,7 +1,7 @@
 # name: companies/meta
 # layer: merged
 # sources: v2fly (MIT)
-# rules: 556
+# rules: 559
 DOMAIN,developers.facebook.com
 DOMAIN,fbcdn-a.akamaihd.net
 DOMAIN-SUFFIX,aboutfacebook.com
@@ -14,6 +14,8 @@ DOMAIN-SUFFIX,acheter-followers-instagram.com
 DOMAIN-SUFFIX,acheterdesfollowersinstagram.com
 DOMAIN-SUFFIX,acheterfollowersinstagram.com
 DOMAIN-SUFFIX,advancediddetection.com
+DOMAIN-SUFFIX,ai.meta.com
+DOMAIN-SUFFIX,aidemos.meta.com
 DOMAIN-SUFFIX,analytics.facebook.com
 DOMAIN-SUFFIX,askfacebook.net
 DOMAIN-SUFFIX,askfacebook.org
@@ -533,6 +535,7 @@ DOMAIN-SUFFIX,theinstagramhack.com
 DOMAIN-SUFFIX,threads.com
 DOMAIN-SUFFIX,threads.net
 DOMAIN-SUFFIX,toplayerserver.com
+DOMAIN-SUFFIX,vibes.ai
 DOMAIN-SUFFIX,viewpointsfromfacebook.com
 DOMAIN-SUFFIX,wa.me
 DOMAIN-SUFFIX,web-instagram.net

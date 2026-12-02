@@ -49,7 +49,7 @@
     {
       "id": "ai",
       "title": "AI 服务",
-      "services": 29,
+      "services": 30,
       "bundles": [
         "ai/ai",
         "ai/ai-cn"
@@ -4210,6 +4210,7 @@
         "ai/jetbrains-ai",
         "ai/liveperson",
         "ai/manus",
+        "ai/meta-ai",
         "ai/openai",
         "ai/perplexity",
         "ai/poe",
@@ -4244,10 +4245,10 @@
         }
       ],
       "license": "AGPL-3.0 + GPL-2.0 + MIT + NONE",
-      "total": 1224,
+      "total": 1228,
       "counts": {
         "DOMAIN": 162,
-        "DOMAIN-SUFFIX": 470,
+        "DOMAIN-SUFFIX": 474,
         "DOMAIN-KEYWORD": 12,
         "DOMAIN-REGEX": 1,
         "IP-CIDR": 575,
@@ -5382,6 +5383,54 @@
           "site": {
             "file": "rr-site.dat",
             "tag": "ai/manus"
+          }
+        }
+      }
+    },
+    {
+      "name": "ai/meta-ai",
+      "layer": "merged",
+      "folder": "ai",
+      "region": "global",
+      "aliases": [],
+      "members": [
+        "upstream/v2fly/meta-ai"
+      ],
+      "sources": [
+        {
+          "id": "v2fly",
+          "license": "MIT"
+        }
+      ],
+      "license": "MIT",
+      "total": 8,
+      "counts": {
+        "DOMAIN-SUFFIX": 8
+      },
+      "excluded": 0,
+      "provenance": "provenance/ai/meta-ai.tsv",
+      "assert": {
+        "match": [],
+        "no_match": []
+      },
+      "formats": {
+        "standard": {
+          "path": "standard/ai/meta-ai.list"
+        },
+        "surge": {
+          "path": "surge/ai/meta-ai.list"
+        },
+        "mihomo": {
+          "path": "mihomo/ai/meta-ai.list"
+        },
+        "sing-box": {
+          "path": "sing-box/ai/meta-ai.json",
+          "binary": "sing-box/ai/meta-ai.srs"
+        },
+        "xray": {
+          "site": {
+            "file": "rr-site.dat",
+            "tag": "ai/meta-ai"
           }
         }
       }
@@ -10926,10 +10975,10 @@
         }
       ],
       "license": "MIT",
-      "total": 556,
+      "total": 559,
       "counts": {
         "DOMAIN": 2,
-        "DOMAIN-SUFFIX": 554
+        "DOMAIN-SUFFIX": 557
       },
       "excluded": 0,
       "provenance": "provenance/companies/meta.tsv",
@@ -58602,10 +58651,10 @@
         }
       ],
       "license": "AGPL-3.0 + MIT + NONE",
-      "total": 27062,
+      "total": 27065,
       "counts": {
         "DOMAIN": 1451,
-        "DOMAIN-SUFFIX": 25383,
+        "DOMAIN-SUFFIX": 25386,
         "DOMAIN-KEYWORD": 9,
         "DOMAIN-REGEX": 158,
         "IP-CIDR": 57,
@@ -89881,10 +89930,10 @@
       "source": "v2fly",
       "origin": "data/category-ai-!cn",
       "license": "MIT",
-      "total": 220,
+      "total": 224,
       "counts": {
         "DOMAIN": 37,
-        "DOMAIN-SUFFIX": 182,
+        "DOMAIN-SUFFIX": 186,
         "DOMAIN-REGEX": 1
       },
       "notes": {},
@@ -90022,10 +90071,10 @@
       "source": "v2fly",
       "origin": "data/category-ai-chat-!cn",
       "license": "MIT",
-      "total": 220,
+      "total": 224,
       "counts": {
         "DOMAIN": 37,
-        "DOMAIN-SUFFIX": 182,
+        "DOMAIN-SUFFIX": 186,
         "DOMAIN-REGEX": 1
       },
       "notes": {},
@@ -91230,10 +91279,10 @@
       "source": "v2fly",
       "origin": "data/category-companies",
       "license": "MIT",
-      "total": 8683,
+      "total": 8686,
       "counts": {
         "DOMAIN": 978,
-        "DOMAIN-SUFFIX": 7699,
+        "DOMAIN-SUFFIX": 7702,
         "DOMAIN-REGEX": 6
       },
       "notes": {},
@@ -108119,10 +108168,10 @@
       "source": "v2fly",
       "origin": "data/geolocation-!cn",
       "license": "MIT",
-      "total": 26067,
+      "total": 26070,
       "counts": {
         "DOMAIN": 1435,
-        "DOMAIN-SUFFIX": 24474,
+        "DOMAIN-SUFFIX": 24477,
         "DOMAIN-REGEX": 158
       },
       "notes": {},
@@ -121276,10 +121325,10 @@
       "source": "v2fly",
       "origin": "data/meta",
       "license": "MIT",
-      "total": 556,
+      "total": 559,
       "counts": {
         "DOMAIN": 2,
-        "DOMAIN-SUFFIX": 554
+        "DOMAIN-SUFFIX": 557
       },
       "notes": {},
       "formats": {
@@ -121300,6 +121349,40 @@
           "site": {
             "file": "rr-site.dat",
             "tag": "upstream/v2fly/meta"
+          }
+        }
+      }
+    },
+    {
+      "name": "upstream/v2fly/meta-ai",
+      "layer": "upstream",
+      "folder": "upstream",
+      "source": "v2fly",
+      "origin": "data/meta-ai",
+      "license": "MIT",
+      "total": 8,
+      "counts": {
+        "DOMAIN-SUFFIX": 8
+      },
+      "notes": {},
+      "formats": {
+        "standard": {
+          "path": "standard/upstream/v2fly/meta-ai.list"
+        },
+        "surge": {
+          "path": "surge/upstream/v2fly/meta-ai.list"
+        },
+        "mihomo": {
+          "path": "mihomo/upstream/v2fly/meta-ai.list"
+        },
+        "sing-box": {
+          "path": "sing-box/upstream/v2fly/meta-ai.json",
+          "binary": "sing-box/upstream/v2fly/meta-ai.srs"
+        },
+        "xray": {
+          "site": {
+            "file": "rr-site.dat",
+            "tag": "upstream/v2fly/meta-ai"
           }
         }
       }

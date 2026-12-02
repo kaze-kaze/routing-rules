@@ -9,7 +9,7 @@
 | proxy | 国外常用 | 0 | 0 | 0 | 0 | proxy/proxy、proxy/tld-!cn |
 | direct | 直连与局域网 | 0 | 0 | 0 | 0 | direct/direct、direct/lan |
 | geoip | IP 网段 | 7 | 7 | 0 | 0 | geoip/cn |
-| ai | AI 服务 | 29 | 5 | 24 | 0 | ai/ai、ai/ai-cn |
+| ai | AI 服务 | 30 | 5 | 25 | 0 | ai/ai、ai/ai-cn |
 | streaming | 流媒体与影音 | 150 | 44 | 106 | 0 | streaming/streaming、streaming/streaming-cn、streaming/streaming-eu、streaming/streaming-hk、streaming/streaming-jp、streaming/streaming-kr、streaming/streaming-tw、streaming/streaming-us |
 | social | 社交与通讯 | 73 | 16 | 57 | 0 | social/social、social/social-cn |
 | games | 游戏 | 84 | 19 | 64 | 1 | games/game-download、games/games、games/games-cn |
@@ -36,7 +36,7 @@
 
 ### ai/ai
 
-规则 1224 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）、viewer12（GPL-2.0）
+规则 1228 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）、viewer12（GPL-2.0）
 
 - upstream/dler/ai-suite
 - upstream/sukka/ip/ai
@@ -46,7 +46,7 @@
 - upstream/viewer12/overseasai
 - upstream/viewer12/overseasai_custom
 - upstream/viewer12/overseasai_resolve
-- 本大类全部国外服务，共 24 个
+- 本大类全部国外服务，共 25 个
 
 ### ai/ai-cn
 
@@ -279,7 +279,7 @@
 
 ### proxy/proxy
 
-规则 27062 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
+规则 27065 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
 
 - upstream/dler/proxy
 - upstream/sukka/non_ip/global

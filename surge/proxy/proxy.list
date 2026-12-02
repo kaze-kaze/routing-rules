@@ -1,6 +1,6 @@
 # name: proxy/proxy
 # sources: dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
-# rules: 26904
+# rules: 26907
 DOMAIN,1l-hit.mail.ru
 DOMAIN,1l-hit.vkplay.ru
 DOMAIN,1password.drift.click
@@ -2494,6 +2494,7 @@ DOMAIN-SUFFIX,ai-bank.ru
 DOMAIN-SUFFIX,ai-robotics.gmo
 DOMAIN-SUFFIX,ai-sdk.dev
 DOMAIN-SUFFIX,ai-web3.gmo
+DOMAIN-SUFFIX,ai.meta.com
 DOMAIN-SUFFIX,ai.studio
 DOMAIN-SUFFIX,ai7995.site
 DOMAIN-SUFFIX,ai91porn.cc
@@ -2502,6 +2503,7 @@ DOMAIN-SUFFIX,aiasahi.jp
 DOMAIN-SUFFIX,aicode.googleapis.com
 DOMAIN-SUFFIX,aicoin.com
 DOMAIN-SUFFIX,aida.googleapis.com
+DOMAIN-SUFFIX,aidemos.meta.com
 DOMAIN-SUFFIX,aimei133.com
 DOMAIN-SUFFIX,aimoon.com
 DOMAIN-SUFFIX,aimsciences.org
@@ -24182,6 +24184,7 @@ DOMAIN-SUFFIX,viacomcbspressexpress.com
 DOMAIN-SUFFIX,viber.co
 DOMAIN-SUFFIX,viber.com
 DOMAIN-SUFFIX,viber.me
+DOMAIN-SUFFIX,vibes.ai
 DOMAIN-SUFFIX,vice.com
 DOMAIN-SUFFIX,victoriassecret.com
 DOMAIN-SUFFIX,vid.me

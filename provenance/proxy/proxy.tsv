@@ -2491,6 +2491,7 @@ DOMAIN-SUFFIX	ai-bank.ru	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	ai-robotics.gmo	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	ai-sdk.dev	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	ai-web3.gmo	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	ai.meta.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	ai.studio	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	ai7995.site	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	ai91porn.cc	upstream/v2fly/geolocation-!cn
@@ -2499,6 +2500,7 @@ DOMAIN-SUFFIX	aiasahi.jp	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	aicode.googleapis.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	aicoin.com	upstream/sukka/non_ip/global
 DOMAIN-SUFFIX	aida.googleapis.com	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	aidemos.meta.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	aimei133.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	aimoon.com	upstream/sukka/non_ip/global
 DOMAIN-SUFFIX	aimsciences.org	upstream/v2fly/geolocation-!cn
@@ -24179,6 +24181,7 @@ DOMAIN-SUFFIX	viacomcbspressexpress.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	viber.co	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	viber.com	upstream/dler/proxy,upstream/sukka/non_ip/global,upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	viber.me	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	vibes.ai	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	vice.com	upstream/sukka/non_ip/global
 DOMAIN-SUFFIX	victoriassecret.com	upstream/sukka/non_ip/global
 DOMAIN-SUFFIX	vid.me	upstream/dler/proxy
