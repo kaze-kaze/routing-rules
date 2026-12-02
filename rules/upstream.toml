@@ -196,3 +196,7 @@ why = "the same rules as category-web-archive, which is in news/news"
 
 # Below this line: appended by `python3 -m rr draft`. Edit or move it freely;
 # the tool only ever appends and never rewrites what is here.
+
+[[pending]]
+list = "upstream/v2fly/category-cn-expat"
+why = "v2fly group list; add it to a bundle or to [[keep]]"
