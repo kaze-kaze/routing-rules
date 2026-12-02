@@ -114,6 +114,10 @@ why = "ads and telemetry: out of scope"
 match = ["upstream/dler/common-port", "upstream/sukka/non_ip/cloudmounter"]
 why = "logical rules for one setup, not the list of a service"
 
+[[keep]]
+match = ["upstream/gaoyifan/china", "upstream/gaoyifan/china6", "upstream/gaoyifan/china46"]
+why = "only the networks announced in BGP; geoip/cn takes the china-rir lists, which add the registered space"
+
 # v2fly lists that group other lists and that no bundle uses. They are named one by
 # one on purpose: a category upstream adds later shows up as [[pending]] instead of
 # being kept without anyone noticing.

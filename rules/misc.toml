@@ -1063,18 +1063,6 @@ sources = ["upstream/v2fly/zhubajie"]
 region = "global"
 sources = ["upstream/v2fly/zoho"]
 
-[service.china-rir]
-region = "none"
-sources = ["upstream/gaoyifan/china-rir"]
-
-[service.china-rir46]
-region = "none"
-sources = ["upstream/gaoyifan/china-rir46"]
-
-[service.china-rir6]
-region = "none"
-sources = ["upstream/gaoyifan/china-rir6"]
-
 [service.skyworth]
 region = "cn"
 sources = ["upstream/v2fly/skyworth"]
