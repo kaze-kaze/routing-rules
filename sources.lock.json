@@ -9,8 +9,8 @@
   },
   "chnroutes2": {
     "branch": "master",
-    "commit": "1864880e2783bc6a78ecfeeddc1a63c2f3bcebcd",
-    "committed_at": "2026-11-29T23:00:03Z",
+    "commit": "b4bb8d27fd36cd8bbdaa41cd978f657a74de6f06",
+    "committed_at": "2026-12-02T08:00:04Z",
     "files": 2,
     "repo": "misakaio/chnroutes2",
     "spec": "c1970ac5c315d22a17cb7cc6e2829df06735ec531081d9a25bdeb0db08ae79ba"
@@ -25,9 +25,9 @@
   },
   "gaoyifan": {
     "branch": "ip-lists",
-    "commit": "af583ecc626d2e5c3e763247677320314e8717ff",
-    "committed_at": "2026-11-29T11:06:21Z",
-    "files": 25,
+    "commit": "63510e44d2f60f35202783282a9d643c92ad99b6",
+    "committed_at": "2026-12-01T20:01:57Z",
+    "files": 28,
     "repo": "gaoyifan/china-operator-ip",
     "spec": "01dc6c5f2a381ef24c737fc7de80d2d0b5cff4a9c76aaf654c928da1fa435bbd"
   },
@@ -41,24 +41,24 @@
   },
   "sukka": {
     "branch": "master",
-    "commit": "c27279a15aebf781c16d3c5e6bce34775a060fdb",
-    "committed_at": "2026-11-29T23:07:14Z",
+    "commit": "691cef01cb8d1932c71ba3b9298b19e1e3246eef",
+    "committed_at": "2026-12-02T05:29:51Z",
     "files": 61,
     "repo": "SukkaLab/ruleset.skk.moe",
     "spec": "aeae3f545139dfe2bf7d7a190c2146a6ef0a84e2247ab4534570c37030790cf4"
   },
   "v2fly": {
     "branch": "master",
-    "commit": "a8727b99c31d7868243010ebdafb65fbfb6d19d6",
-    "committed_at": "2026-11-29T02:19:01Z",
-    "files": 1559,
+    "commit": "f813b2be01ed574b8ab05a964f5fbb8ac6985a4b",
+    "committed_at": "2026-12-02T04:16:29Z",
+    "files": 1561,
     "repo": "v2fly/domain-list-community",
     "spec": "9de8d3425d2f310fb1f9942124af393ad22aeedcd72e7841fc7b2a0bed97af11"
   },
   "viewer12": {
     "branch": "main",
-    "commit": "b450009533f61a4b188bf3529882f861a052a982",
-    "committed_at": "2026-11-29T09:36:01Z",
+    "commit": "5800ef68232eb244729edd8e27caaaac88625177",
+    "committed_at": "2026-12-01T18:15:15Z",
     "files": 4,
     "repo": "viewer12/OverseasAI.list",
     "spec": "383d5a1e6ebafb9112b24c66c2164ae3531f4823e489603cbffa0582480242a5"

@@ -24,8 +24,8 @@ class RealSnapshotTest(unittest.TestCase):
         self.assertIn("upstream/v2fly/apple@cn", by)
         self.assertIn("upstream/v2fly/category-ai-!cn", by)
         self.assertGreater(by["upstream/chinalist/accelerated-domains.china"].counts()["DOMAIN-SUFFIX"], 100000)
-        self.assertGreater(by["upstream/gaoyifan/china"].counts()["IP-CIDR"], 5000)
-        self.assertGreater(by["upstream/gaoyifan/china6"].counts()["IP-CIDR6"], 3000)
+        self.assertGreater(by["upstream/gaoyifan/china-rir"].counts()["IP-CIDR"], 5000)
+        self.assertGreater(by["upstream/gaoyifan/china-rir6"].counts()["IP-CIDR6"], 3000)
         self.assertGreater(by["upstream/chnroutes2/chnroutes"].counts()["IP-CIDR"], 3000)
         self.assertGreater(len(by["upstream/gfwlist/gfwlist"].rules), 4000)
         for name in ["upstream/dler/ai-suite", "upstream/dler/media/netflix", "upstream/sukka/non_ip/ai",
@@ -56,6 +56,7 @@ class RealSnapshotTest(unittest.TestCase):
         # Lists made to decide by the address a name leads to: the China tables and the private networks.
         for name in ("upstream/sukka/ip/china_ip", "upstream/sukka/ip/china_ip_ipv6", "upstream/sukka/ip/lan",
                      "upstream/dler/lan", "upstream/gaoyifan/china", "upstream/gaoyifan/china6",
+                     "upstream/gaoyifan/china-rir", "upstream/gaoyifan/china-rir6",
                      "upstream/chnroutes2/chnroutes"):
             with self.subTest(name=name):
                 self.assertEqual(spellings(name), {False})

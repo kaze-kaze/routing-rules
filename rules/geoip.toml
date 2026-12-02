@@ -5,10 +5,12 @@
 title = "IP 网段"
 
 [bundle.cn]
+# gaoyifan's china-rir lists: the networks announced in BGP plus the space registered to
+# China that nobody announces. His plain china lists are the BGP part alone (kept raw).
 members = [
-    "upstream/gaoyifan/china",
-    "upstream/gaoyifan/china6",
-    "upstream/gaoyifan/china46",
+    "upstream/gaoyifan/china-rir",
+    "upstream/gaoyifan/china-rir6",
+    "upstream/gaoyifan/china-rir46",
     "upstream/chnroutes2/chnroutes",
     "upstream/sukka/ip/china_ip",
     "upstream/sukka/ip/china_ip_ipv6",

@@ -1062,3 +1062,7 @@ sources = ["upstream/v2fly/zhubajie"]
 [service.zoho]
 region = "global"
 sources = ["upstream/v2fly/zoho"]
+
+[service.skyworth]
+region = "cn"
+sources = ["upstream/v2fly/skyworth"]
