@@ -1646,8 +1646,6 @@ DOMAIN-SUFFIX	123haiwai.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	123hala.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	123hao.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	123huaiyun.com	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	123juzi.com	upstream/v2fly/geolocation-cn
-DOMAIN-SUFFIX	123juzi.net	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	123kanfang.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	123langlang.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	123lm.com	upstream/chinalist/accelerated-domains.china
@@ -3475,6 +3473,7 @@ DOMAIN-SUFFIX	315fangwei.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	315hyw.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	315i.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	315img.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	315jiage.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	315mro.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	315online.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	315rx.com	upstream/chinalist/accelerated-domains.china
@@ -3795,7 +3794,7 @@ DOMAIN-SUFFIX	360chou.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	360cloudwaf.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	360daikuan.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	360ddj.com	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	360dlcdn.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	360dlcdn.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	360doc.com	upstream/chinalist/accelerated-domains.china,upstream/sukka/non_ip/domestic,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	360doc.net	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	360doc1.net	upstream/chinalist/accelerated-domains.china
@@ -3867,7 +3866,7 @@ DOMAIN-SUFFIX	360safedns.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	360scdn.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	360shouji.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	360shouzhuan.com	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	360shuke.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	360shuke.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	360shuoshuo.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	360simg.com	upstream/chinalist/accelerated-domains.china,upstream/sukka/non_ip/domestic
 DOMAIN-SUFFIX	360sjrom.com	upstream/chinalist/accelerated-domains.china
@@ -5923,7 +5922,7 @@ DOMAIN-SUFFIX	53dns.net	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	53dns.org	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	53ee.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	53info.com	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	53inside.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	53inside.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	53iq.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	53kf.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	53miji.com	upstream/chinalist/accelerated-domains.china
@@ -5936,7 +5935,7 @@ DOMAIN-SUFFIX	53wan.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	53win555.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	53wy.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	53xjd.com	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	53zaixian.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	53zaixian.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	53zw.net	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	54.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	54.net	upstream/chinalist/accelerated-domains.china
@@ -7662,7 +7661,7 @@ DOMAIN-SUFFIX	7r.fit	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	7r7z.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	7rdao.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	7risha.com	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	7road.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	7road.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	7road.net	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	7ronggame.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	7runto.com	upstream/chinalist/accelerated-domains.china
@@ -8812,6 +8811,7 @@ DOMAIN-SUFFIX	95shubao.info	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	95xiu.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	95ye.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	95yijing.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	95ykf.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	960123.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	960638.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	96090090.com	upstream/chinalist/accelerated-domains.china
@@ -14365,8 +14365,9 @@ DOMAIN-SUFFIX	baoxinleasing.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	baoxins.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	baoxiu.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	baoxiu.net	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	baoxuexi.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	baoxuexi.com	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	baoxuexiedu.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	baoxuexiedu.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	baoyang1.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	baoyang888.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	baoyegroup.com	upstream/chinalist/accelerated-domains.china
@@ -16462,7 +16463,7 @@ DOMAIN-SUFFIX	bjssjsyy.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	bjsskdn.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	bjstjy.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	bjsubway.cc	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	bjsubway.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	bjsubway.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	bjsuewin.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	bjsxdgzc.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	bjsxjt.com	upstream/chinalist/accelerated-domains.china
@@ -18789,7 +18790,7 @@ DOMAIN-SUFFIX	carzyuncle.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	cas.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	cas.wx.lenovo.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	cas01.com	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	casarte.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	casarte.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	casbin.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	casbin.org	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	casboc.com	upstream/chinalist/accelerated-domains.china
@@ -19284,6 +19285,7 @@ DOMAIN-SUFFIX	cctv-peiyin.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	cctv-star.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	cctv.cn	upstream/sukka/non_ip/domestic,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	cctv.com	upstream/chinalist/accelerated-domains.china,upstream/sukka/non_ip/domestic,upstream/v2fly/geolocation-cn
+DOMAIN-SUFFIX	cctv.com.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	cctv13cctv13.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	cctv18.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	cctv4g.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
@@ -20477,7 +20479,7 @@ DOMAIN-SUFFIX	chanjue.net	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	chanluntan.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	chanmama.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	channelbeyond.com	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	chanpay.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	chanpay.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	chanpin100.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	chanpindashi.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	chansemt.com	upstream/chinalist/accelerated-domains.china
@@ -20590,6 +20592,9 @@ DOMAIN-SUFFIX	chatppt.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	chatqidian.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	chatqidian.net	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	chatqp.net	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	chatterfly.cn	upstream/v2fly/geolocation-cn
+DOMAIN-SUFFIX	chatterfly.tencent.com	upstream/v2fly/geolocation-cn
+DOMAIN-SUFFIX	chatterflycdn.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	chattext.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	chatvgx.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	chatwrite.net	upstream/v2fly/geolocation-cn
@@ -21642,6 +21647,7 @@ DOMAIN-SUFFIX	chinahorse.org	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	chinahosesupply.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	chinahotelgz.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	chinahpa.org	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	chinahpsy.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	chinahqjjw.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	chinahr.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	chinahrt.com	upstream/chinalist/accelerated-domains.china
@@ -23306,7 +23312,7 @@ DOMAIN-SUFFIX	cloudnetb2b.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	cloudouc.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	cloudp.cc	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	cloudpense.com	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	cloudpnr.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	cloudpnr.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	cloudpush.iqiyi.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	cloudquanzhou.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	cloudrmt.com	upstream/chinalist/accelerated-domains.china
@@ -23484,6 +23490,7 @@ DOMAIN-SUFFIX	cme021.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	cmea-crtc.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	cmec.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	cmechina.net	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	cmecloud.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	cmedia360.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	cmedns.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	cmeii.com	upstream/chinalist/accelerated-domains.china
@@ -23504,7 +23511,7 @@ DOMAIN-SUFFIX	cmft.com.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	cmfu.com	upstream/chinalist/accelerated-domains.china,upstream/dler/domestic
 DOMAIN-SUFFIX	cmfunds.cn	upstream/sukka/non_ip/domestic,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	cmfwiper.com	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	cmgadx.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	cmgadx.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	cmgame.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	cmgchengdu.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	cmgdb.com	upstream/chinalist/accelerated-domains.china
@@ -24903,8 +24910,8 @@ DOMAIN-SUFFIX	coobar.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	coobos.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	cooboys.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	cooc-china.com	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	coocaa.com	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	coocaatv.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	coocaa.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
+DOMAIN-SUFFIX	coocaatv.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	coocare.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	coocent.net	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	coodesker.com	upstream/chinalist/accelerated-domains.china
@@ -26079,6 +26086,7 @@ DOMAIN-SUFFIX	cs48.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	cs528.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	cs53.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	csaimall.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	csair.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	csair.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	csairdutyfree.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	csairholiday.com	upstream/chinalist/accelerated-domains.china
@@ -26542,6 +26550,7 @@ DOMAIN-SUFFIX	ctszh.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	ctszs.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	cttbj.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	cttgd.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	cttic.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	cttip.org	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	cttms.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	cttq.com	upstream/chinalist/accelerated-domains.china
@@ -27938,6 +27947,7 @@ DOMAIN-SUFFIX	dayezheng.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	dayhao.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	dayhellohotel.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	dayhr.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	dayi.org.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	dayi100.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	dayichang.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	dayifund.org	upstream/chinalist/accelerated-domains.china
@@ -28430,11 +28440,11 @@ DOMAIN-SUFFIX	dekyy.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	delaiyun.cloud	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	delanauto.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	dele.com	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	deli-tools.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	deli-tools.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	delib2b.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	delibao.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	delicacyup.com	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	delicloud.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	delicloud.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	delilegal.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	delin-sh.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	delingkeji.com	upstream/chinalist/accelerated-domains.china
@@ -28912,7 +28922,7 @@ DOMAIN-SUFFIX	dhppa.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	dhqfz.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	dhqtech.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	dhrcbank.com	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	dhrest.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	dhrest.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	dhrest2.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	dhs-sports.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	dhsrmyy.com	upstream/chinalist/accelerated-domains.china
@@ -31154,7 +31164,7 @@ DOMAIN-SUFFIX	dxqyy.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	dxr.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	dxrc.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	dxs8.com	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	dxsbb.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	dxsbb.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	dxsclass.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	dxsdermyy.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	dxshtb.com	upstream/chinalist/accelerated-domains.china
@@ -31930,6 +31940,7 @@ DOMAIN-SUFFIX	ecovacsgroup.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	ecowrd.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	ecp-cloud.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	ecp-cloud.net	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	ecpan.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	ecphk.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	ecplf.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	ecpsrplus.com	upstream/chinalist/accelerated-domains.china
@@ -32155,8 +32166,8 @@ DOMAIN-SUFFIX	ee6da7410adfd3aa.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	ee702ec398aaecfd.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	ee99.net	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	eeban.com	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	eebbk.com	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	eebbk.net	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	eebbk.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
+DOMAIN-SUFFIX	eebbk.net	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	eeboard.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	eechina.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	eecnt.com	upstream/chinalist/accelerated-domains.china
@@ -33301,7 +33312,7 @@ DOMAIN-SUFFIX	evergrandeservice.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	evergrandespring.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	evergreen-plastics.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	everichgroup.com	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	everisker.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	everisker.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	everknight.net	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	everlight-space.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	evernakedcake.com	upstream/chinalist/accelerated-domains.china
@@ -37451,6 +37462,7 @@ DOMAIN-SUFFIX	gdokpackaging.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	gdolai.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	gdou.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	gdpace.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	gdpass.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	gdpcdz.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	gdpdd.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	gdpengquan.com	upstream/chinalist/accelerated-domains.china
@@ -38340,7 +38352,7 @@ DOMAIN-SUFFIX	gitcode.net	upstream/chinalist/accelerated-domains.china,upstream/
 DOMAIN-SUFFIX	gitdrone.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	gitee.com	upstream/chinalist/accelerated-domains.china,upstream/sukka/non_ip/domestic,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	gitee.io	upstream/chinalist/accelerated-domains.china,upstream/sukka/non_ip/domestic,upstream/v2fly/geolocation-cn
-DOMAIN-SUFFIX	giteeusercontent.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	giteeusercontent.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	githang.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	githubim.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	githubshare.com	upstream/chinalist/accelerated-domains.china
@@ -42523,8 +42535,10 @@ DOMAIN-SUFFIX	gzmould.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	gzmpc.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	gzmri.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	gzmstech.com	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	gzmtr.com	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	gzmtrticket.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	gzmtr.cc	upstream/v2fly/geolocation-cn
+DOMAIN-SUFFIX	gzmtr.cn	upstream/v2fly/geolocation-cn
+DOMAIN-SUFFIX	gzmtr.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
+DOMAIN-SUFFIX	gzmtrticket.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	gzmylike.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	gznaturn.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	gznbsyy.com	upstream/chinalist/accelerated-domains.china
@@ -43001,7 +43015,7 @@ DOMAIN-SUFFIX	haier-ioc.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	haier.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	haier.hk	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	haier.net	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
-DOMAIN-SUFFIX	haiercash.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	haiercash.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	haierfinancial.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	haiermoney.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	haiershequ.com	upstream/chinalist/accelerated-domains.china
@@ -43457,7 +43471,7 @@ DOMAIN-SUFFIX	hanyougame.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	hanyouwang.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	hanyu.me	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	hanyuansh.com	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	hanyuguoxue.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	hanyuguoxue.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	hanyulaoshi.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	hanyutai.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	hanyuwatch.com	upstream/chinalist/accelerated-domains.china
@@ -47763,6 +47777,7 @@ DOMAIN-SUFFIX	hualiandressing.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	hualianmining.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	hualianxin.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	hualing-pm.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	hualingdq.com.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	hualingjiangong.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	hualiuniversity.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	hualong-sz.com	upstream/chinalist/accelerated-domains.china
@@ -47860,7 +47875,7 @@ DOMAIN-SUFFIX	huanidc.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	huanju.net	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	huanjutang.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	huanjuyun.com	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	huanle.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	huanle.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	huanle800.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	huanlecdn.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	huanledd.com	upstream/chinalist/accelerated-domains.china
@@ -48305,7 +48320,7 @@ DOMAIN-SUFFIX	huifengtools.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	huifengxinxi.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	huifengzhuzao.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	huifenqi.com	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	huifu.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	huifu.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	huifudashi.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	huifutz.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	huifuzhinan.com	upstream/chinalist/accelerated-domains.china
@@ -56095,7 +56110,7 @@ DOMAIN-SUFFIX	jslhjg.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	jslida.net	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	jslife.net	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	jslijiang.com	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	jslink.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	jslink.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	jslmarathon.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	jslottery.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	jslpk.com	upstream/chinalist/accelerated-domains.china
@@ -58674,7 +58689,7 @@ DOMAIN-SUFFIX	kmdns.net	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	kmeecc.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	kmeila.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	kmeitu.com	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	kmf.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	kmf.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	kmgdgs.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	kmguolv.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	kmhpc.net	upstream/chinalist/accelerated-domains.china
@@ -59120,7 +59135,7 @@ DOMAIN-SUFFIX	ktwap.net	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	ktxuexi.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	ktyunlianjie.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	ktzgame.com	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	ku25.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	ku25.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	ku33a.net	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	ku6.com	upstream/chinalist/accelerated-domains.china,upstream/sukka/non_ip/domestic,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	ku6.net	upstream/chinalist/accelerated-domains.china
@@ -60508,6 +60523,7 @@ DOMAIN-SUFFIX	leadclimb.org	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	leadcoretech.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	leaddo.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	leader-e.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	leader.com.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	leader609.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	leaderhero.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	leaderlawyer.com	upstream/chinalist/accelerated-domains.china
@@ -61019,7 +61035,7 @@ DOMAIN-SUFFIX	lezhuan365.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	lezhudai.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	lezhufenqi.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	lezhun.com	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	lezi.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	lezi.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	lezuan.net	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	lezuan11.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	lezuan9.com	upstream/chinalist/accelerated-domains.china
@@ -61642,7 +61658,7 @@ DOMAIN-SUFFIX	lingmao.tech	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	lingmeng888.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	lingmovie.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	lingnanlv.com	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	lingnanpass.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	lingnanpass.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	lingo-ace.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	lingodeer.net	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	lingosail.com	upstream/chinalist/accelerated-domains.china
@@ -61980,7 +61996,7 @@ DOMAIN-SUFFIX	littleqiu.net	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	littleroost.net	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	littlesheep.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	littlesix.mobi	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	littleswan.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	littleswan.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	lituo666.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	liu-he.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	liu-kevin.com	upstream/chinalist/accelerated-domains.china
@@ -62829,7 +62845,7 @@ DOMAIN-SUFFIX	loveliao.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	lovelyping.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	lovelytooth.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	lovemojito.com	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	lovengame.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	lovengame.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	loveniwed.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	loveota.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	loveota.net	upstream/chinalist/accelerated-domains.china
@@ -63627,7 +63643,7 @@ DOMAIN-SUFFIX	lxyswl.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	lxzjjt.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	lxzjjt.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	lxzrmyy.com	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	lxzwedu.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	lxzwedu.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	ly-eps.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	ly-jz.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	ly-qiche.com	upstream/chinalist/accelerated-domains.china
@@ -65314,8 +65330,8 @@ DOMAIN-SUFFIX	meipian.me	upstream/chinalist/accelerated-domains.china,upstream/v
 DOMAIN-SUFFIX	meipingmeiwu.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	meipuapp.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	meiqia.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
-DOMAIN-SUFFIX	meiqiacloud.com	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	meiqiausercontent.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	meiqiacloud.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
+DOMAIN-SUFFIX	meiqiausercontent.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	meiqinedu.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	meiquankongjian.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	meirenchong.com	upstream/chinalist/accelerated-domains.china
@@ -65441,6 +65457,7 @@ DOMAIN-SUFFIX	meiyue.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	meiyujt.net	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	meiyuko.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	meiyuwang.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	meizgd.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	meizhan.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	meizhandian.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	meizhanggui.cc	upstream/chinalist/accelerated-domains.china
@@ -67456,11 +67473,11 @@ DOMAIN-SUFFIX	mubucm.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	mucang.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	mucanzhe.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	mucf.cc	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	mucfc.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	mucfc.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	much001.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	muchangqing.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	muchcloud.com	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	muchong.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	muchong.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	mudanauto.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	mudgj.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	mudiaotx.com	upstream/chinalist/accelerated-domains.china
@@ -67796,6 +67813,7 @@ DOMAIN-SUFFIX	mydf.net	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	mydical.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	mydidadi.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	mydigi.net	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	mydigit.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	mydigit.net	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	mydigitex.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	mydisk.work	upstream/chinalist/accelerated-domains.china
@@ -68463,6 +68481,7 @@ DOMAIN-SUFFIX	nbctg.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	nbcyts.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	nbd.com.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	nbdavid.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	nbdeli.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	nbdeli.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	nbdeli.net	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	nbdeyy.com	upstream/chinalist/accelerated-domains.china
@@ -71217,7 +71236,7 @@ DOMAIN-SUFFIX	okhimalayanzi.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	okhqb.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	okidc.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	okideaad.com	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	okii.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	okii.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	okjc.one	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	okjike.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	okjk.co	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
@@ -72381,6 +72400,7 @@ DOMAIN-SUFFIX	pantonecn.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	pantower.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	pantrysbest.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	pantuitui.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	pantum.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	pantum.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	panwangkeji.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	panweizeng.com	upstream/chinalist/accelerated-domains.china
@@ -75226,7 +75246,9 @@ DOMAIN-SUFFIX	qifeizn.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	qifeng-safety.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	qifeng.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	qifenxiao.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	qifu.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	qifu.me	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	qifu.tech	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	qifuip.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	qigonggate.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	qigongworld.net	upstream/chinalist/accelerated-domains.china
@@ -78124,7 +78146,7 @@ DOMAIN-SUFFIX	roadtoempress.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	roadwaygroup.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	roai.shop	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	roaing.com	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	robam.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	robam.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	robbyant.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	robei.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	roblox.cn	upstream/sukka/non_ip/domestic,upstream/v2fly/geolocation-cn
@@ -78269,6 +78291,7 @@ DOMAIN-SUFFIX	rongzhougucheng.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	rongzi.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	ronpharm.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	ronsen.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	ronshen.com.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	rontgens.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	roobo.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	rooderscooters.com	upstream/chinalist/accelerated-domains.china
@@ -78746,6 +78769,7 @@ DOMAIN-SUFFIX	ruvar.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	ruwen5.org	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	ruxiaoyi.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	ruyi.ai	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	ruyi.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	ruyig.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	ruyigou.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	ruyile.com	upstream/chinalist/accelerated-domains.china
@@ -79143,6 +79167,7 @@ DOMAIN-SUFFIX	sanguocard.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	sanguoh5.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	sanguohero.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	sanguoq.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	sanguosha.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	sanguosha.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	sanguows.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	sanguozz.com	upstream/chinalist/accelerated-domains.china
@@ -80542,7 +80567,7 @@ DOMAIN-SUFFIX	seisman.info	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	sejai.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	sejianghu.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	sekede.net	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	sekorm.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	sekorm.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	selboo.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	selectdataset.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	selenlictio.com	upstream/chinalist/accelerated-domains.china
@@ -81614,6 +81639,7 @@ DOMAIN-SUFFIX	shengenqianzheng.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	shengenv.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	shengfajiaohua.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	shengfanwang.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	shengfm.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	shenghan.org	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	shenghefilms.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	shengheplastic.com	upstream/chinalist/accelerated-domains.china
@@ -81779,6 +81805,7 @@ DOMAIN-SUFFIX	shenzheninvestment.com	upstream/chinalist/accelerated-domains.chin
 DOMAIN-SUFFIX	shenzhenjgw.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	shenzhenlianhua.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	shenzhenmakerfaire.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	shenzhenmc.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	shenzhenshouxin.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	shenzhenshuixie.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	shenzhentong.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
@@ -81978,6 +82005,7 @@ DOMAIN-SUFFIX	shihua-group.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	shihuantong.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	shihuishuo.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	shihuo.cn	upstream/v2fly/geolocation-cn
+DOMAIN-SUFFIX	shihuocdn.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	shijiala.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	shijian.cc	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	shijian.org	upstream/chinalist/accelerated-domains.china
@@ -82348,7 +82376,7 @@ DOMAIN-SUFFIX	shopoppo.com.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	shoppingads.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	shoppkk.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	shopplus.vip	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	shoprobam.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	shoprobam.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	shopscrm.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	shopss.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	shoptop.com	upstream/chinalist/accelerated-domains.china
@@ -83937,12 +83965,12 @@ DOMAIN-SUFFIX	skyworkcdn.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	skyworth-cloud.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	skyworth-ea.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	skyworth.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
-DOMAIN-SUFFIX	skyworthbox.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	skyworthbox.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	skyworthdigital.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	skyworthdigitaliot.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	skyworthds.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	skyworthev.com	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	skyworthiot.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	skyworthiot.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	skyworthlighting.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	skyworthnj.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	skyworthznxyj.com	upstream/chinalist/accelerated-domains.china
@@ -84895,6 +84923,7 @@ DOMAIN-SUFFIX	spark-page8.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	spark-page9.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	spark4y.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	sparkdeep.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	sparke.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	sparkeduapi.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	sparkeducdn.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	sparkletour.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
@@ -85626,6 +85655,7 @@ DOMAIN-SUFFIX	stylechina.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	styles-sys.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	stzc.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	stztz.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	stzy.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	stzzx.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	su-jiao.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	su-long.com	upstream/chinalist/accelerated-domains.china
@@ -87301,7 +87331,7 @@ DOMAIN-SUFFIX	szmama.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	szmama.net	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	szmaxima.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	szmb.cc	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	szmc.net	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	szmc.net	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	szmcjsjt.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	szmcjt.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	szmcob.com	upstream/chinalist/accelerated-domains.china
@@ -88705,6 +88735,7 @@ DOMAIN-SUFFIX	tekshanghai.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	tel01.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	telaideyouxue.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	teld.net	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	teleai.com.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	telecomhb.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	telecomhr.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	telecomjs.com	upstream/chinalist/accelerated-domains.china
@@ -92354,6 +92385,7 @@ DOMAIN-SUFFIX	ucdns4.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	ucdns7.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	ucdok.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	ucdrs.net	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	uce.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	ucfly.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	ucg.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	ucgslb.cn	upstream/v2fly/geolocation-cn
@@ -92667,7 +92699,7 @@ DOMAIN-SUFFIX	umetrip.com	upstream/chinalist/accelerated-domains.china,upstream/
 DOMAIN-SUFFIX	umetrip.com.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	umetrip.net.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	umexair.com	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	umfintech.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	umfintech.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	umgg.biz	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	umihome.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	umindex.com	upstream/chinalist/accelerated-domains.china
@@ -92677,7 +92709,7 @@ DOMAIN-SUFFIX	umjicanvas.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	uml-tech.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	umlchina.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	umlife.net	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	umpay.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	umpay.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	ums86.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	umsamd.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	umsns.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
@@ -93713,6 +93745,7 @@ DOMAIN-SUFFIX	victorybio.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	viczz.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	vid12060hl.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	viday.org	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	vidda.tv	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	videaba.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	videasoft.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	video-study.com	upstream/chinalist/accelerated-domains.china
@@ -93806,7 +93839,7 @@ DOMAIN-SUFFIX	vip9982.net	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	vipabc.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	vipabcyun.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	vipappsina.com	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	vipbaihe.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	vipbaihe.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	vipbcw.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	vipbuluo.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	vipcaocao.com	upstream/chinalist/accelerated-domains.china
@@ -94693,7 +94726,7 @@ DOMAIN-SUFFIX	wamoyu.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	wan-ka.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	wan-kong.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	wan.cc	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	wan.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	wan.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	wan.wang	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	wan1234.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	wan123x.com	upstream/chinalist/accelerated-domains.china
@@ -95675,6 +95708,7 @@ DOMAIN-SUFFIX	weilenicetime.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	weileryiyt.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	weiliangsport.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	weilindct.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	weiling.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	weiling520.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	weilingapp.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	weilinggame.com	upstream/chinalist/accelerated-domains.china
@@ -96027,6 +96061,7 @@ DOMAIN-SUFFIX	wenlvnews.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	wenlvpai.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	wenmeng.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	wenmi114.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	wenming.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	wenmingban.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	wenneart.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	wenpai.org	upstream/v2fly/geolocation-cn
@@ -97553,7 +97588,7 @@ DOMAIN-SUFFIX	wordsunny.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	woread.com.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	workbuddy.ai	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	workbuddy.cn	upstream/v2fly/geolocation-cn
-DOMAIN-SUFFIX	workbuddy.host	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	workbuddy.host	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	workbuddy.link	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	workchat.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	workec.com	upstream/chinalist/accelerated-domains.china
@@ -99224,7 +99259,7 @@ DOMAIN-SUFFIX	xeeok.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	xefan.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	xege.org	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	xehedu.com	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	xeknow.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	xeknow.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	xeltek-cn.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	xen0n.name	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	xender.com	upstream/chinalist/accelerated-domains.china
@@ -99804,7 +99839,7 @@ DOMAIN-SUFFIX	xiaoe-tools.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	xiaoecloud.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	xiaoedata.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	xiaoeeye.com	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	xiaoeknow.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	xiaoeknow.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	xiaoenai.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	xiaoerjiren.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	xiaoeryi.com	upstream/chinalist/accelerated-domains.china
@@ -100020,7 +100055,7 @@ DOMAIN-SUFFIX	xiaoniuben.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	xiaoniuds.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	xiaoniuhululu.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	xiaopai.vip	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	xiaopaitech.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	xiaopaitech.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	xiaopaotec.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	xiaopeiqing.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	xiaopeng.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
@@ -101441,7 +101476,7 @@ DOMAIN-SUFFIX	xmbus.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	xmccb.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	xmcdn.com	upstream/chinalist/accelerated-domains.china,upstream/dler/domestic,upstream/sukka/non_ip/domestic,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	xmchong.com	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	xmcimg.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	xmcimg.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	xmcord.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	xmcp.ltd	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	xmcwh.com	upstream/chinalist/accelerated-domains.china
@@ -105663,7 +105698,7 @@ DOMAIN-SUFFIX	yoju360.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	yoju360.net	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	yoka.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	yokacdn.com	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	yokagames.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	yokagames.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	yokaimg.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	yokaverse.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	yokechina.com	upstream/chinalist/accelerated-domains.china
@@ -105837,7 +105872,7 @@ DOMAIN-SUFFIX	youcaitui.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	youcaiyun.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	youcaizhushou.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	youcareyk.com	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	youcash.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	youcash.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	youcdn.casa	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	youche.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	youchedi.com	upstream/chinalist/accelerated-domains.china
@@ -106255,6 +106290,7 @@ DOMAIN-SUFFIX	yoyojlb.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	yoyokko.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	yoyoogo.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	yoyosc.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	yoyoticket.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	yoyotown.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	yoyou.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	yoytang.com	upstream/chinalist/accelerated-domains.china
@@ -106449,6 +106485,7 @@ DOMAIN-SUFFIX	ysod.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	ysok.net	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	ysol.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	ysosuo.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	yspapp.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	ysplay.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	ysrencai.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	ysrh.com	upstream/chinalist/accelerated-domains.china
@@ -112016,7 +112053,7 @@ DOMAIN-SUFFIX	zszq.com	upstream/chinalist/accelerated-domains.china,upstream/v2f
 DOMAIN-SUFFIX	zszxsz.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	zszyss.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	zt-express.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
-DOMAIN-SUFFIX	zt-g.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	zt-g.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	zt-info.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	zt-job.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	zt-motor.com	upstream/chinalist/accelerated-domains.china
@@ -112051,7 +112088,7 @@ DOMAIN-SUFFIX	ztems.com	upstream/chinalist/accelerated-domains.china,upstream/v2
 DOMAIN-SUFFIX	ztestin.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	ztfsec.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	ztfssc.com	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	ztgame.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	ztgame.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	ztgcglzx.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	ztgy.org	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	zthrv.com	upstream/chinalist/accelerated-domains.china

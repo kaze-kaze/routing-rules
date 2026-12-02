@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "main_commit": "6911d42bc4618d772594cdb397cb4478de96fdb2",
+  "main_commit": "c92606c7b68ae5180fcba5388354d203537d4516",
   "sources": {
     "dler": {
       "repo": "dler-io/Rules",
@@ -12,15 +12,15 @@
     "sukka": {
       "repo": "SukkaLab/ruleset.skk.moe",
       "branch": "master",
-      "commit": "c27279a15aebf781c16d3c5e6bce34775a060fdb",
-      "committed_at": "2026-11-29T23:07:14Z",
+      "commit": "691cef01cb8d1932c71ba3b9298b19e1e3246eef",
+      "committed_at": "2026-12-02T05:29:51Z",
       "license": "AGPL-3.0"
     },
     "v2fly": {
       "repo": "v2fly/domain-list-community",
       "branch": "master",
-      "commit": "a8727b99c31d7868243010ebdafb65fbfb6d19d6",
-      "committed_at": "2026-11-29T02:19:01Z",
+      "commit": "f813b2be01ed574b8ab05a964f5fbb8ac6985a4b",
+      "committed_at": "2026-12-02T04:16:29Z",
       "license": "MIT"
     },
     "gfwlist": {
@@ -40,22 +40,22 @@
     "gaoyifan": {
       "repo": "gaoyifan/china-operator-ip",
       "branch": "ip-lists",
-      "commit": "af583ecc626d2e5c3e763247677320314e8717ff",
-      "committed_at": "2026-11-29T11:06:21Z",
+      "commit": "63510e44d2f60f35202783282a9d643c92ad99b6",
+      "committed_at": "2026-12-01T20:01:57Z",
       "license": "MIT"
     },
     "chnroutes2": {
       "repo": "misakaio/chnroutes2",
       "branch": "master",
-      "commit": "1864880e2783bc6a78ecfeeddc1a63c2f3bcebcd",
-      "committed_at": "2026-11-29T23:00:03Z",
+      "commit": "b4bb8d27fd36cd8bbdaa41cd978f657a74de6f06",
+      "committed_at": "2026-12-02T08:00:04Z",
       "license": "CC-BY-SA-4.0"
     },
     "viewer12": {
       "repo": "viewer12/OverseasAI.list",
       "branch": "main",
-      "commit": "b450009533f61a4b188bf3529882f861a052a982",
-      "committed_at": "2026-11-29T09:36:01Z",
+      "commit": "5800ef68232eb244729edd8e27caaaac88625177",
+      "committed_at": "2026-12-01T18:15:15Z",
       "license": "GPL-2.0"
     }
   },
@@ -64,12 +64,12 @@
     "xray": "26.11.9"
   },
   "totals": {
-    "rulesets": 3660,
-    "rules": 545538,
+    "rulesets": 3667,
+    "rules": 555704,
     "empty": 3,
     "layers": {
-      "upstream": 2179,
-      "merged": 1435,
+      "upstream": 2185,
+      "merged": 1436,
       "bundle": 46
     }
   }

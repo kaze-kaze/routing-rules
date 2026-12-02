@@ -1,7 +1,7 @@
 # name: misc/mailru
 # layer: merged
 # sources: v2fly (MIT)
-# rules: 300
+# rules: 301
 DOMAIN,1l-hit.mail.ru
 DOMAIN,1l-hit.vkplay.ru
 DOMAIN,ad4.mail.ru
@@ -300,5 +300,6 @@ DOMAIN-SUFFIX,xn--80asgb.xn--p1ai
 DOMAIN-SUFFIX,xn--e1aigb.xn--p1ai
 DOMAIN-SUFFIX,yaklass.ru
 DOMAIN-SUFFIX,yclients.com
+DOMAIN-SUFFIX,yclients.ru
 DOMAIN-SUFFIX,youla.io
 DOMAIN-SUFFIX,youla.ru

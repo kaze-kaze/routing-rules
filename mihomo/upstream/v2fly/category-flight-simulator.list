@@ -1,7 +1,7 @@
 # name: upstream/v2fly/category-flight-simulator
 # origin: v2fly:data/category-flight-simulator
 # license: MIT
-# rules: 79
+# rules: 81
 DOMAIN,flightsimulator.azureedge.net
 DOMAIN,fsdt.virtuali.s3.amazonaws.com
 DOMAIN-SUFFIX,a2asimulations.com
@@ -15,6 +15,7 @@ DOMAIN-SUFFIX,css.aero
 DOMAIN-SUFFIX,digitalcombatsimulator.com
 DOMAIN-SUFFIX,fenixsim.com
 DOMAIN-SUFFIX,flight1.com
+DOMAIN-SUFFIX,flightfactor.aero
 DOMAIN-SUFFIX,flightsim.to
 DOMAIN-SUFFIX,flightsimlabs.com
 DOMAIN-SUFFIX,flightsimulator.com
@@ -79,5 +80,6 @@ DOMAIN-SUFFIX,vatwa.net
 DOMAIN-SUFFIX,virtualisoftware.com
 DOMAIN-SUFFIX,x-plane.com
 DOMAIN-SUFFIX,x-plane.org
+DOMAIN-SUFFIX,x-updater.com
 DOMAIN-SUFFIX,xenviro.net
 DOMAIN-SUFFIX,xpilot-project.org

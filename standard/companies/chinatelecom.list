@@ -1,7 +1,7 @@
 # name: companies/chinatelecom
 # layer: merged
 # sources: v2fly (MIT)
-# rules: 21
+# rules: 22
 DOMAIN-SUFFIX,189.cn
 DOMAIN-SUFFIX,189cube.com
 DOMAIN-SUFFIX,189smarthome.com
@@ -21,5 +21,6 @@ DOMAIN-SUFFIX,ctexcel.us
 DOMAIN-SUFFIX,dlife.cn
 DOMAIN-SUFFIX,mnc011.mcc460.pub.3gppnetwork.org
 DOMAIN-SUFFIX,play.cn
+DOMAIN-SUFFIX,teleai.com.cn
 DOMAIN-SUFFIX,tv189.com
 DOMAIN-SUFFIX,vnet.cn

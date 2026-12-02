@@ -60,6 +60,7 @@ DOMAIN-SUFFIX	alibabacloud.com.hk	upstream/v2fly/alibaba
 DOMAIN-SUFFIX	alibabacloud.com.my	upstream/v2fly/alibaba
 DOMAIN-SUFFIX	alibabacloud.com.sg	upstream/v2fly/alibaba
 DOMAIN-SUFFIX	alibabacloud.com.tw	upstream/v2fly/alibaba
+DOMAIN-SUFFIX	alibabacloudsso.com	upstream/v2fly/alibaba
 DOMAIN-SUFFIX	alibabacorp.com	upstream/v2fly/alibaba
 DOMAIN-SUFFIX	alibabadesign.com	upstream/v2fly/alibaba
 DOMAIN-SUFFIX	alibabadns.com	upstream/v2fly/alibaba

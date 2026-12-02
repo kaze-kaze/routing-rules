@@ -168,7 +168,7 @@
     {
       "id": "misc",
       "title": "还没归类",
-      "services": 264,
+      "services": 265,
       "bundles": []
     },
     {
@@ -4244,13 +4244,13 @@
         }
       ],
       "license": "AGPL-3.0 + GPL-2.0 + MIT + NONE",
-      "total": 1093,
+      "total": 1224,
       "counts": {
         "DOMAIN": 162,
         "DOMAIN-SUFFIX": 470,
         "DOMAIN-KEYWORD": 12,
         "DOMAIN-REGEX": 1,
-        "IP-CIDR": 444,
+        "IP-CIDR": 575,
         "IP-ASN": 3,
         "URL-REGEX": 1
       },
@@ -4327,10 +4327,10 @@
         }
       ],
       "license": "MIT",
-      "total": 129,
+      "total": 133,
       "counts": {
         "DOMAIN": 2,
-        "DOMAIN-SUFFIX": 127
+        "DOMAIN-SUFFIX": 131
       },
       "excluded": 0,
       "provenance": "provenance/ai/ai-cn.tsv",
@@ -5869,10 +5869,10 @@
         }
       ],
       "license": "AGPL-3.0 + MIT + NONE + WTFPL",
-      "total": 112875,
+      "total": 112912,
       "counts": {
         "DOMAIN": 100,
-        "DOMAIN-SUFFIX": 112756,
+        "DOMAIN-SUFFIX": 112793,
         "DOMAIN-WILDCARD": 1,
         "DOMAIN-REGEX": 3,
         "IP-CIDR": 5,
@@ -6295,10 +6295,10 @@
         }
       ],
       "license": "MIT",
-      "total": 468,
+      "total": 469,
       "counts": {
         "DOMAIN": 5,
-        "DOMAIN-SUFFIX": 463
+        "DOMAIN-SUFFIX": 464
       },
       "excluded": 0,
       "provenance": "provenance/companies/alibaba.tsv",
@@ -6344,10 +6344,10 @@
         }
       ],
       "license": "MIT",
-      "total": 12,
+      "total": 13,
       "counts": {
         "DOMAIN": 4,
-        "DOMAIN-SUFFIX": 8
+        "DOMAIN-SUFFIX": 9
       },
       "excluded": 0,
       "provenance": "provenance/companies/alibabacloud.tsv",
@@ -6726,10 +6726,10 @@
         }
       ],
       "license": "AGPL-3.0 + MIT + NONE",
-      "total": 1736,
+      "total": 1735,
       "counts": {
-        "DOMAIN": 256,
-        "DOMAIN-SUFFIX": 1456,
+        "DOMAIN": 252,
+        "DOMAIN-SUFFIX": 1459,
         "IP-CIDR": 10,
         "IP-CIDR6": 4,
         "PROCESS-NAME": 8,
@@ -7863,9 +7863,9 @@
         }
       ],
       "license": "MIT",
-      "total": 39,
+      "total": 41,
       "counts": {
-        "DOMAIN-SUFFIX": 39
+        "DOMAIN-SUFFIX": 41
       },
       "excluded": 0,
       "provenance": "provenance/companies/chinamobile.tsv",
@@ -7911,9 +7911,9 @@
         }
       ],
       "license": "MIT",
-      "total": 21,
+      "total": 22,
       "counts": {
-        "DOMAIN-SUFFIX": 21
+        "DOMAIN-SUFFIX": 22
       },
       "excluded": 0,
       "provenance": "provenance/companies/chinatelecom.tsv",
@@ -9184,9 +9184,9 @@
         }
       ],
       "license": "MIT",
-      "total": 4,
+      "total": 7,
       "counts": {
-        "DOMAIN-SUFFIX": 4
+        "DOMAIN-SUFFIX": 7
       },
       "excluded": 0,
       "provenance": "provenance/companies/haier.tsv",
@@ -9425,9 +9425,9 @@
         }
       ],
       "license": "MIT",
-      "total": 6,
+      "total": 8,
       "counts": {
-        "DOMAIN-SUFFIX": 6
+        "DOMAIN-SUFFIX": 8
       },
       "excluded": 0,
       "provenance": "provenance/companies/hisense.tsv",
@@ -9907,10 +9907,9 @@
         }
       ],
       "license": "MIT",
-      "total": 55,
+      "total": 56,
       "counts": {
-        "DOMAIN": 1,
-        "DOMAIN-SUFFIX": 54
+        "DOMAIN-SUFFIX": 56
       },
       "excluded": 0,
       "provenance": "provenance/companies/icloud.tsv",
@@ -10733,10 +10732,10 @@
         }
       ],
       "license": "MIT",
-      "total": 300,
+      "total": 301,
       "counts": {
         "DOMAIN": 48,
-        "DOMAIN-SUFFIX": 252
+        "DOMAIN-SUFFIX": 253
       },
       "excluded": 0,
       "provenance": "provenance/companies/mailru-group.tsv",
@@ -11095,9 +11094,9 @@
         }
       ],
       "license": "MIT",
-      "total": 10,
+      "total": 13,
       "counts": {
-        "DOMAIN-SUFFIX": 10
+        "DOMAIN-SUFFIX": 13
       },
       "excluded": 0,
       "provenance": "provenance/companies/midea.tsv",
@@ -12503,9 +12502,9 @@
         }
       ],
       "license": "MIT",
-      "total": 112,
+      "total": 117,
       "counts": {
-        "DOMAIN-SUFFIX": 112
+        "DOMAIN-SUFFIX": 117
       },
       "excluded": 0,
       "provenance": "provenance/companies/qihoo360.tsv",
@@ -16169,10 +16168,10 @@
         }
       ],
       "license": "MIT",
-      "total": 153,
+      "total": 154,
       "counts": {
         "DOMAIN": 9,
-        "DOMAIN-SUFFIX": 144
+        "DOMAIN-SUFFIX": 145
       },
       "excluded": 0,
       "provenance": "provenance/dev/dev-cn.tsv",
@@ -17041,9 +17040,9 @@
         }
       ],
       "license": "MIT",
-      "total": 2,
+      "total": 3,
       "counts": {
-        "DOMAIN-SUFFIX": 2
+        "DOMAIN-SUFFIX": 3
       },
       "excluded": 0,
       "provenance": "provenance/dev/gitee.tsv",
@@ -18735,9 +18734,9 @@
         }
       ],
       "license": "MIT",
-      "total": 3,
+      "total": 4,
       "counts": {
-        "DOMAIN-SUFFIX": 3
+        "DOMAIN-SUFFIX": 4
       },
       "excluded": 0,
       "provenance": "provenance/dev/oschina.tsv",
@@ -25027,10 +25026,10 @@
         }
       ],
       "license": "MIT + NONE",
-      "total": 999,
+      "total": 1001,
       "counts": {
         "DOMAIN": 99,
-        "DOMAIN-SUFFIX": 885,
+        "DOMAIN-SUFFIX": 887,
         "DOMAIN-REGEX": 3,
         "IP-CIDR": 12
       },
@@ -25107,10 +25106,10 @@
         }
       ],
       "license": "MIT",
-      "total": 371,
+      "total": 384,
       "counts": {
         "DOMAIN": 2,
-        "DOMAIN-SUFFIX": 368,
+        "DOMAIN-SUFFIX": 381,
         "DOMAIN-REGEX": 1
       },
       "excluded": 0,
@@ -27795,9 +27794,9 @@
         }
       ],
       "license": "MIT",
-      "total": 7,
+      "total": 9,
       "counts": {
-        "DOMAIN-SUFFIX": 7
+        "DOMAIN-SUFFIX": 9
       },
       "excluded": 0,
       "provenance": "provenance/games/yokaverse.tsv",
@@ -27932,9 +27931,9 @@
       "members": [
         "upstream/chnroutes2/chnroutes",
         "upstream/dler/domestic-ips",
-        "upstream/gaoyifan/china",
-        "upstream/gaoyifan/china46",
-        "upstream/gaoyifan/china6",
+        "upstream/gaoyifan/china-rir",
+        "upstream/gaoyifan/china-rir46",
+        "upstream/gaoyifan/china-rir6",
         "upstream/sukka/ip/china_ip",
         "upstream/sukka/ip/china_ip_ipv6"
       ],
@@ -27957,10 +27956,10 @@
         }
       ],
       "license": "CC-BY-SA-2.0 + CC-BY-SA-4.0 + MIT + NONE",
-      "total": 10133,
+      "total": 10125,
       "counts": {
         "IP-CIDR": 6689,
-        "IP-CIDR6": 3444
+        "IP-CIDR6": 3436
       },
       "excluded": 0,
       "provenance": "provenance/geoip/cn.tsv",
@@ -28013,10 +28012,10 @@
         }
       ],
       "license": "MIT",
-      "total": 188,
+      "total": 209,
       "counts": {
-        "IP-CIDR": 84,
-        "IP-CIDR6": 104
+        "IP-CIDR": 85,
+        "IP-CIDR6": 124
       },
       "excluded": 0,
       "provenance": "provenance/geoip/isp/cernet.tsv",
@@ -28064,9 +28063,9 @@
         }
       ],
       "license": "MIT",
-      "total": 3206,
+      "total": 3207,
       "counts": {
-        "IP-CIDR": 2801,
+        "IP-CIDR": 2802,
         "IP-CIDR6": 405
       },
       "excluded": 0,
@@ -28115,9 +28114,9 @@
         }
       ],
       "license": "MIT",
-      "total": 1225,
+      "total": 1222,
       "counts": {
-        "IP-CIDR": 1068,
+        "IP-CIDR": 1065,
         "IP-CIDR6": 157
       },
       "excluded": 0,
@@ -28166,9 +28165,9 @@
         }
       ],
       "license": "MIT",
-      "total": 50,
+      "total": 47,
       "counts": {
-        "IP-CIDR": 41,
+        "IP-CIDR": 38,
         "IP-CIDR6": 9
       },
       "excluded": 0,
@@ -28318,9 +28317,9 @@
         }
       ],
       "license": "MIT",
-      "total": 2471,
+      "total": 2469,
       "counts": {
-        "IP-CIDR": 1773,
+        "IP-CIDR": 1771,
         "IP-CIDR6": 698
       },
       "excluded": 0,
@@ -29141,9 +29140,9 @@
         }
       ],
       "license": "MIT",
-      "total": 19,
+      "total": 20,
       "counts": {
-        "DOMAIN-SUFFIX": 19
+        "DOMAIN-SUFFIX": 20
       },
       "excluded": 0,
       "provenance": "provenance/life/chinapost.tsv",
@@ -39628,10 +39627,10 @@
         }
       ],
       "license": "MIT",
-      "total": 300,
+      "total": 301,
       "counts": {
         "DOMAIN": 48,
-        "DOMAIN-SUFFIX": 252
+        "DOMAIN-SUFFIX": 253
       },
       "excluded": 0,
       "provenance": "provenance/misc/mailru.tsv",
@@ -42740,6 +42739,54 @@
           "site": {
             "file": "rr-site.dat",
             "tag": "misc/skyeng"
+          }
+        }
+      }
+    },
+    {
+      "name": "misc/skyworth",
+      "layer": "merged",
+      "folder": "misc",
+      "region": "cn",
+      "aliases": [],
+      "members": [
+        "upstream/v2fly/skyworth"
+      ],
+      "sources": [
+        {
+          "id": "v2fly",
+          "license": "MIT"
+        }
+      ],
+      "license": "MIT",
+      "total": 7,
+      "counts": {
+        "DOMAIN-SUFFIX": 7
+      },
+      "excluded": 0,
+      "provenance": "provenance/misc/skyworth.tsv",
+      "assert": {
+        "match": [],
+        "no_match": []
+      },
+      "formats": {
+        "standard": {
+          "path": "standard/misc/skyworth.list"
+        },
+        "surge": {
+          "path": "surge/misc/skyworth.list"
+        },
+        "mihomo": {
+          "path": "mihomo/misc/skyworth.list"
+        },
+        "sing-box": {
+          "path": "sing-box/misc/skyworth.json",
+          "binary": "sing-box/misc/skyworth.srs"
+        },
+        "xray": {
+          "site": {
+            "file": "rr-site.dat",
+            "tag": "misc/skyworth"
           }
         }
       }
@@ -46322,9 +46369,9 @@
         }
       ],
       "license": "AGPL-3.0 + MIT",
-      "total": 4967,
+      "total": 4969,
       "counts": {
-        "DOMAIN": 3466,
+        "DOMAIN": 3468,
         "DOMAIN-SUFFIX": 1417,
         "DOMAIN-KEYWORD": 20,
         "DOMAIN-WILDCARD": 61,
@@ -46385,10 +46432,10 @@
         }
       ],
       "license": "AGPL-3.0 + MIT",
-      "total": 120,
+      "total": 134,
       "counts": {
-        "DOMAIN": 4,
-        "DOMAIN-SUFFIX": 115,
+        "DOMAIN": 11,
+        "DOMAIN-SUFFIX": 122,
         "DOMAIN-WILDCARD": 1
       },
       "excluded": 0,
@@ -47451,9 +47498,9 @@
         }
       ],
       "license": "AGPL-3.0",
-      "total": 1989,
+      "total": 1991,
       "counts": {
-        "DOMAIN": 1432,
+        "DOMAIN": 1434,
         "DOMAIN-SUFFIX": 536,
         "DOMAIN-WILDCARD": 9,
         "IP-CIDR": 4,
@@ -53610,9 +53657,9 @@
         }
       ],
       "license": "MIT",
-      "total": 44,
+      "total": 47,
       "counts": {
-        "DOMAIN-SUFFIX": 44
+        "DOMAIN-SUFFIX": 47
       },
       "excluded": 0,
       "provenance": "provenance/news/cctv.tsv",
@@ -56072,10 +56119,10 @@
         }
       ],
       "license": "MIT",
-      "total": 503,
+      "total": 506,
       "counts": {
         "DOMAIN": 3,
-        "DOMAIN-SUFFIX": 500
+        "DOMAIN-SUFFIX": 503
       },
       "excluded": 0,
       "provenance": "provenance/news/news-cn.tsv",
@@ -58555,10 +58602,10 @@
         }
       ],
       "license": "AGPL-3.0 + MIT + NONE",
-      "total": 27053,
+      "total": 27062,
       "counts": {
-        "DOMAIN": 1455,
-        "DOMAIN-SUFFIX": 25370,
+        "DOMAIN": 1451,
+        "DOMAIN-SUFFIX": 25383,
         "DOMAIN-KEYWORD": 9,
         "DOMAIN-REGEX": 158,
         "IP-CIDR": 57,
@@ -60623,10 +60670,10 @@
         }
       ],
       "license": "MIT",
-      "total": 298,
+      "total": 310,
       "counts": {
         "DOMAIN": 3,
-        "DOMAIN-SUFFIX": 295
+        "DOMAIN-SUFFIX": 307
       },
       "excluded": 0,
       "provenance": "provenance/scholar/scholar-cn.tsv",
@@ -61302,9 +61349,9 @@
         }
       ],
       "license": "MIT",
-      "total": 12,
+      "total": 15,
       "counts": {
-        "DOMAIN-SUFFIX": 12
+        "DOMAIN-SUFFIX": 15
       },
       "excluded": 0,
       "provenance": "provenance/scholar/xueersi.tsv",
@@ -62605,9 +62652,9 @@
         }
       ],
       "license": "MIT",
-      "total": 4,
+      "total": 5,
       "counts": {
-        "DOMAIN-SUFFIX": 4
+        "DOMAIN-SUFFIX": 5
       },
       "excluded": 0,
       "provenance": "provenance/social/hupu.tsv",
@@ -64462,9 +64509,9 @@
         }
       ],
       "license": "MIT",
-      "total": 231,
+      "total": 234,
       "counts": {
-        "DOMAIN-SUFFIX": 231
+        "DOMAIN-SUFFIX": 234
       },
       "excluded": 0,
       "provenance": "provenance/social/social-cn.tsv",
@@ -71680,10 +71727,10 @@
         }
       ],
       "license": "AGPL-3.0 + MIT + NONE",
-      "total": 726,
+      "total": 730,
       "counts": {
         "DOMAIN": 24,
-        "DOMAIN-SUFFIX": 679,
+        "DOMAIN-SUFFIX": 683,
         "IP-CIDR": 17,
         "USER-AGENT": 6
       },
@@ -73776,9 +73823,9 @@
       "source": "chnroutes2",
       "origin": "chnroutes.txt",
       "license": "CC-BY-SA-4.0",
-      "total": 3882,
+      "total": 3874,
       "counts": {
-        "IP-CIDR": 3882
+        "IP-CIDR": 3874
       },
       "notes": {},
       "formats": {
@@ -76469,9 +76516,9 @@
       "source": "gaoyifan",
       "origin": "cernet.txt",
       "license": "MIT",
-      "total": 84,
+      "total": 85,
       "counts": {
-        "IP-CIDR": 84
+        "IP-CIDR": 85
       },
       "notes": {},
       "formats": {
@@ -76503,10 +76550,10 @@
       "source": "gaoyifan",
       "origin": "cernet46.txt",
       "license": "MIT",
-      "total": 188,
+      "total": 209,
       "counts": {
-        "IP-CIDR": 84,
-        "IP-CIDR6": 104
+        "IP-CIDR": 85,
+        "IP-CIDR6": 124
       },
       "notes": {},
       "formats": {
@@ -76538,9 +76585,9 @@
       "source": "gaoyifan",
       "origin": "cernet6.txt",
       "license": "MIT",
-      "total": 104,
+      "total": 124,
       "counts": {
-        "IP-CIDR6": 104
+        "IP-CIDR6": 124
       },
       "notes": {},
       "formats": {
@@ -76572,9 +76619,9 @@
       "source": "gaoyifan",
       "origin": "china.txt",
       "license": "MIT",
-      "total": 6226,
+      "total": 4133,
       "counts": {
-        "IP-CIDR": 6226
+        "IP-CIDR": 4133
       },
       "notes": {},
       "formats": {
@@ -76600,16 +76647,119 @@
       }
     },
     {
+      "name": "upstream/gaoyifan/china-rir",
+      "layer": "upstream",
+      "folder": "upstream",
+      "source": "gaoyifan",
+      "origin": "china-rir.txt",
+      "license": "MIT",
+      "total": 6234,
+      "counts": {
+        "IP-CIDR": 6234
+      },
+      "notes": {},
+      "formats": {
+        "standard": {
+          "path": "standard/upstream/gaoyifan/china-rir.list"
+        },
+        "surge": {
+          "path": "surge/upstream/gaoyifan/china-rir.list"
+        },
+        "mihomo": {
+          "path": "mihomo/upstream/gaoyifan/china-rir.list"
+        },
+        "sing-box": {
+          "path": "sing-box/upstream/gaoyifan/china-rir.json",
+          "binary": "sing-box/upstream/gaoyifan/china-rir.srs"
+        },
+        "xray": {
+          "ip": {
+            "file": "rr-ip.dat",
+            "tag": "upstream/gaoyifan/china-rir"
+          }
+        }
+      }
+    },
+    {
+      "name": "upstream/gaoyifan/china-rir46",
+      "layer": "upstream",
+      "folder": "upstream",
+      "source": "gaoyifan",
+      "origin": "china-rir46.txt",
+      "license": "MIT",
+      "total": 9670,
+      "counts": {
+        "IP-CIDR": 6234,
+        "IP-CIDR6": 3436
+      },
+      "notes": {},
+      "formats": {
+        "standard": {
+          "path": "standard/upstream/gaoyifan/china-rir46.list"
+        },
+        "surge": {
+          "path": "surge/upstream/gaoyifan/china-rir46.list"
+        },
+        "mihomo": {
+          "path": "mihomo/upstream/gaoyifan/china-rir46.list"
+        },
+        "sing-box": {
+          "path": "sing-box/upstream/gaoyifan/china-rir46.json",
+          "binary": "sing-box/upstream/gaoyifan/china-rir46.srs"
+        },
+        "xray": {
+          "ip": {
+            "file": "rr-ip.dat",
+            "tag": "upstream/gaoyifan/china-rir46"
+          }
+        }
+      }
+    },
+    {
+      "name": "upstream/gaoyifan/china-rir6",
+      "layer": "upstream",
+      "folder": "upstream",
+      "source": "gaoyifan",
+      "origin": "china-rir6.txt",
+      "license": "MIT",
+      "total": 3436,
+      "counts": {
+        "IP-CIDR6": 3436
+      },
+      "notes": {},
+      "formats": {
+        "standard": {
+          "path": "standard/upstream/gaoyifan/china-rir6.list"
+        },
+        "surge": {
+          "path": "surge/upstream/gaoyifan/china-rir6.list"
+        },
+        "mihomo": {
+          "path": "mihomo/upstream/gaoyifan/china-rir6.list"
+        },
+        "sing-box": {
+          "path": "sing-box/upstream/gaoyifan/china-rir6.json",
+          "binary": "sing-box/upstream/gaoyifan/china-rir6.srs"
+        },
+        "xray": {
+          "ip": {
+            "file": "rr-ip.dat",
+            "tag": "upstream/gaoyifan/china-rir6"
+          }
+        }
+      }
+    },
+    {
       "name": "upstream/gaoyifan/china46",
       "layer": "upstream",
       "folder": "upstream",
       "source": "gaoyifan",
       "origin": "china46.txt",
       "license": "MIT",
-      "total": 9670,
+      "total": 5402,
       "counts": {
-        "IP-CIDR": 6226,
-        "IP-CIDR6": 3444
+        "IP-CIDR": 4133,
+        "IP-CIDR6": 1269
       },
       "notes": {},
       "formats": {
@@ -76641,9 +76791,9 @@
       "source": "gaoyifan",
       "origin": "china6.txt",
       "license": "MIT",
-      "total": 3444,
+      "total": 1269,
       "counts": {
-        "IP-CIDR6": 3444
+        "IP-CIDR6": 1269
       },
       "notes": {},
       "formats": {
@@ -76675,9 +76825,9 @@
       "source": "gaoyifan",
       "origin": "chinanet.txt",
       "license": "MIT",
-      "total": 2801,
+      "total": 2802,
       "counts": {
-        "IP-CIDR": 2801
+        "IP-CIDR": 2802
       },
       "notes": {},
       "formats": {
@@ -76709,9 +76859,9 @@
       "source": "gaoyifan",
       "origin": "chinanet46.txt",
       "license": "MIT",
-      "total": 3206,
+      "total": 3207,
       "counts": {
-        "IP-CIDR": 2801,
+        "IP-CIDR": 2802,
         "IP-CIDR6": 405
       },
       "notes": {},
@@ -76778,9 +76928,9 @@
       "source": "gaoyifan",
       "origin": "cmcc.txt",
       "license": "MIT",
-      "total": 1068,
+      "total": 1065,
       "counts": {
-        "IP-CIDR": 1068
+        "IP-CIDR": 1065
       },
       "notes": {},
       "formats": {
@@ -76812,9 +76962,9 @@
       "source": "gaoyifan",
       "origin": "cmcc46.txt",
       "license": "MIT",
-      "total": 1225,
+      "total": 1222,
       "counts": {
-        "IP-CIDR": 1068,
+        "IP-CIDR": 1065,
         "IP-CIDR6": 157
       },
       "notes": {},
@@ -76881,9 +77031,9 @@
       "source": "gaoyifan",
       "origin": "cstnet.txt",
       "license": "MIT",
-      "total": 41,
+      "total": 38,
       "counts": {
-        "IP-CIDR": 41
+        "IP-CIDR": 38
       },
       "notes": {},
       "formats": {
@@ -76915,9 +77065,9 @@
       "source": "gaoyifan",
       "origin": "cstnet46.txt",
       "license": "MIT",
-      "total": 50,
+      "total": 47,
       "counts": {
-        "IP-CIDR": 41,
+        "IP-CIDR": 38,
         "IP-CIDR6": 9
       },
       "notes": {},
@@ -77155,9 +77305,9 @@
       "source": "gaoyifan",
       "origin": "unicom.txt",
       "license": "MIT",
-      "total": 1773,
+      "total": 1771,
       "counts": {
-        "IP-CIDR": 1773
+        "IP-CIDR": 1771
       },
       "notes": {},
       "formats": {
@@ -77189,9 +77339,9 @@
       "source": "gaoyifan",
       "origin": "unicom46.txt",
       "license": "MIT",
-      "total": 2471,
+      "total": 2469,
       "counts": {
-        "IP-CIDR": 1773,
+        "IP-CIDR": 1771,
         "IP-CIDR6": 698
       },
       "notes": {},
@@ -77332,9 +77482,9 @@
       "source": "sukka",
       "origin": "List/domainset/cdn.conf",
       "license": "AGPL-3.0",
-      "total": 4697,
+      "total": 4699,
       "counts": {
-        "DOMAIN": 3463,
+        "DOMAIN": 3465,
         "DOMAIN-SUFFIX": 1234
       },
       "notes": {},
@@ -77367,9 +77517,9 @@
       "source": "sukka",
       "origin": "List/domainset/download.conf",
       "license": "AGPL-3.0",
-      "total": 1969,
+      "total": 1971,
       "counts": {
-        "DOMAIN": 1433,
+        "DOMAIN": 1435,
         "DOMAIN-SUFFIX": 536
       },
       "notes": {},
@@ -77471,9 +77621,9 @@
       "source": "sukka",
       "origin": "List/domainset/speedtest.conf",
       "license": "AGPL-3.0",
-      "total": 3517,
+      "total": 3518,
       "counts": {
-        "DOMAIN": 3404,
+        "DOMAIN": 3405,
         "DOMAIN-SUFFIX": 113
       },
       "notes": {},
@@ -77506,10 +77656,10 @@
       "source": "sukka",
       "origin": "List/ip/ai.conf",
       "license": "AGPL-3.0",
-      "total": 444,
+      "total": 575,
       "counts": {
         "DOMAIN": 1,
-        "IP-CIDR": 442,
+        "IP-CIDR": 573,
         "IP-ASN": 1
       },
       "notes": {},
@@ -77630,10 +77780,10 @@
       "source": "sukka",
       "origin": "List/ip/china_ip.conf",
       "license": "CC-BY-SA-2.0",
-      "total": 3891,
+      "total": 3879,
       "counts": {
         "DOMAIN": 1,
-        "IP-CIDR": 3890
+        "IP-CIDR": 3878
       },
       "notes": {},
       "formats": {
@@ -77669,10 +77819,10 @@
       "source": "sukka",
       "origin": "List/ip/china_ip_ipv6.conf",
       "license": "CC-BY-SA-2.0",
-      "total": 3445,
+      "total": 1270,
       "counts": {
         "DOMAIN": 1,
-        "IP-CIDR6": 3444
+        "IP-CIDR6": 1269
       },
       "notes": {},
       "formats": {
@@ -78265,10 +78415,10 @@
       "source": "sukka",
       "origin": "List/non_ip/ai.conf",
       "license": "AGPL-3.0",
-      "total": 60,
+      "total": 61,
       "counts": {
         "DOMAIN": 21,
-        "DOMAIN-SUFFIX": 36,
+        "DOMAIN-SUFFIX": 37,
         "DOMAIN-KEYWORD": 2,
         "URL-REGEX": 1
       },
@@ -78599,10 +78749,10 @@
       "source": "sukka",
       "origin": "List/non_ip/domestic_cdn.conf",
       "license": "AGPL-3.0",
-      "total": 22,
+      "total": 36,
       "counts": {
-        "DOMAIN": 5,
-        "DOMAIN-SUFFIX": 16,
+        "DOMAIN": 12,
+        "DOMAIN-SUFFIX": 23,
         "DOMAIN-WILDCARD": 1
       },
       "notes": {},
@@ -78715,10 +78865,10 @@
       "source": "sukka",
       "origin": "List/non_ip/global.conf",
       "license": "AGPL-3.0",
-      "total": 1277,
+      "total": 1279,
       "counts": {
         "DOMAIN": 8,
-        "DOMAIN-SUFFIX": 1259,
+        "DOMAIN-SUFFIX": 1261,
         "DOMAIN-KEYWORD": 9,
         "USER-AGENT": 1
       },
@@ -81935,10 +82085,10 @@
       "source": "v2fly",
       "origin": "data/alibaba",
       "license": "MIT",
-      "total": 468,
+      "total": 469,
       "counts": {
         "DOMAIN": 5,
-        "DOMAIN-SUFFIX": 463
+        "DOMAIN-SUFFIX": 464
       },
       "notes": {},
       "formats": {
@@ -81970,9 +82120,9 @@
       "source": "v2fly",
       "origin": "data/alibaba@!cn",
       "license": "MIT",
-      "total": 38,
+      "total": 39,
       "counts": {
-        "DOMAIN-SUFFIX": 38
+        "DOMAIN-SUFFIX": 39
       },
       "notes": {},
       "formats": {
@@ -82106,10 +82256,10 @@
       "source": "v2fly",
       "origin": "data/alibabacloud",
       "license": "MIT",
-      "total": 12,
+      "total": 13,
       "counts": {
         "DOMAIN": 4,
-        "DOMAIN-SUFFIX": 8
+        "DOMAIN-SUFFIX": 9
       },
       "notes": {},
       "formats": {
@@ -82141,9 +82291,9 @@
       "source": "v2fly",
       "origin": "data/alibabacloud@!cn",
       "license": "MIT",
-      "total": 8,
+      "total": 9,
       "counts": {
-        "DOMAIN-SUFFIX": 8
+        "DOMAIN-SUFFIX": 9
       },
       "notes": {},
       "formats": {
@@ -83799,10 +83949,10 @@
       "source": "v2fly",
       "origin": "data/apple",
       "license": "MIT",
-      "total": 1701,
+      "total": 1706,
       "counts": {
-        "DOMAIN": 255,
-        "DOMAIN-SUFFIX": 1446
+        "DOMAIN": 251,
+        "DOMAIN-SUFFIX": 1455
       },
       "notes": {},
       "formats": {
@@ -90013,10 +90163,10 @@
       "source": "v2fly",
       "origin": "data/category-ai-cn",
       "license": "MIT",
-      "total": 129,
+      "total": 133,
       "counts": {
         "DOMAIN": 2,
-        "DOMAIN-SUFFIX": 127
+        "DOMAIN-SUFFIX": 131
       },
       "notes": {},
       "formats": {
@@ -90901,6 +91051,76 @@
       }
     },
     {
+      "name": "upstream/v2fly/category-cn-expat",
+      "layer": "upstream",
+      "folder": "upstream",
+      "source": "v2fly",
+      "origin": "data/category-cn-expat",
+      "license": "MIT",
+      "total": 384,
+      "counts": {
+        "DOMAIN": 10,
+        "DOMAIN-SUFFIX": 374
+      },
+      "notes": {},
+      "formats": {
+        "standard": {
+          "path": "standard/upstream/v2fly/category-cn-expat.list"
+        },
+        "surge": {
+          "path": "surge/upstream/v2fly/category-cn-expat.list"
+        },
+        "mihomo": {
+          "path": "mihomo/upstream/v2fly/category-cn-expat.list"
+        },
+        "sing-box": {
+          "path": "sing-box/upstream/v2fly/category-cn-expat.json",
+          "binary": "sing-box/upstream/v2fly/category-cn-expat.srs"
+        },
+        "xray": {
+          "site": {
+            "file": "rr-site.dat",
+            "tag": "upstream/v2fly/category-cn-expat"
+          }
+        }
+      }
+    },
+    {
+      "name": "upstream/v2fly/category-cn-expat@!cn",
+      "layer": "upstream",
+      "folder": "upstream",
+      "source": "v2fly",
+      "origin": "data/category-cn-expat@!cn",
+      "license": "MIT",
+      "total": 384,
+      "counts": {
+        "DOMAIN": 10,
+        "DOMAIN-SUFFIX": 374
+      },
+      "notes": {},
+      "formats": {
+        "standard": {
+          "path": "standard/upstream/v2fly/category-cn-expat@!cn.list"
+        },
+        "surge": {
+          "path": "surge/upstream/v2fly/category-cn-expat@!cn.list"
+        },
+        "mihomo": {
+          "path": "mihomo/upstream/v2fly/category-cn-expat@!cn.list"
+        },
+        "sing-box": {
+          "path": "sing-box/upstream/v2fly/category-cn-expat@!cn.json",
+          "binary": "sing-box/upstream/v2fly/category-cn-expat@!cn.srs"
+        },
+        "xray": {
+          "site": {
+            "file": "rr-site.dat",
+            "tag": "upstream/v2fly/category-cn-expat_at_!cn"
+          }
+        }
+      }
+    },
+    {
       "name": "upstream/v2fly/category-collaborate-cn",
       "layer": "upstream",
       "folder": "upstream",
@@ -91010,10 +91230,10 @@
       "source": "v2fly",
       "origin": "data/category-companies",
       "license": "MIT",
-      "total": 8676,
+      "total": 8683,
       "counts": {
-        "DOMAIN": 982,
-        "DOMAIN-SUFFIX": 7688,
+        "DOMAIN": 978,
+        "DOMAIN-SUFFIX": 7699,
         "DOMAIN-REGEX": 6
       },
       "notes": {},
@@ -91049,10 +91269,10 @@
       "source": "v2fly",
       "origin": "data/category-companies@!cn",
       "license": "MIT",
-      "total": 15,
+      "total": 16,
       "counts": {
         "DOMAIN": 7,
-        "DOMAIN-SUFFIX": 8
+        "DOMAIN-SUFFIX": 9
       },
       "notes": {},
       "formats": {
@@ -91407,10 +91627,10 @@
       "source": "v2fly",
       "origin": "data/category-dev-cn",
       "license": "MIT",
-      "total": 147,
+      "total": 148,
       "counts": {
         "DOMAIN": 9,
-        "DOMAIN-SUFFIX": 138
+        "DOMAIN-SUFFIX": 139
       },
       "notes": {},
       "formats": {
@@ -91924,10 +92144,10 @@
       "source": "v2fly",
       "origin": "data/category-education-cn",
       "license": "MIT",
-      "total": 202,
+      "total": 214,
       "counts": {
         "DOMAIN": 3,
-        "DOMAIN-SUFFIX": 199
+        "DOMAIN-SUFFIX": 211
       },
       "notes": {},
       "formats": {
@@ -92271,10 +92491,10 @@
       "source": "v2fly",
       "origin": "data/category-entertainment-cn",
       "license": "MIT",
-      "total": 945,
+      "total": 962,
       "counts": {
         "DOMAIN": 23,
-        "DOMAIN-SUFFIX": 921,
+        "DOMAIN-SUFFIX": 938,
         "DOMAIN-REGEX": 1
       },
       "notes": {},
@@ -92733,10 +92953,10 @@
       "source": "v2fly",
       "origin": "data/category-flight-simulator",
       "license": "MIT",
-      "total": 79,
+      "total": 81,
       "counts": {
         "DOMAIN": 2,
-        "DOMAIN-SUFFIX": 77
+        "DOMAIN-SUFFIX": 79
       },
       "notes": {},
       "formats": {
@@ -93178,10 +93398,10 @@
       "source": "v2fly",
       "origin": "data/category-games",
       "license": "MIT",
-      "total": 1190,
+      "total": 1203,
       "counts": {
         "DOMAIN": 99,
-        "DOMAIN-SUFFIX": 1087,
+        "DOMAIN-SUFFIX": 1100,
         "DOMAIN-REGEX": 4
       },
       "notes": {},
@@ -93364,10 +93584,10 @@
       "source": "v2fly",
       "origin": "data/category-games-cn",
       "license": "MIT",
-      "total": 300,
+      "total": 313,
       "counts": {
         "DOMAIN": 2,
-        "DOMAIN-SUFFIX": 297,
+        "DOMAIN-SUFFIX": 310,
         "DOMAIN-REGEX": 1
       },
       "notes": {},
@@ -93992,9 +94212,9 @@
       "source": "v2fly",
       "origin": "data/category-logistics-cn",
       "license": "MIT",
-      "total": 158,
+      "total": 160,
       "counts": {
-        "DOMAIN-SUFFIX": 158
+        "DOMAIN-SUFFIX": 160
       },
       "notes": {},
       "formats": {
@@ -94129,10 +94349,10 @@
       "source": "v2fly",
       "origin": "data/category-media-cn",
       "license": "MIT",
-      "total": 461,
+      "total": 464,
       "counts": {
         "DOMAIN": 1,
-        "DOMAIN-SUFFIX": 460
+        "DOMAIN-SUFFIX": 463
       },
       "notes": {},
       "formats": {
@@ -95512,10 +95732,10 @@
       "source": "v2fly",
       "origin": "data/category-ru",
       "license": "MIT",
-      "total": 2455,
+      "total": 2456,
       "counts": {
         "DOMAIN": 236,
-        "DOMAIN-SUFFIX": 2219
+        "DOMAIN-SUFFIX": 2220
       },
       "notes": {},
       "formats": {
@@ -96030,9 +96250,9 @@
       "source": "v2fly",
       "origin": "data/category-social-media-cn",
       "license": "MIT",
-      "total": 114,
+      "total": 117,
       "counts": {
-        "DOMAIN-SUFFIX": 114
+        "DOMAIN-SUFFIX": 117
       },
       "notes": {},
       "formats": {
@@ -97035,9 +97255,9 @@
       "source": "v2fly",
       "origin": "data/cctv",
       "license": "MIT",
-      "total": 44,
+      "total": 47,
       "counts": {
-        "DOMAIN-SUFFIX": 44
+        "DOMAIN-SUFFIX": 47
       },
       "notes": {},
       "formats": {
@@ -97647,9 +97867,9 @@
       "source": "v2fly",
       "origin": "data/chinamobile",
       "license": "MIT",
-      "total": 39,
+      "total": 41,
       "counts": {
-        "DOMAIN-SUFFIX": 39
+        "DOMAIN-SUFFIX": 41
       },
       "notes": {},
       "formats": {
@@ -97749,9 +97969,9 @@
       "source": "v2fly",
       "origin": "data/chinapost",
       "license": "MIT",
-      "total": 19,
+      "total": 20,
       "counts": {
-        "DOMAIN-SUFFIX": 19
+        "DOMAIN-SUFFIX": 20
       },
       "notes": {},
       "formats": {
@@ -97851,9 +98071,9 @@
       "source": "v2fly",
       "origin": "data/chinatelecom",
       "license": "MIT",
-      "total": 21,
+      "total": 22,
       "counts": {
-        "DOMAIN-SUFFIX": 21
+        "DOMAIN-SUFFIX": 22
       },
       "notes": {},
       "formats": {
@@ -99042,10 +99262,10 @@
       "source": "v2fly",
       "origin": "data/cn",
       "license": "MIT",
-      "total": 8571,
+      "total": 8667,
       "counts": {
         "DOMAIN": 69,
-        "DOMAIN-SUFFIX": 8499,
+        "DOMAIN-SUFFIX": 8595,
         "DOMAIN-REGEX": 3
       },
       "notes": {},
@@ -107899,10 +108119,10 @@
       "source": "v2fly",
       "origin": "data/geolocation-!cn",
       "license": "MIT",
-      "total": 26060,
+      "total": 26067,
       "counts": {
-        "DOMAIN": 1439,
-        "DOMAIN-SUFFIX": 24463,
+        "DOMAIN": 1435,
+        "DOMAIN-SUFFIX": 24474,
         "DOMAIN-REGEX": 158
       },
       "notes": {},
@@ -107938,10 +108158,10 @@
       "source": "v2fly",
       "origin": "data/geolocation-!cn@!cn",
       "license": "MIT",
-      "total": 65,
+      "total": 66,
       "counts": {
         "DOMAIN": 13,
-        "DOMAIN-SUFFIX": 52
+        "DOMAIN-SUFFIX": 53
       },
       "notes": {},
       "formats": {
@@ -108082,10 +108302,10 @@
       "source": "v2fly",
       "origin": "data/geolocation-cn",
       "license": "MIT",
-      "total": 8540,
+      "total": 8636,
       "counts": {
         "DOMAIN": 69,
-        "DOMAIN-SUFFIX": 8468,
+        "DOMAIN-SUFFIX": 8564,
         "DOMAIN-REGEX": 3
       },
       "notes": {},
@@ -108571,9 +108791,9 @@
       "source": "v2fly",
       "origin": "data/gitee",
       "license": "MIT",
-      "total": 2,
+      "total": 3,
       "counts": {
-        "DOMAIN-SUFFIX": 2
+        "DOMAIN-SUFFIX": 3
       },
       "notes": {},
       "formats": {
@@ -110440,9 +110660,9 @@
       "source": "v2fly",
       "origin": "data/haier",
       "license": "MIT",
-      "total": 4,
+      "total": 7,
       "counts": {
-        "DOMAIN-SUFFIX": 4
+        "DOMAIN-SUFFIX": 7
       },
       "notes": {},
       "formats": {
@@ -111258,9 +111478,9 @@
       "source": "v2fly",
       "origin": "data/hisense",
       "license": "MIT",
-      "total": 6,
+      "total": 8,
       "counts": {
-        "DOMAIN-SUFFIX": 6
+        "DOMAIN-SUFFIX": 8
       },
       "notes": {},
       "formats": {
@@ -112797,9 +113017,9 @@
       "source": "v2fly",
       "origin": "data/hupu",
       "license": "MIT",
-      "total": 4,
+      "total": 5,
       "counts": {
-        "DOMAIN-SUFFIX": 4
+        "DOMAIN-SUFFIX": 5
       },
       "notes": {},
       "formats": {
@@ -113171,10 +113391,9 @@
       "source": "v2fly",
       "origin": "data/icloud",
       "license": "MIT",
-      "total": 55,
+      "total": 56,
       "counts": {
-        "DOMAIN": 1,
-        "DOMAIN-SUFFIX": 54
+        "DOMAIN-SUFFIX": 56
       },
       "notes": {},
       "formats": {
@@ -119792,10 +120011,10 @@
       "source": "v2fly",
       "origin": "data/mailru",
       "license": "MIT",
-      "total": 300,
+      "total": 301,
       "counts": {
         "DOMAIN": 48,
-        "DOMAIN-SUFFIX": 252
+        "DOMAIN-SUFFIX": 253
       },
       "notes": {},
       "formats": {
@@ -119827,10 +120046,10 @@
       "source": "v2fly",
       "origin": "data/mailru-group",
       "license": "MIT",
-      "total": 300,
+      "total": 301,
       "counts": {
         "DOMAIN": 48,
-        "DOMAIN-SUFFIX": 252
+        "DOMAIN-SUFFIX": 253
       },
       "notes": {},
       "formats": {
@@ -121540,9 +121759,9 @@
       "source": "v2fly",
       "origin": "data/midea",
       "license": "MIT",
-      "total": 10,
+      "total": 13,
       "counts": {
-        "DOMAIN-SUFFIX": 10
+        "DOMAIN-SUFFIX": 13
       },
       "notes": {},
       "formats": {
@@ -127270,9 +127489,9 @@
       "source": "v2fly",
       "origin": "data/oschina",
       "license": "MIT",
-      "total": 3,
+      "total": 4,
       "counts": {
-        "DOMAIN-SUFFIX": 3
+        "DOMAIN-SUFFIX": 4
       },
       "notes": {},
       "formats": {
@@ -130352,9 +130571,9 @@
       "source": "v2fly",
       "origin": "data/qihoo360",
       "license": "MIT",
-      "total": 112,
+      "total": 117,
       "counts": {
-        "DOMAIN-SUFFIX": 112
+        "DOMAIN-SUFFIX": 117
       },
       "notes": {},
       "formats": {
@@ -134705,6 +134924,40 @@
           "site": {
             "file": "rr-site.dat",
             "tag": "upstream/v2fly/skyperfect"
+          }
+        }
+      }
+    },
+    {
+      "name": "upstream/v2fly/skyworth",
+      "layer": "upstream",
+      "folder": "upstream",
+      "source": "v2fly",
+      "origin": "data/skyworth",
+      "license": "MIT",
+      "total": 7,
+      "counts": {
+        "DOMAIN-SUFFIX": 7
+      },
+      "notes": {},
+      "formats": {
+        "standard": {
+          "path": "standard/upstream/v2fly/skyworth.list"
+        },
+        "surge": {
+          "path": "surge/upstream/v2fly/skyworth.list"
+        },
+        "mihomo": {
+          "path": "mihomo/upstream/v2fly/skyworth.list"
+        },
+        "sing-box": {
+          "path": "sing-box/upstream/v2fly/skyworth.json",
+          "binary": "sing-box/upstream/v2fly/skyworth.srs"
+        },
+        "xray": {
+          "site": {
+            "file": "rr-site.dat",
+            "tag": "upstream/v2fly/skyworth"
           }
         }
       }
@@ -146727,9 +146980,9 @@
       "source": "v2fly",
       "origin": "data/xueersi",
       "license": "MIT",
-      "total": 12,
+      "total": 15,
       "counts": {
-        "DOMAIN-SUFFIX": 12
+        "DOMAIN-SUFFIX": 15
       },
       "notes": {},
       "formats": {
@@ -147241,9 +147494,9 @@
       "source": "v2fly",
       "origin": "data/yokaverse",
       "license": "MIT",
-      "total": 7,
+      "total": 9,
       "counts": {
-        "DOMAIN-SUFFIX": 7
+        "DOMAIN-SUFFIX": 9
       },
       "notes": {},
       "formats": {

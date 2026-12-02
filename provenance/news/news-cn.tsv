@@ -65,6 +65,7 @@ DOMAIN-SUFFIX	ccreports.com.cn	upstream/v2fly/category-media-cn
 DOMAIN-SUFFIX	cctime.com	upstream/v2fly/category-media-cn
 DOMAIN-SUFFIX	cctv.cn	upstream/v2fly/category-media-cn,upstream/v2fly/cctv
 DOMAIN-SUFFIX	cctv.com	upstream/v2fly/category-media-cn,upstream/v2fly/cctv
+DOMAIN-SUFFIX	cctv.com.cn	upstream/v2fly/category-media-cn,upstream/v2fly/cctv
 DOMAIN-SUFFIX	cctv4g.com	upstream/v2fly/category-media-cn,upstream/v2fly/cctv
 DOMAIN-SUFFIX	cctvlib.cn	upstream/v2fly/category-media-cn,upstream/v2fly/cctv
 DOMAIN-SUFFIX	cctvlib.com.cn	upstream/v2fly/category-media-cn,upstream/v2fly/cctv
@@ -105,6 +106,7 @@ DOMAIN-SUFFIX	cih-index.com	upstream/v2fly/category-media-cn
 DOMAIN-SUFFIX	citv.net.cn	upstream/v2fly/category-media-cn,upstream/v2fly/cctv
 DOMAIN-SUFFIX	ckxx.net	upstream/v2fly/category-media-cn
 DOMAIN-SUFFIX	cls.cn	upstream/v2fly/category-media-cn,upstream/v2fly/jiemian
+DOMAIN-SUFFIX	cmgadx.com	upstream/v2fly/category-media-cn,upstream/v2fly/cctv
 DOMAIN-SUFFIX	cneo.com.cn	upstream/v2fly/category-media-cn
 DOMAIN-SUFFIX	cnfol.com	upstream/v2fly/category-media-cn
 DOMAIN-SUFFIX	cnfolimg.com	upstream/v2fly/category-media-cn
@@ -481,6 +483,7 @@ DOMAIN-SUFFIX	ynet.cn	upstream/v2fly/category-media-cn,upstream/v2fly/ynet
 DOMAIN-SUFFIX	ynet.com	upstream/v2fly/category-media-cn,upstream/v2fly/ynet
 DOMAIN-SUFFIX	ynet.com.cn	upstream/v2fly/category-media-cn,upstream/v2fly/ynet
 DOMAIN-SUFFIX	youth.cn	upstream/v2fly/category-media-cn
+DOMAIN-SUFFIX	yspapp.cn	upstream/v2fly/category-media-cn,upstream/v2fly/cctv
 DOMAIN-SUFFIX	yundzh.com	upstream/v2fly/category-media-cn
 DOMAIN-SUFFIX	yunnan.cn	upstream/v2fly/category-media-cn
 DOMAIN-SUFFIX	yzwb.net	upstream/v2fly/category-media-cn

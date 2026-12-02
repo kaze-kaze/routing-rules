@@ -2,7 +2,8 @@
 # layer: upstream
 # origin: v2fly:data/oschina
 # license: MIT
-# rules: 3
+# rules: 4
 DOMAIN-SUFFIX,gitee.com
 DOMAIN-SUFFIX,gitee.io
+DOMAIN-SUFFIX,giteeusercontent.com
 DOMAIN-SUFFIX,oschina.net

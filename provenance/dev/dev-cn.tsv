@@ -61,6 +61,7 @@ DOMAIN-SUFFIX	gitcode.com	upstream/v2fly/category-dev-cn,upstream/v2fly/csdn
 DOMAIN-SUFFIX	gitcode.net	upstream/v2fly/category-dev-cn,upstream/v2fly/csdn
 DOMAIN-SUFFIX	gitee.com	upstream/v2fly/category-dev-cn,upstream/v2fly/gitee,upstream/v2fly/oschina
 DOMAIN-SUFFIX	gitee.io	upstream/v2fly/category-dev-cn,upstream/v2fly/gitee,upstream/v2fly/oschina
+DOMAIN-SUFFIX	giteeusercontent.com	upstream/v2fly/category-dev-cn,upstream/v2fly/gitee,upstream/v2fly/oschina
 DOMAIN-SUFFIX	gneec.com	upstream/v2fly/category-dev-cn,upstream/v2fly/huawei-dev
 DOMAIN-SUFFIX	gneec.com.cn	upstream/v2fly/category-dev-cn,upstream/v2fly/huawei-dev
 DOMAIN-SUFFIX	gneec3.com	upstream/v2fly/category-dev-cn,upstream/v2fly/huawei-dev

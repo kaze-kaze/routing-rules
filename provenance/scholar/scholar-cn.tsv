@@ -8,6 +8,8 @@ DOMAIN-SUFFIX	17zuoye.com	upstream/v2fly/17zuoye,upstream/v2fly/category-educati
 DOMAIN-SUFFIX	17zuoye.net	upstream/v2fly/17zuoye,upstream/v2fly/category-education-cn
 DOMAIN-SUFFIX	21cnjy.com	upstream/v2fly/category-education-cn
 DOMAIN-SUFFIX	51ccd.com	upstream/v2fly/category-scholar-cn
+DOMAIN-SUFFIX	53inside.com	upstream/v2fly/category-education-cn
+DOMAIN-SUFFIX	53zaixian.com	upstream/v2fly/category-education-cn
 DOMAIN-SUFFIX	5read.com	upstream/v2fly/category-scholar-cn,upstream/v2fly/chaoxing
 DOMAIN-SUFFIX	91yunxiao.com	upstream/v2fly/category-education-cn
 DOMAIN-SUFFIX	aichaoxing.com	upstream/v2fly/category-scholar-cn,upstream/v2fly/chaoxing
@@ -23,6 +25,8 @@ DOMAIN-SUFFIX	baicizhan.org	upstream/v2fly/category-education-cn
 DOMAIN-SUFFIX	banmaaike.com	upstream/v2fly/category-education-cn,upstream/v2fly/yuanfudao
 DOMAIN-SUFFIX	banxiaoer.com	upstream/v2fly/category-education-cn
 DOMAIN-SUFFIX	banxiaoer.net	upstream/v2fly/category-education-cn
+DOMAIN-SUFFIX	baoxuexi.cn	upstream/v2fly/category-education-cn
+DOMAIN-SUFFIX	baoxuexiedu.com	upstream/v2fly/category-education-cn
 DOMAIN-SUFFIX	baydn.com	upstream/v2fly/category-education-cn,upstream/v2fly/shanbay
 DOMAIN-SUFFIX	bczcdn.com	upstream/v2fly/category-education-cn
 DOMAIN-SUFFIX	bczeducation.cn	upstream/v2fly/category-education-cn
@@ -83,6 +87,7 @@ DOMAIN-SUFFIX	diyifanwen.com	upstream/v2fly/category-education-cn
 DOMAIN-SUFFIX	drcnet.com.cn	upstream/v2fly/category-scholar-cn
 DOMAIN-SUFFIX	duifene.com	upstream/v2fly/category-education-cn
 DOMAIN-SUFFIX	duxiu.com	upstream/v2fly/category-scholar-cn
+DOMAIN-SUFFIX	dxsbb.com	upstream/v2fly/category-education-cn
 DOMAIN-SUFFIX	edu.cn	upstream/v2fly/category-education-cn
 DOMAIN-SUFFIX	eduei.com	upstream/v2fly/category-education-cn
 DOMAIN-SUFFIX	eduu.com	upstream/v2fly/category-education-cn,upstream/v2fly/xueersi
@@ -113,6 +118,7 @@ DOMAIN-SUFFIX	gk100.com	upstream/v2fly/category-education-cn
 DOMAIN-SUFFIX	gtarsc.com	upstream/v2fly/category-scholar-cn
 DOMAIN-SUFFIX	guojibk.com	upstream/v2fly/category-education-cn
 DOMAIN-SUFFIX	gzasc.com	upstream/v2fly/category-education-cn
+DOMAIN-SUFFIX	hanyuguoxue.com	upstream/v2fly/category-education-cn
 DOMAIN-SUFFIX	haofenshu.com	upstream/v2fly/category-education-cn
 DOMAIN-SUFFIX	hep.com.cn	upstream/v2fly/category-education-cn
 DOMAIN-SUFFIX	hjapi.com	upstream/v2fly/category-education-cn,upstream/v2fly/hujiang
@@ -141,6 +147,7 @@ DOMAIN-SUFFIX	jyeoo.net	upstream/v2fly/category-education-cn
 DOMAIN-SUFFIX	jzagile.com	upstream/v2fly/category-education-cn
 DOMAIN-SUFFIX	keboyunxiao.com	upstream/v2fly/category-education-cn
 DOMAIN-SUFFIX	ketangpai.com	upstream/v2fly/category-education-cn
+DOMAIN-SUFFIX	kmf.com	upstream/v2fly/category-education-cn,upstream/v2fly/xueersi
 DOMAIN-SUFFIX	koocdn.com	upstream/v2fly/category-education-cn,upstream/v2fly/koolearn
 DOMAIN-SUFFIX	koolearn.com	upstream/v2fly/category-education-cn,upstream/v2fly/koolearn
 DOMAIN-SUFFIX	koopass.com	upstream/v2fly/category-education-cn,upstream/v2fly/koolearn
@@ -153,6 +160,7 @@ DOMAIN-SUFFIX	llsapp.com	upstream/v2fly/category-education-cn
 DOMAIN-SUFFIX	llscdn.com	upstream/v2fly/category-education-cn
 DOMAIN-SUFFIX	llsserver.com	upstream/v2fly/category-education-cn
 DOMAIN-SUFFIX	lnlib.net	upstream/v2fly/category-scholar-cn,upstream/v2fly/chaoxing
+DOMAIN-SUFFIX	lxzwedu.com	upstream/v2fly/category-education-cn
 DOMAIN-SUFFIX	magedu.com	upstream/v2fly/category-education-cn
 DOMAIN-SUFFIX	maimemo.com	upstream/v2fly/category-education-cn
 DOMAIN-SUFFIX	maimemostatus.com	upstream/v2fly/category-education-cn
@@ -165,6 +173,7 @@ DOMAIN-SUFFIX	modex.com.cn	upstream/v2fly/category-education-cn
 DOMAIN-SUFFIX	mojidict.com	upstream/v2fly/category-education-cn,upstream/v2fly/hugecore
 DOMAIN-SUFFIX	mooc.cn	upstream/v2fly/category-education-cn,upstream/v2fly/category-mooc-cn
 DOMAIN-SUFFIX	mti100.com	upstream/v2fly/category-scholar-cn,upstream/v2fly/chaoxing
+DOMAIN-SUFFIX	muchong.com	upstream/v2fly/category-education-cn,upstream/v2fly/xueersi
 DOMAIN-SUFFIX	mypep.cn	upstream/v2fly/category-education-cn
 DOMAIN-SUFFIX	nattest-china.com	upstream/v2fly/category-education-cn
 DOMAIN-SUFFIX	ncss.cn	upstream/v2fly/category-education-cn
@@ -207,6 +216,7 @@ DOMAIN-SUFFIX	shanbay.com	upstream/v2fly/category-education-cn,upstream/v2fly/sh
 DOMAIN-SUFFIX	shareintelli.com	upstream/v2fly/category-education-cn,upstream/v2fly/hugecore
 DOMAIN-SUFFIX	sksight.com	upstream/v2fly/category-education-cn
 DOMAIN-SUFFIX	smartedu.cn	upstream/v2fly/category-education-cn
+DOMAIN-SUFFIX	sparke.cn	upstream/v2fly/category-education-cn
 DOMAIN-SUFFIX	speiyou.com	upstream/v2fly/category-education-cn,upstream/v2fly/xueersi
 DOMAIN-SUFFIX	sslawy.com	upstream/v2fly/category-scholar-cn,upstream/v2fly/chaoxing
 DOMAIN-SUFFIX	sslibrary.com	upstream/v2fly/category-scholar-cn,upstream/v2fly/chaoxing
@@ -215,6 +225,7 @@ DOMAIN-SUFFIX	ssreader.com.cn	upstream/v2fly/category-scholar-cn,upstream/v2fly/
 DOMAIN-SUFFIX	ssvideo.cn	upstream/v2fly/category-scholar-cn,upstream/v2fly/chaoxing
 DOMAIN-SUFFIX	ssvideo.com.cn	upstream/v2fly/category-scholar-cn,upstream/v2fly/chaoxing
 DOMAIN-SUFFIX	study360.com.cn	upstream/v2fly/category-scholar-cn,upstream/v2fly/chaoxing
+DOMAIN-SUFFIX	stzy.com	upstream/v2fly/category-education-cn
 DOMAIN-SUFFIX	superlib.com	upstream/v2fly/category-scholar-cn,upstream/v2fly/chaoxing
 DOMAIN-SUFFIX	superlib.net	upstream/v2fly/category-scholar-cn,upstream/v2fly/chaoxing
 DOMAIN-SUFFIX	sydw8.com	upstream/v2fly/category-education-cn
@@ -248,6 +259,7 @@ DOMAIN-SUFFIX	xiguacity.cn	upstream/v2fly/category-education-cn
 DOMAIN-SUFFIX	xir.cn	upstream/v2fly/category-education-cn
 DOMAIN-SUFFIX	xiyouyingyu.com	upstream/v2fly/category-education-cn
 DOMAIN-SUFFIX	xkw.com	upstream/v2fly/category-education-cn
+DOMAIN-SUFFIX	xmcimg.com	upstream/v2fly/category-education-cn,upstream/v2fly/xueersi
 DOMAIN-SUFFIX	xueersi.com	upstream/v2fly/category-education-cn,upstream/v2fly/xueersi
 DOMAIN-SUFFIX	xuetangx.com	upstream/v2fly/category-education-cn
 DOMAIN-SUFFIX	xuexi365.com	upstream/v2fly/category-scholar-cn,upstream/v2fly/chaoxing

@@ -1446,6 +1446,7 @@ DOMAIN	featureflags.netlify.com	upstream/sukka/domainset/cdn
 DOMAIN	fesdk.nexon.com	upstream/sukka/domainset/cdn
 DOMAIN	fiddle.fastly.dev	upstream/sukka/domainset/cdn
 DOMAIN	fiddle.jshell.net	upstream/sukka/domainset/cdn
+DOMAIN	file-paa.zoom.us	upstream/sukka/domainset/cdn
 DOMAIN	file.ahu.moe	upstream/sukka/domainset/cdn
 DOMAIN	file.izanm.org	upstream/sukka/domainset/cdn
 DOMAIN	file.zoom.us	upstream/sukka/domainset/cdn
@@ -1841,6 +1842,7 @@ DOMAIN	img.atom.com	upstream/sukka/domainset/cdn
 DOMAIN	img.atwiki.jp	upstream/sukka/domainset/cdn
 DOMAIN	img.badgesize.io	upstream/sukka/domainset/cdn
 DOMAIN	img.biguz.net	upstream/sukka/domainset/cdn
+DOMAIN	img.cf.47news.jp	upstream/sukka/domainset/cdn
 DOMAIN	img.clerk.com	upstream/sukka/domainset/cdn
 DOMAIN	img.community.ui.com	upstream/sukka/domainset/cdn
 DOMAIN	img.connatix.com	upstream/sukka/domainset/cdn

@@ -22,7 +22,6 @@ DOMAIN	app-site-association.cdn-apple.com	upstream/v2fly/apple
 DOMAIN	appldnld.apple.com	upstream/v2fly/apple
 DOMAIN	appldnld.g.aaplimg.com	upstream/v2fly/apple
 DOMAIN	apple-tv-plus-press.apple.com	upstream/v2fly/apple
-DOMAIN	apple.com.akadns.net	upstream/v2fly/apple
 DOMAIN	appleid.cdn-apple.com	upstream/v2fly/apple
 DOMAIN	appleworldwidedeveloper.hb-api.omtrdc.net	upstream/v2fly/apple
 DOMAIN	appleworldwidedeveloper.sc.omtrdc.net	upstream/v2fly/apple
@@ -67,7 +66,6 @@ DOMAIN	clientflow.apple.com.akadns.net	upstream/v2fly/apple
 DOMAIN	cma.itunes.apple.com	upstream/v2fly/apple
 DOMAIN	cn-smp-paymentservices.apple.com	upstream/v2fly/apple
 DOMAIN	communities.apple.com	upstream/v2fly/apple
-DOMAIN	configuration-lb.ls-apple.com.akadns.net	upstream/v2fly/apple
 DOMAIN	configuration.apple.com	upstream/v2fly/apple
 DOMAIN	configuration.apple.com.akadns.net	upstream/v2fly/apple
 DOMAIN	configuration.ls.apple.com	upstream/v2fly/apple
@@ -184,7 +182,6 @@ DOMAIN	podcasts.itunes.apple.com	upstream/v2fly/apple
 DOMAIN	probe.siri.apple.com	upstream/v2fly/apple
 DOMAIN	prod-support.apple-support.akadns.net	upstream/v2fly/apple
 DOMAIN	publicassets.cdn-apple.com	upstream/v2fly/apple
-DOMAIN	push-apple.com.akadns.net	upstream/v2fly/apple
 DOMAIN	radio.itunes.apple.com	upstream/v2fly/apple
 DOMAIN	s.mzstatic.com	upstream/v2fly/apple
 DOMAIN	s1.mzstatic.com	upstream/v2fly/apple
@@ -249,7 +246,6 @@ DOMAIN	weather-data.apple.com.akadns.net	upstream/v2fly/apple
 DOMAIN	weather-map.apple.com	upstream/v2fly/apple
 DOMAIN	weather-map2.apple.com	upstream/v2fly/apple
 DOMAIN	weatherkit.apple.com	upstream/v2fly/apple
-DOMAIN	www-cdn.icloud.com.akadns.net	upstream/v2fly/apple
 DOMAIN	www.apple.com	upstream/v2fly/apple
 DOMAIN	www.apple.com.edgekey.net.globalredir.akadns.net	upstream/v2fly/apple
 DOMAIN	www.support.apple.com	upstream/v2fly/apple
@@ -348,7 +344,7 @@ DOMAIN-SUFFIX	apple-store.cn	upstream/v2fly/apple
 DOMAIN-SUFFIX	apple-store.net	upstream/v2fly/apple
 DOMAIN-SUFFIX	apple-store.wang	upstream/v2fly/apple
 DOMAIN-SUFFIX	apple-studies.com	upstream/v2fly/apple
-DOMAIN-SUFFIX	apple-support.akadns.net	upstream/dler/apple
+DOMAIN-SUFFIX	apple-support.akadns.net	upstream/dler/apple,upstream/v2fly/apple
 DOMAIN-SUFFIX	apple-usa.net	upstream/v2fly/apple
 DOMAIN-SUFFIX	apple-watch.com.ru	upstream/v2fly/apple
 DOMAIN-SUFFIX	apple.ae	upstream/v2fly/apple
@@ -372,7 +368,7 @@ DOMAIN-SUFFIX	apple.co.th	upstream/v2fly/apple
 DOMAIN-SUFFIX	apple.co.uk	upstream/v2fly/apple
 DOMAIN-SUFFIX	apple.com	upstream/dler/apple,upstream/sukka/non_ip/apple_services,upstream/v2fly/apple
 DOMAIN-SUFFIX	apple.com.af	upstream/v2fly/apple
-DOMAIN-SUFFIX	apple.com.akadns.net	upstream/dler/apple
+DOMAIN-SUFFIX	apple.com.akadns.net	upstream/dler/apple,upstream/v2fly/apple
 DOMAIN-SUFFIX	apple.com.au	upstream/v2fly/apple
 DOMAIN-SUFFIX	apple.com.bo	upstream/v2fly/apple
 DOMAIN-SUFFIX	apple.com.br	upstream/v2fly/apple
@@ -380,7 +376,7 @@ DOMAIN-SUFFIX	apple.com.cn	upstream/v2fly/apple
 DOMAIN-SUFFIX	apple.com.co	upstream/v2fly/apple
 DOMAIN-SUFFIX	apple.com.de	upstream/v2fly/apple
 DOMAIN-SUFFIX	apple.com.do	upstream/v2fly/apple
-DOMAIN-SUFFIX	apple.com.edgekey.net	upstream/dler/apple-push
+DOMAIN-SUFFIX	apple.com.edgekey.net	upstream/dler/apple-push,upstream/v2fly/apple
 DOMAIN-SUFFIX	apple.com.gr	upstream/v2fly/apple
 DOMAIN-SUFFIX	apple.com.gy	upstream/v2fly/apple
 DOMAIN-SUFFIX	apple.com.jm	upstream/v2fly/apple
@@ -984,6 +980,7 @@ DOMAIN-SUFFIX	casquemonsterbeatsbydre2013.com	upstream/v2fly/apple
 DOMAIN-SUFFIX	casquesbeatsaudio.com	upstream/v2fly/apple
 DOMAIN-SUFFIX	catalina.hk	upstream/v2fly/apple
 DOMAIN-SUFFIX	cdn-apple.com	upstream/dler/apple,upstream/sukka/non_ip/apple_services,upstream/v2fly/apple
+DOMAIN-SUFFIX	cdn-apple.com.akadns.net	upstream/v2fly/apple
 DOMAIN-SUFFIX	cheap-beats-by-dre.net	upstream/v2fly/apple
 DOMAIN-SUFFIX	cheap-beatsbydre.com	upstream/v2fly/apple
 DOMAIN-SUFFIX	cheapbagshoes.com	upstream/v2fly/apple
@@ -1210,8 +1207,9 @@ DOMAIN-SUFFIX	icloud-isupport.com	upstream/v2fly/apple
 DOMAIN-SUFFIX	icloud-sandbox.com	upstream/v2fly/apple
 DOMAIN-SUFFIX	icloud.ch	upstream/v2fly/apple
 DOMAIN-SUFFIX	icloud.com	upstream/dler/apple,upstream/sukka/non_ip/apple_services,upstream/v2fly/apple
-DOMAIN-SUFFIX	icloud.com.akadns.net	upstream/dler/apple
+DOMAIN-SUFFIX	icloud.com.akadns.net	upstream/dler/apple,upstream/v2fly/apple
 DOMAIN-SUFFIX	icloud.com.cn	upstream/v2fly/apple
+DOMAIN-SUFFIX	icloud.com.edgekey.net	upstream/v2fly/apple
 DOMAIN-SUFFIX	icloud.de	upstream/v2fly/apple
 DOMAIN-SUFFIX	icloud.ee	upstream/v2fly/apple
 DOMAIN-SUFFIX	icloud.fi	upstream/v2fly/apple
@@ -1440,7 +1438,7 @@ DOMAIN-SUFFIX	livephotos.tv	upstream/v2fly/apple
 DOMAIN-SUFFIX	lojaiphone.com.br	upstream/v2fly/apple
 DOMAIN-SUFFIX	lovebeatsdr.com	upstream/v2fly/apple
 DOMAIN-SUFFIX	lovemarca.com	upstream/v2fly/apple
-DOMAIN-SUFFIX	ls-apple.com.akadns.net	upstream/dler/apple
+DOMAIN-SUFFIX	ls-apple.com.akadns.net	upstream/dler/apple,upstream/v2fly/apple
 DOMAIN-SUFFIX	mac-mini.com	upstream/v2fly/apple
 DOMAIN-SUFFIX	mac.com	upstream/v2fly/apple
 DOMAIN-SUFFIX	mac.com.au	upstream/v2fly/apple
@@ -1594,6 +1592,7 @@ DOMAIN-SUFFIX	onlinemonsterbeatsonsale.com	upstream/v2fly/apple
 DOMAIN-SUFFIX	onlyiphone5case.com	upstream/v2fly/apple
 DOMAIN-SUFFIX	onsalekey.com	upstream/v2fly/apple
 DOMAIN-SUFFIX	organicfruitapps.com	upstream/sukka/non_ip/apple_services
+DOMAIN-SUFFIX	origin-apple.com.akadns.net	upstream/v2fly/apple
 DOMAIN-SUFFIX	oscdn.apple.com	upstream/v2fly/apple
 DOMAIN-SUFFIX	osrecovery.apple.com	upstream/v2fly/apple
 DOMAIN-SUFFIX	outletbeatsshop.com	upstream/v2fly/apple
@@ -1609,7 +1608,7 @@ DOMAIN-SUFFIX	powerbook.eu	upstream/v2fly/apple
 DOMAIN-SUFFIX	promonsterbeatsbydre.com	upstream/v2fly/apple
 DOMAIN-SUFFIX	prostudiobeatscybersale.com	upstream/v2fly/apple
 DOMAIN-SUFFIX	pullstring.net	upstream/v2fly/apple
-DOMAIN-SUFFIX	push-apple.com.akadns.net	upstream/dler/apple-push,upstream/sukka/non_ip/apple_services
+DOMAIN-SUFFIX	push-apple.com.akadns.net	upstream/dler/apple-push,upstream/sukka/non_ip/apple_services,upstream/v2fly/apple
 DOMAIN-SUFFIX	push.apple.com	upstream/dler/apple-push
 DOMAIN-SUFFIX	quatrowireless.com	upstream/v2fly/apple
 DOMAIN-SUFFIX	quicktime.cc	upstream/v2fly/apple

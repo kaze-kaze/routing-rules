@@ -2,6 +2,7 @@
 # layer: upstream
 # origin: v2fly:data/gitee
 # license: MIT
-# rules: 2
+# rules: 3
 DOMAIN-SUFFIX,gitee.com
 DOMAIN-SUFFIX,gitee.io
+DOMAIN-SUFFIX,giteeusercontent.com

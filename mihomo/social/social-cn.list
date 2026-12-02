@@ -1,6 +1,6 @@
 # name: social/social-cn
 # sources: v2fly (MIT)
-# rules: 231
+# rules: 234
 DOMAIN-SUFFIX,178.com
 DOMAIN-SUFFIX,97973.com
 DOMAIN-SUFFIX,ad.sina.com.cn
@@ -98,6 +98,7 @@ DOMAIN-SUFFIX,izuiyou.com
 DOMAIN-SUFFIX,jiayuan.com
 DOMAIN-SUFFIX,jike.city
 DOMAIN-SUFFIX,jikecdn.com
+DOMAIN-SUFFIX,jyimg.com
 DOMAIN-SUFFIX,krcom.cn
 DOMAIN-SUFFIX,lackvc.cn
 DOMAIN-SUFFIX,laiwang.com
@@ -172,6 +173,7 @@ DOMAIN-SUFFIX,securityfeishu.cn
 DOMAIN-SUFFIX,securityfs.cn
 DOMAIN-SUFFIX,sg.weibo.com
 DOMAIN-SUFFIX,shihuo.cn
+DOMAIN-SUFFIX,shihuocdn.cn
 DOMAIN-SUFFIX,sina
 DOMAIN-SUFFIX,sina.cn
 DOMAIN-SUFFIX,sina.com
@@ -203,6 +205,7 @@ DOMAIN-SUFFIX,uneed.com
 DOMAIN-SUFFIX,uneedx.com
 DOMAIN-SUFFIX,us.weibo.com
 DOMAIN-SUFFIX,videoself.cn
+DOMAIN-SUFFIX,vipbaihe.com
 DOMAIN-SUFFIX,vscenevideo.com
 DOMAIN-SUFFIX,vzuu.com
 DOMAIN-SUFFIX,wapwbclick.mobile.sina.cn

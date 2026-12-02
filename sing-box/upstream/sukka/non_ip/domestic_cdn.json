@@ -3,11 +3,18 @@
   "rules": [
     {
       "domain": [
-        "7h15.ru1353t.1s.m4d3.by.5ukk4w.skk.moe",
+        "7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe",
         "app.jianguoyun.com",
+        "c.weixin.com",
         "comet.jianguoyun.com",
+        "longcloud.weixin.com",
+        "mediastatic.tencent-cloud.com",
         "registry.npmmirror.com",
-        "time.xtracloud.net"
+        "shortcloud.weixin.com",
+        "szilinklong.weixin.com",
+        "szilinkshort.weixin.com",
+        "time.xtracloud.net",
+        "www.weixin.com"
       ],
       "domain_suffix": [
         "360buyimg.com",
@@ -15,16 +22,23 @@
         "alicdn.com",
         "alipayobjects.com",
         "biliimg.com",
+        "cloud.tencent.com",
+        "fp.ps.netease.com",
+        "gtimg.com",
         "hdslb.com",
         "music.126.net",
         "qhimg.com",
         "qhimgs.com",
         "qhres.com",
         "qhres2.com",
+        "qlogo.cn",
+        "qpic.cn",
+        "res.netease.com",
         "sinaimg.cn",
         "sinaimg.com",
         "tbcdn.cn",
         "tx-safety-video.acfun.cn",
+        "video.qq.com",
         "zhimg.com"
       ],
       "domain_regex": [

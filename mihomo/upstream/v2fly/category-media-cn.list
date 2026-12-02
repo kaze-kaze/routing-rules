@@ -1,7 +1,7 @@
 # name: upstream/v2fly/category-media-cn
 # origin: v2fly:data/category-media-cn
 # license: MIT
-# rules: 461
+# rules: 464
 DOMAIN,ctdsb.clouddiffuse.xyz
 DOMAIN-SUFFIX,0033.cn
 DOMAIN-SUFFIX,10jqka.com.cn
@@ -62,6 +62,7 @@ DOMAIN-SUFFIX,ccreports.com.cn
 DOMAIN-SUFFIX,cctime.com
 DOMAIN-SUFFIX,cctv.cn
 DOMAIN-SUFFIX,cctv.com
+DOMAIN-SUFFIX,cctv.com.cn
 DOMAIN-SUFFIX,cctv4g.com
 DOMAIN-SUFFIX,cctvlib.cn
 DOMAIN-SUFFIX,cctvlib.com.cn
@@ -101,6 +102,7 @@ DOMAIN-SUFFIX,cih-index.com
 DOMAIN-SUFFIX,citv.net.cn
 DOMAIN-SUFFIX,ckxx.net
 DOMAIN-SUFFIX,cls.cn
+DOMAIN-SUFFIX,cmgadx.com
 DOMAIN-SUFFIX,cneo.com.cn
 DOMAIN-SUFFIX,cnfol.com
 DOMAIN-SUFFIX,cnfolimg.com
@@ -445,6 +447,7 @@ DOMAIN-SUFFIX,ynet.cn
 DOMAIN-SUFFIX,ynet.com
 DOMAIN-SUFFIX,ynet.com.cn
 DOMAIN-SUFFIX,youth.cn
+DOMAIN-SUFFIX,yspapp.cn
 DOMAIN-SUFFIX,yundzh.com
 DOMAIN-SUFFIX,yunnan.cn
 DOMAIN-SUFFIX,yzwb.net

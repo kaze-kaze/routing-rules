@@ -2,8 +2,9 @@
 # layer: upstream
 # origin: v2fly:data/hupu
 # license: MIT
-# rules: 4
+# rules: 5
 DOMAIN-SUFFIX,hoopchina.com.cn
 DOMAIN-SUFFIX,hupu.com
 DOMAIN-SUFFIX,hupucdn.com
 DOMAIN-SUFFIX,shihuo.cn
+DOMAIN-SUFFIX,shihuocdn.cn

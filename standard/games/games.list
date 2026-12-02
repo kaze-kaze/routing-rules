@@ -1,7 +1,7 @@
 # name: games/games
 # layer: bundle
 # sources: dler (NONE), v2fly (MIT)
-# rules: 999
+# rules: 1001
 DOMAIN,a.ppy.sh
 DOMAIN,a4e8s8k3.map2.ssl.hwcdn.net
 DOMAIN,alibaba.cdn.steampipe.steamcontent.com
@@ -310,6 +310,7 @@ DOMAIN-SUFFIX,fireemblemawakening.com
 DOMAIN-SUFFIX,firesidegatherings.com
 DOMAIN-SUFFIX,fitgirl-repacks.site
 DOMAIN-SUFFIX,flight1.com
+DOMAIN-SUFFIX,flightfactor.aero
 DOMAIN-SUFFIX,flightsim.to
 DOMAIN-SUFFIX,flightsimlabs.com
 DOMAIN-SUFFIX,flightsimulator.com
@@ -943,6 +944,7 @@ DOMAIN-SUFFIX,wplace.live
 DOMAIN-SUFFIX,wtmobile.com
 DOMAIN-SUFFIX,x-plane.com
 DOMAIN-SUFFIX,x-plane.org
+DOMAIN-SUFFIX,x-updater.com
 DOMAIN-SUFFIX,xbox
 DOMAIN-SUFFIX,xbox.co
 DOMAIN-SUFFIX,xbox.com

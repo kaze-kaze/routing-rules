@@ -1,7 +1,7 @@
 # name: ai/ai-cn
 # layer: bundle
 # sources: v2fly (MIT)
-# rules: 129
+# rules: 133
 DOMAIN,ai.zhaomi.cn
 DOMAIN,cueme-api.quark.cn
 DOMAIN-SUFFIX,ai-indeed.com
@@ -17,6 +17,9 @@ DOMAIN-SUFFIX,building.fun
 DOMAIN-SUFFIX,butterfly-static.cn
 DOMAIN-SUFFIX,butterflyai.cn
 DOMAIN-SUFFIX,chatglm.cn
+DOMAIN-SUFFIX,chatterfly.cn
+DOMAIN-SUFFIX,chatterfly.tencent.com
+DOMAIN-SUFFIX,chatterflycdn.com
 DOMAIN-SUFFIX,clawhub-mirror.com
 DOMAIN-SUFFIX,codebuddy.cn
 DOMAIN-SUFFIX,coze-dns-01.com
@@ -116,6 +119,7 @@ DOMAIN-SUFFIX,trae.cn
 DOMAIN-SUFFIX,trae.com.cn
 DOMAIN-SUFFIX,trae.guru
 DOMAIN-SUFFIX,workbuddy.cn
+DOMAIN-SUFFIX,workbuddy.host
 DOMAIN-SUFFIX,xiaoaiassist.com
 DOMAIN-SUFFIX,xiaohuanxiong.com
 DOMAIN-SUFFIX,xiaomimimo.com

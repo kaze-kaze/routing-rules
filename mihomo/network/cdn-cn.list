@@ -1,10 +1,17 @@
 # name: network/cdn-cn
 # sources: sukka (AGPL-3.0), v2fly (MIT)
-# rules: 120
+# rules: 134
 DOMAIN,app.jianguoyun.com
+DOMAIN,c.weixin.com
 DOMAIN,comet.jianguoyun.com
+DOMAIN,longcloud.weixin.com
+DOMAIN,mediastatic.tencent-cloud.com
 DOMAIN,registry.npmmirror.com
+DOMAIN,shortcloud.weixin.com
+DOMAIN,szilinklong.weixin.com
+DOMAIN,szilinkshort.weixin.com
 DOMAIN,time.xtracloud.net
+DOMAIN,www.weixin.com
 DOMAIN-SUFFIX,360buyimg.com
 DOMAIN-SUFFIX,51cdn.com
 DOMAIN-SUFFIX,8686c.com
@@ -39,6 +46,7 @@ DOMAIN-SUFFIX,cftest8.com
 DOMAIN-SUFFIX,chinanetcenter.com
 DOMAIN-SUFFIX,chuangcache.com
 DOMAIN-SUFFIX,chuangcdn.com
+DOMAIN-SUFFIX,cloud.tencent.com
 DOMAIN-SUFFIX,cloudflare-cn.com
 DOMAIN-SUFFIX,cloudflareanycast.net
 DOMAIN-SUFFIX,cloudflarechina.cn
@@ -57,8 +65,10 @@ DOMAIN-SUFFIX,fastcdn.com
 DOMAIN-SUFFIX,fastcdn.com.cn
 DOMAIN-SUFFIX,flxdns.cn
 DOMAIN-SUFFIX,flxdns.com
+DOMAIN-SUFFIX,fp.ps.netease.com
 DOMAIN-SUFFIX,funcdn.com
 DOMAIN-SUFFIX,globalcdn.cn
+DOMAIN-SUFFIX,gtimg.com
 DOMAIN-SUFFIX,hdslb.com
 DOMAIN-SUFFIX,hydun.com
 DOMAIN-SUFFIX,jiashule.com
@@ -87,11 +97,14 @@ DOMAIN-SUFFIX,qiniucdn.com
 DOMAIN-SUFFIX,qiniudn.com
 DOMAIN-SUFFIX,qiniudns.com
 DOMAIN-SUFFIX,qiniup.com
+DOMAIN-SUFFIX,qlogo.cn
 DOMAIN-SUFFIX,qnsdk.com
 DOMAIN-SUFFIX,qnssl.com
+DOMAIN-SUFFIX,qpic.cn
 DOMAIN-SUFFIX,qtlcdn.cn
 DOMAIN-SUFFIX,qtlcdn.com
 DOMAIN-SUFFIX,qtlcdn.net
+DOMAIN-SUFFIX,res.netease.com
 DOMAIN-SUFFIX,saxyit.com
 DOMAIN-SUFFIX,sinaimg.cn
 DOMAIN-SUFFIX,sinaimg.com
@@ -109,6 +122,7 @@ DOMAIN-SUFFIX,upai.com
 DOMAIN-SUFFIX,upaiyun.com
 DOMAIN-SUFFIX,upcdn.net
 DOMAIN-SUFFIX,upyun.com
+DOMAIN-SUFFIX,video.qq.com
 DOMAIN-SUFFIX,wangsu.com
 DOMAIN-SUFFIX,wscdns.com
 DOMAIN-SUFFIX,wscdns.info

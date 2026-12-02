@@ -13,6 +13,9 @@ DOMAIN-SUFFIX	building.fun	upstream/v2fly/category-ai-cn,upstream/v2fly/doubao
 DOMAIN-SUFFIX	butterfly-static.cn	upstream/v2fly/category-ai-cn,upstream/v2fly/doubao
 DOMAIN-SUFFIX	butterflyai.cn	upstream/v2fly/category-ai-cn,upstream/v2fly/doubao
 DOMAIN-SUFFIX	chatglm.cn	upstream/v2fly/category-ai-cn
+DOMAIN-SUFFIX	chatterfly.cn	upstream/v2fly/category-ai-cn
+DOMAIN-SUFFIX	chatterfly.tencent.com	upstream/v2fly/category-ai-cn
+DOMAIN-SUFFIX	chatterflycdn.com	upstream/v2fly/category-ai-cn
 DOMAIN-SUFFIX	clawhub-mirror.com	upstream/v2fly/category-ai-cn
 DOMAIN-SUFFIX	codebuddy.cn	upstream/v2fly/category-ai-cn
 DOMAIN-SUFFIX	coze-dns-01.com	upstream/v2fly/category-ai-cn,upstream/v2fly/doubao
@@ -112,6 +115,7 @@ DOMAIN-SUFFIX	trae.cn	upstream/v2fly/category-ai-cn,upstream/v2fly/trae
 DOMAIN-SUFFIX	trae.com.cn	upstream/v2fly/category-ai-cn,upstream/v2fly/trae
 DOMAIN-SUFFIX	trae.guru	upstream/v2fly/category-ai-cn,upstream/v2fly/trae
 DOMAIN-SUFFIX	workbuddy.cn	upstream/v2fly/category-ai-cn
+DOMAIN-SUFFIX	workbuddy.host	upstream/v2fly/category-ai-cn
 DOMAIN-SUFFIX	xiaoaiassist.com	upstream/v2fly/category-ai-cn,upstream/v2fly/xiaomi-ai
 DOMAIN-SUFFIX	xiaohuanxiong.com	upstream/v2fly/category-ai-cn
 DOMAIN-SUFFIX	xiaomimimo.com	upstream/v2fly/category-ai-cn,upstream/v2fly/xiaomi-ai

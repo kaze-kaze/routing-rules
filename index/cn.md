@@ -11,7 +11,7 @@
 | 规则集 | 内容 | 规则数 | Surge | Clash | sing-box |
 |---|---|--:|:-:|:-:|:-:|
 | `cn/apple-cn` | 5 份上游清单 | 472 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/cn/apple-cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/cn/apple-cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/cn/apple-cn.srs) |
-| `cn/cn` | 5 份上游清单 | 112,875 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/cn/cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/cn/cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/cn/cn.srs) |
+| `cn/cn` | 5 份上游清单 | 112,912 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/cn/cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/cn/cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/cn/cn.srs) |
 | `cn/google-cn` | 2 份上游清单 | 235 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/cn/google-cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/cn/google-cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/cn/google-cn.srs) |
 | `cn/tld-cn` | 1 份上游清单 | 49 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/cn/tld-cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/cn/tld-cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/cn/tld-cn.srs) |
 

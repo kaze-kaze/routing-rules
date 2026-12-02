@@ -3,7 +3,7 @@
   "rules": [
     {
       "domain": [
-        "7h15.ru1353t.1s.m4d3.by.5ukk4w.skk.moe",
+        "7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe",
         "addins.deepl.com",
         "alpha-gnu-org.ip-connect.vn.ua",
         "alpha.gnu.org",
@@ -324,6 +324,7 @@
         "download.clashverge.dev",
         "download.cnet.com",
         "download.cpuid.com",
+        "download.cue.im",
         "download.cypress.io",
         "download.delta.chat",
         "download.dlsite.com",
@@ -1250,6 +1251,7 @@
         "release.arcboxcdn.com",
         "release.runcloud.io",
         "releases.arc.net",
+        "releases.astral.sh",
         "releases.claude.com",
         "releases.grapheneos.org",
         "releases.landrop.app",

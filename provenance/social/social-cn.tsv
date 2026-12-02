@@ -95,6 +95,7 @@ DOMAIN-SUFFIX	izuiyou.com	upstream/v2fly/category-social-media-cn
 DOMAIN-SUFFIX	jiayuan.com	upstream/v2fly/category-social-media-cn
 DOMAIN-SUFFIX	jike.city	upstream/v2fly/category-social-media-cn,upstream/v2fly/okjike
 DOMAIN-SUFFIX	jikecdn.com	upstream/v2fly/category-social-media-cn,upstream/v2fly/okjike
+DOMAIN-SUFFIX	jyimg.com	upstream/v2fly/category-social-media-cn
 DOMAIN-SUFFIX	krcom.cn	upstream/v2fly/category-social-media-cn,upstream/v2fly/sina
 DOMAIN-SUFFIX	lackvc.cn	upstream/v2fly/feishu,upstream/v2fly/lark
 DOMAIN-SUFFIX	laiwang.com	upstream/v2fly/dingtalk
@@ -169,6 +170,7 @@ DOMAIN-SUFFIX	securityfeishu.cn	upstream/v2fly/feishu,upstream/v2fly/lark
 DOMAIN-SUFFIX	securityfs.cn	upstream/v2fly/feishu,upstream/v2fly/lark
 DOMAIN-SUFFIX	sg.weibo.com	upstream/v2fly/sina
 DOMAIN-SUFFIX	shihuo.cn	upstream/v2fly/category-social-media-cn,upstream/v2fly/hupu
+DOMAIN-SUFFIX	shihuocdn.cn	upstream/v2fly/category-social-media-cn,upstream/v2fly/hupu
 DOMAIN-SUFFIX	sina	upstream/v2fly/category-social-media-cn,upstream/v2fly/sina
 DOMAIN-SUFFIX	sina.cn	upstream/v2fly/category-social-media-cn,upstream/v2fly/sina
 DOMAIN-SUFFIX	sina.com	upstream/v2fly/category-social-media-cn,upstream/v2fly/sina
@@ -200,6 +202,7 @@ DOMAIN-SUFFIX	uneed.com	upstream/v2fly/category-social-media-cn
 DOMAIN-SUFFIX	uneedx.com	upstream/v2fly/category-social-media-cn
 DOMAIN-SUFFIX	us.weibo.com	upstream/v2fly/sina
 DOMAIN-SUFFIX	videoself.cn	upstream/v2fly/category-social-media-cn,upstream/v2fly/sina
+DOMAIN-SUFFIX	vipbaihe.com	upstream/v2fly/category-social-media-cn
 DOMAIN-SUFFIX	vscenevideo.com	upstream/v2fly/lark
 DOMAIN-SUFFIX	vzuu.com	upstream/v2fly/category-social-media-cn,upstream/v2fly/zhihu
 DOMAIN-SUFFIX	wapwbclick.mobile.sina.cn	upstream/v2fly/category-social-media-cn,upstream/v2fly/sina

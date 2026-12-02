@@ -182,6 +182,7 @@ DOMAIN-SUFFIX	chattext.cn	upstream/v2fly/category-entertainment-cn,upstream/v2fl
 DOMAIN-SUFFIX	chatwrite.net	upstream/v2fly/category-entertainment-cn,upstream/v2fly/yuewen
 DOMAIN-SUFFIX	chatxiaoxiang.com	upstream/v2fly/category-entertainment-cn,upstream/v2fly/yuewen
 DOMAIN-SUFFIX	chatyuewen.cn	upstream/v2fly/category-entertainment-cn,upstream/v2fly/yuewen
+DOMAIN-SUFFIX	chinahpsy.com	upstream/v2fly/category-entertainment-cn
 DOMAIN-SUFFIX	chuapp.com	upstream/v2fly/category-entertainment-cn
 DOMAIN-SUFFIX	cibn.cc	upstream/v2fly/category-entertainment-cn
 DOMAIN-SUFFIX	cibntv.net	upstream/v2fly/category-entertainment-cn
@@ -328,6 +329,7 @@ DOMAIN-SUFFIX	gamelook.com.cn	upstream/v2fly/category-entertainment-cn
 DOMAIN-SUFFIX	gameres.com	upstream/v2fly/category-entertainment-cn
 DOMAIN-SUFFIX	gamersky.com	upstream/v2fly/category-entertainment-cn,upstream/v2fly/gamersky
 DOMAIN-SUFFIX	gamewower.com	upstream/v2fly/category-entertainment-cn
+DOMAIN-SUFFIX	gaoshouyou.com	upstream/v2fly/category-entertainment-cn
 DOMAIN-SUFFIX	gcores.com	upstream/v2fly/category-entertainment-cn
 DOMAIN-SUFFIX	gifshow.com	upstream/v2fly/category-entertainment-cn,upstream/v2fly/kuaishou
 DOMAIN-SUFFIX	gitv.cn	upstream/dler/media/iqiyi,upstream/v2fly/category-entertainment-cn,upstream/v2fly/gitv
@@ -418,6 +420,7 @@ DOMAIN-SUFFIX	ja2.gamersky.com	upstream/v2fly/category-entertainment-cn,upstream
 DOMAIN-SUFFIX	jiangbing.cn	upstream/dler/media/iqiyi
 DOMAIN-SUFFIX	jiuyue919.com	upstream/v2fly/category-entertainment-cn,upstream/v2fly/qimao
 DOMAIN-SUFFIX	jjwxc.net	upstream/v2fly/category-entertainment-cn
+DOMAIN-SUFFIX	juxia.com	upstream/v2fly/category-entertainment-cn
 DOMAIN-SUFFIX	jvcsmart.cn	upstream/v2fly/category-entertainment-cn,upstream/v2fly/fengxing
 DOMAIN-SUFFIX	jvcsmart.com.cn	upstream/v2fly/category-entertainment-cn,upstream/v2fly/fengxing
 DOMAIN-SUFFIX	kajicam.com	upstream/v2fly/category-entertainment-cn
@@ -596,6 +599,7 @@ DOMAIN-SUFFIX	sao.cn	upstream/v2fly/category-entertainment-cn,upstream/v2fly/ded
 DOMAIN-SUFFIX	saolife.com	upstream/v2fly/category-entertainment-cn,upstream/v2fly/dedao
 DOMAIN-SUFFIX	sfacg.com	upstream/v2fly/category-entertainment-cn
 DOMAIN-SUFFIX	sgamer.com	upstream/v2fly/category-entertainment-cn
+DOMAIN-SUFFIX	shengfm.cn	upstream/v2fly/category-entertainment-cn
 DOMAIN-SUFFIX	shoutanjjj.com	upstream/v2fly/category-entertainment-cn
 DOMAIN-SUFFIX	showstart.com	upstream/v2fly/category-entertainment-cn,upstream/v2fly/taihe
 DOMAIN-SUFFIX	shuhai.com	upstream/v2fly/category-entertainment-cn

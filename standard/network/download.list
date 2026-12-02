@@ -1,7 +1,7 @@
 # name: network/download
 # layer: bundle
 # sources: sukka (AGPL-3.0)
-# rules: 1989
+# rules: 1991
 DOMAIN,addins.deepl.com
 DOMAIN,alpha-gnu-org.ip-connect.vn.ua
 DOMAIN,alpha.gnu.org
@@ -322,6 +322,7 @@ DOMAIN,download.beeper.com
 DOMAIN,download.clashverge.dev
 DOMAIN,download.cnet.com
 DOMAIN,download.cpuid.com
+DOMAIN,download.cue.im
 DOMAIN,download.cypress.io
 DOMAIN,download.delta.chat
 DOMAIN,download.dlsite.com
@@ -1248,6 +1249,7 @@ DOMAIN,release-assets.githubusercontent.com
 DOMAIN,release.arcboxcdn.com
 DOMAIN,release.runcloud.io
 DOMAIN,releases.arc.net
+DOMAIN,releases.astral.sh
 DOMAIN,releases.claude.com
 DOMAIN,releases.grapheneos.org
 DOMAIN,releases.landrop.app

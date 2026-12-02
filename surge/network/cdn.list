@@ -1,6 +1,6 @@
 # name: network/cdn
 # sources: sukka (AGPL-3.0), v2fly (MIT)
-# rules: 4967
+# rules: 4969
 DOMAIN,0x0.st
 DOMAIN,3dna.nationbuilder.com
 DOMAIN,4gtvimg2.4gtv.tv
@@ -1449,6 +1449,7 @@ DOMAIN,featureflags.netlify.com
 DOMAIN,fesdk.nexon.com
 DOMAIN,fiddle.fastly.dev
 DOMAIN,fiddle.jshell.net
+DOMAIN,file-paa.zoom.us
 DOMAIN,file.ahu.moe
 DOMAIN,file.izanm.org
 DOMAIN,file.zoom.us
@@ -1844,6 +1845,7 @@ DOMAIN,img.atom.com
 DOMAIN,img.atwiki.jp
 DOMAIN,img.badgesize.io
 DOMAIN,img.biguz.net
+DOMAIN,img.cf.47news.jp
 DOMAIN,img.clerk.com
 DOMAIN,img.community.ui.com
 DOMAIN,img.connatix.com

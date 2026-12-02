@@ -148,7 +148,6 @@ DOMAIN	app-site-association.cdn-apple.com	upstream/v2fly/geolocation-!cn
 DOMAIN	appldnld.apple.com	upstream/v2fly/geolocation-!cn
 DOMAIN	appldnld.g.aaplimg.com	upstream/v2fly/geolocation-!cn
 DOMAIN	apple-tv-plus-press.apple.com	upstream/v2fly/geolocation-!cn
-DOMAIN	apple.com.akadns.net	upstream/v2fly/geolocation-!cn
 DOMAIN	appleid.cdn-apple.com	upstream/v2fly/geolocation-!cn
 DOMAIN	appleworldwidedeveloper.hb-api.omtrdc.net	upstream/v2fly/geolocation-!cn
 DOMAIN	appleworldwidedeveloper.sc.omtrdc.net	upstream/v2fly/geolocation-!cn
@@ -285,7 +284,6 @@ DOMAIN	collaborate.download.prss.microsoft.com	upstream/v2fly/geolocation-!cn
 DOMAIN	collaborateppe.download.prss.microsoft.com	upstream/v2fly/geolocation-!cn
 DOMAIN	communities.apple.com	upstream/v2fly/geolocation-!cn
 DOMAIN	community.oneplus.com	upstream/sukka/non_ip/global
-DOMAIN	configuration-lb.ls-apple.com.akadns.net	upstream/v2fly/geolocation-!cn
 DOMAIN	configuration.apple.com	upstream/v2fly/geolocation-!cn
 DOMAIN	configuration.apple.com.akadns.net	upstream/v2fly/geolocation-!cn
 DOMAIN	configuration.ls.apple.com	upstream/v2fly/geolocation-!cn
@@ -904,7 +902,6 @@ DOMAIN	pubg1.battleye.com	upstream/v2fly/geolocation-!cn
 DOMAIN	public-us-pingsx.api.clonoth.com	upstream/v2fly/geolocation-!cn
 DOMAIN	publicassets.cdn-apple.com	upstream/v2fly/geolocation-!cn
 DOMAIN	publicca.googleapis.com	upstream/v2fly/geolocation-!cn
-DOMAIN	push-apple.com.akadns.net	upstream/v2fly/geolocation-!cn
 DOMAIN	pvr-hamivideo.cdn.hinet.net	upstream/v2fly/geolocation-!cn
 DOMAIN	q676790b.pmhcjk.com	upstream/v2fly/geolocation-!cn
 DOMAIN	qiao-cn.com	upstream/v2fly/geolocation-!cn
@@ -1422,7 +1419,6 @@ DOMAIN	wwis-dubc1-vip96.adobe.com	upstream/v2fly/geolocation-!cn
 DOMAIN	wwis-dubc1-vip97.adobe.com	upstream/v2fly/geolocation-!cn
 DOMAIN	wwis-dubc1-vip98.adobe.com	upstream/v2fly/geolocation-!cn
 DOMAIN	wwis-dubc1-vip99.adobe.com	upstream/v2fly/geolocation-!cn
-DOMAIN	www-cdn.icloud.com.akadns.net	upstream/v2fly/geolocation-!cn
 DOMAIN	www-google-analytics.l.google.com	upstream/v2fly/geolocation-!cn
 DOMAIN	www-googletagmanager.l.google.com	upstream/v2fly/geolocation-!cn
 DOMAIN	www.apple.com	upstream/v2fly/geolocation-!cn
@@ -2778,6 +2774,7 @@ DOMAIN-SUFFIX	alibabacloud.com.hk	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	alibabacloud.com.my	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	alibabacloud.com.sg	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	alibabacloud.com.tw	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	alibabacloudsso.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	alicloud.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	alienware.ae	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	alienware.at	upstream/v2fly/geolocation-!cn
@@ -3366,6 +3363,7 @@ DOMAIN-SUFFIX	apple-store.cn	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	apple-store.net	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	apple-store.wang	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	apple-studies.com	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	apple-support.akadns.net	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	apple-usa.net	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	apple-watch.com.ru	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	apple.ae	upstream/v2fly/geolocation-!cn
@@ -3389,6 +3387,7 @@ DOMAIN-SUFFIX	apple.co.th	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	apple.co.uk	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	apple.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	apple.com.af	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	apple.com.akadns.net	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	apple.com.au	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	apple.com.bo	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	apple.com.br	upstream/v2fly/geolocation-!cn
@@ -3396,6 +3395,7 @@ DOMAIN-SUFFIX	apple.com.cn	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	apple.com.co	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	apple.com.de	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	apple.com.do	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	apple.com.edgekey.net	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	apple.com.gr	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	apple.com.gy	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	apple.com.jm	upstream/v2fly/geolocation-!cn
@@ -6506,6 +6506,7 @@ DOMAIN-SUFFIX	ccstatic.org	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	cdkworkshop.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	cdmatech.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	cdn-apple.com	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	cdn-apple.com.akadns.net	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	cdn-cookieyes.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	cdn-telegram.org	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	cdn-terapeak.com	upstream/v2fly/geolocation-!cn
@@ -12932,7 +12933,9 @@ DOMAIN-SUFFIX	icloud-isupport.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	icloud-sandbox.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	icloud.ch	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	icloud.com	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	icloud.com.akadns.net	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	icloud.com.cn	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	icloud.com.edgekey.net	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	icloud.de	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	icloud.ee	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	icloud.fi	upstream/v2fly/geolocation-!cn
@@ -15247,6 +15250,7 @@ DOMAIN-SUFFIX	lputil.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	lqpjw.cyou	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	lrfdsoftware.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	lrysgee.xyz	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	ls-apple.com.akadns.net	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	lsawards.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	lsj2.shop	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	lsj40.xyz	upstream/v2fly/geolocation-!cn
@@ -18448,6 +18452,7 @@ DOMAIN-SUFFIX	orgc3-crl.verisign.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	orgypornonly.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	orgyxxxhub.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	orientalasianporn.com	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	origin-apple.com.akadns.net	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	origin.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	origin.tv	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	originalhulu.com	upstream/v2fly/geolocation-!cn
@@ -19827,6 +19832,7 @@ DOMAIN-SUFFIX	promodj.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	promonsterbeatsbydre.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	pron.guru	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	property.com.au	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	propertyguru.com	upstream/sukka/non_ip/global
 DOMAIN-SUFFIX	propertysex.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	proporn.com	upstream/sukka/non_ip/global,upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	proptiger.com	upstream/v2fly/geolocation-!cn
@@ -19911,6 +19917,7 @@ DOMAIN-SUFFIX	puretaboo.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	purextc.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	puripuriunkomura.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	pururin.to	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	push-apple.com.akadns.net	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	pushbullet.com	upstream/dler/proxy
 DOMAIN-SUFFIX	pusher.com	upstream/sukka/non_ip/global
 DOMAIN-SUFFIX	pushgrow.io	upstream/v2fly/geolocation-!cn
@@ -21515,6 +21522,7 @@ DOMAIN-SUFFIX	sinchew.my	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	sing-box.app	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	sing4.lat	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	sing68.com	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	singaporeair.com	upstream/sukka/non_ip/global
 DOMAIN-SUFFIX	singlelogin.app	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	singlelogin.me	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	singlelogin.re	upstream/v2fly/geolocation-!cn
@@ -26284,6 +26292,7 @@ DOMAIN-SUFFIX	yazhouse8.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	yb-payment.ru	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	yccdn.ru	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	yclients.com	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	yclients.ru	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	ycombinator.com	upstream/dler/proxy,upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	ydb.tech	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	ydn.com.tw	upstream/v2fly/geolocation-!cn

@@ -1,6 +1,6 @@
 # name: streaming/streaming-cn
 # sources: dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
-# rules: 726
+# rules: 730
 DOMAIN,ads3-normal-hl.zijieapi.com
 DOMAIN,ads3-normal.zijieapi.com
 DOMAIN,ads5-normal-hl.zijieapi.com
@@ -185,6 +185,7 @@ DOMAIN-SUFFIX,chattext.cn
 DOMAIN-SUFFIX,chatwrite.net
 DOMAIN-SUFFIX,chatxiaoxiang.com
 DOMAIN-SUFFIX,chatyuewen.cn
+DOMAIN-SUFFIX,chinahpsy.com
 DOMAIN-SUFFIX,chuapp.com
 DOMAIN-SUFFIX,cibn.cc
 DOMAIN-SUFFIX,cibntv.net
@@ -331,6 +332,7 @@ DOMAIN-SUFFIX,gamelook.com.cn
 DOMAIN-SUFFIX,gameres.com
 DOMAIN-SUFFIX,gamersky.com
 DOMAIN-SUFFIX,gamewower.com
+DOMAIN-SUFFIX,gaoshouyou.com
 DOMAIN-SUFFIX,gcores.com
 DOMAIN-SUFFIX,gifshow.com
 DOMAIN-SUFFIX,gitv.cn
@@ -421,6 +423,7 @@ DOMAIN-SUFFIX,ja2.gamersky.com
 DOMAIN-SUFFIX,jiangbing.cn
 DOMAIN-SUFFIX,jiuyue919.com
 DOMAIN-SUFFIX,jjwxc.net
+DOMAIN-SUFFIX,juxia.com
 DOMAIN-SUFFIX,jvcsmart.cn
 DOMAIN-SUFFIX,jvcsmart.com.cn
 DOMAIN-SUFFIX,kajicam.com
@@ -599,6 +602,7 @@ DOMAIN-SUFFIX,sao.cn
 DOMAIN-SUFFIX,saolife.com
 DOMAIN-SUFFIX,sfacg.com
 DOMAIN-SUFFIX,sgamer.com
+DOMAIN-SUFFIX,shengfm.cn
 DOMAIN-SUFFIX,shoutanjjj.com
 DOMAIN-SUFFIX,showstart.com
 DOMAIN-SUFFIX,shuhai.com

@@ -1,4 +1,3 @@
-DOMAIN	www-cdn.icloud.com.akadns.net	upstream/v2fly/icloud
 DOMAIN-SUFFIX	apple-icloud.cn	upstream/v2fly/icloud
 DOMAIN-SUFFIX	appleicloud.cn	upstream/v2fly/icloud
 DOMAIN-SUFFIX	applemx-icloud.com	upstream/v2fly/icloud
@@ -9,7 +8,9 @@ DOMAIN-SUFFIX	icloud-isupport.com	upstream/v2fly/icloud
 DOMAIN-SUFFIX	icloud-sandbox.com	upstream/v2fly/icloud
 DOMAIN-SUFFIX	icloud.ch	upstream/v2fly/icloud
 DOMAIN-SUFFIX	icloud.com	upstream/v2fly/icloud
+DOMAIN-SUFFIX	icloud.com.akadns.net	upstream/v2fly/icloud
 DOMAIN-SUFFIX	icloud.com.cn	upstream/v2fly/icloud
+DOMAIN-SUFFIX	icloud.com.edgekey.net	upstream/v2fly/icloud
 DOMAIN-SUFFIX	icloud.de	upstream/v2fly/icloud
 DOMAIN-SUFFIX	icloud.ee	upstream/v2fly/icloud
 DOMAIN-SUFFIX	icloud.fi	upstream/v2fly/icloud

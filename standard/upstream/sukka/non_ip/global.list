@@ -2,8 +2,8 @@
 # layer: upstream
 # origin: sukka:List/non_ip/global.conf
 # license: AGPL-3.0
-# rules: 1277
-DOMAIN,7h15.ru1353t.1s.m4d3.by.5ukk4w.skk.moe
+# rules: 1279
+DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
 DOMAIN,ccmdl.adobe.com
 DOMAIN,community.oneplus.com
 DOMAIN,ees.elsevier.com
@@ -886,6 +886,7 @@ DOMAIN-SUFFIX,privateinternetaccess.com
 DOMAIN-SUFFIX,probit.com
 DOMAIN-SUFFIX,producthunt.com
 DOMAIN-SUFFIX,prometheus.io
+DOMAIN-SUFFIX,propertyguru.com
 DOMAIN-SUFFIX,proporn.com
 DOMAIN-SUFFIX,proton.me
 DOMAIN-SUFFIX,protonweb.com
@@ -983,6 +984,7 @@ DOMAIN-SUFFIX,signal.art
 DOMAIN-SUFFIX,signal.org
 DOMAIN-SUFFIX,signalusers.org
 DOMAIN-SUFFIX,silca.cc
+DOMAIN-SUFFIX,singaporeair.com
 DOMAIN-SUFFIX,sk
 DOMAIN-SUFFIX,sketch.cloud
 DOMAIN-SUFFIX,sketch.com

@@ -21,7 +21,7 @@
 | scholar | 学术与教育 | 57 | 15 | 42 | 0 | scholar/scholar、scholar/scholar-cn |
 | network | 网络基础设施 | 138 | 19 | 118 | 1 | network/cdn、network/cdn-cn、network/doh、network/download、network/netdisk、network/netdisk-cn、network/ntp、network/pt、network/speedtest、network/vpn |
 | adult | 成人内容 | 80 | 0 | 80 | 0 | adult/adult |
-| misc | 还没归类 | 264 | 70 | 154 | 40 | — |
+| misc | 还没归类 | 265 | 71 | 154 | 40 | — |
 
 ## 每个全集由什么组成
 
@@ -36,7 +36,7 @@
 
 ### ai/ai
 
-规则 1093 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）、viewer12（GPL-2.0）
+规则 1224 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）、viewer12（GPL-2.0）
 
 - upstream/dler/ai-suite
 - upstream/sukka/ip/ai
@@ -50,7 +50,7 @@
 
 ### ai/ai-cn
 
-规则 129 条；来源：v2fly（MIT）
+规则 133 条；来源：v2fly（MIT）
 
 - upstream/v2fly/category-ai-cn
 - 本大类全部国内服务，共 5 个
@@ -67,7 +67,7 @@
 
 ### cn/cn
 
-规则 112875 条；来源：chinalist（WTFPL）、dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
+规则 112912 条；来源：chinalist（WTFPL）、dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
 
 - upstream/chinalist/accelerated-domains.china
 - upstream/dler/domestic
@@ -98,7 +98,7 @@
 
 ### dev/dev-cn
 
-规则 153 条；来源：v2fly（MIT）
+规则 154 条；来源：v2fly（MIT）
 
 - upstream/v2fly/category-dev-cn
 - 本大类全部国内服务，共 24 个
@@ -151,7 +151,7 @@
 
 ### games/games
 
-规则 999 条；来源：dler（NONE）、v2fly（MIT）
+规则 1001 条；来源：dler（NONE）、v2fly（MIT）
 
 - upstream/v2fly/category-enhance-gaming
 - upstream/v2fly/category-flight-simulator
@@ -160,7 +160,7 @@
 
 ### games/games-cn
 
-规则 371 条；来源：v2fly（MIT）
+规则 384 条；来源：v2fly（MIT）
 
 - upstream/v2fly/category-game-accelerator-cn
 - upstream/v2fly/category-games-cn
@@ -168,13 +168,13 @@
 
 ### geoip/cn
 
-规则 10133 条；来源：chnroutes2（CC-BY-SA-4.0）、dler（NONE）、gaoyifan（MIT）、sukka（CC-BY-SA-2.0）
+规则 10125 条；来源：chnroutes2（CC-BY-SA-4.0）、dler（NONE）、gaoyifan（MIT）、sukka（CC-BY-SA-2.0）
 
 - upstream/chnroutes2/chnroutes
 - upstream/dler/domestic-ips
-- upstream/gaoyifan/china
-- upstream/gaoyifan/china46
-- upstream/gaoyifan/china6
+- upstream/gaoyifan/china-rir
+- upstream/gaoyifan/china-rir46
+- upstream/gaoyifan/china-rir6
 - upstream/sukka/ip/china_ip
 - upstream/sukka/ip/china_ip_ipv6
 
@@ -192,7 +192,7 @@
 
 ### network/cdn
 
-规则 4967 条；来源：sukka（AGPL-3.0）、v2fly（MIT）
+规则 4969 条；来源：sukka（AGPL-3.0）、v2fly（MIT）
 
 - upstream/sukka/domainset/cdn
 - upstream/sukka/ip/cdn
@@ -201,7 +201,7 @@
 
 ### network/cdn-cn
 
-规则 120 条；来源：sukka（AGPL-3.0）、v2fly（MIT）
+规则 134 条；来源：sukka（AGPL-3.0）、v2fly（MIT）
 
 - upstream/sukka/non_ip/domestic_cdn
 - upstream/v2fly/category-cdn-cn
@@ -214,7 +214,7 @@
 
 ### network/download
 
-规则 1989 条；来源：sukka（AGPL-3.0）
+规则 1991 条；来源：sukka（AGPL-3.0）
 
 - upstream/sukka/domainset/download
 - upstream/sukka/ip/download
@@ -270,7 +270,7 @@
 
 ### news/news-cn
 
-规则 503 条；来源：v2fly（MIT）
+规则 506 条；来源：v2fly（MIT）
 
 - upstream/v2fly/category-blog-cn
 - upstream/v2fly/category-media-cn
@@ -279,7 +279,7 @@
 
 ### proxy/proxy
 
-规则 27053 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
+规则 27062 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
 
 - upstream/dler/proxy
 - upstream/sukka/non_ip/global
@@ -305,7 +305,7 @@
 
 ### scholar/scholar-cn
 
-规则 298 条；来源：v2fly（MIT）
+规则 310 条；来源：v2fly（MIT）
 
 - upstream/v2fly/category-education-cn
 - upstream/v2fly/category-mooc-cn
@@ -324,7 +324,7 @@
 
 ### social/social-cn
 
-规则 231 条；来源：v2fly（MIT）
+规则 234 条；来源：v2fly（MIT）
 
 - upstream/v2fly/category-social-media-cn
 - 本大类全部国内服务，共 16 个
@@ -347,7 +347,7 @@
 
 ### streaming/streaming-cn
 
-规则 726 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
+规则 730 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
 
 - upstream/v2fly/category-entertainment-cn
 - 本大类全部国内服务，共 44 个
@@ -474,9 +474,12 @@
 | upstream/gaoyifan/cernet | geoip/isp/cernet | 同名 |
 | upstream/gaoyifan/cernet46 | geoip/isp/cernet | 指定 |
 | upstream/gaoyifan/cernet6 | geoip/isp/cernet | 指定 |
-| upstream/gaoyifan/china | geoip/cn | 全集 |
-| upstream/gaoyifan/china46 | geoip/cn | 全集 |
-| upstream/gaoyifan/china6 | geoip/cn | 全集 |
+| upstream/gaoyifan/china | — | 只留在原料层：only the networks announced in BGP; geoip/cn takes the china-rir lists, which add the registered space |
+| upstream/gaoyifan/china-rir | geoip/cn | 全集 |
+| upstream/gaoyifan/china-rir46 | geoip/cn | 全集 |
+| upstream/gaoyifan/china-rir6 | geoip/cn | 全集 |
+| upstream/gaoyifan/china46 | — | 只留在原料层：only the networks announced in BGP; geoip/cn takes the china-rir lists, which add the registered space |
+| upstream/gaoyifan/china6 | — | 只留在原料层：only the networks announced in BGP; geoip/cn takes the china-rir lists, which add the registered space |
 | upstream/gaoyifan/chinanet | geoip/isp/chinanet | 同名 |
 | upstream/gaoyifan/chinanet46 | geoip/isp/chinanet | 指定 |
 | upstream/gaoyifan/chinanet6 | geoip/isp/chinanet | 指定 |
@@ -564,22 +567,23 @@
 
 | 原因 | 原料份数 |
 |---|---|
-| attribute variants of v2fly lists | 466 |
+| attribute variants of v2fly lists | 467 |
 | the author's personal lists | 6 |
 | ads and telemetry: out of scope | 14 |
 | logical rules for one setup, not the list of a service | 2 |
+| only the networks announced in BGP; geoip/cn takes the china-rir lists, which add the registered space | 3 |
 | v2fly group lists that no bundle uses | 67 |
 | the same rules as category-web-archive, which is in news/news | 1 |
 
 ## 待归位的
 
-（无）
+- upstream/v2fly/category-cn-expat：v2fly group list; add it to a bundle or to [[keep]]
 
 ## 还在 misc 里的
 
-共 264 个：国内 70、国外 154、未定 40
+共 265 个：国内 71、国外 154、未定 40
 
-0x0 1337x 4pda 51job 8btc accuweather adblock adblockplus addtoany adguard aerogard afdian agora airwick aisiku akiko amap amplitude aparat aptoide arphic auxgroup avaxhome aviasales awempire b3log beisen betboom betterexplained bitrix bjyouth blender bmw bridgestone brightcove btdig buymeacoffee calgoncarbon capitalonline casimages cdek chatango cheetahmobile chinapower chinaso chinaz clearasil cloudconvert cloudinary code codeforces colorfulclouds comssone contentful ctexcel decryptipastore demonoid dettol dingdatech discuz disqus divar dongjiao dribbble dsn-host duckduckgo durex dyna easylist egghead enfa entermediadb esri evernote fandom faststone feedly figma filimo finish flibusta flowus focuschina fonbet fontexplorer fonts fontshop fontsinuse geetest gettyimages getui gfycat gismeteo glyphs gofundme google-registry-tld gravatar hanyi hcaptcha hdrezka hupun ihuman iina illusion imagebam imagecurl imageshack imagetwist imgbb imgur infrapedia inoreader intsig ishumei ixbt jianshu jibencaozuo jiguang jinshuju jiyukobo jushuitan jutongbao jwplayer kechuang keep kindle4rss kinopub kodik kontur lagou lavteam liberapay liepin ligastavok linakesi linguee linotype localizejs lumion lysol madshi magnit mailru maocloud mapbox meadjohnson meduza meitu miaomiaozhe mini miraheze moji monotype moonvy morisawa mortein mosmetro movefree mucinex mvideo myfonts myoffice-ru mzed narwal netcraze notion nurofen nyaa okaapps opencollective oreilly organicmaps oskelly overclockers-ru pastebin patreon petrochina pingpe pingsx piratebay pixhost polocloud polyv positive-technologies postimages pstorage pugpig qianxin quip qweather rarbg rb reabble realtype rsshub rsshub-3rd sb sber scaleflex scenesource scp servicepipe setapp sharethis sinopec sitepoint skyeng slideshare smena snapp snodehome sokolov spiceworks startpage starworld steemit strepsils suishouji sumkoo svp teambition ted tendcloud test tex tidelift tongfang translatewiki transtelecom tsquare twilio typenetwork typography uc umeng vanish vaptcha veet vokino volvo weathercn webtype whoosh wikidot wikihow windy winline wistia wiwide wjx wolai woolite wps x5 xdty xingrz youquan youzan yuanbei zendesk zeplin zhangtao zhubajie zoho
+0x0 1337x 4pda 51job 8btc accuweather adblock adblockplus addtoany adguard aerogard afdian agora airwick aisiku akiko amap amplitude aparat aptoide arphic auxgroup avaxhome aviasales awempire b3log beisen betboom betterexplained bitrix bjyouth blender bmw bridgestone brightcove btdig buymeacoffee calgoncarbon capitalonline casimages cdek chatango cheetahmobile chinapower chinaso chinaz clearasil cloudconvert cloudinary code codeforces colorfulclouds comssone contentful ctexcel decryptipastore demonoid dettol dingdatech discuz disqus divar dongjiao dribbble dsn-host duckduckgo durex dyna easylist egghead enfa entermediadb esri evernote fandom faststone feedly figma filimo finish flibusta flowus focuschina fonbet fontexplorer fonts fontshop fontsinuse geetest gettyimages getui gfycat gismeteo glyphs gofundme google-registry-tld gravatar hanyi hcaptcha hdrezka hupun ihuman iina illusion imagebam imagecurl imageshack imagetwist imgbb imgur infrapedia inoreader intsig ishumei ixbt jianshu jibencaozuo jiguang jinshuju jiyukobo jushuitan jutongbao jwplayer kechuang keep kindle4rss kinopub kodik kontur lagou lavteam liberapay liepin ligastavok linakesi linguee linotype localizejs lumion lysol madshi magnit mailru maocloud mapbox meadjohnson meduza meitu miaomiaozhe mini miraheze moji monotype moonvy morisawa mortein mosmetro movefree mucinex mvideo myfonts myoffice-ru mzed narwal netcraze notion nurofen nyaa okaapps opencollective oreilly organicmaps oskelly overclockers-ru pastebin patreon petrochina pingpe pingsx piratebay pixhost polocloud polyv positive-technologies postimages pstorage pugpig qianxin quip qweather rarbg rb reabble realtype rsshub rsshub-3rd sb sber scaleflex scenesource scp servicepipe setapp sharethis sinopec sitepoint skyeng skyworth slideshare smena snapp snodehome sokolov spiceworks startpage starworld steemit strepsils suishouji sumkoo svp teambition ted tendcloud test tex tidelift tongfang translatewiki transtelecom tsquare twilio typenetwork typography uc umeng vanish vaptcha veet vokino volvo weathercn webtype whoosh wikidot wikihow windy winline wistia wiwide wjx wolai woolite wps x5 xdty xingrz youquan youzan yuanbei zendesk zeplin zhangtao zhubajie zoho
 
 ## 标记还没定的服务
 

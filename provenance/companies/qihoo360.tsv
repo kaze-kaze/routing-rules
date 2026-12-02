@@ -8,6 +8,7 @@ DOMAIN-SUFFIX	360.com	upstream/v2fly/qihoo360
 DOMAIN-SUFFIX	360.net	upstream/v2fly/qihoo360
 DOMAIN-SUFFIX	360chou.com	upstream/v2fly/qihoo360
 DOMAIN-SUFFIX	360daikuan.com	upstream/v2fly/qihoo360
+DOMAIN-SUFFIX	360dlcdn.com	upstream/v2fly/qihoo360
 DOMAIN-SUFFIX	360huzhubao.com	upstream/v2fly/qihoo360
 DOMAIN-SUFFIX	360jie.com	upstream/v2fly/qihoo360
 DOMAIN-SUFFIX	360jinrong.net	upstream/v2fly/qihoo360
@@ -20,6 +21,7 @@ DOMAIN-SUFFIX	360qhcdn.com	upstream/v2fly/qihoo360
 DOMAIN-SUFFIX	360safe.com	upstream/v2fly/qihoo360
 DOMAIN-SUFFIX	360scdn.com	upstream/v2fly/qihoo360
 DOMAIN-SUFFIX	360shouji.com	upstream/v2fly/qihoo360
+DOMAIN-SUFFIX	360shuke.com	upstream/v2fly/qihoo360
 DOMAIN-SUFFIX	360sjyh.cn	upstream/v2fly/qihoo360
 DOMAIN-SUFFIX	360so.com	upstream/v2fly/qihoo360
 DOMAIN-SUFFIX	360sou.cn	upstream/v2fly/qihoo360
@@ -38,6 +40,7 @@ DOMAIN-SUFFIX	appjiagu.com	upstream/v2fly/qihoo360
 DOMAIN-SUFFIX	baomitu.com	upstream/v2fly/qihoo360
 DOMAIN-SUFFIX	beifangsl.cn	upstream/v2fly/qihoo360
 DOMAIN-SUFFIX	c.sayhi.360.cn	upstream/v2fly/qihoo360
+DOMAIN-SUFFIX	dhrest.com	upstream/v2fly/qihoo360
 DOMAIN-SUFFIX	dhsvc.cn	upstream/v2fly/qihoo360
 DOMAIN-SUFFIX	fenxi.360.cn	upstream/v2fly/qihoo360
 DOMAIN-SUFFIX	fenxi.com	upstream/v2fly/qihoo360
@@ -71,6 +74,8 @@ DOMAIN-SUFFIX	qhres.com	upstream/v2fly/qihoo360
 DOMAIN-SUFFIX	qhres2.com	upstream/v2fly/qihoo360
 DOMAIN-SUFFIX	qhstatic.com	upstream/v2fly/qihoo360
 DOMAIN-SUFFIX	qhupdate.com	upstream/v2fly/qihoo360
+DOMAIN-SUFFIX	qifu.com	upstream/v2fly/qihoo360
+DOMAIN-SUFFIX	qifu.tech	upstream/v2fly/qihoo360
 DOMAIN-SUFFIX	qihoo.com	upstream/v2fly/qihoo360
 DOMAIN-SUFFIX	qihoo.net	upstream/v2fly/qihoo360
 DOMAIN-SUFFIX	qihuapi.cn	upstream/v2fly/qihoo360

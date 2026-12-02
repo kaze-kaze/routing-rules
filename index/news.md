@@ -11,7 +11,7 @@
 | 规则集 | 内容 | 规则数 | Surge | Clash | sing-box |
 |---|---|--:|:-:|:-:|:-:|
 | `news/news` | 101 个服务 + 3 份上游清单 | 1,646 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/news/news.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/news/news.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/news/news.srs) |
-| `news/news-cn` | 14 个服务 + 3 份上游清单 | 503 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/news/news-cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/news/news-cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/news/news-cn.srs) |
+| `news/news-cn` | 14 个服务 + 3 份上游清单 | 506 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/news/news-cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/news/news-cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/news/news-cn.srs) |
 
 ## <a name="global"></a>🌍 国外（101）
 
@@ -124,7 +124,7 @@
 | 规则集 | 规则数 | Surge | Clash | sing-box | 来源 |
 |---|--:|:-:|:-:|:-:|---|
 | `news/36kr` | 6 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/news/36kr.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/news/36kr.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/news/36kr.srs) | v2fly |
-| `news/cctv` | 44 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/news/cctv.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/news/cctv.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/news/cctv.srs) | v2fly |
+| `news/cctv` | 47 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/news/cctv.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/news/cctv.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/news/cctv.srs) | v2fly |
 | `news/chinanews` | 9 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/news/chinanews.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/news/chinanews.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/news/chinanews.srs) | v2fly |
 | `news/guokr` | 2 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/news/guokr.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/news/guokr.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/news/guokr.srs) | v2fly |
 | `news/ifanr` | 7 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/news/ifanr.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/news/ifanr.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/news/ifanr.srs) | v2fly |

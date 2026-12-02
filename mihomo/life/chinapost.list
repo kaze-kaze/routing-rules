@@ -1,6 +1,6 @@
 # name: life/chinapost
 # sources: v2fly (MIT)
-# rules: 19
+# rules: 20
 DOMAIN-SUFFIX,11183.com.cn
 DOMAIN-SUFFIX,11185.cn
 DOMAIN-SUFFIX,chinapost-life.com
@@ -20,3 +20,4 @@ DOMAIN-SUFFIX,postoa.com.cn
 DOMAIN-SUFFIX,psbc.com
 DOMAIN-SUFFIX,ule.com
 DOMAIN-SUFFIX,ulecdn.com
+DOMAIN-SUFFIX,youcash.com

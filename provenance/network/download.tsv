@@ -318,6 +318,7 @@ DOMAIN	download.beeper.com	upstream/sukka/domainset/download
 DOMAIN	download.clashverge.dev	upstream/sukka/domainset/download
 DOMAIN	download.cnet.com	upstream/sukka/domainset/download
 DOMAIN	download.cpuid.com	upstream/sukka/domainset/download
+DOMAIN	download.cue.im	upstream/sukka/domainset/download
 DOMAIN	download.cypress.io	upstream/sukka/domainset/download
 DOMAIN	download.delta.chat	upstream/sukka/domainset/download
 DOMAIN	download.dlsite.com	upstream/sukka/domainset/download
@@ -1244,6 +1245,7 @@ DOMAIN	release-assets.githubusercontent.com	upstream/sukka/domainset/download
 DOMAIN	release.arcboxcdn.com	upstream/sukka/domainset/download
 DOMAIN	release.runcloud.io	upstream/sukka/domainset/download
 DOMAIN	releases.arc.net	upstream/sukka/domainset/download
+DOMAIN	releases.astral.sh	upstream/sukka/domainset/download
 DOMAIN	releases.claude.com	upstream/sukka/domainset/download
 DOMAIN	releases.grapheneos.org	upstream/sukka/domainset/download
 DOMAIN	releases.landrop.app	upstream/sukka/domainset/download

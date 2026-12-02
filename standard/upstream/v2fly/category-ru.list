@@ -2,7 +2,7 @@
 # layer: upstream
 # origin: v2fly:data/category-ru
 # license: MIT
-# rules: 2455
+# rules: 2456
 DOMAIN,1l-hit.mail.ru
 DOMAIN,1l-hit.vkplay.ru
 DOMAIN,activate.activation-v2.kaspersky.com
@@ -2421,6 +2421,7 @@ DOMAIN-SUFFIX,yastatic.net
 DOMAIN-SUFFIX,yb-payment.ru
 DOMAIN-SUFFIX,yccdn.ru
 DOMAIN-SUFFIX,yclients.com
+DOMAIN-SUFFIX,yclients.ru
 DOMAIN-SUFFIX,ydb.tech
 DOMAIN-SUFFIX,yndx.net
 DOMAIN-SUFFIX,yoobusiness.ru

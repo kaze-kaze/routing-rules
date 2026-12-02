@@ -306,6 +306,7 @@ DOMAIN-SUFFIX	fireemblemawakening.com	upstream/v2fly/category-games-!cn,upstream
 DOMAIN-SUFFIX	firesidegatherings.com	upstream/v2fly/activision-blizzard,upstream/v2fly/blizzard,upstream/v2fly/category-games-!cn
 DOMAIN-SUFFIX	fitgirl-repacks.site	upstream/v2fly/category-games-!cn
 DOMAIN-SUFFIX	flight1.com	upstream/v2fly/category-flight-simulator
+DOMAIN-SUFFIX	flightfactor.aero	upstream/v2fly/category-flight-simulator
 DOMAIN-SUFFIX	flightsim.to	upstream/v2fly/category-flight-simulator
 DOMAIN-SUFFIX	flightsimlabs.com	upstream/v2fly/category-flight-simulator
 DOMAIN-SUFFIX	flightsimulator.com	upstream/v2fly/asobo,upstream/v2fly/category-flight-simulator
@@ -939,6 +940,7 @@ DOMAIN-SUFFIX	wplace.live	upstream/v2fly/category-games-!cn
 DOMAIN-SUFFIX	wtmobile.com	upstream/v2fly/category-games-!cn,upstream/v2fly/gaijin
 DOMAIN-SUFFIX	x-plane.com	upstream/v2fly/category-flight-simulator
 DOMAIN-SUFFIX	x-plane.org	upstream/v2fly/category-flight-simulator
+DOMAIN-SUFFIX	x-updater.com	upstream/v2fly/category-flight-simulator
 DOMAIN-SUFFIX	xbox	upstream/v2fly/category-games-!cn,upstream/v2fly/xbox
 DOMAIN-SUFFIX	xbox.co	upstream/v2fly/category-games-!cn,upstream/v2fly/xbox
 DOMAIN-SUFFIX	xbox.com	upstream/v2fly/category-games-!cn,upstream/v2fly/xbox

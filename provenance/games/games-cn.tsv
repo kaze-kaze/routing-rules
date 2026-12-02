@@ -1,6 +1,7 @@
 DOMAIN	end-api.shallow.ink	upstream/v2fly/category-games-cn
 DOMAIN	end.shallow.ink	upstream/v2fly/category-games-cn
 DOMAIN-SUFFIX	111.com	upstream/v2fly/wanmei
+DOMAIN-SUFFIX	123u.com	upstream/v2fly/category-games-cn
 DOMAIN-SUFFIX	17173.com	upstream/v2fly/category-games-cn,upstream/v2fly/changyou
 DOMAIN-SUFFIX	17173cdn.com	upstream/v2fly/category-games-cn,upstream/v2fly/changyou
 DOMAIN-SUFFIX	17roco.com	upstream/v2fly/category-games-cn,upstream/v2fly/tencent-games
@@ -49,6 +50,7 @@ DOMAIN-SUFFIX	66rpg.com	upstream/v2fly/category-games-cn
 DOMAIN-SUFFIX	71acg.com	upstream/v2fly/4399,upstream/v2fly/category-games-cn
 DOMAIN-SUFFIX	71acg.net	upstream/v2fly/4399,upstream/v2fly/category-games-cn
 DOMAIN-SUFFIX	7k7k.com	upstream/v2fly/category-games-cn
+DOMAIN-SUFFIX	7road.com	upstream/v2fly/category-games-cn
 DOMAIN-SUFFIX	88.com	upstream/v2fly/wanmei
 DOMAIN-SUFFIX	88y.cn	upstream/v2fly/wanmei
 DOMAIN-SUFFIX	99jiasu.net	upstream/v2fly/category-game-accelerator-cn
@@ -156,6 +158,7 @@ DOMAIN-SUFFIX	hgto.cc	upstream/v2fly/category-games-cn,upstream/v2fly/hypergryph
 DOMAIN-SUFFIX	hkgcloudcs.com	upstream/v2fly/category-games-cn,upstream/v2fly/tencent-games
 DOMAIN-SUFFIX	htjsq.com	upstream/v2fly/category-game-accelerator-cn
 DOMAIN-SUFFIX	htjsq.mobi	upstream/v2fly/category-game-accelerator-cn
+DOMAIN-SUFFIX	huanle.com	upstream/v2fly/category-games-cn
 DOMAIN-SUFFIX	hycdn.cn	upstream/v2fly/category-games-cn,upstream/v2fly/hypergryph
 DOMAIN-SUFFIX	hycdn.com	upstream/v2fly/category-games-cn,upstream/v2fly/hypergryph
 DOMAIN-SUFFIX	hypergryph.cn	upstream/v2fly/category-games-cn,upstream/v2fly/hypergryph
@@ -171,7 +174,9 @@ DOMAIN-SUFFIX	jiaoyimao.cn	upstream/v2fly/aligames,upstream/v2fly/category-games
 DOMAIN-SUFFIX	jiaoyimao.com	upstream/v2fly/aligames,upstream/v2fly/category-games-cn
 DOMAIN-SUFFIX	jiasu.bohe.com	upstream/v2fly/category-game-accelerator-cn
 DOMAIN-SUFFIX	juequling.com	upstream/v2fly/category-games-cn,upstream/v2fly/mihoyo-cn
+DOMAIN-SUFFIX	juwan.com	upstream/v2fly/category-games-cn
 DOMAIN-SUFFIX	kk1.vip	upstream/v2fly/category-game-accelerator-cn
+DOMAIN-SUFFIX	ku25.com	upstream/v2fly/category-games-cn
 DOMAIN-SUFFIX	kurobbs.com	upstream/v2fly/category-games-cn,upstream/v2fly/kurogames
 DOMAIN-SUFFIX	kurogame-service.com	upstream/v2fly/kurogames
 DOMAIN-SUFFIX	kurogame.com	upstream/v2fly/category-games-cn,upstream/v2fly/kurogames
@@ -189,11 +194,13 @@ DOMAIN-SUFFIX	leigod.com	upstream/v2fly/category-game-accelerator-cn
 DOMAIN-SUFFIX	leigodjsq.com	upstream/v2fly/category-game-accelerator-cn
 DOMAIN-SUFFIX	levelinfinite.com	upstream/v2fly/tencent-games
 DOMAIN-SUFFIX	leyuansu.com	upstream/v2fly/category-games-cn
+DOMAIN-SUFFIX	lezi.com	upstream/v2fly/category-games-cn
 DOMAIN-SUFFIX	lingxigames.com	upstream/v2fly/aligames,upstream/v2fly/category-games-cn
 DOMAIN-SUFFIX	liuxing.com	upstream/v2fly/category-game-accelerator-cn
 DOMAIN-SUFFIX	log-upload.mihoyo.com	upstream/v2fly/category-games-cn,upstream/v2fly/mihoyo-cn
 DOMAIN-SUFFIX	longtugame.com	upstream/v2fly/category-games-cn
 DOMAIN-SUFFIX	lorhf.com	upstream/v2fly/category-game-accelerator-cn
+DOMAIN-SUFFIX	lovengame.com	upstream/v2fly/category-games-cn
 DOMAIN-SUFFIX	ls66.cn	upstream/v2fly/category-game-accelerator-cn
 DOMAIN-SUFFIX	ludosuperstar.cn	upstream/v2fly/category-games-cn,upstream/v2fly/tencent-games
 DOMAIN-SUFFIX	ludoworld.net	upstream/v2fly/category-games-cn,upstream/v2fly/tencent-games
@@ -259,6 +266,8 @@ DOMAIN-SUFFIX	roblox.cn	upstream/v2fly/category-games-cn,upstream/v2fly/tencent-
 DOMAIN-SUFFIX	roblox.qq.com	upstream/v2fly/category-games-cn,upstream/v2fly/tencent-games
 DOMAIN-SUFFIX	robloxdev.cn	upstream/v2fly/category-games-cn,upstream/v2fly/tencent-games
 DOMAIN-SUFFIX	roco.qq.com	upstream/v2fly/category-games-cn,upstream/v2fly/tencent-games
+DOMAIN-SUFFIX	ruyi.cn	upstream/v2fly/category-games-cn
+DOMAIN-SUFFIX	sanguosha.cn	upstream/v2fly/category-games-cn,upstream/v2fly/yokaverse
 DOMAIN-SUFFIX	sanguosha.com	upstream/v2fly/category-games-cn,upstream/v2fly/yokaverse
 DOMAIN-SUFFIX	sccreator.cn	upstream/v2fly/category-games-cn,upstream/v2fly/tencent-games
 DOMAIN-SUFFIX	sccreators.cn	upstream/v2fly/category-games-cn,upstream/v2fly/tencent-games
@@ -317,6 +326,7 @@ DOMAIN-SUFFIX	vrzwk.net	upstream/v2fly/category-games-cn,upstream/v2fly/vrzwk
 DOMAIN-SUFFIX	vrzwk.top	upstream/v2fly/category-games-cn,upstream/v2fly/vrzwk
 DOMAIN-SUFFIX	wahlap.net	upstream/v2fly/category-games-cn
 DOMAIN-SUFFIX	waifushangcheng.com	upstream/v2fly/category-game-accelerator-cn
+DOMAIN-SUFFIX	wan.com	upstream/v2fly/category-games-cn
 DOMAIN-SUFFIX	wanmei.com	upstream/v2fly/category-games-cn,upstream/v2fly/wanmei
 DOMAIN-SUFFIX	wanwan4399.com	upstream/v2fly/4399,upstream/v2fly/category-games-cn
 DOMAIN-SUFFIX	wcbygame.com	upstream/v2fly/category-games-cn,upstream/v2fly/tencent-games
@@ -351,6 +361,7 @@ DOMAIN-SUFFIX	yeyoucdn.com	upstream/v2fly/category-games-cn,upstream/v2fly/chang
 DOMAIN-SUFFIX	ygduoyi.com	upstream/v2fly/category-games-cn
 DOMAIN-SUFFIX	yingxiong.com	upstream/v2fly/category-games-cn,upstream/v2fly/herogame
 DOMAIN-SUFFIX	yjwujian.cn	upstream/v2fly/category-games-cn
+DOMAIN-SUFFIX	yokagames.com	upstream/v2fly/category-games-cn,upstream/v2fly/yokaverse
 DOMAIN-SUFFIX	yokaverse.com	upstream/v2fly/category-games-cn,upstream/v2fly/yokaverse
 DOMAIN-SUFFIX	youba.com	upstream/v2fly/4399,upstream/v2fly/category-games-cn
 DOMAIN-SUFFIX	yuanshen.com	upstream/v2fly/category-games-cn,upstream/v2fly/mihoyo-cn
@@ -367,5 +378,7 @@ DOMAIN-SUFFIX	zcjbgame.com	upstream/v2fly/category-games-cn,upstream/v2fly/tence
 DOMAIN-SUFFIX	zhuoyou.com	upstream/v2fly/category-games-cn,upstream/v2fly/yokaverse
 DOMAIN-SUFFIX	zhuoyuegame.com	upstream/v2fly/category-games-cn,upstream/v2fly/tencent-games
 DOMAIN-SUFFIX	zjshulong.com	upstream/v2fly/category-games-cn
+DOMAIN-SUFFIX	zt-g.com	upstream/v2fly/category-games-cn
+DOMAIN-SUFFIX	ztgame.com	upstream/v2fly/category-games-cn
 DOMAIN-SUFFIX	zx.com	upstream/v2fly/category-games-cn
 DOMAIN-REGEX	^.+-mihayo\.akamaized\.net$	upstream/v2fly/category-games-cn,upstream/v2fly/mihoyo-cn

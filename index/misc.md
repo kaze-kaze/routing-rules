@@ -2,7 +2,7 @@
 
 # <a name="top"></a>🧩 还没归类
 
-文件夹 `misc/`，共 264 份规则集：[国外 154](#global) · [国内 70](#cn) · [还没定 40](#undecided)。
+文件夹 `misc/`，共 265 份规则集：[国外 154](#global) · [国内 71](#cn) · [还没定 40](#undecided)。
 
 ## <a name="global"></a>🌍 国外（154）
 
@@ -90,7 +90,7 @@
 | `misc/lumion` | 6 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/misc/lumion.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/misc/lumion.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/misc/lumion.srs) | v2fly |
 | `misc/lysol` | 9 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/misc/lysol.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/misc/lysol.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/misc/lysol.srs) | v2fly |
 | `misc/madshi` | 4 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/misc/madshi.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/misc/madshi.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/misc/madshi.srs) | v2fly |
-| `misc/mailru` | 300 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/misc/mailru.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/misc/mailru.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/misc/mailru.srs) | v2fly |
+| `misc/mailru` | 301 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/misc/mailru.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/misc/mailru.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/misc/mailru.srs) | v2fly |
 | `misc/mapbox` | 2 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/misc/mapbox.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/misc/mapbox.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/misc/mapbox.srs) | v2fly |
 | `misc/meadjohnson` | 6 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/misc/meadjohnson.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/misc/meadjohnson.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/misc/meadjohnson.srs) | v2fly |
 | `misc/mini` | 215 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/misc/mini.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/misc/mini.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/misc/mini.srs) | v2fly |
@@ -163,7 +163,7 @@
 | `misc/zeplin` | 2 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/misc/zeplin.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/misc/zeplin.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/misc/zeplin.srs) | v2fly |
 | `misc/zoho` | 13 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/misc/zoho.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/misc/zoho.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/misc/zoho.srs) | v2fly |
 
-## <a name="cn"></a>🐼 国内（70）
+## <a name="cn"></a>🐼 国内（71）
 
 | 规则集 | 规则数 | Surge | Clash | sing-box | 来源 |
 |---|--:|:-:|:-:|:-:|---|
@@ -217,6 +217,7 @@
 | `misc/qianxin` | 7 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/misc/qianxin.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/misc/qianxin.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/misc/qianxin.srs) | v2fly |
 | `misc/qweather` | 5 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/misc/qweather.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/misc/qweather.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/misc/qweather.srs) | v2fly |
 | `misc/sinopec` | 5 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/misc/sinopec.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/misc/sinopec.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/misc/sinopec.srs) | v2fly |
+| `misc/skyworth` | 7 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/misc/skyworth.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/misc/skyworth.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/misc/skyworth.srs) | v2fly |
 | `misc/snodehome` | 3 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/misc/snodehome.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/misc/snodehome.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/misc/snodehome.srs) | v2fly |
 | `misc/starworld` | 25 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/misc/starworld.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/misc/starworld.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/misc/starworld.srs) | v2fly |
 | `misc/suishouji` | 5 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/misc/suishouji.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/misc/suishouji.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/misc/suishouji.srs) | v2fly |

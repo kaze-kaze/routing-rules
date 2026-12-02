@@ -11,8 +11,8 @@
 | 规则集 | 内容 | 规则数 | Surge | Clash | sing-box |
 |---|---|--:|:-:|:-:|:-:|
 | `games/game-download` | 2 份上游清单 | 517 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/games/game-download.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/games/game-download.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/games/game-download.srs) |
-| `games/games` | 64 个服务 + 3 份上游清单 | 999 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/games/games.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/games/games.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/games/games.srs) |
-| `games/games-cn` | 19 个服务 + 2 份上游清单 | 371 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/games/games-cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/games/games-cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/games/games-cn.srs) |
+| `games/games` | 64 个服务 + 3 份上游清单 | 1,001 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/games/games.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/games/games.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/games/games.srs) |
+| `games/games-cn` | 19 个服务 + 2 份上游清单 | 384 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/games/games-cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/games/games-cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/games/games-cn.srs) |
 
 ## <a name="global"></a>🌍 国外（64）
 
@@ -105,7 +105,7 @@
 | `games/vrzwk` | 4 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/games/vrzwk.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/games/vrzwk.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/games/vrzwk.srs) | v2fly |
 | `games/wanmei` | 14 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/games/wanmei.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/games/wanmei.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/games/wanmei.srs) | v2fly |
 | `games/xd` | 12 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/games/xd.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/games/xd.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/games/xd.srs) | v2fly |
-| `games/yokaverse` | 7 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/games/yokaverse.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/games/yokaverse.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/games/yokaverse.srs) | v2fly |
+| `games/yokaverse` | 9 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/games/yokaverse.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/games/yokaverse.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/games/yokaverse.srs) | v2fly |
 
 ## <a name="undecided"></a>❔ 还没定国内国外（1）
 

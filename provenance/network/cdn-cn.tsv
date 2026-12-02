@@ -1,7 +1,14 @@
 DOMAIN	app.jianguoyun.com	upstream/sukka/non_ip/domestic_cdn
+DOMAIN	c.weixin.com	upstream/sukka/non_ip/domestic_cdn
 DOMAIN	comet.jianguoyun.com	upstream/sukka/non_ip/domestic_cdn
+DOMAIN	longcloud.weixin.com	upstream/sukka/non_ip/domestic_cdn
+DOMAIN	mediastatic.tencent-cloud.com	upstream/sukka/non_ip/domestic_cdn
 DOMAIN	registry.npmmirror.com	upstream/sukka/non_ip/domestic_cdn
+DOMAIN	shortcloud.weixin.com	upstream/sukka/non_ip/domestic_cdn
+DOMAIN	szilinklong.weixin.com	upstream/sukka/non_ip/domestic_cdn
+DOMAIN	szilinkshort.weixin.com	upstream/sukka/non_ip/domestic_cdn
 DOMAIN	time.xtracloud.net	upstream/sukka/non_ip/domestic_cdn
+DOMAIN	www.weixin.com	upstream/sukka/non_ip/domestic_cdn
 DOMAIN-SUFFIX	360buyimg.com	upstream/sukka/non_ip/domestic_cdn
 DOMAIN-SUFFIX	51cdn.com	upstream/v2fly/category-cdn-cn
 DOMAIN-SUFFIX	8686c.com	upstream/v2fly/category-cdn-cn
@@ -36,6 +43,7 @@ DOMAIN-SUFFIX	cftest8.com	upstream/v2fly/category-cdn-cn
 DOMAIN-SUFFIX	chinanetcenter.com	upstream/v2fly/category-cdn-cn
 DOMAIN-SUFFIX	chuangcache.com	upstream/v2fly/category-cdn-cn
 DOMAIN-SUFFIX	chuangcdn.com	upstream/v2fly/category-cdn-cn
+DOMAIN-SUFFIX	cloud.tencent.com	upstream/sukka/non_ip/domestic_cdn
 DOMAIN-SUFFIX	cloudflare-cn.com	upstream/v2fly/category-cdn-cn
 DOMAIN-SUFFIX	cloudflareanycast.net	upstream/v2fly/category-cdn-cn
 DOMAIN-SUFFIX	cloudflarechina.cn	upstream/v2fly/category-cdn-cn
@@ -54,8 +62,10 @@ DOMAIN-SUFFIX	fastcdn.com	upstream/v2fly/category-cdn-cn
 DOMAIN-SUFFIX	fastcdn.com.cn	upstream/v2fly/category-cdn-cn
 DOMAIN-SUFFIX	flxdns.cn	upstream/v2fly/category-cdn-cn
 DOMAIN-SUFFIX	flxdns.com	upstream/v2fly/category-cdn-cn
+DOMAIN-SUFFIX	fp.ps.netease.com	upstream/sukka/non_ip/domestic_cdn
 DOMAIN-SUFFIX	funcdn.com	upstream/v2fly/category-cdn-cn
 DOMAIN-SUFFIX	globalcdn.cn	upstream/v2fly/category-cdn-cn
+DOMAIN-SUFFIX	gtimg.com	upstream/sukka/non_ip/domestic_cdn
 DOMAIN-SUFFIX	hdslb.com	upstream/sukka/non_ip/domestic_cdn
 DOMAIN-SUFFIX	hydun.com	upstream/v2fly/category-cdn-cn
 DOMAIN-SUFFIX	jiashule.com	upstream/v2fly/category-cdn-cn
@@ -84,11 +94,14 @@ DOMAIN-SUFFIX	qiniucdn.com	upstream/v2fly/category-cdn-cn
 DOMAIN-SUFFIX	qiniudn.com	upstream/v2fly/category-cdn-cn
 DOMAIN-SUFFIX	qiniudns.com	upstream/v2fly/category-cdn-cn
 DOMAIN-SUFFIX	qiniup.com	upstream/v2fly/category-cdn-cn
+DOMAIN-SUFFIX	qlogo.cn	upstream/sukka/non_ip/domestic_cdn
 DOMAIN-SUFFIX	qnsdk.com	upstream/v2fly/category-cdn-cn
 DOMAIN-SUFFIX	qnssl.com	upstream/v2fly/category-cdn-cn
+DOMAIN-SUFFIX	qpic.cn	upstream/sukka/non_ip/domestic_cdn
 DOMAIN-SUFFIX	qtlcdn.cn	upstream/v2fly/category-cdn-cn
 DOMAIN-SUFFIX	qtlcdn.com	upstream/v2fly/category-cdn-cn
 DOMAIN-SUFFIX	qtlcdn.net	upstream/v2fly/category-cdn-cn
+DOMAIN-SUFFIX	res.netease.com	upstream/sukka/non_ip/domestic_cdn
 DOMAIN-SUFFIX	saxyit.com	upstream/v2fly/category-cdn-cn
 DOMAIN-SUFFIX	sinaimg.cn	upstream/sukka/non_ip/domestic_cdn
 DOMAIN-SUFFIX	sinaimg.com	upstream/sukka/non_ip/domestic_cdn
@@ -106,6 +119,7 @@ DOMAIN-SUFFIX	upai.com	upstream/v2fly/category-cdn-cn
 DOMAIN-SUFFIX	upaiyun.com	upstream/v2fly/category-cdn-cn
 DOMAIN-SUFFIX	upcdn.net	upstream/v2fly/category-cdn-cn
 DOMAIN-SUFFIX	upyun.com	upstream/v2fly/category-cdn-cn
+DOMAIN-SUFFIX	video.qq.com	upstream/sukka/non_ip/domestic_cdn
 DOMAIN-SUFFIX	wangsu.com	upstream/v2fly/category-cdn-cn
 DOMAIN-SUFFIX	wscdns.com	upstream/v2fly/category-cdn-cn
 DOMAIN-SUFFIX	wscdns.info	upstream/v2fly/category-cdn-cn

@@ -1,6 +1,6 @@
 # name: dev/dev-cn
 # sources: v2fly (MIT)
-# rules: 153
+# rules: 154
 DOMAIN,p1-juejin.byteimg.com
 DOMAIN,p2-juejin.byteimg.com
 DOMAIN,p3-juejin.byteimg.com
@@ -64,6 +64,7 @@ DOMAIN-SUFFIX,gitcode.com
 DOMAIN-SUFFIX,gitcode.net
 DOMAIN-SUFFIX,gitee.com
 DOMAIN-SUFFIX,gitee.io
+DOMAIN-SUFFIX,giteeusercontent.com
 DOMAIN-SUFFIX,gneec.com
 DOMAIN-SUFFIX,gneec.com.cn
 DOMAIN-SUFFIX,gneec3.com
