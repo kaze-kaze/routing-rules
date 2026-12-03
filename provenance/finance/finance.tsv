@@ -973,6 +973,7 @@ DOMAIN-SUFFIX	paypass.net	upstream/v2fly/mastercard
 DOMAIN-SUFFIX	paypay-bank.co.jp	upstream/v2fly/category-bank-jp,upstream/v2fly/category-finance
 DOMAIN-SUFFIX	payppal.com	upstream/v2fly/paypal
 DOMAIN-SUFFIX	payypal.com	upstream/v2fly/paypal
+DOMAIN-SUFFIX	payzonaecom.com	upstream/v2fly/category-finance
 DOMAIN-SUFFIX	pdncommunity.com	upstream/v2fly/paypal
 DOMAIN-SUFFIX	pervbank.ru	upstream/v2fly/category-finance
 DOMAIN-SUFFIX	phoenix-ca.ru	upstream/v2fly/category-finance,upstream/v2fly/tbank-ru

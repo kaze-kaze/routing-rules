@@ -1,7 +1,7 @@
 # name: companies/qihoo360
 # layer: merged
 # sources: v2fly (MIT)
-# rules: 117
+# rules: 116
 DOMAIN-SUFFIX,360-api.cn
 DOMAIN-SUFFIX,360-g.cn
 DOMAIN-SUFFIX,360-g.net
@@ -111,7 +111,6 @@ DOMAIN-SUFFIX,wztsy.cn
 DOMAIN-SUFFIX,wztsy.com
 DOMAIN-SUFFIX,xiaoluyouxuan.com
 DOMAIN-SUFFIX,xiaoluzhidian.com
-DOMAIN-SUFFIX,xihuan
 DOMAIN-SUFFIX,xjietiao.com
 DOMAIN-SUFFIX,yiwanzhushou.com
 DOMAIN-SUFFIX,youhua.com

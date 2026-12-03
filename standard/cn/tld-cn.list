@@ -1,7 +1,7 @@
 # name: cn/tld-cn
 # layer: bundle
 # sources: v2fly (MIT)
-# rules: 49
+# rules: 48
 DOMAIN-SUFFIX,alibaba
 DOMAIN-SUFFIX,alipay
 DOMAIN-SUFFIX,anquan
@@ -16,7 +16,6 @@ DOMAIN-SUFFIX,taobao
 DOMAIN-SUFFIX,tmall
 DOMAIN-SUFFIX,unicom
 DOMAIN-SUFFIX,weibo
-DOMAIN-SUFFIX,xihuan
 DOMAIN-SUFFIX,xn--1qqw23a
 DOMAIN-SUFFIX,xn--3bst00m
 DOMAIN-SUFFIX,xn--3ds443g

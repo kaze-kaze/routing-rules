@@ -1,7 +1,7 @@
 # name: upstream/v2fly/category-ru
 # origin: v2fly:data/category-ru
 # license: MIT
-# rules: 2456
+# rules: 2457
 DOMAIN,1l-hit.mail.ru
 DOMAIN,1l-hit.vkplay.ru
 DOMAIN,activate.activation-v2.kaspersky.com
@@ -1456,6 +1456,7 @@ DOMAIN-SUFFIX,payecom.ru
 DOMAIN-SUFFIX,payment.ru
 DOMAIN-SUFFIX,paywb.com
 DOMAIN-SUFFIX,paywb.ru
+DOMAIN-SUFFIX,payzonaecom.com
 DOMAIN-SUFFIX,penza.ru
 DOMAIN-SUFFIX,perekrestok.com
 DOMAIN-SUFFIX,perekrestok.ru

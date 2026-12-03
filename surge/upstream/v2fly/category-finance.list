@@ -1,7 +1,7 @@
 # name: upstream/v2fly/category-finance
 # origin: v2fly:data/category-finance
 # license: MIT
-# rules: 663
+# rules: 664
 DOMAIN,edu.tinkoff.ru
 DOMAIN,education.tbank.ru
 DOMAIN,standchartbank.sc.omtrdc.net
@@ -416,6 +416,7 @@ DOMAIN-SUFFIX,otpbank.ru
 DOMAIN-SUFFIX,parsian-bank.com
 DOMAIN-SUFFIX,payment.ru
 DOMAIN-SUFFIX,paypay-bank.co.jp
+DOMAIN-SUFFIX,payzonaecom.com
 DOMAIN-SUFFIX,pervbank.ru
 DOMAIN-SUFFIX,phoenix-ca.ru
 DOMAIN-SUFFIX,pikhtabank.ru

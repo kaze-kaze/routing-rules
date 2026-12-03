@@ -2,13 +2,21 @@
 # layer: upstream
 # origin: sukka:List/non_ip/domestic_cdn.conf
 # license: AGPL-3.0
-# rules: 36
+# rules: 46
 DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
 DOMAIN,app.jianguoyun.com
 DOMAIN,c.weixin.com
 DOMAIN,comet.jianguoyun.com
 DOMAIN,longcloud.weixin.com
 DOMAIN,mediastatic.tencent-cloud.com
+DOMAIN,ntp.aliyun.com
+DOMAIN,ntp1.aliyun.com
+DOMAIN,ntp2.aliyun.com
+DOMAIN,ntp3.aliyun.com
+DOMAIN,ntp4.aliyun.com
+DOMAIN,ntp5.aliyun.com
+DOMAIN,ntp6.aliyun.com
+DOMAIN,ntp7.aliyun.com
 DOMAIN,registry.npmmirror.com
 DOMAIN,shortcloud.weixin.com
 DOMAIN,szilinklong.weixin.com
@@ -22,6 +30,7 @@ DOMAIN-SUFFIX,alipayobjects.com
 DOMAIN-SUFFIX,biliimg.com
 DOMAIN-SUFFIX,cloud.tencent.com
 DOMAIN-SUFFIX,fp.ps.netease.com
+DOMAIN-SUFFIX,goproxy.cn
 DOMAIN-SUFFIX,gtimg.com
 DOMAIN-SUFFIX,hdslb.com
 DOMAIN-SUFFIX,music.126.net
@@ -32,6 +41,7 @@ DOMAIN-SUFFIX,qhres2.com
 DOMAIN-SUFFIX,qlogo.cn
 DOMAIN-SUFFIX,qpic.cn
 DOMAIN-SUFFIX,res.netease.com
+DOMAIN-SUFFIX,shangri-la.com
 DOMAIN-SUFFIX,sinaimg.cn
 DOMAIN-SUFFIX,sinaimg.com
 DOMAIN-SUFFIX,tbcdn.cn

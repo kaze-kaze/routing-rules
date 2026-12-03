@@ -1,6 +1,6 @@
 # name: finance/finance
 # sources: dler (NONE), v2fly (MIT)
-# rules: 1532
+# rules: 1533
 DOMAIN,bybit-exchange.github.io
 DOMAIN,bybit.ada.support
 DOMAIN,d3r7nsslvs6aaf.cloudfront.net
@@ -976,6 +976,7 @@ DOMAIN-SUFFIX,paypass.net
 DOMAIN-SUFFIX,paypay-bank.co.jp
 DOMAIN-SUFFIX,payppal.com
 DOMAIN-SUFFIX,payypal.com
+DOMAIN-SUFFIX,payzonaecom.com
 DOMAIN-SUFFIX,pdncommunity.com
 DOMAIN-SUFFIX,pervbank.ru
 DOMAIN-SUFFIX,phoenix-ca.ru

@@ -12,7 +12,7 @@
 |---|---|--:|:-:|:-:|:-:|
 | `finance/bank-cn` | 1 份上游清单 | 140 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/finance/bank-cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/finance/bank-cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/finance/bank-cn.srs) |
 | `finance/crypto` | 2 份上游清单 | 415 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/finance/crypto.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/finance/crypto.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/finance/crypto.srs) |
-| `finance/finance` | 45 个服务 + 4 份上游清单 | 1,532 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/finance/finance.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/finance/finance.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/finance/finance.srs) |
+| `finance/finance` | 45 个服务 + 4 份上游清单 | 1,533 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/finance/finance.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/finance/finance.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/finance/finance.srs) |
 
 ## <a name="global"></a>🌍 国外（45）
 

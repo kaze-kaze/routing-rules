@@ -3,6 +3,14 @@ DOMAIN	c.weixin.com	upstream/sukka/non_ip/domestic_cdn
 DOMAIN	comet.jianguoyun.com	upstream/sukka/non_ip/domestic_cdn
 DOMAIN	longcloud.weixin.com	upstream/sukka/non_ip/domestic_cdn
 DOMAIN	mediastatic.tencent-cloud.com	upstream/sukka/non_ip/domestic_cdn
+DOMAIN	ntp.aliyun.com	upstream/sukka/non_ip/domestic_cdn
+DOMAIN	ntp1.aliyun.com	upstream/sukka/non_ip/domestic_cdn
+DOMAIN	ntp2.aliyun.com	upstream/sukka/non_ip/domestic_cdn
+DOMAIN	ntp3.aliyun.com	upstream/sukka/non_ip/domestic_cdn
+DOMAIN	ntp4.aliyun.com	upstream/sukka/non_ip/domestic_cdn
+DOMAIN	ntp5.aliyun.com	upstream/sukka/non_ip/domestic_cdn
+DOMAIN	ntp6.aliyun.com	upstream/sukka/non_ip/domestic_cdn
+DOMAIN	ntp7.aliyun.com	upstream/sukka/non_ip/domestic_cdn
 DOMAIN	registry.npmmirror.com	upstream/sukka/non_ip/domestic_cdn
 DOMAIN	shortcloud.weixin.com	upstream/sukka/non_ip/domestic_cdn
 DOMAIN	szilinklong.weixin.com	upstream/sukka/non_ip/domestic_cdn
@@ -65,6 +73,7 @@ DOMAIN-SUFFIX	flxdns.com	upstream/v2fly/category-cdn-cn
 DOMAIN-SUFFIX	fp.ps.netease.com	upstream/sukka/non_ip/domestic_cdn
 DOMAIN-SUFFIX	funcdn.com	upstream/v2fly/category-cdn-cn
 DOMAIN-SUFFIX	globalcdn.cn	upstream/v2fly/category-cdn-cn
+DOMAIN-SUFFIX	goproxy.cn	upstream/sukka/non_ip/domestic_cdn
 DOMAIN-SUFFIX	gtimg.com	upstream/sukka/non_ip/domestic_cdn
 DOMAIN-SUFFIX	hdslb.com	upstream/sukka/non_ip/domestic_cdn
 DOMAIN-SUFFIX	hydun.com	upstream/v2fly/category-cdn-cn
@@ -103,6 +112,7 @@ DOMAIN-SUFFIX	qtlcdn.com	upstream/v2fly/category-cdn-cn
 DOMAIN-SUFFIX	qtlcdn.net	upstream/v2fly/category-cdn-cn
 DOMAIN-SUFFIX	res.netease.com	upstream/sukka/non_ip/domestic_cdn
 DOMAIN-SUFFIX	saxyit.com	upstream/v2fly/category-cdn-cn
+DOMAIN-SUFFIX	shangri-la.com	upstream/sukka/non_ip/domestic_cdn
 DOMAIN-SUFFIX	sinaimg.cn	upstream/sukka/non_ip/domestic_cdn
 DOMAIN-SUFFIX	sinaimg.com	upstream/sukka/non_ip/domestic_cdn
 DOMAIN-SUFFIX	speedws.info	upstream/v2fly/category-cdn-cn

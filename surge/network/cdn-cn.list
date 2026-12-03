@@ -1,11 +1,19 @@
 # name: network/cdn-cn
 # sources: sukka (AGPL-3.0), v2fly (MIT)
-# rules: 134
+# rules: 144
 DOMAIN,app.jianguoyun.com
 DOMAIN,c.weixin.com
 DOMAIN,comet.jianguoyun.com
 DOMAIN,longcloud.weixin.com
 DOMAIN,mediastatic.tencent-cloud.com
+DOMAIN,ntp.aliyun.com
+DOMAIN,ntp1.aliyun.com
+DOMAIN,ntp2.aliyun.com
+DOMAIN,ntp3.aliyun.com
+DOMAIN,ntp4.aliyun.com
+DOMAIN,ntp5.aliyun.com
+DOMAIN,ntp6.aliyun.com
+DOMAIN,ntp7.aliyun.com
 DOMAIN,registry.npmmirror.com
 DOMAIN,shortcloud.weixin.com
 DOMAIN,szilinklong.weixin.com
@@ -68,6 +76,7 @@ DOMAIN-SUFFIX,flxdns.com
 DOMAIN-SUFFIX,fp.ps.netease.com
 DOMAIN-SUFFIX,funcdn.com
 DOMAIN-SUFFIX,globalcdn.cn
+DOMAIN-SUFFIX,goproxy.cn
 DOMAIN-SUFFIX,gtimg.com
 DOMAIN-SUFFIX,hdslb.com
 DOMAIN-SUFFIX,hydun.com
@@ -106,6 +115,7 @@ DOMAIN-SUFFIX,qtlcdn.com
 DOMAIN-SUFFIX,qtlcdn.net
 DOMAIN-SUFFIX,res.netease.com
 DOMAIN-SUFFIX,saxyit.com
+DOMAIN-SUFFIX,shangri-la.com
 DOMAIN-SUFFIX,sinaimg.cn
 DOMAIN-SUFFIX,sinaimg.com
 DOMAIN-SUFFIX,speedws.info
