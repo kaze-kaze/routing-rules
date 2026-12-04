@@ -2,7 +2,7 @@
 # layer: upstream
 # origin: v2fly:data/geolocation-!cn@ads
 # license: MIT
-# rules: 297
+# rules: 299
 DOMAIN,1l-hit.mail.ru
 DOMAIN,1l-hit.vkplay.ru
 DOMAIN,ad-channel.diwodiwo.xyz
@@ -87,6 +87,8 @@ DOMAIN,mc.yandex.com
 DOMAIN,mc.yandex.net
 DOMAIN,mc.yango.com
 DOMAIN,new-adv.ozon.ru
+DOMAIN,o207216.ingest.sentry.io
+DOMAIN,o207216.ingest.us.sentry.io
 DOMAIN,o33249.ingest.sentry.io
 DOMAIN,o33249.ingest.us.sentry.io
 DOMAIN,o4504926511693824.ingest.sentry.io

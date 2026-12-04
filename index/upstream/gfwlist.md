@@ -6,7 +6,7 @@
 
 | 规则集 | 规则数 | Surge | Clash | sing-box |
 |---|--:|:-:|:-:|:-:|
-| `upstream/gfwlist/gfwlist` | 4,424 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/upstream/gfwlist/gfwlist.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/upstream/gfwlist/gfwlist.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/upstream/gfwlist/gfwlist.srs) |
+| `upstream/gfwlist/gfwlist` | 4,427 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/upstream/gfwlist/gfwlist.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/upstream/gfwlist/gfwlist.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/upstream/gfwlist/gfwlist.srs) |
 
 ---
 

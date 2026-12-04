@@ -1,7 +1,7 @@
 # name: ai/ai
 # layer: bundle
 # sources: dler (NONE), sukka (AGPL-3.0), v2fly (MIT), viewer12 (GPL-2.0)
-# rules: 1228
+# rules: 1231
 DOMAIN,account.jetbrains.com
 DOMAIN,accounts.spacex.ai
 DOMAIN,ai-gateway.vercel.sh
@@ -118,6 +118,7 @@ DOMAIN,notebooklm-pa.googleapis.com
 DOMAIN,notebooklm.googleapis.com
 DOMAIN,o1158394.ingest.us.sentry.io
 DOMAIN,o207216.ingest.sentry.io
+DOMAIN,o207216.ingest.us.sentry.io
 DOMAIN,o33249.ingest.sentry.io
 DOMAIN,o33249.ingest.us.sentry.io
 DOMAIN,oauth.account.jetbrains.com
@@ -496,6 +497,7 @@ DOMAIN-SUFFIX,openai.com.cdn.cloudflare.net
 DOMAIN-SUFFIX,openai.org
 DOMAIN-SUFFIX,openaiapi-site.azureedge.net
 DOMAIN-SUFFIX,openaicom.imgix.net
+DOMAIN-SUFFIX,openaimerge.com
 DOMAIN-SUFFIX,openart.ai
 DOMAIN-SUFFIX,openclaw.ai
 DOMAIN-SUFFIX,opencode.ai
@@ -557,6 +559,7 @@ DOMAIN-SUFFIX,runwayml.com
 DOMAIN-SUFFIX,rytr.me
 DOMAIN-SUFFIX,sambanova.ai
 DOMAIN-SUFFIX,scrapingbee.com
+DOMAIN-SUFFIX,searchgpt.com
 DOMAIN-SUFFIX,segment.io
 DOMAIN-SUFFIX,sentry.io
 DOMAIN-SUFFIX,serpapi.com

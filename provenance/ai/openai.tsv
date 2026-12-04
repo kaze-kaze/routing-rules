@@ -1,4 +1,6 @@
 DOMAIN	browser-intake-datadoghq.com	upstream/v2fly/openai
+DOMAIN	o207216.ingest.sentry.io	upstream/v2fly/openai
+DOMAIN	o207216.ingest.us.sentry.io	upstream/v2fly/openai
 DOMAIN	o33249.ingest.sentry.io	upstream/v2fly/openai
 DOMAIN	o33249.ingest.us.sentry.io	upstream/v2fly/openai
 DOMAIN	openai.qualtrics.com	upstream/v2fly/openai
@@ -20,6 +22,8 @@ DOMAIN-SUFFIX	oaiusercontent.com	upstream/v2fly/openai
 DOMAIN-SUFFIX	openai.com	upstream/v2fly/openai
 DOMAIN-SUFFIX	openai.com.cdn.cloudflare.net	upstream/v2fly/openai
 DOMAIN-SUFFIX	openai.org	upstream/v2fly/openai
+DOMAIN-SUFFIX	openaimerge.com	upstream/v2fly/openai
+DOMAIN-SUFFIX	searchgpt.com	upstream/v2fly/openai
 DOMAIN-SUFFIX	sora.com	upstream/v2fly/openai
 DOMAIN-SUFFIX	turn.livekit.cloud	upstream/v2fly/openai
 DOMAIN-REGEX	^chatgpt-async-webps-prod-\S+-\d+\.webpubsub\.azure\.com$	upstream/v2fly/openai

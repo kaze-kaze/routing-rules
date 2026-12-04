@@ -1,0 +1,8 @@
+# name: upstream/v2fly/category-ads-all@!cn
+# layer: upstream
+# origin: v2fly:data/category-ads-all@!cn
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,analytics.tiktok.com
+DOMAIN-SUFFIX,dt.dbankcloud.ru
+DOMAIN-SUFFIX,htrace.wetvinfo.com

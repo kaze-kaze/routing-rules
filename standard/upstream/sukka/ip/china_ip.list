@@ -2,7 +2,7 @@
 # layer: upstream
 # origin: sukka:List/ip/china_ip.conf
 # license: CC-BY-SA-2.0
-# rules: 3881
+# rules: 3882
 DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
 IP-CIDR,1.1.8.0/24
 IP-CIDR,1.116.0.0/15
@@ -2086,6 +2086,7 @@ IP-CIDR,163.61.178.0/23
 IP-CIDR,163.61.202.0/23
 IP-CIDR,163.61.214.0/23
 IP-CIDR,165.101.70.0/24
+IP-CIDR,165.99.4.0/24
 IP-CIDR,166.111.0.0/16
 IP-CIDR,167.139.0.0/16
 IP-CIDR,167.220.244.0/22

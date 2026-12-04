@@ -1,7 +1,7 @@
 # name: upstream/v2fly/category-telemetry@ads
 # origin: v2fly:data/category-telemetry@ads
 # license: MIT
-# rules: 196
+# rules: 198
 DOMAIN,analytics-stage.wildberries.ru
 DOMAIN,analytics.mobile.yandex.net
 DOMAIN,analytics.wildberries.ru
@@ -21,6 +21,8 @@ DOMAIN,mc.yandex.net
 DOMAIN,mc.yango.com
 DOMAIN,metrics.21-school.ru
 DOMAIN,metrika.kontur.ru
+DOMAIN,o207216.ingest.sentry.io
+DOMAIN,o207216.ingest.us.sentry.io
 DOMAIN,o33249.ingest.sentry.io
 DOMAIN,o33249.ingest.us.sentry.io
 DOMAIN,o4504926511693824.ingest.sentry.io

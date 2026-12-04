@@ -1,7 +1,7 @@
 # name: upstream/v2fly/geolocation-cn@ads
 # origin: v2fly:data/geolocation-cn@ads
 # license: MIT
-# rules: 458
+# rules: 455
 DOMAIN,ads3-normal-hl.zijieapi.com
 DOMAIN,ads3-normal.zijieapi.com
 DOMAIN,ads5-normal-hl.zijieapi.com
@@ -122,7 +122,6 @@ DOMAIN-SUFFIX,alog.umengcloud.com
 DOMAIN-SUFFIX,alogs.umeng.com
 DOMAIN-SUFFIX,alogus.umeng.com
 DOMAIN-SUFFIX,analytics.163.com
-DOMAIN-SUFFIX,analytics.tiktok.com
 DOMAIN-SUFFIX,apidns.kwd.inkuai.com
 DOMAIN-SUFFIX,apple.www.letv.com
 DOMAIN-SUFFIX,ar.umeng.com
@@ -191,7 +190,6 @@ DOMAIN-SUFFIX,doh.iqiyi.com
 DOMAIN-SUFFIX,doh.ptqy.gitv.tv
 DOMAIN-SUFFIX,dotserver.douyucdn.cn
 DOMAIN-SUFFIX,drmcmm.baidu.com
-DOMAIN-SUFFIX,dt.dbankcloud.ru
 DOMAIN-SUFFIX,dualstack-logs.amap.com
 DOMAIN-SUFFIX,duiwai.baidu.com
 DOMAIN-SUFFIX,dup.baidustatic.com
@@ -231,7 +229,6 @@ DOMAIN-SUFFIX,hdns.ksyun.com
 DOMAIN-SUFFIX,hm.baidu.com
 DOMAIN-SUFFIX,hmma.baidu.com
 DOMAIN-SUFFIX,hq-tracking.qq.com
-DOMAIN-SUFFIX,htrace.wetvinfo.com
 DOMAIN-SUFFIX,httpdns-api.aliyuncs.com
 DOMAIN-SUFFIX,httpdns-browser.platform.dbankcloud.cn
 DOMAIN-SUFFIX,httpdns-sc.aliyuncs.com

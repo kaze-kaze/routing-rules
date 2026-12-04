@@ -1,7 +1,7 @@
 # name: upstream/sukka/domainset/cdn
 # origin: sukka:List/domainset/cdn.conf
 # license: AGPL-3.0
-# rules: 4699
+# rules: 4700
 DOMAIN,0x0.st
 DOMAIN,3dna.nationbuilder.com
 DOMAIN,4gtvimg2.4gtv.tv
@@ -1313,6 +1313,7 @@ DOMAIN,dev.visualwebsiteoptimizer.com
 DOMAIN,devicons.railway.com
 DOMAIN,devnull.perfops.net
 DOMAIN,dh-site.b-cdn.net
+DOMAIN,digitalassets.tesla.com
 DOMAIN,digitalhub.fifa.com
 DOMAIN,dims.apnews.com
 DOMAIN,disco-static.productessentials.app

@@ -789,6 +789,8 @@ DOMAIN	nvidia.custhelp.com	upstream/v2fly/geolocation-!cn
 DOMAIN	nvidia.tt.omtrdc.net	upstream/v2fly/geolocation-!cn
 DOMAIN	o.pki.goog	upstream/v2fly/geolocation-!cn
 DOMAIN	o1158394.ingest.us.sentry.io	upstream/v2fly/geolocation-!cn
+DOMAIN	o207216.ingest.sentry.io	upstream/v2fly/geolocation-!cn
+DOMAIN	o207216.ingest.us.sentry.io	upstream/v2fly/geolocation-!cn
 DOMAIN	o33249.ingest.sentry.io	upstream/v2fly/geolocation-!cn
 DOMAIN	o33249.ingest.us.sentry.io	upstream/v2fly/geolocation-!cn
 DOMAIN	o4504926511693824.ingest.sentry.io	upstream/v2fly/geolocation-!cn
@@ -18372,6 +18374,7 @@ DOMAIN-SUFFIX	opal.google.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	openai.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	openai.com.cdn.cloudflare.net	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	openai.org	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	openaimerge.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	openamt.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	openapiplatform.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	openapiservice.com	upstream/v2fly/geolocation-!cn
@@ -20991,6 +20994,7 @@ DOMAIN-SUFFIX	seaofsolitude.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	seaporn.org	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	search.com	upstream/dler/proxy
 DOMAIN-SUFFIX	search.xxx	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	searchgpt.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	searchlightpictures.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	seasidestory.tokyo	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	seattlespheres.com	upstream/v2fly/geolocation-!cn

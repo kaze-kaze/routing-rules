@@ -10,7 +10,7 @@
 
 | 规则集 | 内容 | 规则数 | Surge | Clash | sing-box |
 |---|---|--:|:-:|:-:|:-:|
-| `gfw/gfw` | 1 份上游清单 | 4,424 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/gfw/gfw.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/gfw/gfw.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/gfw/gfw.srs) |
+| `gfw/gfw` | 1 份上游清单 | 4,427 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/gfw/gfw.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/gfw/gfw.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/gfw/gfw.srs) |
 
 ---
 

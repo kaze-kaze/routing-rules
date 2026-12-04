@@ -113,7 +113,8 @@ DOMAIN	maps.gstatic.com	upstream/dler/ai-suite
 DOMAIN	notebooklm-pa.googleapis.com	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/v2fly/google-deepmind,upstream/v2fly/google-gemini,upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN	notebooklm.googleapis.com	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/v2fly/google-deepmind,upstream/v2fly/google-gemini,upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN	o1158394.ingest.us.sentry.io	upstream/v2fly/anthropic,upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn
-DOMAIN	o207216.ingest.sentry.io	upstream/dler/ai-suite
+DOMAIN	o207216.ingest.sentry.io	upstream/dler/ai-suite,upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/v2fly/openai
+DOMAIN	o207216.ingest.us.sentry.io	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/v2fly/openai
 DOMAIN	o33249.ingest.sentry.io	upstream/dler/ai-suite,upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/v2fly/openai
 DOMAIN	o33249.ingest.us.sentry.io	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/v2fly/openai
 DOMAIN	oauth.account.jetbrains.com	upstream/dler/ai-suite
@@ -492,6 +493,7 @@ DOMAIN-SUFFIX	openai.com.cdn.cloudflare.net	upstream/v2fly/category-ai-!cn,upstr
 DOMAIN-SUFFIX	openai.org	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/v2fly/openai
 DOMAIN-SUFFIX	openaiapi-site.azureedge.net	upstream/viewer12/overseasai,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	openaicom.imgix.net	upstream/viewer12/overseasai,upstream/viewer12/overseasai_resolve
+DOMAIN-SUFFIX	openaimerge.com	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/v2fly/openai
 DOMAIN-SUFFIX	openart.ai	upstream/dler/ai-suite,upstream/sukka/non_ip/ai,upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	openclaw.ai	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	opencode.ai	upstream/sukka/non_ip/ai,upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
@@ -553,6 +555,7 @@ DOMAIN-SUFFIX	runwayml.com	upstream/viewer12/overseasai,upstream/viewer12/overse
 DOMAIN-SUFFIX	rytr.me	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	sambanova.ai	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	scrapingbee.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
+DOMAIN-SUFFIX	searchgpt.com	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/v2fly/openai
 DOMAIN-SUFFIX	segment.io	upstream/viewer12/overseasai,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	sentry.io	upstream/viewer12/overseasai,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	serpapi.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
