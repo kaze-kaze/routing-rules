@@ -138,6 +138,7 @@ DOMAIN	dthn-speedtest-02.brightspeed.com	upstream/sukka/domainset/speedtest
 DOMAIN	dtmd-tc.wsqm.telekom-dienste.de	upstream/sukka/domainset/speedtest
 DOMAIN	duliajan-speedtest.arrowebonline.com	upstream/sukka/domainset/speedtest
 DOMAIN	duncan1.cabospeed.com	upstream/sukka/domainset/speedtest
+DOMAIN	dus-rtr1.guwin.us	upstream/sukka/domainset/speedtest
 DOMAIN	dus.wsqm.telekom-dienste.de	upstream/sukka/domainset/speedtest
 DOMAIN	east-speedtest.frontiernetworks.ca	upstream/sukka/domainset/speedtest
 DOMAIN	edgemark-chi.cust.edgemark.io	upstream/sukka/domainset/speedtest
@@ -217,6 +218,7 @@ DOMAIN	hs13.aratwifi.com.tr	upstream/sukka/domainset/speedtest
 DOMAIN	hs14.aratwifi.com.tr	upstream/sukka/domainset/speedtest
 DOMAIN	hv1.juce.ca	upstream/sukka/domainset/speedtest
 DOMAIN	iad-eqx10-ookla-1.99.network	upstream/sukka/domainset/speedtest
+DOMAIN	iad-rtr1.guwin.us	upstream/sukka/domainset/speedtest
 DOMAIN	ihgtelecom.brsserver.com.br	upstream/sukka/domainset/speedtest
 DOMAIN	imrteixeira.brsserver.com.br	upstream/sukka/domainset/speedtest
 DOMAIN	ind-nperf.verizon.net	upstream/sukka/domainset/speedtest
@@ -232,6 +234,7 @@ DOMAIN	iskendurum.veganet.com.tr	upstream/sukka/domainset/speedtest
 DOMAIN	istanbul.sth.tr	upstream/sukka/domainset/speedtest
 DOMAIN	itanetwork.brsserver.com.br	upstream/sukka/domainset/speedtest
 DOMAIN	ivry.testdebit.info	upstream/sukka/domainset/speedtest
+DOMAIN	ixr01.ams.guwin.us	upstream/sukka/domainset/speedtest
 DOMAIN	izm1speedtest.turktelekom.com.tr	upstream/sukka/domainset/speedtest
 DOMAIN	izmit-speed.tbtnet.com.tr	upstream/sukka/domainset/speedtest
 DOMAIN	jldrooklaspeed1.jioconnect.com	upstream/sukka/domainset/speedtest
@@ -320,6 +323,7 @@ DOMAIN	lnk11-speedtest01.as15108.com	upstream/sukka/domainset/speedtest
 DOMAIN	lnx01.smtns.net	upstream/sukka/domainset/speedtest
 DOMAIN	lon-hex-speedtest.cloudconnx.net	upstream/sukka/domainset/speedtest
 DOMAIN	lon-ix1-tptest1.31173.se	upstream/sukka/domainset/speedtest
+DOMAIN	lon-rtr1.guwin.us	upstream/sukka/domainset/speedtest
 DOMAIN	lon.as214402.net	upstream/sukka/domainset/speedtest
 DOMAIN	los-angeles-speedtest.reliablesite.net	upstream/sukka/domainset/speedtest
 DOMAIN	lsanca-speedtest-ookla-02.st.charter.com	upstream/sukka/domainset/speedtest
@@ -1567,6 +1571,7 @@ DOMAIN	speedtest.dacomfibra.com	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.dakshbroadband.com	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.dal.hivelocity.net	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.dal1.nitelusa.net	upstream/sukka/domainset/speedtest
+DOMAIN	speedtest.dallas.xiber.net	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.dashcloudly.com	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.datafex.com.tr	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.dataspindle.com	upstream/sukka/domainset/speedtest
@@ -2063,6 +2068,7 @@ DOMAIN	speedtest.nocix.net	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.northernaccess.de	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.norwoodlight.com	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.novateldigital.com	upstream/sukka/domainset/speedtest
+DOMAIN	speedtest.novatelekom.com.tr	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.nrbn.ca	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.nrflvaaa.metronetinc.com	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.nsxt.eu	upstream/sukka/domainset/speedtest
@@ -3380,6 +3386,7 @@ DOMAIN	w2speed.jprdigital.in	upstream/sukka/domainset/speedtest
 DOMAIN	wa01svp-speed11.svc.tds.net	upstream/sukka/domainset/speedtest
 DOMAIN	warp.cronon.net	upstream/sukka/domainset/speedtest
 DOMAIN	warsaw.netia.pl	upstream/sukka/domainset/speedtest
+DOMAIN	waw-rtr1.guwin.us	upstream/sukka/domainset/speedtest
 DOMAIN	wd-speedtest.homeplus.net.tw	upstream/sukka/domainset/speedtest
 DOMAIN	web01.onthepixel.net	upstream/sukka/domainset/speedtest
 DOMAIN	wellington-speedtest.connectwithusa.com	upstream/sukka/domainset/speedtest

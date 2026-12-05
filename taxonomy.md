@@ -36,7 +36,7 @@
 
 ### ai/ai
 
-规则 1231 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）、viewer12（GPL-2.0）
+规则 1249 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）、viewer12（GPL-2.0）
 
 - upstream/dler/ai-suite
 - upstream/sukka/ip/ai
@@ -127,14 +127,14 @@
 
 ### finance/crypto
 
-规则 415 条；来源：dler（NONE）、v2fly（MIT）
+规则 417 条；来源：dler（NONE）、v2fly（MIT）
 
 - upstream/dler/crypto
 - upstream/v2fly/category-cryptocurrency
 
 ### finance/finance
 
-规则 1533 条；来源：dler（NONE）、v2fly（MIT）
+规则 1539 条；来源：dler（NONE）、v2fly（MIT）
 
 - upstream/v2fly/category-bank-jp
 - upstream/v2fly/category-bank-mm
@@ -168,7 +168,7 @@
 
 ### geoip/cn
 
-规则 10130 条；来源：chnroutes2（CC-BY-SA-4.0）、dler（NONE）、gaoyifan（MIT）、sukka（CC-BY-SA-2.0）
+规则 10122 条；来源：chnroutes2（CC-BY-SA-4.0）、dler（NONE）、gaoyifan（MIT）、sukka（CC-BY-SA-2.0）
 
 - upstream/chnroutes2/chnroutes
 - upstream/dler/domestic-ips
@@ -192,7 +192,7 @@
 
 ### network/cdn
 
-规则 4970 条；来源：sukka（AGPL-3.0）、v2fly（MIT）
+规则 4974 条；来源：sukka（AGPL-3.0）、v2fly（MIT）
 
 - upstream/sukka/domainset/cdn
 - upstream/sukka/ip/cdn
@@ -201,7 +201,7 @@
 
 ### network/cdn-cn
 
-规则 144 条；来源：sukka（AGPL-3.0）、v2fly（MIT）
+规则 145 条；来源：sukka（AGPL-3.0）、v2fly（MIT）
 
 - upstream/sukka/non_ip/domestic_cdn
 - upstream/v2fly/category-cdn-cn
@@ -246,7 +246,7 @@
 
 ### network/speedtest
 
-规则 3824 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
+规则 3831 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
 
 - upstream/dler/speedtest
 - upstream/sukka/domainset/speedtest
@@ -279,7 +279,7 @@
 
 ### proxy/proxy
 
-规则 27070 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
+规则 27076 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
 
 - upstream/dler/proxy
 - upstream/sukka/non_ip/global
@@ -567,7 +567,7 @@
 
 | 原因 | 原料份数 |
 |---|---|
-| attribute variants of v2fly lists | 473 |
+| attribute variants of v2fly lists | 475 |
 | the author's personal lists | 6 |
 | ads and telemetry: out of scope | 14 |
 | logical rules for one setup, not the list of a service | 2 |

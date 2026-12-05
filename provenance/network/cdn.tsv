@@ -359,6 +359,7 @@ DOMAIN	attachments.office.net	upstream/sukka/domainset/cdn
 DOMAIN	audio.rfa.org	upstream/sukka/domainset/cdn
 DOMAIN	aurora-customization-usw2.lithium.com	upstream/sukka/domainset/cdn
 DOMAIN	auth.split.io	upstream/sukka/domainset/cdn
+DOMAIN	avatar.erome.com	upstream/sukka/domainset/cdn
 DOMAIN	avatar.freepik.com	upstream/sukka/domainset/cdn
 DOMAIN	avatar.stefanjudis.com	upstream/sukka/domainset/cdn
 DOMAIN	avatar.tangled.sh	upstream/sukka/domainset/cdn
@@ -1713,6 +1714,7 @@ DOMAIN	images.anandtech.com	upstream/sukka/domainset/cdn
 DOMAIN	images.applegamingwiki.com	upstream/sukka/domainset/cdn
 DOMAIN	images.arigatotravel.com	upstream/sukka/domainset/cdn
 DOMAIN	images.axios.com	upstream/sukka/domainset/cdn
+DOMAIN	images.barrons.com	upstream/sukka/domainset/cdn
 DOMAIN	images.bfmtv.com	upstream/sukka/domainset/cdn
 DOMAIN	images.blackmagicdesign.com	upstream/sukka/domainset/cdn
 DOMAIN	images.blockscan.com	upstream/sukka/domainset/cdn
@@ -2502,6 +2504,7 @@ DOMAIN	resize.yandex.net	upstream/sukka/domainset/cdn
 DOMAIN	resizing.flixster.com	upstream/sukka/domainset/cdn
 DOMAIN	resource-accel.fs.com	upstream/sukka/domainset/cdn
 DOMAIN	resource.akashic.coe.nicovideo.jp	upstream/sukka/domainset/cdn
+DOMAIN	resource.flomoapp.com	upstream/sukka/domainset/cdn
 DOMAIN	resource.fs.com	upstream/sukka/domainset/cdn
 DOMAIN	resource.logitech.com	upstream/sukka/domainset/cdn
 DOMAIN	resource.logitechg.com	upstream/sukka/domainset/cdn
@@ -2604,6 +2607,7 @@ DOMAIN	s3media.squarespace.com	upstream/sukka/domainset/cdn
 DOMAIN	s4.anilist.co	upstream/sukka/domainset/cdn
 DOMAIN	s4.freebeacon.com	upstream/sukka/domainset/cdn
 DOMAIN	s4.itho.me	upstream/sukka/domainset/cdn
+DOMAIN	s53.erome.com	upstream/sukka/domainset/cdn
 DOMAIN	s8.maxstream.org	upstream/sukka/domainset/cdn
 DOMAIN	safebrowsing.brave.com	upstream/sukka/domainset/cdn
 DOMAIN	safebrowsing.google.com	upstream/sukka/domainset/cdn

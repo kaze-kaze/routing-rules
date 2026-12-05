@@ -1,0 +1,7 @@
+# name: upstream/v2fly/category-cryptocurrency@telemetry
+# layer: upstream
+# origin: v2fly:data/category-cryptocurrency@telemetry
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,ffbbbdc6d3c353211fe2ba39c9f744cd.com
+DOMAIN-SUFFIX,ffe390afd658c19dcbf707e0597b846d.de

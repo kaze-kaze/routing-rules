@@ -114,9 +114,10 @@ DOMAIN-SUFFIX	bybit.ae	upstream/dler/crypto
 DOMAIN-SUFFIX	bybit.biz	upstream/dler/crypto,upstream/v2fly/category-cryptocurrency
 DOMAIN-SUFFIX	bybit.cloud	upstream/dler/crypto,upstream/v2fly/category-cryptocurrency
 DOMAIN-SUFFIX	bybit.com	upstream/dler/crypto,upstream/v2fly/category-cryptocurrency
-DOMAIN-SUFFIX	bybit.eu	upstream/dler/crypto
+DOMAIN-SUFFIX	bybit.eu	upstream/dler/crypto,upstream/v2fly/category-cryptocurrency
 DOMAIN-SUFFIX	bybit.id	upstream/dler/crypto
-DOMAIN-SUFFIX	bybit.kz	upstream/dler/crypto
+DOMAIN-SUFFIX	bybit.kz	upstream/dler/crypto,upstream/v2fly/category-cryptocurrency
+DOMAIN-SUFFIX	bybit.org	upstream/v2fly/category-cryptocurrency
 DOMAIN-SUFFIX	bybit.tr	upstream/dler/crypto
 DOMAIN-SUFFIX	bybitgeorgia.ge	upstream/dler/crypto
 DOMAIN-SUFFIX	bybitglobal.com	upstream/dler/crypto,upstream/v2fly/category-cryptocurrency
@@ -211,8 +212,8 @@ DOMAIN-SUFFIX	ewapool.net	upstream/dler/crypto
 DOMAIN-SUFFIX	f2pool.com	upstream/dler/crypto
 DOMAIN-SUFFIX	fantom.foundation	upstream/v2fly/category-cryptocurrency
 DOMAIN-SUFFIX	fantom.network	upstream/v2fly/category-cryptocurrency
-DOMAIN-SUFFIX	ffbbbdc6d3c353211fe2ba39c9f744cd.com	upstream/dler/crypto
-DOMAIN-SUFFIX	ffe390afd658c19dcbf707e0597b846d.de	upstream/dler/crypto
+DOMAIN-SUFFIX	ffbbbdc6d3c353211fe2ba39c9f744cd.com	upstream/dler/crypto,upstream/v2fly/category-cryptocurrency
+DOMAIN-SUFFIX	ffe390afd658c19dcbf707e0597b846d.de	upstream/dler/crypto,upstream/v2fly/category-cryptocurrency
 DOMAIN-SUFFIX	fiat24.com	upstream/v2fly/category-cryptocurrency
 DOMAIN-SUFFIX	filecoin.io	upstream/dler/crypto
 DOMAIN-SUFFIX	flare.network	upstream/v2fly/category-cryptocurrency
@@ -398,6 +399,7 @@ DOMAIN-SUFFIX	wisecoin.com	upstream/v2fly/category-cryptocurrency
 DOMAIN-SUFFIX	wiseid.com	upstream/v2fly/category-cryptocurrency
 DOMAIN-SUFFIX	wisekey.com	upstream/v2fly/category-cryptocurrency
 DOMAIN-SUFFIX	wisekey.com.hk	upstream/v2fly/category-cryptocurrency
+DOMAIN-SUFFIX	wsot2022.com	upstream/v2fly/category-cryptocurrency
 DOMAIN-SUFFIX	wynd.network	upstream/v2fly/category-cryptocurrency
 DOMAIN-SUFFIX	wyndlabs.ai	upstream/v2fly/category-cryptocurrency
 DOMAIN-SUFFIX	xhpjc6-cdn-settings.appsflyersdk.com	upstream/v2fly/category-cryptocurrency

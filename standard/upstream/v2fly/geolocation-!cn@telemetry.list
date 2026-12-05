@@ -2,7 +2,7 @@
 # layer: upstream
 # origin: v2fly:data/geolocation-!cn@telemetry
 # license: MIT
-# rules: 91
+# rules: 93
 DOMAIN,analytics-stage.wildberries.ru
 DOMAIN,analytics.mobile.yandex.net
 DOMAIN,analytics.wildberries.ru
@@ -75,6 +75,8 @@ DOMAIN-SUFFIX,collector.github.com
 DOMAIN-SUFFIX,collector.xhamster.com
 DOMAIN-SUFFIX,counter.yandex.ru
 DOMAIN-SUFFIX,data.microsoft.com
+DOMAIN-SUFFIX,ffbbbdc6d3c353211fe2ba39c9f744cd.com
+DOMAIN-SUFFIX,ffe390afd658c19dcbf707e0597b846d.de
 DOMAIN-SUFFIX,in.applicationinsights.azure.com
 DOMAIN-SUFFIX,insights-collector.gog.com
 DOMAIN-SUFFIX,log-upload-os.hoyoverse.com

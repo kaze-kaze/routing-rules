@@ -1,6 +1,6 @@
 # name: network/cdn-cn
 # sources: sukka (AGPL-3.0), v2fly (MIT)
-# rules: 144
+# rules: 145
 DOMAIN,app.jianguoyun.com
 DOMAIN,c.weixin.com
 DOMAIN,comet.jianguoyun.com
@@ -35,6 +35,7 @@ DOMAIN-SUFFIX,baishancdnx.cn
 DOMAIN-SUFFIX,baishancloud.com
 DOMAIN-SUFFIX,bbbcdns.com
 DOMAIN-SUFFIX,biliimg.com
+DOMAIN-SUFFIX,bilivideo.com
 DOMAIN-SUFFIX,bootcdn.cn
 DOMAIN-SUFFIX,bootcdn.net
 DOMAIN-SUFFIX,bootcss.com

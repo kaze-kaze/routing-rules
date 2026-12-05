@@ -203,6 +203,9 @@ DOMAIN-SUFFIX	bybit-global.com	upstream/v2fly/bybit,upstream/v2fly/category-cryp
 DOMAIN-SUFFIX	bybit.biz	upstream/v2fly/bybit,upstream/v2fly/category-cryptocurrency
 DOMAIN-SUFFIX	bybit.cloud	upstream/v2fly/bybit,upstream/v2fly/category-cryptocurrency
 DOMAIN-SUFFIX	bybit.com	upstream/v2fly/bybit,upstream/v2fly/category-cryptocurrency
+DOMAIN-SUFFIX	bybit.eu	upstream/v2fly/bybit,upstream/v2fly/category-cryptocurrency
+DOMAIN-SUFFIX	bybit.kz	upstream/v2fly/bybit,upstream/v2fly/category-cryptocurrency
+DOMAIN-SUFFIX	bybit.org	upstream/v2fly/bybit,upstream/v2fly/category-cryptocurrency
 DOMAIN-SUFFIX	bybitglobal.com	upstream/v2fly/bybit,upstream/v2fly/category-cryptocurrency
 DOMAIN-SUFFIX	bycbe.com	upstream/v2fly/bybit,upstream/v2fly/category-cryptocurrency
 DOMAIN-SUFFIX	bycsi.com	upstream/v2fly/bybit,upstream/v2fly/category-cryptocurrency
@@ -322,6 +325,8 @@ DOMAIN-SUFFIX	experiencebillmelater.com	upstream/v2fly/paypal
 DOMAIN-SUFFIX	expobank.ru	upstream/v2fly/category-finance
 DOMAIN-SUFFIX	fantom.foundation	upstream/v2fly/category-cryptocurrency
 DOMAIN-SUFFIX	fantom.network	upstream/v2fly/category-cryptocurrency
+DOMAIN-SUFFIX	ffbbbdc6d3c353211fe2ba39c9f744cd.com	upstream/v2fly/bybit,upstream/v2fly/category-cryptocurrency
+DOMAIN-SUFFIX	ffe390afd658c19dcbf707e0597b846d.de	upstream/v2fly/bybit,upstream/v2fly/category-cryptocurrency
 DOMAIN-SUFFIX	fiat24.com	upstream/v2fly/category-cryptocurrency
 DOMAIN-SUFFIX	fibank.bg	upstream/v2fly/category-finance,upstream/v2fly/fibank
 DOMAIN-SUFFIX	filipino-music.net	upstream/v2fly/paypal
@@ -1485,6 +1490,7 @@ DOMAIN-SUFFIX	wiseid.com	upstream/v2fly/category-cryptocurrency,upstream/v2fly/w
 DOMAIN-SUFFIX	wisekey.com	upstream/v2fly/category-cryptocurrency,upstream/v2fly/wisekey
 DOMAIN-SUFFIX	wisekey.com.hk	upstream/v2fly/category-cryptocurrency,upstream/v2fly/wisekey
 DOMAIN-SUFFIX	worldcurrencycard.co.za	upstream/v2fly/mastercard
+DOMAIN-SUFFIX	wsot2022.com	upstream/v2fly/bybit,upstream/v2fly/category-cryptocurrency
 DOMAIN-SUFFIX	www-paypal.info	upstream/v2fly/paypal
 DOMAIN-SUFFIX	www-paypal.us	upstream/v2fly/paypal
 DOMAIN-SUFFIX	wwwpaypass.com	upstream/v2fly/mastercard

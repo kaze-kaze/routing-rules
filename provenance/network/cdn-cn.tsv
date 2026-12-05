@@ -32,6 +32,7 @@ DOMAIN-SUFFIX	baishancdnx.cn	upstream/v2fly/category-cdn-cn
 DOMAIN-SUFFIX	baishancloud.com	upstream/v2fly/category-cdn-cn
 DOMAIN-SUFFIX	bbbcdns.com	upstream/v2fly/category-cdn-cn
 DOMAIN-SUFFIX	biliimg.com	upstream/sukka/non_ip/domestic_cdn
+DOMAIN-SUFFIX	bilivideo.com	upstream/sukka/non_ip/domestic_cdn
 DOMAIN-SUFFIX	bootcdn.cn	upstream/v2fly/category-cdn-cn
 DOMAIN-SUFFIX	bootcdn.net	upstream/v2fly/category-cdn-cn
 DOMAIN-SUFFIX	bootcss.com	upstream/v2fly/category-cdn-cn

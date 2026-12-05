@@ -1,6 +1,6 @@
 # name: network/cdn
 # sources: sukka (AGPL-3.0), v2fly (MIT)
-# rules: 4970
+# rules: 4974
 DOMAIN,0x0.st
 DOMAIN,3dna.nationbuilder.com
 DOMAIN,4gtvimg2.4gtv.tv
@@ -362,6 +362,7 @@ DOMAIN,attachments.office.net
 DOMAIN,audio.rfa.org
 DOMAIN,aurora-customization-usw2.lithium.com
 DOMAIN,auth.split.io
+DOMAIN,avatar.erome.com
 DOMAIN,avatar.freepik.com
 DOMAIN,avatar.stefanjudis.com
 DOMAIN,avatar.tangled.sh
@@ -1716,6 +1717,7 @@ DOMAIN,images.anandtech.com
 DOMAIN,images.applegamingwiki.com
 DOMAIN,images.arigatotravel.com
 DOMAIN,images.axios.com
+DOMAIN,images.barrons.com
 DOMAIN,images.bfmtv.com
 DOMAIN,images.blackmagicdesign.com
 DOMAIN,images.blockscan.com
@@ -2505,6 +2507,7 @@ DOMAIN,resize.yandex.net
 DOMAIN,resizing.flixster.com
 DOMAIN,resource-accel.fs.com
 DOMAIN,resource.akashic.coe.nicovideo.jp
+DOMAIN,resource.flomoapp.com
 DOMAIN,resource.fs.com
 DOMAIN,resource.logitech.com
 DOMAIN,resource.logitechg.com
@@ -2607,6 +2610,7 @@ DOMAIN,s3media.squarespace.com
 DOMAIN,s4.anilist.co
 DOMAIN,s4.freebeacon.com
 DOMAIN,s4.itho.me
+DOMAIN,s53.erome.com
 DOMAIN,s8.maxstream.org
 DOMAIN,safebrowsing.brave.com
 DOMAIN,safebrowsing.google.com

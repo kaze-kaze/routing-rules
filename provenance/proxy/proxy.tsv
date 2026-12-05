@@ -6181,6 +6181,9 @@ DOMAIN-SUFFIX	bybit-global.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	bybit.biz	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	bybit.cloud	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	bybit.com	upstream/sukka/non_ip/global,upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	bybit.eu	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	bybit.kz	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	bybit.org	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	bybitglobal.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	bycbe.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	bycsi.com	upstream/sukka/non_ip/global,upstream/v2fly/geolocation-!cn
@@ -10023,7 +10026,9 @@ DOMAIN-SUFFIX	fetishshrine.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	fetlife.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	ff.im	upstream/sukka/non_ip/global
 DOMAIN-SUFFIX	ffacebook.com	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	ffbbbdc6d3c353211fe2ba39c9f744cd.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	ffddff.com	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	ffe390afd658c19dcbf707e0597b846d.de	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	fffdm.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	fffucked.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	fflick.com	upstream/v2fly/geolocation-!cn
@@ -25404,6 +25409,7 @@ DOMAIN-SUFFIX	wsjmediakit.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	wsjplus.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	wsjshop.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	wsjwine.com	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	wsot2022.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	wtfpeople.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	wtmobile.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	wto.org	upstream/v2fly/geolocation-!cn
