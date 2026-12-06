@@ -10,7 +10,7 @@
 
 | 规则集 | 内容 | 规则数 | Surge | Clash | sing-box |
 |---|---|--:|:-:|:-:|:-:|
-| `ai/ai` | 25 个服务 + 8 份上游清单 | 1,249 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/ai/ai.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/ai/ai.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/ai/ai.srs) |
+| `ai/ai` | 25 个服务 + 8 份上游清单 | 1,256 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/ai/ai.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/ai/ai.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/ai/ai.srs) |
 | `ai/ai-cn` | 5 个服务 + 1 份上游清单 | 133 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/ai/ai-cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/ai/ai-cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/ai/ai-cn.srs) |
 
 ## <a name="global"></a>🌍 国外（25）
