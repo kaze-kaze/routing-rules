@@ -1,6 +1,6 @@
 # name: network/download
 # sources: sukka (AGPL-3.0)
-# rules: 1990
+# rules: 1991
 DOMAIN,addins.deepl.com
 DOMAIN,alpha-gnu-org.ip-connect.vn.ua
 DOMAIN,alpha.gnu.org
@@ -407,6 +407,7 @@ DOMAIN,fdroid.tetaneutral.net
 DOMAIN,fedora.nic.cz
 DOMAIN,fedorapeople.org
 DOMAIN,file.chobit.cc
+DOMAIN,files.vmpal.com
 DOMAIN,files2.freedownloadmanager.org
 DOMAIN,filters.cdn.skk.moe
 DOMAIN,formulae.brew.sh

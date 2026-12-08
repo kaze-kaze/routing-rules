@@ -1,7 +1,7 @@
 # name: upstream/sukka/ip/china_ip_ipv6
 # origin: sukka:List/ip/china_ip_ipv6.conf
 # license: CC-BY-SA-2.0
-# rules: 1289
+# rules: 1288
 DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
 IP-CIDR6,2001:250::/30
 IP-CIDR6,2001:254::/33
@@ -1280,7 +1280,6 @@ IP-CIDR6,2a04:f580:9270::/48
 IP-CIDR6,2a04:f580:9280::/48
 IP-CIDR6,2a04:f580:9290::/48
 IP-CIDR6,2a05:1085::/32
-IP-CIDR6,2a06:9801:20::/48
 IP-CIDR6,2a0c:b641:573::/48
 IP-CIDR6,2a0e:aa06:49f::/48
 IP-CIDR6,2a0e:b107:740::/44

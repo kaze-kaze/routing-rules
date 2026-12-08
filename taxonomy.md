@@ -36,7 +36,7 @@
 
 ### ai/ai
 
-规则 1256 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）、viewer12（GPL-2.0）
+规则 1501 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）、viewer12（GPL-2.0）
 
 - upstream/dler/ai-suite
 - upstream/sukka/ip/ai
@@ -67,7 +67,7 @@
 
 ### cn/cn
 
-规则 112141 条；来源：chinalist（WTFPL）、dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
+规则 111462 条；来源：chinalist（WTFPL）、dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
 
 - upstream/chinalist/accelerated-domains.china
 - upstream/dler/domestic
@@ -168,7 +168,7 @@
 
 ### geoip/cn
 
-规则 10123 条；来源：chnroutes2（CC-BY-SA-4.0）、dler（NONE）、gaoyifan（MIT）、sukka（CC-BY-SA-2.0）
+规则 10117 条；来源：chnroutes2（CC-BY-SA-4.0）、dler（NONE）、gaoyifan（MIT）、sukka（CC-BY-SA-2.0）
 
 - upstream/chnroutes2/chnroutes
 - upstream/dler/domestic-ips
@@ -214,7 +214,7 @@
 
 ### network/download
 
-规则 1991 条；来源：sukka（AGPL-3.0）
+规则 1992 条；来源：sukka（AGPL-3.0）
 
 - upstream/sukka/domainset/download
 - upstream/sukka/ip/download
@@ -246,7 +246,7 @@
 
 ### network/speedtest
 
-规则 3834 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
+规则 3837 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
 
 - upstream/dler/speedtest
 - upstream/sukka/domainset/speedtest

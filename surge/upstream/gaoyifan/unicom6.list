@@ -1,7 +1,7 @@
 # name: upstream/gaoyifan/unicom6
 # origin: gaoyifan:unicom6.txt
 # license: MIT
-# rules: 716
+# rules: 717
 IP-CIDR6,2001:4510:1480::/41
 IP-CIDR6,2001:4511:1480::/41
 IP-CIDR6,2001:dc7:5d00::/40
@@ -718,3 +718,4 @@ IP-CIDR6,240a:2001:1900::/40
 IP-CIDR6,240a:2001:1a00::/39
 IP-CIDR6,240a:2001:1c00::/38
 IP-CIDR6,240a:c0c0::/32
+IP-CIDR6,240c:409f:4::/46
