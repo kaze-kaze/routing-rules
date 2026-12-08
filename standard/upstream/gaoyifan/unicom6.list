@@ -2,7 +2,7 @@
 # layer: upstream
 # origin: gaoyifan:unicom6.txt
 # license: MIT
-# rules: 715
+# rules: 716
 IP-CIDR6,2001:4510:1480::/41
 IP-CIDR6,2001:4511:1480::/41
 IP-CIDR6,2001:dc7:5d00::/40
@@ -102,6 +102,7 @@ IP-CIDR6,2403:a200:a1ff::/48
 IP-CIDR6,2403:a200:a2ff::/48
 IP-CIDR6,2403:a200:a3ff::/48
 IP-CIDR6,2403:e7c0:3::/48
+IP-CIDR6,2404:4540::/48
 IP-CIDR6,2404:4dc0::/32
 IP-CIDR6,2404:6500:dcb3::/48
 IP-CIDR6,2404:7600:101::/48

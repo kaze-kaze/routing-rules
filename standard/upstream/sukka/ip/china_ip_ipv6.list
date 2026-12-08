@@ -2,7 +2,7 @@
 # layer: upstream
 # origin: sukka:List/ip/china_ip_ipv6.conf
 # license: CC-BY-SA-2.0
-# rules: 1288
+# rules: 1289
 DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
 IP-CIDR6,2001:250::/30
 IP-CIDR6,2001:254::/33
@@ -308,6 +308,7 @@ IP-CIDR6,2403:ffc0:1100::/40
 IP-CIDR6,2403:ffc0:1200::/39
 IP-CIDR6,2404:1c80::/32
 IP-CIDR6,2404:3700::/48
+IP-CIDR6,2404:4540::/48
 IP-CIDR6,2404:4dc0::/32
 IP-CIDR6,2404:6380:1000::/48
 IP-CIDR6,2404:6380:8001::/48
