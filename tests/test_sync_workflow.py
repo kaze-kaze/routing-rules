@@ -857,7 +857,8 @@ class ReadmeTest(unittest.TestCase):
         self.assertIn(f"增删不到 {limits.min_change} 条的不算", section)
         self.assertIn(f"增删最多的 {SHOWN_CHANGES} 份规则集", section)
         for wide in (f"IPv4 前缀短于 /{WIDE_IPV4} 的网段", f"IPv6 前缀短于 /{WIDE_IPV6} 的网段",
-                     f"不到 {WIDE_KEYWORD} 个字符的关键字", "只有一段的域名后缀", "线上同名规则集里已经有的不算"):
+                     f"不到 {WIDE_KEYWORD} 个字符的关键字", "只有一段的域名后缀", "线上同名规则集里已经有的不算",
+                     "能命中多个互不相干域名的关键字、通配符或正则"):
             self.assertIn(wide, section)
         self.assertIn(f"`{PENDING_BRANCH}`", section)
         self.assertIn(f"“{ENV['TITLE']}”", section)
