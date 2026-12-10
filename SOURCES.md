@@ -5,13 +5,13 @@
 | 代号 | 仓库 | 分支 | 提交 | 提交时间 | 许可证 | 文件数 |
 |---|---|---|---|---|---|---|
 | dler | https://github.com/dler-io/Rules | main | 1893c8accfcbeb8f3e3ba2ab8740c40d92d662da | 2026-11-24T14:55:41Z | NONE | 66 |
-| sukka | https://github.com/SukkaLab/ruleset.skk.moe | master | f295a78c80aaa629bd5042b305e1a0439dbcddad | 2026-12-08T16:46:58Z | AGPL-3.0 | 61 |
-| v2fly | https://github.com/v2fly/domain-list-community | master | 9841dd80a8f23c0281e7c8f1d568037694b3b40c | 2026-12-08T07:08:11Z | MIT | 1562 |
+| sukka | https://github.com/SukkaLab/ruleset.skk.moe | master | ab2901afc8fcf4f338f206ccc53eacd1a96f1447 | 2026-12-09T19:00:17Z | AGPL-3.0 | 61 |
+| v2fly | https://github.com/v2fly/domain-list-community | master | 117f1c1d51b2cabce0a7e9bb6ce4e4861e222550 | 2026-12-09T11:00:28Z | MIT | 1562 |
 | gfwlist | https://github.com/gfwlist/gfwlist | master | ed9785b06db17e4d7b3c76224939361422227c1d | 2026-12-04T09:44:29Z | LGPL-2.1 | 2 |
 | chinalist | https://github.com/felixonmars/dnsmasq-china-list | master | 69161c2efcdcdab54333821b60829f33f38ec2db | 2026-12-08T12:51:38Z | WTFPL | 4 |
-| gaoyifan | https://github.com/gaoyifan/china-operator-ip | ip-lists | 6b2a21d3acf2195d5e556ddbcc203b35877327bf | 2026-12-08T13:47:49Z | MIT | 28 |
-| chnroutes2 | https://github.com/misakaio/chnroutes2 | master | 9010eae786528623c8bd0ee6b59c29f51a169d20 | 2026-12-08T22:00:04Z | CC-BY-SA-4.0 | 2 |
-| viewer12 | https://github.com/viewer12/OverseasAI.list | main | 0cb72f8e65a470e0ae2583f9f1473ba073acca9e | 2026-12-08T12:32:24Z | GPL-2.0 | 4 |
+| gaoyifan | https://github.com/gaoyifan/china-operator-ip | ip-lists | 6d648e5589f38a8d0924eb28e3a299dacd04d7e3 | 2026-12-09T15:37:30Z | MIT | 28 |
+| chnroutes2 | https://github.com/misakaio/chnroutes2 | master | 657fdf01cabdb3bbf42c6f90dd77bef043117897 | 2026-12-10T01:00:04Z | CC-BY-SA-4.0 | 2 |
+| viewer12 | https://github.com/viewer12/OverseasAI.list | main | 605c945a1914bd5b1ecd641a2d7c4c668ef5c936 | 2026-12-09T13:52:30Z | GPL-2.0 | 4 |
 
 下面这些文件的许可证和所属上游的其余部分不同：
 

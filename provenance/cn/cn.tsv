@@ -75674,8 +75674,8 @@ DOMAIN-SUFFIX	qweather.com	upstream/chinalist/accelerated-domains.china,upstream
 DOMAIN-SUFFIX	qweather.net	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	qweatherapi.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	qwebapp.com	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	qwen.ai	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
-DOMAIN-SUFFIX	qwenlm.ai	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
+DOMAIN-SUFFIX	qwen.ai	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	qwenlm.ai	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	qwerdns.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	qwerhost.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	qwfync.com	upstream/chinalist/accelerated-domains.china

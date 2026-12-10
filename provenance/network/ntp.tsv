@@ -1,12 +1,9 @@
 DOMAIN	izattime.qcomgeo2.com	upstream/v2fly/category-ntp
-DOMAIN	ntp-b.nist.gov	upstream/v2fly/category-ntp
-DOMAIN	ntp-c.colorado.edu	upstream/v2fly/category-ntp
-DOMAIN	ntp-d.nist.gov	upstream/v2fly/category-ntp
-DOMAIN	ntp-wwv.nist.gov	upstream/v2fly/category-ntp
 DOMAIN	ntp.aliyun.com	upstream/v2fly/category-ntp
 DOMAIN	ntp.tencent.com	upstream/v2fly/category-ntp
 DOMAIN	ntp.time.nl	upstream/v2fly/category-ntp
 DOMAIN	ntp.ubuntu.com	upstream/v2fly/category-ntp
+DOMAIN	ntp.ufe.cz	upstream/v2fly/category-ntp
 DOMAIN	ntp0.ntp-servers.net	upstream/v2fly/category-ntp
 DOMAIN	ntp1.aliyun.com	upstream/v2fly/category-ntp
 DOMAIN	ntp1.ntp-servers.net	upstream/v2fly/category-ntp
@@ -31,6 +28,7 @@ DOMAIN	ntp7.aliyun.com	upstream/v2fly/category-ntp
 DOMAIN	ntp7.ntp-servers.net	upstream/v2fly/category-ntp
 DOMAIN	ntppool1.time.nl	upstream/v2fly/category-ntp
 DOMAIN	ntppool2.time.nl	upstream/v2fly/category-ntp
+DOMAIN	stdtime.gov.hk	upstream/v2fly/category-ntp
 DOMAIN	time-a-b.nist.gov	upstream/v2fly/category-ntp
 DOMAIN	time-a-g.nist.gov	upstream/v2fly/category-ntp
 DOMAIN	time-a-wwv.nist.gov	upstream/v2fly/category-ntp
@@ -50,12 +48,17 @@ DOMAIN	time.amazonaws.cn	upstream/v2fly/category-ntp
 DOMAIN	time.apple.com	upstream/v2fly/category-ntp
 DOMAIN	time.asia.apple.com	upstream/v2fly/category-ntp
 DOMAIN	time.aws.com	upstream/v2fly/category-ntp
+DOMAIN	time.chu.nrc.ca	upstream/v2fly/category-ntp
 DOMAIN	time.cloudflare.com	upstream/v2fly/category-ntp
 DOMAIN	time.euro.apple.com	upstream/v2fly/category-ntp
 DOMAIN	time.facebook.com	upstream/v2fly/category-ntp
 DOMAIN	time.google.com	upstream/v2fly/category-ntp
+DOMAIN	time.hko.hk	upstream/v2fly/category-ntp
 DOMAIN	time.izatcloud.net	upstream/v2fly/category-ntp
 DOMAIN	time.nist.gov	upstream/v2fly/category-ntp
+DOMAIN	time.nrc.ca	upstream/v2fly/category-ntp
+DOMAIN	time.smg.gov.mo	upstream/v2fly/category-ntp
+DOMAIN	time.ufe.cz	upstream/v2fly/category-ntp
 DOMAIN	time.windows.com	upstream/v2fly/category-ntp
 DOMAIN	time.xtracloud.net	upstream/v2fly/category-ntp
 DOMAIN	time1.facebook.com	upstream/v2fly/category-ntp
@@ -67,11 +70,7 @@ DOMAIN	time3.google.com	upstream/v2fly/category-ntp
 DOMAIN	time4.facebook.com	upstream/v2fly/category-ntp
 DOMAIN	time4.google.com	upstream/v2fly/category-ntp
 DOMAIN	time5.facebook.com	upstream/v2fly/category-ntp
-DOMAIN	ut1-time.colorado.edu	upstream/v2fly/category-ntp
 DOMAIN	ut1-wwv.nist.gov	upstream/v2fly/category-ntp
-DOMAIN	utcnist.colorado.edu	upstream/v2fly/category-ntp
-DOMAIN	utcnist2.colorado.edu	upstream/v2fly/category-ntp
-DOMAIN	utcnist3.colorado.edu	upstream/v2fly/category-ntp
 DOMAIN	xtratime.qcomgeo2.com	upstream/v2fly/category-ntp
 DOMAIN-SUFFIX	ats1.e-timing.ne.jp	upstream/v2fly/category-ntp
 DOMAIN-SUFFIX	clock.isc.org	upstream/v2fly/category-ntp
@@ -95,7 +94,6 @@ DOMAIN-SUFFIX	ntp.se	upstream/v2fly/category-ntp
 DOMAIN-SUFFIX	ntp.t.ring.gr.jp	upstream/v2fly/category-ntp
 DOMAIN-SUFFIX	ntp.tohoku.ac.jp	upstream/v2fly/category-ntp
 DOMAIN-SUFFIX	ntp.tut.ac.jp	upstream/v2fly/category-ntp
-DOMAIN-SUFFIX	ntp.ufe.cz	upstream/v2fly/category-ntp
 DOMAIN-SUFFIX	ntp0.ring.gr.jp	upstream/v2fly/category-ntp
 DOMAIN-SUFFIX	ntp1.jst.mfeed.ad.jp	upstream/v2fly/category-ntp
 DOMAIN-SUFFIX	ntp1.plala.or.jp	upstream/v2fly/category-ntp
@@ -113,4 +111,3 @@ DOMAIN-SUFFIX	ntp3.jst.mfeed.ad.jp	upstream/v2fly/category-ntp
 DOMAIN-SUFFIX	ntp3.v6.mfeed.ad.jp	upstream/v2fly/category-ntp
 DOMAIN-SUFFIX	pool.ntp.org	upstream/v2fly/category-ntp
 DOMAIN-SUFFIX	s2csntp.miz.nao.ac.jp	upstream/v2fly/category-ntp
-DOMAIN-SUFFIX	time.nrc.ca	upstream/v2fly/category-ntp

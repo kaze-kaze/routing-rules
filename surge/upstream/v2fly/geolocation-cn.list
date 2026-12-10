@@ -1,7 +1,7 @@
 # name: upstream/v2fly/geolocation-cn
 # origin: v2fly:data/geolocation-cn
 # license: MIT
-# rules: 8653
+# rules: 8651
 DOMAIN,account-cn.alibabacloud.com
 DOMAIN,ads3-normal-hl.zijieapi.com
 DOMAIN,ads3-normal.zijieapi.com
@@ -6153,8 +6153,6 @@ DOMAIN-SUFFIX,qwdjapp.com
 DOMAIN-SUFFIX,qweather.com
 DOMAIN-SUFFIX,qweather.net
 DOMAIN-SUFFIX,qweatherapi.com
-DOMAIN-SUFFIX,qwen.ai
-DOMAIN-SUFFIX,qwenlm.ai
 DOMAIN-SUFFIX,qwps.cn
 DOMAIN-SUFFIX,qy.net
 DOMAIN-SUFFIX,qyer.com

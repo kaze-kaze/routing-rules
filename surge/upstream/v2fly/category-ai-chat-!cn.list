@@ -1,7 +1,7 @@
 # name: upstream/v2fly/category-ai-chat-!cn
 # origin: v2fly:data/category-ai-chat-!cn
 # license: MIT
-# rules: 227
+# rules: 229
 DOMAIN,ai.google.dev
 DOMAIN,alkalicore-pa.clients6.google.com
 DOMAIN,alkalimakersuite-pa.clients6.google.com
@@ -208,6 +208,8 @@ DOMAIN-SUFFIX,poecdn.net
 DOMAIN-SUFFIX,pplx.ai
 DOMAIN-SUFFIX,proactivebackend-pa.googleapis.com
 DOMAIN-SUFFIX,qoder.com
+DOMAIN-SUFFIX,qwen.ai
+DOMAIN-SUFFIX,qwenlm.ai
 DOMAIN-SUFFIX,robinfrontend-pa.googleapis.com
 DOMAIN-SUFFIX,searchgpt.com
 DOMAIN-SUFFIX,sider.ai

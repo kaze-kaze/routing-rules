@@ -92,8 +92,6 @@ DOMAIN-SUFFIX	pixeldance.com	upstream/v2fly/category-ai-cn,upstream/v2fly/doubao
 DOMAIN-SUFFIX	qianwen.aliyun.com	upstream/v2fly/category-ai-cn
 DOMAIN-SUFFIX	qianwen.com	upstream/v2fly/category-ai-cn
 DOMAIN-SUFFIX	qianwenai.com	upstream/v2fly/category-ai-cn
-DOMAIN-SUFFIX	qwen.ai	upstream/v2fly/category-ai-cn
-DOMAIN-SUFFIX	qwenlm.ai	upstream/v2fly/category-ai-cn
 DOMAIN-SUFFIX	rwkv.cn	upstream/v2fly/category-ai-cn
 DOMAIN-SUFFIX	rwkv.com	upstream/v2fly/category-ai-cn
 DOMAIN-SUFFIX	safeskill.cn	upstream/v2fly/category-ai-cn
