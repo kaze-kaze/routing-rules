@@ -493,6 +493,7 @@ class ContentTest(unittest.TestCase):
         wide = [f"IP-CIDR,0.0.0.0/{WIDE_IPV4 - 1}", "IP-CIDR,128.0.0.0/1,no-resolve", "IP-CIDR,0.0.0.0/0",
                 f"IP-CIDR6,2000::/{WIDE_IPV6 - 1}", "IP-CIDR6,::/0,no-resolve", "DOMAIN-SUFFIX,com",
                 "DOMAIN-SUFFIX,xn--fiqs8s", "DOMAIN-KEYWORD," + "a" * (WIDE_KEYWORD - 1), "DOMAIN-KEYWORD,-",
+                "DOMAIN-KEYWORD,com", "DOMAIN-KEYWORD,www",   # long enough, and still in names with nothing in common
                 "DOMAIN-WILDCARD,*", "DOMAIN-WILDCARD,*.com", "DOMAIN-WILDCARD,*.*", "DOMAIN-WILDCARD,www.*",
                 "DOMAIN-REGEX,.*", "DOMAIN-REGEX,\\.com$", "DOMAIN-REGEX,^[a-z0-9.-]+$", "DOMAIN-REGEX,o",
                 "DOMAIN-REGEX,^\\pL+$"]                       # cannot be evaluated here: nobody knows its reach
@@ -511,6 +512,7 @@ class ContentTest(unittest.TestCase):
         self.assertIn(f"/{WIDE_IPV4}", wide_reason(wide[0]))
         self.assertIn(f"{WIDE_KEYWORD} 个字符", wide_reason("DOMAIN-KEYWORD,a"))
         self.assertIn("www.google.com", wide_reason("DOMAIN-WILDCARD,*.com"))
+        self.assertIn("www.google.com", wide_reason("DOMAIN-KEYWORD,com"))
 
     def test_a_line_that_is_no_rule_is_an_error(self):
         for line in ("GEOIP,CN", "IP-CIDR,nope", "DOMAIN-SUFFIX"):

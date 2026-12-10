@@ -3,8 +3,10 @@ name: sync
 # Once a day: take new upstream snapshots, build from them, and compare the
 # result with what is published. A build that looks like the published one is
 # pushed to main and published by the build workflow. Anything else waits on
-# a branch of its own for a person to look at it, and this run fails. Every
-# run also makes sure that the newest commit of main did get published.
+# a branch of its own for a person to look at it, and this run fails. A source
+# that cannot be fetched keeps its old snapshot while the others go on, and
+# the run fails as well. Every run also makes sure that the newest commit of
+# main did get published.
 
 on:
   schedule:
@@ -49,8 +51,19 @@ jobs:
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/sync"
           echo "base=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-          # A source that cannot be fetched fails the run here; nobody is asked to review a network error.
-          python3 -m rr fetch
+          # A source that cannot be fetched stays on its old snapshot, and the others go on: one upstream
+          # in trouble must not hold back the rest for days. Nobody is asked to review a network error;
+          # the run ends as a failed one further down, so that it stands out.
+          if ! python3 -m rr fetch 2>&1 | tee "$RUNNER_TEMP/sync/fetch.log"; then
+            echo "failed=true" >> "$GITHUB_OUTPUT"
+            {
+              echo "有上游没能取到，它留在原来的快照上，其余的照常同步；这次运行最后会记为失败，好让人看到。"
+              echo
+              # Indented, so that whatever an error quotes stays text in the summary.
+              grep '^error: ' "$RUNNER_TEMP/sync/fetch.log" | sed 's/^/    /' || true
+              echo
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
           if [ -z "$(git status --porcelain)" ]; then
             echo "上游没有更新。" >> "$GITHUB_STEP_SUMMARY"
             echo "changed=false" >> "$GITHUB_OUTPUT"
@@ -302,9 +315,10 @@ jobs:
           fi
           echo "${why}。已经启动了 build 去发布。" >> "$GITHUB_STEP_SUMMARY"
 
+      # Also after a source could not be fetched: the rest may well have been published above.
       - name: End as a failed run, so that it stands out
         id: fail
-        if: steps.commit.outcome == 'success' && steps.check.outputs.verdict != 'pass'
+        if: steps.fetch.outputs.failed == 'true' || (steps.commit.outcome == 'success' && steps.check.outputs.verdict != 'pass')
         run: |
           set -euo pipefail
           exit 1

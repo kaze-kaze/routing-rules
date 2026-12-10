@@ -34,7 +34,7 @@ SHOWN_SETS = 5      # rule sets named for one new wide rule
 WIDE_IPV4 = 8      # an IPv4 network with a prefix shorter than this
 WIDE_IPV6 = 16     # an IPv6 network with a prefix shorter than this
 WIDE_KEYWORD = 3   # a keyword of fewer characters than this
-WIDE_HITS = 2      # a wildcard or a regular expression that matches this many of the probes
+WIDE_HITS = 2      # a keyword, a wildcard or a regular expression that matches this many of the probes
 # Host names that have nothing in common: no registrable domain twice, and two each of the
 # largest top-level domains, so that a pattern for "everything under .com" is seen.
 WIDE_PROBES = ("www.google.com", "store.steampowered.com", "cdn.cloudflare.net", "static.akamaized.net",
@@ -318,11 +318,12 @@ def wide_reason(line: str) -> str | None:
     """Why a rule, given as its line in the standard format, is very wide; None when it is not.
 
     Judged on the rule alone: networks by their prefix, suffixes and keywords
-    by their length, wildcards and regular expressions by matching them
-    against host names that have nothing in common. A regular expression that
-    cannot be evaluated here is wide: nobody can say what it reaches. Kinds
-    whose reach cannot be told offline at all (an AS number, a logical rule)
-    are never called wide.
+    by their length, and keywords, wildcards and regular expressions by
+    matching them against host names that have nothing in common: a keyword
+    like "com" is long enough and still found in several of them. A regular
+    expression that cannot be evaluated here is wide: nobody can say what it
+    reaches. Kinds whose reach cannot be told offline at all (an AS number, a
+    logical rule) are never called wide.
     """
     kind, comma, value = line.partition(",")
     if kind not in _KIND_NAMES or not comma:
@@ -339,8 +340,8 @@ def wide_reason(line: str) -> str | None:
         return f"IPv6 前缀短于 /{WIDE_IPV6}" if int(rule.value.rpartition("/")[2]) < WIDE_IPV6 else None
     if rule.kind is Kind.DOMAIN_SUFFIX:
         return "只有一段的域名后缀，整个顶级域都算"
-    if rule.kind is Kind.DOMAIN_KEYWORD:
-        return f"关键字不到 {WIDE_KEYWORD} 个字符" if len(rule.value) < WIDE_KEYWORD else None
+    if rule.kind is Kind.DOMAIN_KEYWORD and len(rule.value) < WIDE_KEYWORD:
+        return f"关键字不到 {WIDE_KEYWORD} 个字符"
     matcher = Matcher([rule])
     if matcher.unevaluated:
         return "这条正则在这里求不了值，判断不了它能命中什么"
@@ -707,7 +708,7 @@ def render_report(result: Comparison) -> str:
                       f"或者新增的超过线上条数的 {_percent(limits.max_growth)}，{small}；"
                       f"或者某份规则集（不论哪一层）新出现了范围极大的规则：IPv4 前缀短于 /{WIDE_IPV4}、"
                       f"IPv6 前缀短于 /{WIDE_IPV6}、只有一段的域名后缀、不到 {WIDE_KEYWORD} 个字符的关键字、"
-                      "能命中多个互不相干域名的通配符或正则，线上同名规则集里已经有的不算；" + gone]
+                      "能命中多个互不相干域名的关键字、通配符或正则，线上同名规则集里已经有的不算；" + gone]
     else:
         lines += ["", f"判断标准：某个来源的原料规则总数、或者某个全集的规则数，比线上少了 {_percent(limits.max_drop)} 以上"
                       f"或多了 {_percent(limits.max_growth)} 以上，{small}；" + gone]

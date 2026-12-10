@@ -142,7 +142,8 @@ class TextTest(unittest.TestCase):
         self.assertEqual(condition("close"), "steps.push.outputs.pushed == 'true'")
         needs_review = "steps.commit.outcome == 'success' && steps.check.outputs.verdict != 'pass'"
         self.assertEqual(condition("review"), needs_review)
-        self.assertEqual(condition("fail"), needs_review)
+        # a source that could not be fetched ends the run as a failed one too, but nobody is asked to look
+        self.assertEqual(condition("fail"), f"steps.fetch.outputs.failed == 'true' || ({needs_review})")
         self.assertEqual(list(STEPS), ["fetch", "draft", "test", "commit", "build", "verify", "check", "push",
                                        "close", "review", "ensure", "fail"])
 
@@ -199,7 +200,7 @@ for word in "$@"; do
 done
 for word in "$@"; do
   case "$word" in
-    fetch) [ -z "${FAKE_FETCH:-}" ] || sh "$FAKE_FETCH"; echo "fetched"; exit 0 ;;
+    fetch) [ -z "${FAKE_FETCH:-}" ] || sh "$FAKE_FETCH" || exit $?; echo "fetched"; exit 0 ;;
     draft|unittest|build|verify|publish) echo "played $word"; exit 0 ;;
   esac
 done
@@ -342,10 +343,25 @@ class ScriptTest(Harness):
         self.assertEqual(outputs, {"base": self.base, "changed": "true"})
         self.assertEqual(self.summary(), "")
 
-    def test_a_fetch_that_fails_fails_the_run_and_says_nothing_else(self):
-        code, _out, outputs = self.run_step("fetch", FAKE_FAIL="fetch")
-        self.assertNotEqual(code, 0)
-        self.assertNotIn("changed", outputs)
+    def test_a_source_that_cannot_be_fetched_does_not_hold_back_the_others(self):
+        error = "error: b: https://api.github.com/repos/o/b/commits/main: HTTP Error 404: Not Found"
+        news = self.tmp / "news.sh"  # what `rr fetch` does then: the others are updated, and it exits with 1
+        news.write_text(f"echo DOMAIN,b.com >> upstream/a/x.list\necho 'a: updated to 222222222222'\n"
+                        f"echo '{error}' >&2\nexit 1\n")
+        code, out, outputs = self.run_step("fetch", FAKE_FETCH=str(news))
+        self.assertEqual(code, 0, out)
+        self.assertEqual(outputs, {"base": self.base, "changed": "true", "failed": "true"})
+        self.assertIn(error, out)  # in the log of the step as before
+        self.assertIn("没能取到", self.summary())
+        self.assertIn(f"\n    {error}\n", self.summary())  # indented: whatever an error quotes stays text
+        self.assertNotIn("updated to", self.summary())
+
+    def test_a_fetch_that_got_nothing_is_marked_as_well(self):
+        code, out, outputs = self.run_step("fetch", FAKE_FAIL="fetch")
+        self.assertEqual(code, 0, out)
+        self.assertEqual(outputs, {"base": self.base, "changed": "false", "failed": "true"})
+        self.assertIn("没能取到", self.summary())
+        self.assertIn("上游没有更新。\n", self.summary())
 
     # the stages
 
@@ -857,12 +873,15 @@ class ReadmeTest(unittest.TestCase):
         self.assertIn(f"增删不到 {limits.min_change} 条的不算", section)
         self.assertIn(f"增删最多的 {SHOWN_CHANGES} 份规则集", section)
         for wide in (f"IPv4 前缀短于 /{WIDE_IPV4} 的网段", f"IPv6 前缀短于 /{WIDE_IPV6} 的网段",
-                     f"不到 {WIDE_KEYWORD} 个字符的关键字", "只有一段的域名后缀", "线上同名规则集里已经有的不算"):
+                     f"不到 {WIDE_KEYWORD} 个字符的关键字", "只有一段的域名后缀", "线上同名规则集里已经有的不算",
+                     "能命中多个互不相干域名的关键字、通配符或正则"):
             self.assertIn(wide, section)
         self.assertIn(f"`{PENDING_BRANCH}`", section)
         self.assertIn(f"“{ENV['TITLE']}”", section)
         self.assertIn("gh workflow run sync.yml", section)
         self.assertIn("没有一次成功的 `build` 运行，也没有正在排队或运行的", section)   # what the ensure step acts on
+        self.assertIn("某个上游取不到时", section)                                       # the others still go on
+        self.assertIn("其余的照常同步", section)
         self.assertIn("新仓库第一次要先让 `build` 发布一次", section)                     # a baseline is required
         self.assertIn("gh workflow run build.yml --ref main", section)
         local = readme[readme.index("\n## 本地怎么跑\n"):]
