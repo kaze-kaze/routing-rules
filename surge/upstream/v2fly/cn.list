@@ -1,7 +1,7 @@
 # name: upstream/v2fly/cn
 # origin: v2fly:data/cn
 # license: MIT
-# rules: 8682
+# rules: 8689
 DOMAIN,account-cn.alibabacloud.com
 DOMAIN,ads3-normal-hl.zijieapi.com
 DOMAIN,ads3-normal.zijieapi.com
@@ -606,6 +606,8 @@ DOMAIN-SUFFIX,activity05.com
 DOMAIN-SUFFIX,activitybyte.com
 DOMAIN-SUFFIX,acwifi.net
 DOMAIN-SUFFIX,acwing.com
+DOMAIN-SUFFIX,ad-cdn.qingting.fm
+DOMAIN-SUFFIX,ad-cdn.qtfm.cn
 DOMAIN-SUFFIX,ad.api.3g.youku.com
 DOMAIN-SUFFIX,ad.api.mobile.youku.com
 DOMAIN-SUFFIX,ad.api.moji.com
@@ -615,7 +617,9 @@ DOMAIN-SUFFIX,ad.intl.xiaomi.com
 DOMAIN-SUFFIX,ad.m.iqiyi.com
 DOMAIN-SUFFIX,ad.mi.com
 DOMAIN-SUFFIX,ad.mobile.youku.com
+DOMAIN-SUFFIX,ad.qingting.fm
 DOMAIN-SUFFIX,ad.qq.com
+DOMAIN-SUFFIX,ad.qtfm.cn
 DOMAIN-SUFFIX,ad.qun.qq.com
 DOMAIN-SUFFIX,ad.sina.com.cn
 DOMAIN-SUFFIX,ad.tencentmusic.com
@@ -647,6 +651,8 @@ DOMAIN-SUFFIX,adhuanxiao.com
 DOMAIN-SUFFIX,adimg.mobile.sina.cn
 DOMAIN-SUFFIX,adimg.uve.weibo.com
 DOMAIN-SUFFIX,adkwai.com
+DOMAIN-SUFFIX,adlaunch.qingting.fm
+DOMAIN-SUFFIX,adlaunch.qtfm.cn
 DOMAIN-SUFFIX,admin5.com
 DOMAIN-SUFFIX,admincdn.com
 DOMAIN-SUFFIX,admob.xiaomi.com
@@ -6060,6 +6066,7 @@ DOMAIN-SUFFIX,qingsongchou.com
 DOMAIN-SUFFIX,qingstor.com
 DOMAIN-SUFFIX,qingting.fm
 DOMAIN-SUFFIX,qingtingai.net
+DOMAIN-SUFFIX,qingtingfm.com
 DOMAIN-SUFFIX,qingtingtrip.com
 DOMAIN-SUFFIX,qingzhouip.com
 DOMAIN-SUFFIX,qiniu.com

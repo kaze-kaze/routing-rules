@@ -10,7 +10,6 @@ DOMAIN-SUFFIX	azurestackhubuat.download.prss.microsoft.com	upstream/sukka/non_ip
 DOMAIN-SUFFIX	b.c2r.ts.cdn.office.net	upstream/sukka/non_ip/microsoft_cdn
 DOMAIN-SUFFIX	cbdstest.download.prss.microsoft.com	upstream/sukka/non_ip/microsoft_cdn
 DOMAIN-SUFFIX	collaborate.download.prss.microsoft.com	upstream/sukka/non_ip/microsoft_cdn
-DOMAIN-SUFFIX	collaborateppe.download.prss.microsoft.com	upstream/sukka/non_ip/microsoft_cdn
 DOMAIN-SUFFIX	ctldl.windowsupdate.com	upstream/sukka/non_ip/microsoft_cdn
 DOMAIN-SUFFIX	dl.delivery.mp.microsoft.com	upstream/sukka/non_ip/microsoft_cdn
 DOMAIN-SUFFIX	download.visualstudio.microsoft.com	upstream/sukka/non_ip/microsoft_cdn
@@ -26,7 +25,6 @@ DOMAIN-SUFFIX	mbs.download.prss.microsoft.com	upstream/sukka/non_ip/microsoft_cd
 DOMAIN-SUFFIX	mpnbenefits.download.prss.microsoft.com	upstream/sukka/non_ip/microsoft_cdn
 DOMAIN-SUFFIX	mpnbenefitsrtl.download.prss.microsoft.com	upstream/sukka/non_ip/microsoft_cdn
 DOMAIN-SUFFIX	mpnbenefitsrtluat.download.prss.microsoft.com	upstream/sukka/non_ip/microsoft_cdn
-DOMAIN-SUFFIX	msdn.download.prss.microsoft.com	upstream/sukka/non_ip/microsoft_cdn
 DOMAIN-SUFFIX	msdprod-ad.download.prss.microsoft.com	upstream/sukka/non_ip/microsoft_cdn
 DOMAIN-SUFFIX	msproduct.download.prss.microsoft.com	upstream/sukka/non_ip/microsoft_cdn
 DOMAIN-SUFFIX	myvs.download.prss.microsoft.com	upstream/sukka/non_ip/microsoft_cdn
@@ -41,7 +39,6 @@ DOMAIN-SUFFIX	sdx.microsoft.com	upstream/sukka/non_ip/microsoft_cdn
 DOMAIN-SUFFIX	software.download.prss.microsoft.com	upstream/sukka/non_ip/microsoft_cdn
 DOMAIN-SUFFIX	storecorefulfillment.download.prss.microsoft.com	upstream/sukka/non_ip/microsoft_cdn
 DOMAIN-SUFFIX	storeedge.microsoft.com	upstream/sukka/non_ip/microsoft_cdn
-DOMAIN-SUFFIX	surface.download.prss.microsoft.com	upstream/sukka/non_ip/microsoft_cdn
 DOMAIN-SUFFIX	surface.downloads.prss.microsoft.com	upstream/sukka/non_ip/microsoft_cdn
 DOMAIN-SUFFIX	vlportal.download.prss.microsoft.com	upstream/sukka/non_ip/microsoft_cdn
 DOMAIN-SUFFIX	volic.download.prss.microsoft.com	upstream/sukka/non_ip/microsoft_cdn

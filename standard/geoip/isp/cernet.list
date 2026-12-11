@@ -1,7 +1,7 @@
 # name: geoip/isp/cernet
 # layer: merged
 # sources: gaoyifan (MIT)
-# rules: 208
+# rules: 213
 IP-CIDR,1.184.0.0/15
 IP-CIDR,1.51.0.0/16
 IP-CIDR,101.4.0.0/14
@@ -175,7 +175,12 @@ IP-CIDR6,240a:a00e:100::/40
 IP-CIDR6,240a:a00e::/48
 IP-CIDR6,240a:a00f::/32
 IP-CIDR6,240a:a010::/28
-IP-CIDR6,240a:a020::/29
+IP-CIDR6,240a:a020::/30
+IP-CIDR6,240a:a024::/31
+IP-CIDR6,240a:a026::/32
+IP-CIDR6,240a:a027:190::/48
+IP-CIDR6,240a:a027:1::/48
+IP-CIDR6,240a:a027:2::/47
 IP-CIDR6,240a:a031::/32
 IP-CIDR6,240a:a032::/31
 IP-CIDR6,240a:a034::/30

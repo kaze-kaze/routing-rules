@@ -1,7 +1,7 @@
 # name: upstream/gaoyifan/cstnet
 # origin: gaoyifan:cstnet.txt
 # license: MIT
-# rules: 40
+# rules: 38
 IP-CIDR,1.8.1.0/24
 IP-CIDR,1.8.8.0/24
 IP-CIDR,101.252.0.0/15
@@ -37,8 +37,6 @@ IP-CIDR,223.0.30.0/24
 IP-CIDR,223.0.41.0/24
 IP-CIDR,223.0.8.0/22
 IP-CIDR,223.192.0.0/15
-IP-CIDR,45.142.220.0/24
-IP-CIDR,45.142.223.0/24
 IP-CIDR,49.210.0.0/15
 IP-CIDR,60.245.128.0/17
 IP-CIDR,64.96.4.0/23

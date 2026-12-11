@@ -1,2 +1,9 @@
+DOMAIN-SUFFIX	ad-cdn.qingting.fm	upstream/v2fly/qingtingfm
+DOMAIN-SUFFIX	ad-cdn.qtfm.cn	upstream/v2fly/qingtingfm
+DOMAIN-SUFFIX	ad.qingting.fm	upstream/v2fly/qingtingfm
+DOMAIN-SUFFIX	ad.qtfm.cn	upstream/v2fly/qingtingfm
+DOMAIN-SUFFIX	adlaunch.qingting.fm	upstream/v2fly/qingtingfm
+DOMAIN-SUFFIX	adlaunch.qtfm.cn	upstream/v2fly/qingtingfm
 DOMAIN-SUFFIX	qingting.fm	upstream/v2fly/qingtingfm
+DOMAIN-SUFFIX	qingtingfm.com	upstream/v2fly/qingtingfm
 DOMAIN-SUFFIX	qtfm.cn	upstream/v2fly/qingtingfm

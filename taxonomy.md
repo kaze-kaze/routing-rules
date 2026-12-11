@@ -67,7 +67,7 @@
 
 ### cn/cn
 
-规则 111462 条；来源：chinalist（WTFPL）、dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
+规则 111396 条；来源：chinalist（WTFPL）、dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
 
 - upstream/chinalist/accelerated-domains.china
 - upstream/dler/domestic
@@ -168,7 +168,7 @@
 
 ### geoip/cn
 
-规则 10113 条；来源：chnroutes2（CC-BY-SA-4.0）、dler（NONE）、gaoyifan（MIT）、sukka（CC-BY-SA-2.0）
+规则 10087 条；来源：chnroutes2（CC-BY-SA-4.0）、dler（NONE）、gaoyifan（MIT）、sukka（CC-BY-SA-2.0）
 
 - upstream/chnroutes2/chnroutes
 - upstream/dler/domestic-ips
@@ -246,7 +246,7 @@
 
 ### network/speedtest
 
-规则 3855 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
+规则 3866 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
 
 - upstream/dler/speedtest
 - upstream/sukka/domainset/speedtest
@@ -347,7 +347,7 @@
 
 ### streaming/streaming-cn
 
-规则 730 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
+规则 737 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
 
 - upstream/v2fly/category-entertainment-cn
 - 本大类全部国内服务，共 44 个
@@ -567,7 +567,7 @@
 
 | 原因 | 原料份数 |
 |---|---|
-| attribute variants of v2fly lists | 475 |
+| attribute variants of v2fly lists | 476 |
 | the author's personal lists | 6 |
 | ads and telemetry: out of scope | 14 |
 | logical rules for one setup, not the list of a service | 2 |
