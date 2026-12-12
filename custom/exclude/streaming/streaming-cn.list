@@ -4,3 +4,10 @@
 DOMAIN-SUFFIX,bilibili.tv
 DOMAIN-SUFFIX,biliintl.com
 DOMAIN-SUFFIX,iq.com
+
+# 这几条按 App 的 User-Agent 认 B 站、爱奇艺，国内版和国际版一起认：B 站国际版的请求带着
+# bili-inter/…，也会被 bili* 截来直连。去掉以后，国内版靠这份规则集里的域名认出来。
+USER-AGENT,bili*
+USER-AGENT,bili-inter*
+USER-AGENT,*QIYI*
+USER-AGENT,iQiYi*
