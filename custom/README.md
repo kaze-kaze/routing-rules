@@ -98,8 +98,10 @@ misc/foo: excluded DOMAIN-SUFFIX,foo.com is still matched by DOMAIN-KEYWORD,foo 
 | 写了什么 | 去掉什么 |
 |---|---|
 | `DOMAIN-SUFFIX,cn` | 只有 `DOMAIN-SUFFIX,cn` 这一条。它下面的 `DOMAIN-SUFFIX,baidu.cn`、`DOMAIN,www.gov.cn` 都留着 |
-| `IP-CIDR,10.0.0.0/8` | 只有这个网段那一条，不切开别的网段，它里面的小网段也留着。和排除一样，带不带 `no-resolve` 的都去掉，这一行自己带不带 `,no-resolve` 效果一样；`IP-ASN` 也是 |
+| `IP-CIDR,10.0.0.0/8` | 只有这个网段那一条，不切开别的网段。和排除一样，带不带 `no-resolve` 的都去掉，这一行自己带不带 `,no-resolve` 效果一样；`IP-ASN` 也是 |
 | 其他类型 | 写法完全相同的那一条，和排除清单一样 |
+
+删掉针对的是合并以后的规则。合并时，落在大网段里面的小网段已经并进了大网段，不管它来自上游还是 `custom/add/`；所以删掉大网段，它们也跟着没了，不会因此回来。比如 `direct/lan` 里有 `IP-CIDR,10.0.0.0/8`，在 `custom/add/` 里加 `IP-CIDR,10.1.0.0/16`、再在这里删掉 `IP-CIDR,10.0.0.0/8`，两个都没了。想留下里面的小网段，用 `custom/exclude/` 把大网段里不要的部分挖掉，或者去改上游。
 
 什么时候用它：只想去掉一条宽的规则、保留它下面的具体规则的时候。比如 `cn/cn` 里的 `DOMAIN-SUFFIX,cn` 让整个 `.cn` 都命中；想去掉它、又想留着名单里一个个具体的 `.cn` 网站，就写在这里。写进排除清单的话，按效果算，这些具体网站会跟着一起去掉。
 

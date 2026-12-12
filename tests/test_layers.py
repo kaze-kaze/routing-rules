@@ -321,3 +321,12 @@ class LayersTest(unittest.TestCase):
         netflix = by["streaming/netflix"]
         self.assertEqual([rule.value for rule in netflix.ruleset.rules], ["netflix.com", "45.57.0.0/17", "Argo*"])
         self.assertEqual(netflix.excluded, 2)               # one dropped, one excluded
+
+    def test_a_drop_list_works_on_the_merged_rules_so_a_network_swallowed_by_the_dropped_one_goes_too(self):
+        # 45.57.8.0/24 from custom/add lies inside 45.57.0.0/17 from upstream: the merge folds it into
+        # the /17 first, so dropping the /17 afterwards leaves neither of them.
+        add = {"streaming/netflix": (Rule(C4, "45.57.8.0/24"),)}
+        _layers, by = self.build(add=add)
+        self.assertNotIn(Rule(C4, "45.57.8.0/24"), by["streaming/netflix"].ruleset.rules)
+        _layers, by = self.build(add=add, drop={"streaming/netflix": (Rule(C4, "45.57.0.0/17"),)})
+        self.assertEqual([rule for rule in by["streaming/netflix"].ruleset.rules if rule.kind is C4], [])

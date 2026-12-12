@@ -398,6 +398,7 @@ class DropTest(unittest.TestCase):
                  Rule(Kind.IP_ASN, "62041")]
         out = apply_drops(tag(rules, X), lines)
         # 10.1.0.0/16 lies inside the dropped /8 and stays whole; a /33 is not the /32 written in the set.
+        # (In a build the merge comes first and has usually folded such a network into the /8 already.)
         self.assertEqual(list(out.rules), [Rule(C4, "10.1.0.0/16"), Rule(C6, "2001:db8::/32")])
         self.assertEqual((out.removed, out.unused), (3, (Rule(C6, "2001:db8::/33"),)))
 
