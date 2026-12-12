@@ -1,0 +1,5 @@
+# name: upstream/v2fly/iina
+# origin: v2fly:data/iina
+# license: MIT
+# rules: 1
++.iina.io

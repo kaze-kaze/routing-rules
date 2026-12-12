@@ -1,0 +1,11 @@
+# name: upstream/v2fly/espressif
+# origin: v2fly:data/espressif
+# license: MIT
+# rules: 7
++.esp32.com
++.esp8266.cn
++.esp8266.com
++.esp8266.com.cn
++.espressif.cn
++.espressif.com
++.espressif.com.cn

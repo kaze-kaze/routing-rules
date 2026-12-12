@@ -1,0 +1,9 @@
+# name: streaming/starplus
+# sources: v2fly (MIT)
+# rules: 6
++.star.api.edge.bamgrid.com
++.star.connections.edge.bamgrid.com
++.star.content.edge.bamgrid.com
++.star.playback.edge.bamgrid.com
++.starott.com
++.starplus.com

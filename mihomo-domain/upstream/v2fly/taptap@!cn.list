@@ -1,0 +1,5 @@
+# name: upstream/v2fly/taptap@!cn
+# origin: v2fly:data/taptap@!cn
+# license: MIT
+# rules: 1
++.taptap.io

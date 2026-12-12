@@ -1,0 +1,7 @@
+# name: network/dlercloud
+# sources: v2fly (MIT)
+# rules: 4
++.dlercloud.com
++.dlercloud.me
++.dlercloud.org
++.dleris.best

@@ -1,0 +1,6 @@
+# name: games/asobo
+# sources: v2fly (MIT)
+# rules: 3
+flightsimulator.azureedge.net
++.asobostudio.com
++.flightsimulator.com

@@ -1,0 +1,8 @@
+# name: misc/weathercn
+# sources: v2fly (MIT)
+# rules: 5
++.hf-aw.cn
++.hf-aw.com
++.huafeng-accuweather.cn
++.huafengaw.com
++.weathercn.com

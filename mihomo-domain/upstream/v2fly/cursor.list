@@ -1,0 +1,9 @@
+# name: upstream/v2fly/cursor
+# origin: v2fly:data/cursor
+# license: MIT
+# rules: 5
++.cursor-cdn.com
++.cursor.com
++.cursor.sh
++.cursorapi.com
++.cursorvm.com

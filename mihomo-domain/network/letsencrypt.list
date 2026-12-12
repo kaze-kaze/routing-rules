@@ -1,0 +1,6 @@
+# name: network/letsencrypt
+# sources: v2fly (MIT)
+# rules: 3
++.lencr.org
++.letsencrypt.com
++.letsencrypt.org

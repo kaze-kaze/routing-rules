@@ -1,0 +1,23 @@
+# name: upstream/v2fly/category-olympiad-in-informatics
+# origin: v2fly:data/category-olympiad-in-informatics
+# license: MIT
+# rules: 19
++.51nod.com
++.acwing.com
++.adacpp.com
++.hihocoder.com
++.jisuanke.com
++.kidsccshow.com
++.leetcode-cn.com
++.leetcode.cn
++.lingkou.cn
++.lingkou.com
++.lingkou.xyz
++.luogu.com.cn
++.oi-wiki.com
++.openjudge.cn
++.rqnoj.cn
++.uoj.ac
++.vijos.org
++.xmoj.tech
++.yundouxueyuan.com

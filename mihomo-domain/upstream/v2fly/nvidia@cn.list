@@ -1,0 +1,8 @@
+# name: upstream/v2fly/nvidia@cn
+# origin: v2fly:data/nvidia@cn
+# license: MIT
+# rules: 4
+cn.download.nvidia.com
++.geforce.cn
++.gputechconf.cn
++.nvidia.cn

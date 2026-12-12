@@ -1,0 +1,5 @@
+# name: upstream/v2fly/category-ads-all
+# origin: v2fly:data/category-ads-all
+# license: MIT
+# rules: 1
+DOMAIN-REGEX,^speed\.(coe|open)\.ad\.[a-z]{2,6}\.prod\.hosts\.ooklaserver\.net$

@@ -1,0 +1,12 @@
+# name: upstream/v2fly/bing@cn
+# origin: v2fly:data/bing@cn
+# license: MIT
+# rules: 8
+bj1.api.bing.com
++.bing.com.cn
++.cn.bing.com
++.cn.bing.net
++.cn.mm.bing.net
++.ditu.live.com
++.r.bing.com
++.th.bing.com

@@ -1,0 +1,14 @@
+# name: upstream/v2fly/hinet
+# origin: v2fly:data/hinet
+# license: MIT
+# rules: 10
++.cht.com.tw
++.chtf.org.tw
++.eca.hinet.net
++.emome.net
++.gtlsca.nat.gov.tw
++.hinet.net
++.pki.hinet.net
++.publicca.hinet.net
++.tls.hinet.net
++.xuite.net

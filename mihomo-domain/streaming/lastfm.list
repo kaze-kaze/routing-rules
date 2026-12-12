@@ -1,0 +1,7 @@
+# name: streaming/lastfm
+# sources: v2fly (MIT)
+# rules: 4
+lastfm-img.freetls.fastly.net
+lastfm.freetls.fastly.net
+ws.audioscrobbler.com
++.last.fm

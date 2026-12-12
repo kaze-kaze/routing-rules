@@ -1,0 +1,5 @@
+# name: life/suruga-ya
+# sources: v2fly (MIT)
+# rules: 2
++.suruga-ya.com
++.suruga-ya.jp

@@ -1,0 +1,8 @@
+# name: adult/bongacams
+# sources: v2fly (MIT)
+# rules: 5
++.bcicdn.com
++.bcrncdn.com
++.bcvcdn.com
++.bgicdn.com
++.bongacams.com

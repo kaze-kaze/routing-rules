@@ -1,0 +1,6 @@
+# name: upstream/dler/paypal
+# origin: dler:Surge/Surge 3/Provider/PayPal.list
+# license: NONE
+# rules: 2
++.paypal.com
++.paypalobjects.com

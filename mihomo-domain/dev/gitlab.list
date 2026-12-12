@@ -1,0 +1,8 @@
+# name: dev/gitlab
+# sources: sukka (AGPL-3.0), v2fly (MIT)
+# rules: 5
+gitlab-assets.oss-cn-hongkong.aliyuncs.com
++.gitlab-static.net
++.gitlab.com
++.gitlab.io
++.gitlab.net

@@ -1,0 +1,11 @@
+# name: upstream/sukka/non_ip/stream_hk
+# origin: sukka:List/non_ip/stream_hk.conf
+# license: AGPL-3.0
+# rules: 7
+DOMAIN-KEYWORD,nowtv100
+DOMAIN-KEYWORD,rthklive
+PROCESS-NAME,com.bstar.intl
+PROCESS-NAME,com.hktve.viutv
+PROCESS-NAME,com.viu.pad
+PROCESS-NAME,com.viu.phone
+PROCESS-NAME,com.vuclip.viu

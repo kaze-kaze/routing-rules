@@ -1,0 +1,11 @@
+# name: upstream/v2fly/category-ai-chat-!cn@!cn
+# origin: v2fly:data/category-ai-chat-!cn@!cn
+# license: MIT
+# rules: 7
++.cici.com
++.ciciai.com
++.ciciaicdn.com
++.coze.com
++.dola.com
++.marscode.com
++.trae.ai

@@ -1,0 +1,8 @@
+# name: misc/qweather
+# sources: v2fly (MIT)
+# rules: 5
++.hecdn.net
++.heweather.net
++.qweather.com
++.qweather.net
++.qweatherapi.com

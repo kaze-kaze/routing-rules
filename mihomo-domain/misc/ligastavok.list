@@ -1,0 +1,7 @@
+# name: misc/ligastavok
+# sources: v2fly (MIT)
+# rules: 4
++.ligadobra.ru
++.ligastavok-csr.ru
++.ligastavok.ru
++.sozvezdie-dobra.ru

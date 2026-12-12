@@ -1,0 +1,7 @@
+# name: adult/nudevista
+# sources: v2fly (MIT)
+# rules: 4
++.nudevista.com
++.nudevista.es
++.nudevista.net
++.nudevista.vip

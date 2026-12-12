@@ -1,0 +1,6 @@
+# name: upstream/v2fly/category-games-cn@ads
+# origin: v2fly:data/category-games-cn@ads
+# license: MIT
+# rules: 2
++.kurogames-ads.com
++.log-upload.mihoyo.com

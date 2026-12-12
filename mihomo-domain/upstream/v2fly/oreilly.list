@@ -1,0 +1,10 @@
+# name: upstream/v2fly/oreilly
+# origin: v2fly:data/oreilly
+# license: MIT
+# rules: 6
++.oreil.ly
++.oreilly.com
++.oreilly.com.cn
++.oreilly.review
++.oreillystatic.com
++.orl.ly

@@ -1,0 +1,5 @@
+# name: adult/pornpros
+# sources: v2fly (MIT)
+# rules: 2
++.pornpros.com
++.pornprosnetwork.com

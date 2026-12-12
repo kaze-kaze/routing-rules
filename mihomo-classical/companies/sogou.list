@@ -1,0 +1,6 @@
+# name: companies/sogou
+# sources: sukka (AGPL-3.0), v2fly (MIT)
+# rules: 3
+PROCESS-NAME,SogouInput
+PROCESS-NAME,SogouServices
+PROCESS-NAME,SogouTaskManager

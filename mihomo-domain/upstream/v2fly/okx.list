@@ -1,0 +1,14 @@
+# name: upstream/v2fly/okx
+# origin: v2fly:data/okx
+# license: MIT
+# rules: 10
++.okex.com
++.oklink.com
++.okx-dns.com
++.okx-dns1.com
++.okx-dns2.com
++.okx.ac
++.okx.cab
++.okx.com
++.okx.com.cdn.cloudflare.net
++.xlayer.tech

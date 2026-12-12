@@ -1,0 +1,5 @@
+# name: dev/aixcoder
+# sources: v2fly (MIT)
+# rules: 2
++.aixcoder.com
++.nnthink.com

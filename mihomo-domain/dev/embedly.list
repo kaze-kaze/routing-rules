@@ -1,0 +1,6 @@
+# name: dev/embedly
+# sources: v2fly (MIT)
+# rules: 3
++.embed.ly
++.embedly.com
++.playerjs.io

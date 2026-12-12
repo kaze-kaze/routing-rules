@@ -1,0 +1,10 @@
+# name: upstream/v2fly/gamersky
+# origin: v2fly:data/gamersky
+# license: MIT
+# rules: 6
++.click.gamersky.com
++.gamersky.com
++.ja.gamersky.com
++.ja1.gamersky.com
++.ja2.gamersky.com
++.wmbd.gamersky.com

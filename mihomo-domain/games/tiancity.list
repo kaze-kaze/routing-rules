@@ -1,0 +1,5 @@
+# name: games/tiancity
+# sources: v2fly (MIT)
+# rules: 2
++.tiancity.com
++.tiancitycdn.com

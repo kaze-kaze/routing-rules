@@ -1,0 +1,6 @@
+# name: upstream/v2fly/woolite@cn
+# origin: v2fly:data/woolite@cn
+# license: MIT
+# rules: 2
++.woolite.cn
++.woolite.com.cn

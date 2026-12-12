@@ -1,0 +1,8 @@
+# name: upstream/v2fly/afdian
+# origin: v2fly:data/afdian
+# license: MIT
+# rules: 4
++.afdian.com
++.afdian.net
++.afdiancdn.com
++.ifdian.net

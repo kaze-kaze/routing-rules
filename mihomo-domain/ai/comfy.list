@@ -1,0 +1,7 @@
+# name: ai/comfy
+# sources: v2fly (MIT)
+# rules: 4
++.comfy.org
++.comfyci.org
++.comfyregistry.org
++.oystermercury.top

@@ -1,0 +1,8 @@
+# name: dev/framer
+# sources: v2fly (MIT)
+# rules: 5
++.framer.com
++.framer.website
++.framercanvas.com
++.framerstatic.com
++.framerusercontent.com

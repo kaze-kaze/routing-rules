@@ -1,0 +1,6 @@
+# name: dev/npmjs
+# sources: v2fly (MIT)
+# rules: 3
++.npm.community
++.npmjs.com
++.npmjs.org

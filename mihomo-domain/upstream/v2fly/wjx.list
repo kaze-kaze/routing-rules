@@ -1,0 +1,8 @@
+# name: upstream/v2fly/wjx
+# origin: v2fly:data/wjx
+# license: MIT
+# rules: 4
++.sojump.com
++.wjx.cn
++.wjx.com
++.wjx.top

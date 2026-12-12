@@ -1,0 +1,9 @@
+# name: upstream/v2fly/aligames
+# origin: v2fly:data/aligames
+# license: MIT
+# rules: 5
++.9game.cn
++.aligames.com
++.jiaoyimao.cn
++.jiaoyimao.com
++.lingxigames.com

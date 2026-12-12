@@ -1,0 +1,9 @@
+# name: streaming/now
+# sources: v2fly (MIT)
+# rules: 6
++.now-ashare.com
++.now-tv.com
++.now.com
++.now.com.hk
++.nowe.com
++.nowe.hk

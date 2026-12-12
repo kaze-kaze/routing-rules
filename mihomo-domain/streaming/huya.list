@@ -1,0 +1,5 @@
+# name: streaming/huya
+# sources: v2fly (MIT)
+# rules: 2
++.huya.com
++.msstatic.com

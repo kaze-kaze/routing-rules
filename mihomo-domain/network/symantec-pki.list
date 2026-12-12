@@ -1,0 +1,8 @@
+# name: network/symantec-pki
+# sources: v2fly (MIT)
+# rules: 5
++.pki.symantec.com
++.symauth.com
++.symcb.com
++.symcd.com
++.ws.symantec.com

@@ -1,0 +1,12 @@
+# name: upstream/v2fly/dazn
+# origin: v2fly:data/dazn
+# license: MIT
+# rules: 8
++.dazn-api.com
++.dazn.com
++.dazndn.com
++.daznfeeds.com
++.daznplayer.com
++.daznservices.com
++.indazn.com
++.indaznlab.com

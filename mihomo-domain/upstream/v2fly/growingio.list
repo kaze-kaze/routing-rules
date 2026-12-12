@@ -1,0 +1,10 @@
+# name: upstream/v2fly/growingio
+# origin: v2fly:data/growingio
+# license: MIT
+# rules: 6
++.datayi.cn
++.gio.ren
++.giocdn.com
++.growin.cn
++.growingio.cn
++.growingio.com

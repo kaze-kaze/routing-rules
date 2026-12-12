@@ -1,0 +1,25 @@
+# name: life/dmm
+# sources: dler (NONE), v2fly (MIT)
+# rules: 22
+api-p.videomarket.jp
++.ad.games.dmm.com
++.bluekai.com
++.dmm-extension.com
++.dmm.co.jp
++.dmm.com
++.dmmapis.com
++.dmmrex.com
++.fanza.jp
++.fout.jp
++.gmossp-sp.jp
++.i-mobile.co.jp
++.im-apps.net
++.img.vm-movie.jp
++.impact-ad.jp
++.ladsp.com
++.microad.co.jp
++.microad.jp
++.p-smith.com
++.socdm.com
++.videomarket.jp
++.vmdash-cenc.akamaized.net

@@ -1,0 +1,7 @@
+# name: dev/swift
+# sources: v2fly (MIT)
+# rules: 4
++.appleswift.com
++.swift.org
++.swiftui.cn
++.swiftui.com.cn

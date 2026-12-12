@@ -1,0 +1,9 @@
+# name: upstream/v2fly/meta@ads
+# origin: v2fly:data/meta@ads
+# license: MIT
+# rules: 5
++.analytics.facebook.com
++.facebookads.com
++.graph-fallback.instagram.com
++.graph.instagram.com
++.pixel.facebook.com

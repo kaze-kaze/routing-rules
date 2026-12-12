@@ -1,0 +1,6 @@
+# name: games/gamesplanet
+# sources: v2fly (MIT)
+# rules: 3
++.gamesplanet.com
++.gametap.com
++.gpstatic.com

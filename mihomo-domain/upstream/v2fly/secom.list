@@ -1,0 +1,7 @@
+# name: upstream/v2fly/secom
+# origin: v2fly:data/secom
+# license: MIT
+# rules: 3
++.managedpki.ne.jp
++.secom.co.jp
++.secomtrust.net

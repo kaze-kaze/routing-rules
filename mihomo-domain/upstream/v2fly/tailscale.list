@@ -1,0 +1,7 @@
+# name: upstream/v2fly/tailscale
+# origin: v2fly:data/tailscale
+# license: MIT
+# rules: 3
++.tailscale.com
++.tailscale.io
++.ts.net

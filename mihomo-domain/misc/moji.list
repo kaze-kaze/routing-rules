@@ -1,0 +1,10 @@
+# name: misc/moji
+# sources: v2fly (MIT)
+# rules: 7
++.ad.api.moji.com
++.airnut.com
++.moji.com
++.moji001.com
++.moji002.com
++.mojicdn.com
++.mojichina.com

@@ -1,0 +1,13 @@
+# name: upstream/v2fly/lysol
+# origin: v2fly:data/lysol
+# license: MIT
+# rules: 9
++.lizol.co.in
++.lysol.ca
++.lysol.cl
++.lysol.cn
++.lysol.co.cr
++.lysol.com
++.lysol.com.cn
++.lysol.com.mx
++.lysol.net

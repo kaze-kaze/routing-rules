@@ -1,0 +1,6 @@
+# name: upstream/v2fly/hketgroup@cn
+# origin: v2fly:data/hketgroup@cn
+# license: MIT
+# rules: 2
++.etnet.com.cn
++.etnetchina.com.cn

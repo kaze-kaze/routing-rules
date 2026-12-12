@@ -1,0 +1,8 @@
+# name: upstream/v2fly/plex
+# origin: v2fly:data/plex
+# license: MIT
+# rules: 4
++.plex.com
++.plex.services
++.plex.tv
++.plexapp.com

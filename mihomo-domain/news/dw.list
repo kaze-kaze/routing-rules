@@ -1,0 +1,5 @@
+# name: news/dw
+# sources: v2fly (MIT)
+# rules: 2
+deutschewelle.h-cdn.com
++.dw.com

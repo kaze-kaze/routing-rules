@@ -1,0 +1,10 @@
+# name: upstream/v2fly/phoenix
+# origin: v2fly:data/phoenix
+# license: MIT
+# rules: 6
++.fengcx.com
++.fengedu.com
++.ifeng.com
++.ifengimg.com
++.ifengweekly.com
++.phoenixcenter.cn

@@ -1,0 +1,10 @@
+# name: upstream/v2fly/yunlaopo
+# origin: v2fly:data/yunlaopo
+# license: MIT
+# rules: 6
++.doure.net
++.kuaipa.net
++.miaopa.net
++.yunlaopo.cc
++.yunlaopo.com
++.yunlaopo.net

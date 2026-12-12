@@ -1,0 +1,5 @@
+# name: misc/whoosh
+# sources: v2fly (MIT)
+# rules: 2
++.whoosh-bike.ru
++.whoosh.bike

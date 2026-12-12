@@ -1,0 +1,5 @@
+# name: games/itchio
+# sources: v2fly (MIT)
+# rules: 2
++.itch.io
++.itch.zone

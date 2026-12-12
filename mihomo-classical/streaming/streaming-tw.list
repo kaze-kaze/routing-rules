@@ -1,0 +1,4 @@
+# name: streaming/streaming-tw
+# sources: sukka (AGPL-3.0)
+# rules: 1
+PROCESS-NAME,com.linecorp.linetv

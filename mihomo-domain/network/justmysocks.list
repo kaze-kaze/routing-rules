@@ -1,0 +1,7 @@
+# name: network/justmysocks
+# sources: v2fly (MIT)
+# rules: 4
++.justmysocks.net
++.justmysocks1.net
++.justmysocks2.net
++.justmysocks4.net

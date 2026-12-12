@@ -1,0 +1,7 @@
+# name: upstream/v2fly/dsn-host
+# origin: v2fly:data/dsn-host
+# license: MIT
+# rules: 3
++.ds-servers.com
++.dsn.host
++.dsncdn.net

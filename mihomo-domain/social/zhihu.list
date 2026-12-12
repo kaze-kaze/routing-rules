@@ -1,0 +1,9 @@
+# name: social/zhihu
+# sources: v2fly (MIT)
+# rules: 6
++.crash2.zhihu.com
++.laiyagushi.com
++.vzuu.com
++.zhihu-web-analytics.zhihu.com
++.zhihu.com
++.zhimg.com

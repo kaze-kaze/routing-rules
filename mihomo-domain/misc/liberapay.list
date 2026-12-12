@@ -1,0 +1,5 @@
+# name: misc/liberapay
+# sources: v2fly (MIT)
+# rules: 2
++.liberapay.com
++.liberapay.org

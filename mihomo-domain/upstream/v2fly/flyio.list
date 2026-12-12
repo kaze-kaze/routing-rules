@@ -1,0 +1,7 @@
+# name: upstream/v2fly/flyio
+# origin: v2fly:data/flyio
+# license: MIT
+# rules: 3
++.fly.dev
++.fly.io
++.flyio.net

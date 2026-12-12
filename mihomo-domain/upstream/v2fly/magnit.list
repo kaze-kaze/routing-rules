@@ -1,0 +1,8 @@
+# name: upstream/v2fly/magnit
+# origin: v2fly:data/magnit
+# license: MIT
+# rules: 4
++.kazanexpress.ru
++.magnit.com
++.magnit.ru
++.mm.ru

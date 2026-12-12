@@ -1,0 +1,7 @@
+# name: misc/afdian
+# sources: v2fly (MIT)
+# rules: 4
++.afdian.com
++.afdian.net
++.afdiancdn.com
++.ifdian.net

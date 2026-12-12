@@ -1,0 +1,7 @@
+# name: upstream/v2fly/zynga
+# origin: v2fly:data/zynga
+# license: MIT
+# rules: 3
++.zynga.com
++.zyngaplayersupport.com
++.zyngapoker.com

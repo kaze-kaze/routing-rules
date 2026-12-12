@@ -1,0 +1,8 @@
+# name: upstream/v2fly/tubi
+# origin: v2fly:data/tubi
+# license: MIT
+# rules: 4
++.tubi.io
++.tubi.tv
++.tubi.video
++.tubitv.com

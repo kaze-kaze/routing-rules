@@ -1,0 +1,7 @@
+# name: upstream/v2fly/jquery
+# origin: v2fly:data/jquery
+# license: MIT
+# rules: 3
++.jquery.com
++.jquerymobile.com
++.jqueryui.com

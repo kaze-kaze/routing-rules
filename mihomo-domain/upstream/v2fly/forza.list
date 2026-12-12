@@ -1,0 +1,9 @@
+# name: upstream/v2fly/forza
+# origin: v2fly:data/forza
+# license: MIT
+# rules: 5
+prodforza.blob.core.windows.net
++.forza.net
++.forzamotorsport.net
++.forzaracingchampionship.com
++.forzarc.com

@@ -1,0 +1,5 @@
+# name: scholar/khanacademy
+# sources: v2fly (MIT)
+# rules: 2
++.kastatic.org
++.khanacademy.org

@@ -1,0 +1,5 @@
+# name: upstream/v2fly/category-finance@cn
+# origin: v2fly:data/category-finance@cn
+# license: MIT
+# rules: 1
++.ifastps.com.cn

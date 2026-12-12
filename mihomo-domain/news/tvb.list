@@ -1,0 +1,19 @@
+# name: news/tvb
+# sources: dler (NONE), v2fly (MIT)
+# rules: 16
+content.jwplatform.com
+videos-f.jwpsrv.com
++.bigbigchannel.com.hk
++.bigbigshop.com
++.encoretvb.com
++.mytvsuper.com
++.neigbuy.com
++.tvb.com
++.tvb.com.au
++.tvbanywhere.com
++.tvbanywhere.com.sg
++.tvbc.com.cn
++.tvbeventpower.com.hk
++.tvbusa.com
++.tvbweekly.com
++.tvmedia.net.au

@@ -1,0 +1,5 @@
+# name: network/comodo
+# sources: v2fly (MIT)
+# rules: 2
++.comodo.com
++.comodo.net

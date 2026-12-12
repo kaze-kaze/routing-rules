@@ -1,0 +1,7 @@
+# name: upstream/v2fly/elevenlabs
+# origin: v2fly:data/elevenlabs
+# license: MIT
+# rules: 3
++.elevenlabs.com
++.elevenlabs.io
++.elevenlabsusercontent.com

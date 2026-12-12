@@ -1,0 +1,12 @@
+# name: upstream/v2fly/sb
+# origin: v2fly:data/sb
+# license: MIT
+# rules: 8
++.dns.sb
++.ip.gs
++.ip.sb
++.loli.net
++.sb.sb
++.sm.ms
++.u.nu
++.www.sb

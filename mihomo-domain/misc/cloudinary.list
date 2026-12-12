@@ -1,0 +1,5 @@
+# name: misc/cloudinary
+# sources: v2fly (MIT)
+# rules: 2
++.cloudinary.com
++.cloudinary.net

@@ -1,0 +1,8 @@
+# name: upstream/dler/apple-push
+# origin: dler:Surge/Surge 3/Provider/Apple Push.list
+# license: NONE
+# rules: 4
++.apple.com.edgekey.net
++.courier-push-apple.com.akadns.net
++.push-apple.com.akadns.net
++.push.apple.com

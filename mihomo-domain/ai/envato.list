@@ -1,0 +1,7 @@
+# name: ai/envato
+# sources: v2fly (MIT)
+# rules: 4
++.envato-static.com
++.envato.com
++.envatousercontent.com
++.themeforest.net

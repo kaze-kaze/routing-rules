@@ -1,0 +1,7 @@
+# name: upstream/v2fly/xiaomi-ai
+# origin: v2fly:data/xiaomi-ai
+# license: MIT
+# rules: 3
++.miaibox.com
++.xiaoaiassist.com
++.xiaomimimo.com

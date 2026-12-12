@@ -1,0 +1,16 @@
+# name: upstream/v2fly/heroku
+# origin: v2fly:data/heroku
+# license: MIT
+# rules: 12
++.codei.sh
++.codeish.co
++.codeish.io
++.heroku-app.com
++.heroku-charge.com
++.heroku.co
++.heroku.com
++.heroku.me
++.herokuapp.com
++.herokucdn.com
++.herokucharge.com
++.herokussl.com

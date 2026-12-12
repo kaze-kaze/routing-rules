@@ -1,0 +1,8 @@
+# name: upstream/v2fly/tesla@cn
+# origin: v2fly:data/tesla@cn
+# license: MIT
+# rules: 4
++.tesla.cn
++.tesla.com.cn
++.teslamotors.cn
++.teslamotors.com.cn

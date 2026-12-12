@@ -1,0 +1,6 @@
+# name: network/vpngate
+# sources: v2fly (MIT)
+# rules: 3
++.opengw.net
++.vpngate.jp
++.vpngate.net

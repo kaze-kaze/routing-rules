@@ -1,0 +1,8 @@
+# name: streaming/biliintl
+# sources: sukka (AGPL-3.0)
+# rules: 5
+apm-misaka.biliapi.net
+upos-bstar-mirrorakam.akamaized.net
+upos-bstar1-mirrorakam.akamaized.net
++.bilibili.tv
++.biliintl.com

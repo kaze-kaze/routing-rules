@@ -1,0 +1,5 @@
+# name: upstream/dler/lan
+# origin: dler:Surge/Surge 3/Provider/LAN.list
+# license: NONE
+# rules: 1
++.local

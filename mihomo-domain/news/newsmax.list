@@ -1,0 +1,7 @@
+# name: news/newsmax
+# sources: v2fly (MIT)
+# rules: 4
++.andysparis.com
++.newsmax.com
++.newsmax.in
++.newsmaxtv.com

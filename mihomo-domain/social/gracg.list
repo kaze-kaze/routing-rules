@@ -1,0 +1,5 @@
+# name: social/gracg
+# sources: v2fly (MIT)
+# rules: 2
++.gracg.com
++.procg.cn

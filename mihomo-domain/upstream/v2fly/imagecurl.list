@@ -1,0 +1,7 @@
+# name: upstream/v2fly/imagecurl
+# origin: v2fly:data/imagecurl
+# license: MIT
+# rules: 3
++.imagecurl.com
++.imagecurl.org
++.imgcrl.org

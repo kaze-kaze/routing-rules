@@ -1,0 +1,5 @@
+# name: upstream/v2fly/category-speedtest
+# origin: v2fly:data/category-speedtest
+# license: MIT
+# rules: 1
+DOMAIN-REGEX,^speed\.(coe|open)\.ad\.[a-z]{2,6}\.prod\.hosts\.ooklaserver\.net$

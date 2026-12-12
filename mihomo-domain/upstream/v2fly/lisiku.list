@@ -1,0 +1,6 @@
+# name: upstream/v2fly/lisiku
+# origin: v2fly:data/lisiku
+# license: MIT
+# rules: 2
++.lisiku.com
++.lisiku1.com

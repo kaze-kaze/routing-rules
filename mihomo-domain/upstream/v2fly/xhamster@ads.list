@@ -1,0 +1,5 @@
+# name: upstream/v2fly/xhamster@ads
+# origin: v2fly:data/xhamster@ads
+# license: MIT
+# rules: 1
++.collector.xhamster.com

@@ -1,0 +1,8 @@
+# name: games/playstation
+# sources: v2fly (MIT)
+# rules: 5
++.playstation
++.playstation.com
++.playstation.net
++.playstationnetwork.com
++.sonyentertainmentnetwork.com

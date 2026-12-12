@@ -1,0 +1,9 @@
+# name: upstream/v2fly/chatwhores
+# origin: v2fly:data/chatwhores
+# license: MIT
+# rules: 5
++.chatwhores.com
++.chatwhores.net
++.chatwhores.org
++.chatwhores.sex
++.chatwhores.tv

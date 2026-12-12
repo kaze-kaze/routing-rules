@@ -1,0 +1,8 @@
+# name: news/cabletv
+# sources: v2fly (MIT)
+# rules: 5
++.cabletv.com.hk
++.fantv.hk
++.hkopentv.com
++.hoy.tv
++.i-cable.com

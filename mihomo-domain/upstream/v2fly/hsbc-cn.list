@@ -1,0 +1,7 @@
+# name: upstream/v2fly/hsbc-cn
+# origin: v2fly:data/hsbc-cn
+# license: MIT
+# rules: 3
++.hsbc.com.cn
++.hsbcinsurance.com.cn
++.hsbcqh.com.cn

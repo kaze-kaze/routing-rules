@@ -1,0 +1,13 @@
+# name: upstream/v2fly/baishancloud
+# origin: v2fly:data/baishancloud
+# license: MIT
+# rules: 9
++.baishan.com
++.baishancdnx.cn
++.baishancloud.com
++.bsclink.cn
++.qingcdn.com
++.saxyit.com
++.trpcdn.com
++.trpcdn.net
++.yundun.com

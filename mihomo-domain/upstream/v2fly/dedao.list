@@ -1,0 +1,14 @@
+# name: upstream/v2fly/dedao
+# origin: v2fly:data/dedao
+# license: MIT
+# rules: 10
++.biji.com
++.ddmogo.com
++.dedao.cn
++.igetget.cn
++.igetget.com
++.luojilab.com
++.mogoo.com
++.sao.cn
++.saolife.com
++.umiwi.com

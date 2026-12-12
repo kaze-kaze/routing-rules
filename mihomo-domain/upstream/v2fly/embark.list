@@ -1,0 +1,8 @@
+# name: upstream/v2fly/embark
+# origin: v2fly:data/embark
+# license: MIT
+# rules: 4
++.arcraiders.com
++.embark-studios.com
++.embark.games
++.reachthefinals.com

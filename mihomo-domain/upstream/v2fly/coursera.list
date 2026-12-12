@@ -1,0 +1,8 @@
+# name: upstream/v2fly/coursera
+# origin: v2fly:data/coursera
+# license: MIT
+# rules: 4
++.coursera-for-business.org
++.coursera.community
++.coursera.help
++.coursera.org

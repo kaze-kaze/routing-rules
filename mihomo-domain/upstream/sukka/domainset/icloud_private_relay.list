@@ -1,0 +1,11 @@
+# name: upstream/sukka/domainset/icloud_private_relay
+# origin: sukka:List/domainset/icloud_private_relay.conf
+# license: AGPL-3.0
+# rules: 7
+7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
+canary.mask.apple-dns.net
+mask-api.icloud.com
+mask-canary.icloud.com
+mask-h2.icloud.com
+mask.apple-dns.net
+mask.icloud.com

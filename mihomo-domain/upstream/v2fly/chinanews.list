@@ -1,0 +1,13 @@
+# name: upstream/v2fly/chinanews
+# origin: v2fly:data/chinanews
+# license: MIT
+# rules: 9
++.chinanews.com
++.chinanews.com.cn
++.chinaqw.com
++.cns.com.cn
++.cnsimg.net
++.ecns.cn
++.inewsweek.cn
++.jwview.com
++.xinmeng.info

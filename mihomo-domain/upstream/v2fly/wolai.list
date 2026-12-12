@@ -1,0 +1,7 @@
+# name: upstream/v2fly/wolai
+# origin: v2fly:data/wolai
+# license: MIT
+# rules: 3
++.wol.tv
++.wolai.com
++.wostatic.cn

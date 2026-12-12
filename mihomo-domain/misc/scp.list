@@ -1,0 +1,6 @@
+# name: misc/scp
+# sources: v2fly (MIT)
+# rules: 3
++.scp-wiki.net
++.scpdb.org
++.scpwiki.com

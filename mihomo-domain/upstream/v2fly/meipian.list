@@ -1,0 +1,7 @@
+# name: upstream/v2fly/meipian
+# origin: v2fly:data/meipian
+# license: MIT
+# rules: 3
++.ivwen.com
++.meipian.cn
++.meipian.me

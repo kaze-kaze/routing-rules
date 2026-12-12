@@ -1,0 +1,5 @@
+# name: upstream/dler/media/letv
+# origin: dler:Surge/Surge 3/Provider/Media/Letv.list
+# license: NONE
+# rules: 1
++.api.mob.app.letv.com

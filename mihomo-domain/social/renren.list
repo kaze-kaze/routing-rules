@@ -1,0 +1,5 @@
+# name: social/renren
+# sources: v2fly (MIT)
+# rules: 2
++.renren-inc.com
++.renren.com

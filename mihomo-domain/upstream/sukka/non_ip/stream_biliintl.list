@@ -1,0 +1,10 @@
+# name: upstream/sukka/non_ip/stream_biliintl
+# origin: sukka:List/non_ip/stream_biliintl.conf
+# license: AGPL-3.0
+# rules: 6
+apm-misaka.biliapi.net
+this_ruleset_is_made_by_sukkaw.ruleset.skk.moe
+upos-bstar-mirrorakam.akamaized.net
+upos-bstar1-mirrorakam.akamaized.net
++.bilibili.tv
++.biliintl.com

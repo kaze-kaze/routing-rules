@@ -1,0 +1,9 @@
+# name: adult/yunlaopo
+# sources: v2fly (MIT)
+# rules: 6
++.doure.net
++.kuaipa.net
++.miaopa.net
++.yunlaopo.cc
++.yunlaopo.com
++.yunlaopo.net

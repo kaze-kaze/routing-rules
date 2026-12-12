@@ -1,0 +1,7 @@
+# name: misc/piratebay
+# sources: v2fly (MIT)
+# rules: 4
++.apibay.org
++.pirates-forum.org
++.thepiratebay.org
++.torrindex.net

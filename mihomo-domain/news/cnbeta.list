@@ -1,0 +1,6 @@
+# name: news/cnbeta
+# sources: v2fly (MIT)
+# rules: 3
++.cnbeta.com
++.cnbeta.com.tw
++.cnbetacdn.com

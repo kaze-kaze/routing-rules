@@ -1,0 +1,8 @@
+# name: upstream/v2fly/fonbet
+# origin: v2fly:data/fonbet
+# license: MIT
+# rules: 4
++.bk6bba-resources.com
++.bk6bba-resources.ru
++.fon.bet
++.fon.promo

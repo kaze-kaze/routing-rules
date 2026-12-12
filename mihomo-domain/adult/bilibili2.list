@@ -1,0 +1,6 @@
+# name: adult/bilibili2
+# sources: v2fly (MIT)
+# rules: 3
++.bili2.cc
++.bili888.com
++.bili999.com

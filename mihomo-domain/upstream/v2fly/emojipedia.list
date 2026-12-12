@@ -1,0 +1,8 @@
+# name: upstream/v2fly/emojipedia
+# origin: v2fly:data/emojipedia
+# license: MIT
+# rules: 4
++.emojipedia.org
++.worldemojiawards.com
++.worldemojiday.com
++.xn--yt8h.la

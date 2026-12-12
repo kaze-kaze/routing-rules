@@ -1,0 +1,5 @@
+# name: dev/fastlane
+# sources: v2fly (MIT)
+# rules: 2
++.fastlane.ci
++.fastlane.tools

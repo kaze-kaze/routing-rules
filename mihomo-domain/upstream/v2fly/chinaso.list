@@ -1,0 +1,6 @@
+# name: upstream/v2fly/chinaso
+# origin: v2fly:data/chinaso
+# license: MIT
+# rules: 2
++.chinaso.com
++.pg0.cn

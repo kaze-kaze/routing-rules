@@ -1,0 +1,5 @@
+# name: upstream/v2fly/hm@cn
+# origin: v2fly:data/hm@cn
+# license: MIT
+# rules: 1
++.hm.com.cn

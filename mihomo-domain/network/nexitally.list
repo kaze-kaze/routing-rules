@@ -1,0 +1,6 @@
+# name: network/nexitally
+# sources: v2fly (MIT)
+# rules: 3
++.nexitally.com
++.nexitallysafe.com
++.nexitcore.com

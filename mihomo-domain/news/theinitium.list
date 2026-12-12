@@ -1,0 +1,5 @@
+# name: news/theinitium
+# sources: v2fly (MIT)
+# rules: 2
++.init.shop
++.theinitium.com

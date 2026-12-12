@@ -1,0 +1,7 @@
+# name: network/openspeedtest
+# sources: v2fly (MIT)
+# rules: 4
++.open.cachefly.net
++.openspeedtest.com
++.openspeedtest.in
++.openspeedtest.org

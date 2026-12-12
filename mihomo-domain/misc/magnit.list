@@ -1,0 +1,7 @@
+# name: misc/magnit
+# sources: v2fly (MIT)
+# rules: 4
++.kazanexpress.ru
++.magnit.com
++.magnit.ru
++.mm.ru

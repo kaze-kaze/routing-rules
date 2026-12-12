@@ -1,0 +1,5 @@
+# name: upstream/v2fly/tvdb
+# origin: v2fly:data/tvdb
+# license: MIT
+# rules: 1
++.thetvdb.com

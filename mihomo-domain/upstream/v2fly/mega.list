@@ -1,0 +1,11 @@
+# name: upstream/v2fly/mega
+# origin: v2fly:data/mega
+# license: MIT
+# rules: 7
++.mega.co.nz
++.mega.io
++.mega.nz
++.megaad.nz
++.megapay.nz
++.megas4.com
++.transfer.it

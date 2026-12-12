@@ -1,0 +1,5 @@
+# name: upstream/v2fly/thelinuxfoundation@cn
+# origin: v2fly:data/thelinuxfoundation@cn
+# license: MIT
+# rules: 1
+cdn.ampproject.org

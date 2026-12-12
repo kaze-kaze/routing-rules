@@ -1,0 +1,5 @@
+# name: upstream/v2fly/private
+# origin: v2fly:data/private
+# license: MIT
+# rules: 1
+DOMAIN-REGEX,^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$

@@ -1,0 +1,32 @@
+# name: upstream/v2fly/tld-opennic
+# origin: v2fly:data/tld-opennic
+# license: MIT
+# rules: 28
++.bazar
++.bbs
++.chan
++.coin
++.cyb
++.dyn
++.emc
++.epic
++.free
++.fur
++.geek
++.gopher
++.indy
++.ko
++.ku
++.lib
++.libre
++.neo
++.null
++.o
++.oss
++.oz
++.parody
++.pirate
++.rm
++.te
++.ti
++.uu

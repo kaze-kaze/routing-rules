@@ -1,0 +1,6 @@
+# name: life/target
+# sources: v2fly (MIT)
+# rules: 3
++.target
++.target.com
++.targetimg1.com

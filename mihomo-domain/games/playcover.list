@@ -1,0 +1,5 @@
+# name: games/playcover
+# sources: v2fly (MIT)
+# rules: 2
++.playcover.io
++.playcover.workers.dev

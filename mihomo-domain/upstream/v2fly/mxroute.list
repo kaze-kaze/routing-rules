@@ -1,0 +1,9 @@
+# name: upstream/v2fly/mxroute
+# origin: v2fly:data/mxroute
+# license: MIT
+# rules: 5
++.mxlogin.com
++.mxroute.com
++.mxroutedocs.com
++.mxroutehelp.com
++.mxrouting.net

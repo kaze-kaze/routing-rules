@@ -1,0 +1,9 @@
+# name: games/nexon
+# sources: v2fly (MIT)
+# rules: 6
++.nexon.co.jp
++.nexon.com
++.nexon.io
++.nexon.net
++.nexoncdn.co.kr
++.nexongames.co.kr

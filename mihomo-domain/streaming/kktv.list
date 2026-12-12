@@ -1,0 +1,7 @@
+# name: streaming/kktv
+# sources: dler (NONE), v2fly (MIT)
+# rules: 4
+kktv-theater.kk.stream
++.kktv.com.tw
++.kktv.me
++.theater-kktv.cdn.hinet.net

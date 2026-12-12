@@ -1,0 +1,4 @@
+# name: misc/rsshub
+# sources: v2fly (MIT)
+# rules: 1
++.rsshub.app

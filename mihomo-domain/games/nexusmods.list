@@ -1,0 +1,5 @@
+# name: games/nexusmods
+# sources: v2fly (MIT)
+# rules: 2
++.nexus-cdn.com
++.nexusmods.com

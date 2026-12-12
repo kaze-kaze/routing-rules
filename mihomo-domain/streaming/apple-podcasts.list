@@ -1,0 +1,7 @@
+# name: streaming/apple-podcasts
+# sources: v2fly (MIT)
+# rules: 4
+amp-api.podcasts.apple.com
+podcasts.apple.com
++.applepodcasts.com
++.podcasts.apple.com

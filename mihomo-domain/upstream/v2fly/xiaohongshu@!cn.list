@@ -1,0 +1,7 @@
+# name: upstream/v2fly/xiaohongshu@!cn
+# origin: v2fly:data/xiaohongshu@!cn
+# license: MIT
+# rules: 3
++.rednote.com
++.rednote.com.my
++.rednotecdn.com

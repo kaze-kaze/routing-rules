@@ -1,0 +1,7 @@
+# name: upstream/v2fly/bluearchive
+# origin: v2fly:data/bluearchive
+# license: MIT
+# rules: 3
++.bluearchive-cn.com
++.bluearchive.jp
++.bluearchive.nexon.com

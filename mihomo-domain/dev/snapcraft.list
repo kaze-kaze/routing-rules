@@ -1,0 +1,5 @@
+# name: dev/snapcraft
+# sources: v2fly (MIT)
+# rules: 2
++.snapcraft.io
++.snapstore.io

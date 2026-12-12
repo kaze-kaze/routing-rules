@@ -1,0 +1,12 @@
+# name: companies/icloudprivaterelay
+# sources: sukka (AGPL-3.0), v2fly (MIT)
+# rules: 9
+canary.mask.apple-dns.net
+mask-api.icloud.com
+mask-canary.icloud.com
+mask-h2.icloud.com
+mask.apple-dns.net
+mask.icloud.com
++.mask-api.icloud.com
++.mask-h2.icloud.com
++.mask.icloud.com

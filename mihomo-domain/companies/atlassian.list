@@ -1,0 +1,14 @@
+# name: companies/atlassian
+# sources: v2fly (MIT)
+# rules: 11
++.atl-paas.net
++.atlassian-dev.net
++.atlassian.com
++.atlassian.net
++.bitbucket.io
++.bitbucket.org
++.jira.com
++.ss-inf.net
++.statuspage.io
++.trello.com
++.trellocdn.com

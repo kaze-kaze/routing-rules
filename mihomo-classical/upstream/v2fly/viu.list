@@ -1,0 +1,5 @@
+# name: upstream/v2fly/viu
+# origin: v2fly:data/viu
+# license: MIT
+# rules: 1
+DOMAIN-REGEX,^ewcdn[0-9]+\.nowe\.com$

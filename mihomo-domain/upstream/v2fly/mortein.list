@@ -1,0 +1,15 @@
+# name: upstream/v2fly/mortein
+# origin: v2fly:data/mortein
+# license: MIT
+# rules: 11
++.mortein.cn
++.mortein.co.in
++.mortein.co.nz
++.mortein.co.za
++.mortein.com
++.mortein.com.au
++.mortein.com.br
++.mortein.com.ng
++.mortein.com.pk
++.morteincam.com
++.pifpafarabia.com

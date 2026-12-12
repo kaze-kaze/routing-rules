@@ -1,0 +1,8 @@
+# name: streaming/aamgame
+# sources: v2fly (MIT)
+# rules: 5
++.aamgame.com
++.aamgame.mobi
++.aamgame.net
++.aamsmart.com
++.singworld.net

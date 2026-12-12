@@ -1,0 +1,11 @@
+# name: upstream/v2fly/woolite
+# origin: v2fly:data/woolite
+# license: MIT
+# rules: 7
++.woolite.ca
++.woolite.cn
++.woolite.com
++.woolite.com.cn
++.woolite.pl
++.woolite.us
++.woolitecarpet.com

@@ -1,0 +1,7 @@
+# name: games/purikonejp
+# sources: v2fly (MIT)
+# rules: 4
+prd-priconne-redive.akamaized.net
++.api-priconne-redive.cygames.jp
++.omotenashi.cygames.jp
++.priconne-redive.jp

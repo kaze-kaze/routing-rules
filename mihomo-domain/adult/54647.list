@@ -1,0 +1,7 @@
+# name: adult/54647
+# sources: v2fly (MIT)
+# rules: 4
++.54647.global
++.54647.io
++.54647.online
++.54647.org

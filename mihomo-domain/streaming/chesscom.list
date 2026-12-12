@@ -1,0 +1,5 @@
+# name: streaming/chesscom
+# sources: v2fly (MIT)
+# rules: 2
++.chess.com
++.chesscomfiles.com

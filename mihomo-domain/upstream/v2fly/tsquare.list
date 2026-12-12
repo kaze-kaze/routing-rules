@@ -1,0 +1,5 @@
+# name: upstream/v2fly/tsquare
+# origin: v2fly:data/tsquare
+# license: MIT
+# rules: 1
++.tsquare.tv

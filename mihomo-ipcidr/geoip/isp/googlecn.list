@@ -1,0 +1,5 @@
+# name: geoip/isp/googlecn
+# sources: gaoyifan (MIT)
+# rules: 2
+203.208.32.0/19
+2401:3800::/32

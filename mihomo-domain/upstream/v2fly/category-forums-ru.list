@@ -1,0 +1,15 @@
+# name: upstream/v2fly/category-forums-ru
+# origin: v2fly:data/category-forums-ru
+# license: MIT
+# rules: 11
++.dtf.ru
++.joyreactor.cc
++.opennet.dev
++.opennet.ru
++.pikabu.ru
++.prodota.ru
++.tischenko.su
++.vc.ru
++.yap.ru
++.yapfiles.ru
++.yaplakal.com

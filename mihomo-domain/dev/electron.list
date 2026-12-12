@@ -1,0 +1,4 @@
+# name: dev/electron
+# sources: v2fly (MIT)
+# rules: 1
++.electronjs.org

@@ -1,0 +1,7 @@
+# name: upstream/v2fly/ftv
+# origin: v2fly:data/ftv
+# license: MIT
+# rules: 3
++.4gtv.tv
++.ftv.com.tw
++.ftvnews.com.tw

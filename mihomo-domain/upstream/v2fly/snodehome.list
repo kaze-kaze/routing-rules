@@ -1,0 +1,7 @@
+# name: upstream/v2fly/snodehome
+# origin: v2fly:data/snodehome
+# license: MIT
+# rules: 3
++.snodehome.cn
++.snodehome.com
++.szbdyd.com

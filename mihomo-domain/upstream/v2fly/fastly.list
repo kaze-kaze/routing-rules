@@ -1,0 +1,13 @@
+# name: upstream/v2fly/fastly
+# origin: v2fly:data/fastly
+# license: MIT
+# rules: 9
++.fastly-edge.com
++.fastly-insights.com
++.fastly-terrarium.com
++.fastly.com
++.fastly.io
++.fastly.net
++.fastlydns.net
++.fastlylabs.com
++.fastlylb.net

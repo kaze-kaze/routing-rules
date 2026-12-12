@@ -1,0 +1,13 @@
+# name: upstream/v2fly/genotek-ru
+# origin: v2fly:data/genotek-ru
+# license: MIT
+# rules: 9
++.eligens.cl
++.eligens.com.br
++.eligens.io
++.genetic-technologies.am
++.genotek.am
++.genotek.es
++.genotek.eu
++.genotek.health
++.genotek.ru

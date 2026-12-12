@@ -1,0 +1,8 @@
+# name: misc/agora
+# sources: v2fly (MIT)
+# rules: 5
++.agora.io
++.agoraio.cn
++.agoralab.co
++.easemob.com
++.shengwang.cn

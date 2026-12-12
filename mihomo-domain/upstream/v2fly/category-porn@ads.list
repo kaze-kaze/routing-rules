@@ -1,0 +1,7 @@
+# name: upstream/v2fly/category-porn@ads
+# origin: v2fly:data/category-porn@ads
+# license: MIT
+# rules: 3
+ad-channel.diwodiwo.xyz
+ad-display.diwodiwo.xyz
++.collector.xhamster.com

@@ -1,0 +1,10 @@
+# name: upstream/v2fly/tutanota
+# origin: v2fly:data/tutanota
+# license: MIT
+# rules: 6
++.keemail.me
++.tuta.com
++.tuta.io
++.tutamail.com
++.tutanota.com
++.tutanota.de

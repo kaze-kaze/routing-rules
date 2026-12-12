@@ -1,0 +1,8 @@
+# name: upstream/v2fly/taylorfrancis
+# origin: v2fly:data/taylorfrancis
+# license: MIT
+# rules: 4
++.tandf.co.uk
++.tandfonline.com
++.taylorandfrancis.com
++.taylorfrancis.com

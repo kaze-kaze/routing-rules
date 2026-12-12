@@ -1,0 +1,5 @@
+# name: adult/lethalhardcore
+# sources: v2fly (MIT)
+# rules: 2
++.lethalhardcore.com
++.lethalhardcorevr.com

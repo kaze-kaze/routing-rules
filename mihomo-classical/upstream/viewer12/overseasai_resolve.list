@@ -1,0 +1,17 @@
+# name: upstream/viewer12/overseasai_resolve
+# origin: viewer12:rule/Surge/OverseasAI/OverseasAI_Resolve.list
+# license: GPL-2.0
+# rules: 13
+DOMAIN-KEYWORD,bedrock
+DOMAIN-KEYWORD,bedrock-runtime
+DOMAIN-KEYWORD,chatgpt-async-webps
+DOMAIN-KEYWORD,colab
+DOMAIN-KEYWORD,developerprofiles
+DOMAIN-KEYWORD,generativeai
+DOMAIN-KEYWORD,generativelanguage
+DOMAIN-KEYWORD,openai
+DOMAIN-KEYWORD,openaicom-api
+DOMAIN-KEYWORD,paypal
+DOMAIN-KEYWORD,stripe
+IP-ASN,14061
+IP-ASN,20473

@@ -1,0 +1,5 @@
+# name: news/neowin
+# sources: v2fly (MIT)
+# rules: 2
++.neow.in
++.neowin.net

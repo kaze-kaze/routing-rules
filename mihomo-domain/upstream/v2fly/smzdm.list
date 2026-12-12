@@ -1,0 +1,8 @@
+# name: upstream/v2fly/smzdm
+# origin: v2fly:data/smzdm
+# license: MIT
+# rules: 4
++.smzdm.com
++.smzdmimg.com
++.zdmimg.com
++.zhidemai.com

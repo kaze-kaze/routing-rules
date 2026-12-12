@@ -1,0 +1,6 @@
+# name: scholar/koolearn
+# sources: v2fly (MIT)
+# rules: 3
++.koocdn.com
++.koolearn.com
++.koopass.com

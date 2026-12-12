@@ -1,0 +1,6 @@
+# name: dev/strikingly
+# sources: v2fly (MIT)
+# rules: 3
++.mystrikingly.com
++.strikingly.com
++.strikinglycdn.com

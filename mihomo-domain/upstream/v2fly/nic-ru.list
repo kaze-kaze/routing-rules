@@ -1,0 +1,8 @@
+# name: upstream/v2fly/nic-ru
+# origin: v2fly:data/nic-ru
+# license: MIT
+# rules: 4
++.nic.ru
++.nichost.ru
++.r01.ru
++.sweb.ru

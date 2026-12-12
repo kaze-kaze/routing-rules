@@ -1,0 +1,10 @@
+# name: upstream/v2fly/digitalocean
+# origin: v2fly:data/digitalocean
+# license: MIT
+# rules: 6
++.digitalocean-ui.com
++.digitalocean.com
++.digitaloceanspaces.com
++.do.co
++.nginxconfig.io
++.ondigitalocean.com

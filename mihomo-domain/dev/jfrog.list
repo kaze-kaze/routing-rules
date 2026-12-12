@@ -1,0 +1,7 @@
+# name: dev/jfrog
+# sources: v2fly (MIT)
+# rules: 4
+d29vzk4ow07wi7.cloudfront.net
++.bintray.com
++.jfrog.com
++.jfrog.org

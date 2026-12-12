@@ -1,0 +1,10 @@
+# name: upstream/v2fly/taihe
+# origin: v2fly:data/taihe
+# license: MIT
+# rules: 6
++.91q.com
++.dmhmusic.com
++.showstart.com
++.taihe.com
++.taihemusic.cn
++.th-music.com

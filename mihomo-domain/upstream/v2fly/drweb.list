@@ -1,0 +1,16 @@
+# name: upstream/v2fly/drweb
+# origin: v2fly:data/drweb
+# license: MIT
+# rules: 12
++.drweb-av.de
++.drweb-av.es
++.drweb-av.it
++.drweb-av.pl
++.drweb.by
++.drweb.cn
++.drweb.co.jp
++.drweb.com
++.drweb.fr
++.drweb.kz
++.drweb.ru
++.drweb.uz

@@ -1,0 +1,7 @@
+# name: upstream/v2fly/hugecore
+# origin: v2fly:data/hugecore
+# license: MIT
+# rules: 3
++.hugecore.net
++.mojidict.com
++.shareintelli.com

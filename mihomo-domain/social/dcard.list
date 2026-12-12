@@ -1,0 +1,7 @@
+# name: social/dcard
+# sources: v2fly (MIT)
+# rules: 4
++.dcard.cc
++.dcard.io
++.dcard.link
++.dcard.tw

@@ -1,0 +1,5 @@
+# name: streaming/netease-music
+# sources: dler (NONE), sukka (AGPL-3.0)
+# rules: 2
++.music.126.net
++.music.163.com

@@ -1,0 +1,7 @@
+# name: streaming/okko
+# sources: v2fly (MIT)
+# rules: 4
++.okko.sport
++.okko.tv
++.okkoapi.tv
++.playfamily.ru

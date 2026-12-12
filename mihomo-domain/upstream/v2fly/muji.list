@@ -1,0 +1,12 @@
+# name: upstream/v2fly/muji
+# origin: v2fly:data/muji
+# license: MIT
+# rules: 8
++.muji.com
++.muji.com.cn
++.muji.com.hk
++.muji.eu
++.muji.net
++.muji.tw
++.muji.us
++.mujikorea.net

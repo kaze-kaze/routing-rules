@@ -1,0 +1,7 @@
+# name: scholar/taylorfrancis
+# sources: v2fly (MIT)
+# rules: 4
++.tandf.co.uk
++.tandfonline.com
++.taylorandfrancis.com
++.taylorfrancis.com

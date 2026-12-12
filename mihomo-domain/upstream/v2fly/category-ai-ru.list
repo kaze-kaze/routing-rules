@@ -1,0 +1,17 @@
+# name: upstream/v2fly/category-ai-ru
+# origin: v2fly:data/category-ai-ru
+# license: MIT
+# rules: 13
++.aiesa.ru
++.alice.yandex.net
++.alice.yandex.ru
++.alicepro.yandex.ru
++.copymonkey.app
++.devmachine.ai
++.gerwin.io
++.giga.chat
++.gptunnel.ru
++.polza.ai
++.robotext.io
++.rugpt.io
++.tokenator.top

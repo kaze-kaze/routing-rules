@@ -1,0 +1,8 @@
+# name: upstream/dler/media/soundcloud
+# origin: dler:Surge/Surge 3/Provider/Media/Soundcloud.list
+# license: NONE
+# rules: 4
++.sndcdn.com
++.soundcloud.app.goo.gl
++.soundcloud.com
++.soundcloudmail.com

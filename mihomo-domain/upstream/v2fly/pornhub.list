@@ -1,0 +1,13 @@
+# name: upstream/v2fly/pornhub
+# origin: v2fly:data/pornhub
+# license: MIT
+# rules: 9
++.gaytube.com
++.phncdn.com
++.phprcdn.com
++.porngub.com
++.pornhub-deutsch.net
++.pornhub.com
++.pornhub.org
++.pornhubapparel.com
++.pornhubpremium.com

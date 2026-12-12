@@ -1,0 +1,5 @@
+# name: misc/mosmetro
+# sources: v2fly (MIT)
+# rules: 2
++.mosmetro.ru
++.mosmetro.tech

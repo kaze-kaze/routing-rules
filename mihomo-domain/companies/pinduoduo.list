@@ -1,0 +1,10 @@
+# name: companies/pinduoduo
+# sources: v2fly (MIT)
+# rules: 7
++.pddcdn.com
++.pddim.com
++.pddpic.com
++.pddugc.com
++.pinduoduo.com
++.pinduoduo.net
++.yangkeduo.com

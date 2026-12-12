@@ -1,0 +1,9 @@
+# name: upstream/v2fly/51job
+# origin: v2fly:data/51job
+# license: MIT
+# rules: 5
++.51job.com
++.51jobcdn.com
++.yingjiesheng.com
++.yingjiesheng.net
++.zhiding.com.cn

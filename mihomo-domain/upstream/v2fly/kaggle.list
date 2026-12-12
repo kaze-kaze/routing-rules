@@ -1,0 +1,8 @@
+# name: upstream/v2fly/kaggle
+# origin: v2fly:data/kaggle
+# license: MIT
+# rules: 4
++.kaggle.com
++.kaggle.io
++.kaggle.net
++.kaggleusercontent.com

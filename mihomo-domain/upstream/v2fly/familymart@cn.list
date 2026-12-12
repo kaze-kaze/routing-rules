@@ -1,0 +1,5 @@
+# name: upstream/v2fly/familymart@cn
+# origin: v2fly:data/familymart@cn
+# license: MIT
+# rules: 1
++.familymart.com.cn

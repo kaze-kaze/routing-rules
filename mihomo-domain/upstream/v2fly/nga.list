@@ -1,0 +1,8 @@
+# name: upstream/v2fly/nga
+# origin: v2fly:data/nga
+# license: MIT
+# rules: 4
++.178.com
++.nga.cn
++.ngabbs.com
++.ngacn.cc

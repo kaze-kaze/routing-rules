@@ -1,0 +1,7 @@
+# name: upstream/v2fly/bmw@cn
+# origin: v2fly:data/bmw@cn
+# license: MIT
+# rules: 3
++.alphabet.com.cn
++.alphabet.net.cn
++.bmw.com.cn

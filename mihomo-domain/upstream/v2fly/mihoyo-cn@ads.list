@@ -1,0 +1,5 @@
+# name: upstream/v2fly/mihoyo-cn@ads
+# origin: v2fly:data/mihoyo-cn@ads
+# license: MIT
+# rules: 1
++.log-upload.mihoyo.com

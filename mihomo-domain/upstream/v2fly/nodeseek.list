@@ -1,0 +1,11 @@
+# name: upstream/v2fly/nodeseek
+# origin: v2fly:data/nodeseek
+# license: MIT
+# rules: 7
++.22112211.xyz
++.deepflood.com
++.nodeget.com
++.nodeimage.com
++.nodequality.com
++.nodeseek.com
++.nodeseek.org

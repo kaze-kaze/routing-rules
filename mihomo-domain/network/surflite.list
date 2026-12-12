@@ -1,0 +1,5 @@
+# name: network/surflite
+# sources: v2fly (MIT)
+# rules: 2
++.surflite.co
++.surflite.net

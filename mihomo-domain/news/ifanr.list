@@ -1,0 +1,10 @@
+# name: news/ifanr
+# sources: v2fly (MIT)
+# rules: 7
++.coolbuy.com
++.ifanr.cn
++.ifanr.com
++.ifanr.in
++.ifanrusercontent.com
++.ifanrx.com
++.minapp.com

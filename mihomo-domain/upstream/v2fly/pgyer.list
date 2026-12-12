@@ -1,0 +1,7 @@
+# name: upstream/v2fly/pgyer
+# origin: v2fly:data/pgyer
+# license: MIT
+# rules: 3
++.frontjs.com
++.pgyer.com
++.tracup.com

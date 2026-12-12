@@ -1,0 +1,13 @@
+# name: upstream/sukka/non_ip/global
+# origin: sukka:List/non_ip/global.conf
+# license: AGPL-3.0
+# rules: 9
+DOMAIN-KEYWORD,blogspot
+DOMAIN-KEYWORD,browserleaks
+DOMAIN-KEYWORD,discord
+DOMAIN-KEYWORD,dropbox
+DOMAIN-KEYWORD,facebook
+DOMAIN-KEYWORD,google
+DOMAIN-KEYWORD,pinterest
+DOMAIN-KEYWORD,sci-hub
+DOMAIN-KEYWORD,whatsapp

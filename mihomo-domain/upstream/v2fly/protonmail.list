@@ -1,0 +1,13 @@
+# name: upstream/v2fly/protonmail
+# origin: v2fly:data/protonmail
+# license: MIT
+# rules: 9
++.pm.me
++.proton.me
++.protonmail.ch
++.protonmail.com
++.protonstatus.com
++.protontech.ch
++.protonvpn.ch
++.protonvpn.com
++.protonweb.com

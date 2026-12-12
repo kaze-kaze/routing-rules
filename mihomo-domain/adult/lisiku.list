@@ -1,0 +1,5 @@
+# name: adult/lisiku
+# sources: v2fly (MIT)
+# rules: 2
++.lisiku.com
++.lisiku1.com

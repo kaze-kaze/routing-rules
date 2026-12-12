@@ -1,0 +1,11 @@
+# name: upstream/dler/speedtest
+# origin: dler:Surge/Surge 3/Provider/Speedtest.list
+# license: NONE
+# rules: 7
+speed.dler.io
++.fast.com
++.ooklaserver.net
++.speed.cloudflare.com
++.speedtest.co
++.speedtest.net
++.speedtestcustom.com

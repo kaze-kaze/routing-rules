@@ -1,0 +1,12 @@
+# name: news/thetimes
+# sources: v2fly (MIT)
+# rules: 9
++.driving.co.uk
++.mytimesplus.co.uk
++.sportswomanoftheyear.co.uk
++.sportswomenoftheyear.co.uk
++.the-tls.co.uk
++.thesundaytimes.co.uk
++.thetimes.co.uk
++.thetimes.ie
++.timesmembership.com

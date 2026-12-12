@@ -1,0 +1,9 @@
+# name: upstream/v2fly/hujiang
+# origin: v2fly:data/hujiang
+# license: MIT
+# rules: 5
++.cctalk.com
++.hjapi.com
++.hjfile.cn
++.hujiang.com
++.yeshj.com

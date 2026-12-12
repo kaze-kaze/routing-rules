@@ -1,0 +1,5 @@
+# name: adult/javwide
+# sources: v2fly (MIT)
+# rules: 2
++.javwide.com
++.javwide.tv

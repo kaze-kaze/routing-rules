@@ -1,0 +1,7 @@
+# name: streaming/rutube
+# sources: v2fly (MIT)
+# rules: 4
++.rtbcdn.ru
++.rutube.ru
++.rutube.sport
++.rutubelist.ru

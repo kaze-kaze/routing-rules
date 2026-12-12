@@ -1,0 +1,13 @@
+# name: upstream/v2fly/rutracker
+# origin: v2fly:data/rutracker
+# license: MIT
+# rules: 9
++.maintracker.org
++.rutracker.cc
++.rutracker.cr
++.rutracker.me
++.rutracker.net
++.rutracker.nl
++.rutracker.org
++.rutracker.wiki
++.rutrk.org

@@ -1,0 +1,5 @@
+# name: dev/cnb
+# sources: v2fly (MIT)
+# rules: 2
++.cnb.cool
++.cnb.space

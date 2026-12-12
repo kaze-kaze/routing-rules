@@ -1,0 +1,7 @@
+# name: games/vrzwk
+# sources: v2fly (MIT)
+# rules: 4
++.vrzwk.cn
++.vrzwk.com
++.vrzwk.net
++.vrzwk.top

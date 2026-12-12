@@ -1,0 +1,5 @@
+# name: network/duyaoss
+# sources: v2fly (MIT)
+# rules: 2
++.duyaoss.com
++.duyaossr.com

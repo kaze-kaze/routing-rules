@@ -1,0 +1,11 @@
+# name: upstream/v2fly/wholefoodsmarket
+# origin: v2fly:data/wholefoodsmarket
+# license: MIT
+# rules: 7
++.wfm.com
++.wholecitiesfoundation.org
++.wholefoods.com
++.wholefoodsmarket.co.uk
++.wholefoodsmarket.com
++.wholekidsfoundation.org
++.wholeplanetfoundation.org

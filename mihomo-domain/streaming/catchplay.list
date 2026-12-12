@@ -1,0 +1,5 @@
+# name: streaming/catchplay
+# sources: v2fly (MIT)
+# rules: 2
++.catchplay.com
++.tra-ww000-cp.akamaized.net

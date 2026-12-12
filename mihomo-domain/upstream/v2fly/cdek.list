@@ -1,0 +1,7 @@
+# name: upstream/v2fly/cdek
+# origin: v2fly:data/cdek
+# license: MIT
+# rules: 3
++.ad-cdek.ru
++.cdek.ru
++.cdek.shopping

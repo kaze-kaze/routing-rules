@@ -1,0 +1,5 @@
+# name: network/cloudflare-ipfs
+# sources: v2fly (MIT)
+# rules: 2
++.cf-ipfs.com
++.cloudflare-ipfs.com

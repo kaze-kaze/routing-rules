@@ -1,0 +1,18 @@
+# name: upstream/v2fly/category-consent-management
+# origin: v2fly:data/category-consent-management
+# license: MIT
+# rules: 14
++.appconsent.io
++.axept.io
++.cdn-cookieyes.com
++.consentmanager.net
++.consentpro.com
++.cookiebot.com
++.cookielaw.org
++.cookiepro.com
++.cookieyes.com
++.onetrust.com
++.osano.com
++.termly.io
++.trustarc.com
++.usercentrics.eu

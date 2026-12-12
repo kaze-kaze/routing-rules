@@ -1,0 +1,7 @@
+# name: upstream/v2fly/ynet
+# origin: v2fly:data/ynet
+# license: MIT
+# rules: 3
++.ynet.cn
++.ynet.com
++.ynet.com.cn

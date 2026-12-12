@@ -1,0 +1,7 @@
+# name: upstream/v2fly/dailymotion
+# origin: v2fly:data/dailymotion
+# license: MIT
+# rules: 3
++.dailymotion.com
++.dm-event.net
++.dmcdn.net

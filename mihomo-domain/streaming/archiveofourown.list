@@ -1,0 +1,7 @@
+# name: streaming/archiveofourown
+# sources: v2fly (MIT)
+# rules: 4
++.ao3.org
++.archiveofourown.com
++.archiveofourown.net
++.archiveofourown.org

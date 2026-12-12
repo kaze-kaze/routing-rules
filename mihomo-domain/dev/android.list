@@ -1,0 +1,7 @@
+# name: dev/android
+# sources: v2fly (MIT)
+# rules: 4
+android.googlesource.com
++.android
++.android.com
++.androidify.com

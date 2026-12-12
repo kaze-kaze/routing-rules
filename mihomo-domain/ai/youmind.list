@@ -1,0 +1,6 @@
+# name: ai/youmind
+# sources: v2fly (MIT)
+# rules: 3
++.youmind.ai
++.youmind.com
++.youmind.site

@@ -1,0 +1,16 @@
+# name: upstream/dler/tiktok
+# origin: dler:Surge/Surge 3/Provider/TikTok.list
+# license: NONE
+# rules: 12
+p16-tiktokcdn-com.akamaized.net
++.byteoversea.com
++.ibytedtos.com
++.ibyteimg.com
++.ipstatp.com
++.muscdn.com
++.musical.ly
++.sgpstatp.com
++.tik-tokapi.com
++.tiktok.com
++.tiktokcdn.com
++.tiktokv.com

@@ -1,0 +1,5 @@
+# name: upstream/v2fly/gofundme
+# origin: v2fly:data/gofundme
+# license: MIT
+# rules: 1
++.gofundme.com

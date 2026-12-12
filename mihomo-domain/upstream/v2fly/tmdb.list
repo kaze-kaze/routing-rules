@@ -1,0 +1,8 @@
+# name: upstream/v2fly/tmdb
+# origin: v2fly:data/tmdb
+# license: MIT
+# rules: 4
+tmdb-image-prod.b-cdn.net
+tmdb-web-image-prod.b-cdn.net
++.themoviedb.org
++.tmdb.org

@@ -1,0 +1,4 @@
+# name: adult/javdb
+# sources: v2fly (MIT)
+# rules: 1
+DOMAIN-REGEX,(^|\.)javdb\d+\.com$

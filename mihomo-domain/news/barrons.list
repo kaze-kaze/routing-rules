@@ -1,0 +1,7 @@
+# name: news/barrons
+# sources: v2fly (MIT)
+# rules: 4
++.barrons-advisor.com
++.barrons-conferences.com
++.barrons.com
++.wsjbarrons.com

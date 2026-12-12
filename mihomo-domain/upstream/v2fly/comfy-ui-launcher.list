@@ -1,0 +1,5 @@
+# name: upstream/v2fly/comfy-ui-launcher
+# origin: v2fly:data/comfy-ui-launcher
+# license: MIT
+# rules: 1
++.oystermercury.top

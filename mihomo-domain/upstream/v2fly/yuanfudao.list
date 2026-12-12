@@ -1,0 +1,16 @@
+# name: upstream/v2fly/yuanfudao
+# origin: v2fly:data/yuanfudao
+# license: MIT
+# rules: 12
++.banmaaike.com
++.fbstatic.cn
++.fenbi.com
++.fenbike.cn
++.fenbike.com
++.fenbilantian.cn
++.fenbilantian.com
++.xiaoyuankousuan.com
++.ybccode.com
++.yuanfudao.com
++.yuansouti.com
++.yuantiku.com

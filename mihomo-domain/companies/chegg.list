@@ -1,0 +1,5 @@
+# name: companies/chegg
+# sources: v2fly (MIT)
+# rules: 2
++.chegg.com
++.cheggcdn.com

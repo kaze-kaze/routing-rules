@@ -1,0 +1,12 @@
+# name: upstream/v2fly/farfetch
+# origin: v2fly:data/farfetch
+# license: MIT
+# rules: 8
++.farfetch-apps.com
++.farfetch-contents.com
++.farfetch.cn
++.farfetch.com
++.farfetch.com.cn
++.farfetch.net
++.farfetch.net.cn
++.fflnk.net

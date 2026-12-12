@@ -1,0 +1,9 @@
+# name: misc/oreilly
+# sources: v2fly (MIT)
+# rules: 6
++.oreil.ly
++.oreilly.com
++.oreilly.com.cn
++.oreilly.review
++.oreillystatic.com
++.orl.ly

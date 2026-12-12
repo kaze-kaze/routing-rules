@@ -1,0 +1,9 @@
+# name: upstream/dler/media/iq
+# origin: dler:Surge/Surge 3/Provider/Media/IQ.list
+# license: NONE
+# rules: 5
+intl-rcd.iqiyi.com
+intl-subscription.iqiyi.com
++.inter.iqiyi.com
++.intl.iqiyi.com
++.iq.com

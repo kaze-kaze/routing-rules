@@ -1,0 +1,9 @@
+# name: dev/gemfury
+# sources: v2fly (MIT)
+# rules: 6
++.fury.blog
++.fury.co
++.fury.dev
++.fury.help
++.fury.io
++.gemfury.com

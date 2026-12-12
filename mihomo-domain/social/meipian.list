@@ -1,0 +1,6 @@
+# name: social/meipian
+# sources: v2fly (MIT)
+# rules: 3
++.ivwen.com
++.meipian.cn
++.meipian.me

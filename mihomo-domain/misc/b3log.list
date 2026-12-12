@@ -1,0 +1,7 @@
+# name: misc/b3log
+# sources: v2fly (MIT)
+# rules: 4
++.b3log.org
++.b3logfile.com
++.hacpai.com
++.ld246.com

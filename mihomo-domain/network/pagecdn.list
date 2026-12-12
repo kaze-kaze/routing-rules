@@ -1,0 +1,5 @@
+# name: network/pagecdn
+# sources: v2fly (MIT)
+# rules: 2
++.pagecdn.com
++.pagecdn.io

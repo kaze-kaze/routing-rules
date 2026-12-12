@@ -1,0 +1,8 @@
+# name: upstream/v2fly/matters
+# origin: v2fly:data/matters
+# license: MIT
+# rules: 4
++.matters.news
++.matters.one
++.matters.town
++.mattersprotocol.io

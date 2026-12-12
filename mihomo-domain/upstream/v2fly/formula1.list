@@ -1,0 +1,7 @@
+# name: upstream/v2fly/formula1
+# origin: v2fly:data/formula1
+# license: MIT
+# rules: 3
++.f1.com
++.f1tv.com
++.formula1.com

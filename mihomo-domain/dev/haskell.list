@@ -1,0 +1,6 @@
+# name: dev/haskell
+# sources: v2fly (MIT)
+# rules: 3
++.haskell.org
++.haskellstack.org
++.stackage.org

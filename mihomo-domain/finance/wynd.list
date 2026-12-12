@@ -1,0 +1,5 @@
+# name: finance/wynd
+# sources: v2fly (MIT)
+# rules: 2
++.wynd.network
++.wyndlabs.ai

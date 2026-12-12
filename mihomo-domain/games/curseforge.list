@@ -1,0 +1,5 @@
+# name: games/curseforge
+# sources: v2fly (MIT)
+# rules: 2
++.curseforge.com
++.forgecdn.net

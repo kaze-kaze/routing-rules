@@ -1,0 +1,7 @@
+# name: upstream/v2fly/coolapk
+# origin: v2fly:data/coolapk
+# license: MIT
+# rules: 3
++.coolapk.com
++.coolapkmarket.com
++.coolapkmarket.net

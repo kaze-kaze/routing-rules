@@ -1,0 +1,8 @@
+# name: upstream/v2fly/barrons
+# origin: v2fly:data/barrons
+# license: MIT
+# rules: 4
++.barrons-advisor.com
++.barrons-conferences.com
++.barrons.com
++.wsjbarrons.com

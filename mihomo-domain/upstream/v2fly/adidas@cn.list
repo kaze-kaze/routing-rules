@@ -1,0 +1,7 @@
+# name: upstream/v2fly/adidas@cn
+# origin: v2fly:data/adidas@cn
+# license: MIT
+# rules: 3
++.adidas.cn
++.adidas.com.cn
++.adidasspecialtysports.cn

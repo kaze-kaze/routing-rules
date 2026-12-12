@@ -1,0 +1,8 @@
+# name: upstream/v2fly/creativecommons
+# origin: v2fly:data/creativecommons
+# license: MIT
+# rules: 4
++.ccstatic.org
++.creativecommons.engineering
++.creativecommons.org
++.licensebuttons.net

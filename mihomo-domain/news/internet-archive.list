@@ -1,0 +1,6 @@
+# name: news/internet-archive
+# sources: v2fly (MIT)
+# rules: 3
++.archive-it.org
++.archive.org
++.openlibrary.org

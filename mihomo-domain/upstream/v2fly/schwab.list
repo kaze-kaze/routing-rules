@@ -1,0 +1,13 @@
+# name: upstream/v2fly/schwab
+# origin: v2fly:data/schwab
+# license: MIT
+# rules: 9
++.aboutschwab.com
++.schwab.co.uk
++.schwab.com
++.schwab.com.hk
++.schwab.com.sg
++.schwabassetmanagement.com
++.schwabcdn.com
++.schwabplan.com
++.thinkorswim.com

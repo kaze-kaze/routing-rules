@@ -1,0 +1,5 @@
+# name: dev/grafanalabs
+# sources: v2fly (MIT)
+# rules: 2
++.grafana.com
++.grafana.net

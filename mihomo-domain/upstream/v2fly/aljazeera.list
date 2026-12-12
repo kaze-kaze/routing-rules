@@ -1,0 +1,11 @@
+# name: upstream/v2fly/aljazeera
+# origin: v2fly:data/aljazeera
+# license: MIT
+# rules: 7
++.ajplus.net
++.aljazeera.com
++.aljazeera.net
++.palestineremix.com
++.sarajevopodopsadom.com
++.srebrenica360.com
++.syhacked.com

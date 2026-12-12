@@ -1,0 +1,12 @@
+# name: upstream/v2fly/dongchedi
+# origin: v2fly:data/dongchedi
+# license: MIT
+# rules: 8
++.dcarapi.com
++.dcarimg.com
++.dcarlive.com
++.dcarstatic.com
++.dcarvod.com
++.dcdapp.com
++.dongchedi.com
++.dongchediapp.com

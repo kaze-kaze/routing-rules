@@ -1,0 +1,16 @@
+# name: dev/openjsfoundation
+# sources: v2fly (MIT)
+# rules: 13
+amp.akamaized.net
+cdn.ampproject.org
++.amp.dev
++.ampproject.com
++.ampproject.net
++.ampproject.org
++.electronjs.org
++.jquery.com
++.jquerymobile.com
++.jqueryui.com
++.mochajs.org
++.nodejs.org
++.openjsf.org

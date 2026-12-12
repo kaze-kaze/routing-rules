@@ -1,0 +1,5 @@
+# name: adult/fans66
+# sources: v2fly (MIT)
+# rules: 2
++.fans66.tw
++.fansking.tw

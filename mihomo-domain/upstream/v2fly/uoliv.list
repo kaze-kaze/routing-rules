@@ -1,0 +1,8 @@
+# name: upstream/v2fly/uoliv
+# origin: v2fly:data/uoliv
+# license: MIT
+# rules: 4
++.liv.ac.uk
++.liverpool.ac.uk
++.livinno.org
++.opac-project.eu

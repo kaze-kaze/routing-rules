@@ -1,0 +1,11 @@
+# name: adult/youporn
+# sources: v2fly (MIT)
+# rules: 8
++.extremetube.com
++.keezmovies.com
++.yopornshop.com
++.youporn.com
++.youporngay.com
++.youpornpremium.com
++.youpornru.com
++.ypncdn.com

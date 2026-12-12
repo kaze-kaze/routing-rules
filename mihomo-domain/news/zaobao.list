@@ -1,0 +1,6 @@
+# name: news/zaobao
+# sources: v2fly (MIT)
+# rules: 3
++.zaobao.com
++.zaobao.com.sg
++.zaobao.sg

@@ -1,0 +1,10 @@
+# name: upstream/v2fly/mojang
+# origin: v2fly:data/mojang
+# license: MIT
+# rules: 6
++.callersbane.com
++.minecraft-services.net
++.minecraft.net
++.minecraftservices.com
++.minecraftshop.com
++.mojang.com

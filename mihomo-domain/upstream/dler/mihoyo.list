@@ -1,0 +1,11 @@
+# name: upstream/dler/mihoyo
+# origin: dler:Surge/Surge 3/Provider/miHoYo.list
+# license: NONE
+# rules: 7
++.bh3.com
++.hoyolab.com
++.hoyoverse.com
++.mihayo.com
++.mihoyo.com
++.miyoushe.com
++.yuanshen.com

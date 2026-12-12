@@ -1,0 +1,7 @@
+# name: dev/sxl
+# sources: v2fly (MIT)
+# rules: 4
++.mysxl.cn
++.sxl.cn
++.sxlcdn.cn
++.sxlcdn.com

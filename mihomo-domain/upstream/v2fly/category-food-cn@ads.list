@@ -1,0 +1,8 @@
+# name: upstream/v2fly/category-food-cn@ads
+# origin: v2fly:data/category-food-cn@ads
+# license: MIT
+# rules: 4
++.logger.qmai.cn
++.tracking.mcdonalds.com.cn
++.trackingprd.hwwt8.com
++.trackserver.shuxinyc.com

@@ -1,0 +1,5 @@
+# name: dev/ruby
+# sources: v2fly (MIT)
+# rules: 2
++.ruby-lang.org
++.rubygems.org

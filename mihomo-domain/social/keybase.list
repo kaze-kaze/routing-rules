@@ -1,0 +1,5 @@
+# name: social/keybase
+# sources: v2fly (MIT)
+# rules: 2
++.keybase.io
++.keybaseapi.com

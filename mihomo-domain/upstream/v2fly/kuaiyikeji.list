@@ -1,0 +1,7 @@
+# name: upstream/v2fly/kuaiyikeji
+# origin: v2fly:data/kuaiyikeji
+# license: MIT
+# rules: 3
++.dengguobi.com
++.houyicaiji.com
++.jinglingbiaozhu.com

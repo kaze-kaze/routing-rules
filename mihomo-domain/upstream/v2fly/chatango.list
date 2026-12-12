@@ -1,0 +1,5 @@
+# name: upstream/v2fly/chatango
+# origin: v2fly:data/chatango
+# license: MIT
+# rules: 1
++.chatango.com

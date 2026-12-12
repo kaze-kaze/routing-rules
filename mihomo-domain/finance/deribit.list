@@ -1,0 +1,5 @@
+# name: finance/deribit
+# sources: v2fly (MIT)
+# rules: 2
+deribit.cdn.prismic.io
++.deribit.com

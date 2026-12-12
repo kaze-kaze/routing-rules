@@ -1,0 +1,7 @@
+# name: network/emojipedia
+# sources: v2fly (MIT)
+# rules: 4
++.emojipedia.org
++.worldemojiawards.com
++.worldemojiday.com
++.xn--yt8h.la

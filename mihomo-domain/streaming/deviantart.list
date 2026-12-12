@@ -1,0 +1,6 @@
+# name: streaming/deviantart
+# sources: v2fly (MIT)
+# rules: 3
++.da-files.com
++.deviantart.com
++.deviantart.net

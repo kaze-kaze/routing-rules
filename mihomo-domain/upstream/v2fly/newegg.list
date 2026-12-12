@@ -1,0 +1,6 @@
+# name: upstream/v2fly/newegg
+# origin: v2fly:data/newegg
+# license: MIT
+# rules: 2
++.newegg.com
++.neweggimages.com

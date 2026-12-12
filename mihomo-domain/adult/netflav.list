@@ -1,0 +1,6 @@
+# name: adult/netflav
+# sources: v2fly (MIT)
+# rules: 3
++.netflav.com
++.netflav1.com
++.netflav5.com

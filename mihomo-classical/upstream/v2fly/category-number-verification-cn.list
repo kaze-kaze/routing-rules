@@ -1,0 +1,5 @@
+# name: upstream/v2fly/category-number-verification-cn
+# origin: v2fly:data/category-number-verification-cn
+# license: MIT
+# rules: 1
+DOMAIN-REGEX,^nis.+\.10010\.com$

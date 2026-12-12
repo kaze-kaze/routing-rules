@@ -1,0 +1,7 @@
+# name: upstream/v2fly/x5@ads
+# origin: v2fly:data/x5@ads
+# license: MIT
+# rules: 3
+ads.x5.ru
+ads.x5media.ru
+sentry.x5.ru

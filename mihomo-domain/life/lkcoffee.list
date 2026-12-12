@@ -1,0 +1,6 @@
+# name: life/lkcoffee
+# sources: v2fly (MIT)
+# rules: 3
++.lkcoffee.com
++.luckincoffeecdn.com
++.yyds.co

@@ -1,0 +1,7 @@
+# name: upstream/v2fly/koolearn
+# origin: v2fly:data/koolearn
+# license: MIT
+# rules: 3
++.koocdn.com
++.koolearn.com
++.koopass.com

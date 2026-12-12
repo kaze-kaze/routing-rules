@@ -1,0 +1,5 @@
+# name: streaming/boomerang
+# sources: v2fly (MIT)
+# rules: 2
++.boomerang.com
++.wbdnbo.net

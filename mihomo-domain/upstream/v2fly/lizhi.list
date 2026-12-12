@@ -1,0 +1,10 @@
+# name: upstream/v2fly/lizhi
+# origin: v2fly:data/lizhi
+# license: MIT
+# rules: 6
++.gzlzfm.com
++.lizhi.fm
++.lizhifm.com
++.lizhiinc.com
++.lz310.com
++.lzpipi.com

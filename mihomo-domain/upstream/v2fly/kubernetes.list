@@ -1,0 +1,6 @@
+# name: upstream/v2fly/kubernetes
+# origin: v2fly:data/kubernetes
+# license: MIT
+# rules: 2
++.k8s.io
++.kubernetes.io

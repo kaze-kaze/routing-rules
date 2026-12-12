@@ -1,0 +1,4 @@
+# name: social/freenode
+# sources: v2fly (MIT)
+# rules: 1
++.freenode.net

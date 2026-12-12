@@ -1,0 +1,12 @@
+# name: upstream/v2fly/meta-ai
+# origin: v2fly:data/meta-ai
+# license: MIT
+# rules: 8
++.ai.meta.com
++.aidemos.meta.com
++.llama.com
++.meta.ai
++.metaaiusercontent.com
++.metaaivm.com
++.muse.ai
++.vibes.ai

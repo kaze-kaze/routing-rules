@@ -1,0 +1,11 @@
+# name: news/soundofhope
+# sources: v2fly (MIT)
+# rules: 8
++.bayvoice.net
++.ozvoice.org
++.sohcradio.com
++.sohfrance.org
++.soundofhope.eu
++.soundofhope.kr
++.soundofhope.org
++.wanokokorosoh.com

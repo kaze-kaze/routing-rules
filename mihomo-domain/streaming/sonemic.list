@@ -1,0 +1,9 @@
+# name: streaming/sonemic
+# sources: v2fly (MIT)
+# rules: 6
++.glitchwave.com
++.rateyourmusic.com
++.rym.fm
++.snmc.io
++.sonematic.net
++.sonemic.com

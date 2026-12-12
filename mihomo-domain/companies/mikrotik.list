@@ -1,0 +1,7 @@
+# name: companies/mikrotik
+# sources: v2fly (MIT)
+# rules: 4
++.mikrotik.com
++.mt.lv
++.mynetname.net
++.routerboard.com

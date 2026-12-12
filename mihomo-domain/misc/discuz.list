@@ -1,0 +1,6 @@
+# name: misc/discuz
+# sources: v2fly (MIT)
+# rules: 3
++.comsenz.com
++.discuz.net
++.discuz.org

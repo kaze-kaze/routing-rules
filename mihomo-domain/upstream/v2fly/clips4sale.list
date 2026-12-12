@@ -1,0 +1,7 @@
+# name: upstream/v2fly/clips4sale
+# origin: v2fly:data/clips4sale
+# license: MIT
+# rules: 3
++.c4slive.com
++.clips4sale.com
++.videos4sale.com

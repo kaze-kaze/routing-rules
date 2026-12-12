@@ -1,0 +1,11 @@
+# name: upstream/v2fly/cdprojekt
+# origin: v2fly:data/cdprojekt
+# license: MIT
+# rules: 7
++.cdpred.services
++.cdprojekt.com
++.cdprojekt.red
++.cdprojektred.com
++.cyberpunk.net
++.playgwent.com
++.thewitcher.com

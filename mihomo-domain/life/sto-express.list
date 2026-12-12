@@ -1,0 +1,9 @@
+# name: life/sto-express
+# sources: v2fly (MIT)
+# rules: 6
++.sto-express.cn
++.sto-express.com
++.sto-express.com.cn
++.sto.cn
++.stointl.com
++.stosolution.com

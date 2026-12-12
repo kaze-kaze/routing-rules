@@ -1,0 +1,7 @@
+# name: upstream/v2fly/funpay
+# origin: v2fly:data/funpay
+# license: MIT
+# rules: 3
++.funpay.com
++.funpay.ru
++.sfunpay.com

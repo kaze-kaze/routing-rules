@@ -1,0 +1,12 @@
+# name: news/chinanews
+# sources: v2fly (MIT)
+# rules: 9
++.chinanews.com
++.chinanews.com.cn
++.chinaqw.com
++.cns.com.cn
++.cnsimg.net
++.ecns.cn
++.inewsweek.cn
++.jwview.com
++.xinmeng.info

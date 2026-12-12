@@ -1,0 +1,11 @@
+# name: upstream/dler/media/dmm
+# origin: dler:Surge/Surge 3/Provider/Media/DMM.list
+# license: NONE
+# rules: 7
++.dmm-extension.com
++.dmm.co.jp
++.dmm.com
++.img.vm-movie.jp
++.p-smith.com
++.videomarket.jp
++.vmdash-cenc.akamaized.net

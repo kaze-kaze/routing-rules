@@ -1,0 +1,9 @@
+# name: dev/archlinux
+# sources: v2fly (MIT)
+# rules: 6
++.archlinux.de
++.archlinux.org
++.archlinux.page
++.archlinuxarm.org
++.archlinuxcn.org
++.pkgbuild.com

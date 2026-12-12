@@ -1,0 +1,7 @@
+# name: upstream/v2fly/deviantart
+# origin: v2fly:data/deviantart
+# license: MIT
+# rules: 3
++.da-files.com
++.deviantart.com
++.deviantart.net

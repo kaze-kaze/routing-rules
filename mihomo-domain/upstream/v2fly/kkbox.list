@@ -1,0 +1,9 @@
+# name: upstream/v2fly/kkbox
+# origin: v2fly:data/kkbox
+# license: MIT
+# rules: 5
++.kfs.io
++.kk.stream
++.kkbox.com
++.kkbox.com.tw
++.kktix.com

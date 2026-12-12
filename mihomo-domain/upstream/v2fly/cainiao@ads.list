@@ -1,0 +1,5 @@
+# name: upstream/v2fly/cainiao@ads
+# origin: v2fly:data/cainiao@ads
+# license: MIT
+# rules: 1
++.v6-adashx.ut.cainiao.com

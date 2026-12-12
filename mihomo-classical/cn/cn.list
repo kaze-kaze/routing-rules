@@ -1,0 +1,7 @@
+# name: cn/cn
+# sources: chinalist (WTFPL), dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
+# rules: 4
+DOMAIN-WILDCARD,qhimgs?.com
+DOMAIN-REGEX,.+\.awsdns-cn-[0-9][0-9]\.(biz|com|net|top)$
+DOMAIN-REGEX,.+\.awsdns-cn-[0-9][a-e0-9]\.cn$
+DOMAIN-REGEX,^.+-mihayo\.akamaized\.net$

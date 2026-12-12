@@ -1,0 +1,9 @@
+# name: upstream/v2fly/ximalaya
+# origin: v2fly:data/ximalaya
+# license: MIT
+# rules: 5
++.adbehavior.ximalaya.com
++.adse.wsa.ximalaya.com
++.adse.ximalaya.com
++.ximalaya.com
++.xmcdn.com

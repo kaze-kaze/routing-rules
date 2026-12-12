@@ -1,0 +1,5 @@
+# name: ai/deepseek
+# sources: v2fly (MIT)
+# rules: 2
++.deepseek.com
++.deepseeksvc.com

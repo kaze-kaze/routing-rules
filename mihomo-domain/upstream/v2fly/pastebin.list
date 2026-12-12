@@ -1,0 +1,5 @@
+# name: upstream/v2fly/pastebin
+# origin: v2fly:data/pastebin
+# license: MIT
+# rules: 1
++.pastebin.com

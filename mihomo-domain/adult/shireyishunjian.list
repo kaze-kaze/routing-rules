@@ -1,0 +1,5 @@
+# name: adult/shireyishunjian
+# sources: v2fly (MIT)
+# rules: 2
++.shireyishunjian.com
++.yingpianqu.com

@@ -1,0 +1,8 @@
+# name: upstream/v2fly/le@ads
+# origin: v2fly:data/le@ads
+# license: MIT
+# rules: 4
++.apple.www.letv.com
++.ark.letv.com
++.dc.letv.com
++.g3.letv.com

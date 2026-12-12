@@ -1,0 +1,12 @@
+# name: upstream/v2fly/xiaoheihe
+# origin: v2fly:data/xiaoheihe
+# license: MIT
+# rules: 8
++.1xhh.cn
++.accxiaoheihe.com
++.chat.top
++.debugmode.cn
++.max-c.com
++.maxadmin.cn
++.maxjia.com
++.xiaoheihe.cn

@@ -1,0 +1,12 @@
+# name: upstream/v2fly/shopify
+# origin: v2fly:data/shopify
+# license: MIT
+# rules: 8
++.myshopify.com
++.shop.app
++.shopify.com
++.shopify.dev
++.shopifycdn.com
++.shopifycloud.com
++.shopifystatus.com
++.shopifysvc.com

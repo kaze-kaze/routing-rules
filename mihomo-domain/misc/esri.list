@@ -1,0 +1,6 @@
+# name: misc/esri
+# sources: v2fly (MIT)
+# rules: 3
++.arcgis.com
++.arcgisonline.com
++.esri.com

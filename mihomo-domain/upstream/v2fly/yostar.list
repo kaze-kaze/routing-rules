@@ -1,0 +1,13 @@
+# name: upstream/v2fly/yostar
+# origin: v2fly:data/yostar
+# license: MIT
+# rules: 9
++.stargazer-games.com
++.stellasora.global
++.stellasora.jp
++.yo-star.com
++.yostar-pictures.co.jp
++.yostar.cn
++.yostar.co.jp
++.yostar.net
++.yostarplat.com

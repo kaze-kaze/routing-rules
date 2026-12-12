@@ -1,0 +1,10 @@
+# name: upstream/v2fly/qingcloud
+# origin: v2fly:data/qingcloud
+# license: MIT
+# rules: 6
++.frontwize.com
++.qingcache.com
++.qingcloud.com
++.qingstor.com
++.routewize.com
++.yunify.com

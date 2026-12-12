@@ -1,0 +1,7 @@
+# name: social/dzen
+# sources: v2fly (MIT)
+# rules: 4
++.dzen.ru
++.dzeninfra.ru
++.log.dzen.ru
++.ms.dzen.ru

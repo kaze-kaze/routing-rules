@@ -1,0 +1,7 @@
+# name: dev/ubuntu
+# sources: v2fly (MIT)
+# rules: 4
++.ubuntu-touch.io
++.ubuntu.com
++.ubuntu.net
++.ubuntuforums.org

@@ -1,0 +1,11 @@
+# name: upstream/v2fly/gree
+# origin: v2fly:data/gree
+# license: MIT
+# rules: 7
++.gree.cn
++.gree.com
++.gree.com.cn
++.greeyun.com
++.kinghomechina.com
++.tosot.com.cn
++.zhlyen.com

@@ -1,0 +1,5 @@
+# name: network/sslcom
+# sources: v2fly (MIT)
+# rules: 2
++.ssl.com
++.sslcom.cn

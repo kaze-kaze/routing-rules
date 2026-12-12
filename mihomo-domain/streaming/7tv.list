@@ -1,0 +1,5 @@
+# name: streaming/7tv
+# sources: v2fly (MIT)
+# rules: 2
++.7tv.app
++.7tv.io

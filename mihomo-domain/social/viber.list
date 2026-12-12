@@ -1,0 +1,9 @@
+# name: social/viber
+# sources: v2fly (MIT)
+# rules: 6
++.s-bid.rmp.rakuten.com
++.vbcdn.com
++.vbcdn.net
++.viber.co
++.viber.com
++.viber.me

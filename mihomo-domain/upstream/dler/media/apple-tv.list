@@ -1,0 +1,8 @@
+# name: upstream/dler/media/apple-tv
+# origin: dler:Surge/Surge 3/Provider/Media/Apple TV.list
+# license: NONE
+# rules: 4
+np-edge.itunes.apple.com
+play-edge.itunes.apple.com
+uts-api.itunes.apple.com
++.tv.apple.com

@@ -1,0 +1,7 @@
+# name: upstream/v2fly/mafengwo
+# origin: v2fly:data/mafengwo
+# license: MIT
+# rules: 3
++.mafengwo.cn
++.mafengwo.com
++.mafengwo.net

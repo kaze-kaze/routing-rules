@@ -1,0 +1,6 @@
+# name: misc/hcaptcha
+# sources: v2fly (MIT)
+# rules: 3
++.botstop.com
++.hcaptcha.com
++.hcaptchastatus.com

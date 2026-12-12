@@ -1,0 +1,12 @@
+# name: upstream/v2fly/category-remote-control
+# origin: v2fly:data/category-remote-control
+# license: MIT
+# rules: 8
+client-teamviewer-com.trafficmanager.net
+teamviewer.com.cdn.cloudflare.net
++.anydesk.com
++.nomachine.com
++.rustdesk.com
++.teamviewer.cn
++.teamviewer.com
++.teamviewer.us

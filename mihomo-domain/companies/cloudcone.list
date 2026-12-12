@@ -1,0 +1,7 @@
+# name: companies/cloudcone
+# sources: v2fly (MIT)
+# rules: 4
++.clco.cc
++.cloudc.one
++.cloudcone.com
++.cloudcone.net

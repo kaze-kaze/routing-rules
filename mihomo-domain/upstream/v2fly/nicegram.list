@@ -1,0 +1,7 @@
+# name: upstream/v2fly/nicegram
+# origin: v2fly:data/nicegram
+# license: MIT
+# rules: 3
++.adsgram.ai
++.nicegram.app
++.nicegram.cloud

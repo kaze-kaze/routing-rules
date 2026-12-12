@@ -1,0 +1,10 @@
+# name: scholar/cambridge
+# sources: v2fly (MIT)
+# rules: 7
++.cam.ac.uk
++.cambridge.org
++.cambridgedigital.net
++.cambridgemaths.org
++.cambridgeschoolshakespeare.com
++.ccdc.cam.ac.uk
++.dlib.eastview.com

@@ -1,0 +1,6 @@
+# name: network/certum
+# sources: v2fly (MIT)
+# rules: 3
++.certum.pl
++.ocsp-certum.com
++.ocsp-responder.com

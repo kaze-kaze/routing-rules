@@ -1,0 +1,7 @@
+# name: upstream/v2fly/esri
+# origin: v2fly:data/esri
+# license: MIT
+# rules: 3
++.arcgis.com
++.arcgisonline.com
++.esri.com

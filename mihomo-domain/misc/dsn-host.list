@@ -1,0 +1,6 @@
+# name: misc/dsn-host
+# sources: v2fly (MIT)
+# rules: 3
++.ds-servers.com
++.dsn.host
++.dsncdn.net

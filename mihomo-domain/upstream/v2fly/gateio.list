@@ -1,0 +1,12 @@
+# name: upstream/v2fly/gateio
+# origin: v2fly:data/gateio
+# license: MIT
+# rules: 8
++.gate.com
++.gate.io
++.gate.tv
++.gateapi.io
++.gatedata.org
++.gateimg.com
++.gateio.live
++.gateio.services

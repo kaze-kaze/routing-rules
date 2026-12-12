@@ -1,0 +1,7 @@
+# name: upstream/v2fly/zaobao
+# origin: v2fly:data/zaobao
+# license: MIT
+# rules: 3
++.zaobao.com
++.zaobao.com.sg
++.zaobao.sg

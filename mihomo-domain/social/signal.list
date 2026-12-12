@@ -1,0 +1,11 @@
+# name: social/signal
+# sources: v2fly (MIT)
+# rules: 8
++.signal.art
++.signal.group
++.signal.link
++.signal.me
++.signal.org
++.signal.tube
++.signalusers.org
++.whispersystems.org

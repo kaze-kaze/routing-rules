@@ -1,0 +1,7 @@
+# name: upstream/v2fly/strikingly
+# origin: v2fly:data/strikingly
+# license: MIT
+# rules: 3
++.mystrikingly.com
++.strikingly.com
++.strikinglycdn.com

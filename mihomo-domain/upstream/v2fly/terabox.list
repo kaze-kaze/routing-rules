@@ -1,0 +1,11 @@
+# name: upstream/v2fly/terabox
+# origin: v2fly:data/terabox
+# license: MIT
+# rules: 7
++.1024terabox.com
++.bestclouddrive.com
++.freeterabox.com
++.nephobox.com
++.terabox.com
++.terabox1024.com
++.teraboxcdn.com

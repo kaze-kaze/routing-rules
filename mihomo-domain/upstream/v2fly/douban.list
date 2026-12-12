@@ -1,0 +1,7 @@
+# name: upstream/v2fly/douban
+# origin: v2fly:data/douban
+# license: MIT
+# rules: 3
++.douban.com
++.douban.fm
++.doubanio.com

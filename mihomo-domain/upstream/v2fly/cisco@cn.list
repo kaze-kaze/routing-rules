@@ -1,0 +1,8 @@
+# name: upstream/v2fly/cisco@cn
+# origin: v2fly:data/cisco@cn
+# license: MIT
+# rules: 4
++.cisco.cn
++.cisco.com.cn
++.network-auth.cn
++.webex.com.cn

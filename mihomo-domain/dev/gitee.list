@@ -1,0 +1,6 @@
+# name: dev/gitee
+# sources: v2fly (MIT)
+# rules: 3
++.gitee.com
++.gitee.io
++.giteeusercontent.com

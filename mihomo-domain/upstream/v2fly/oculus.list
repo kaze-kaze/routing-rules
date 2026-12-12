@@ -1,0 +1,21 @@
+# name: upstream/v2fly/oculus
+# origin: v2fly:data/oculus
+# license: MIT
+# rules: 17
++.binoculus.com
++.buyoculus.com
++.ocul.us
++.oculus-china.com
++.oculus.com
++.oculus2014.com
++.oculus3d.com
++.oculusblog.com
++.oculusbrand.com
++.oculuscasino.net
++.oculuscdn.com
++.oculusconnect.com
++.oculusdiving.com
++.oculusforbusiness.com
++.oculusrift.com
++.oculusvr.com
++.powersunitedvr.com

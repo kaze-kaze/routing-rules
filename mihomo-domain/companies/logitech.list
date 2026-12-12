@@ -1,0 +1,16 @@
+# name: companies/logitech
+# sources: v2fly (MIT)
+# rules: 13
++.logi.com
++.logicool.co.jp
++.logicoolg.com
++.logitech.biz
++.logitech.com
++.logitech.com.cn
++.logitech.fr
++.logitech.io
++.logitechg.com
++.logitechg.com.cn
++.logitechg.fr
++.logitechio.com.cn
++.worldsfastestgamer.net

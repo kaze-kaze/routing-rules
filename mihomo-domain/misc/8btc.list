@@ -1,0 +1,8 @@
+# name: misc/8btc
+# sources: v2fly (MIT)
+# rules: 5
++.8btc.com
++.bystack.com
++.chainnode.com
++.matpool.com
++.matpool.net

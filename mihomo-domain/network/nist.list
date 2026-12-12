@@ -1,0 +1,5 @@
+# name: network/nist
+# sources: v2fly (MIT)
+# rules: 2
++.nist.gov
++.time.gov

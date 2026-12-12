@@ -1,0 +1,10 @@
+# name: upstream/v2fly/canva
+# origin: v2fly:data/canva
+# license: MIT
+# rules: 6
++.affinity-beta.s3.amazonaws.com
++.affinity-lessons.s3.amazonaws.com
++.affinity.api.serifservices.com
++.affinity.studio
++.canva.com
++.canvastatus.com

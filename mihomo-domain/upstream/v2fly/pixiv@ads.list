@@ -1,0 +1,5 @@
+# name: upstream/v2fly/pixiv@ads
+# origin: v2fly:data/pixiv@ads
+# license: MIT
+# rules: 1
++.ads-pixiv.net

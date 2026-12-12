@@ -1,0 +1,5 @@
+# name: adult/realitykings
+# sources: v2fly (MIT)
+# rules: 2
++.realitykings.com
++.rk.com

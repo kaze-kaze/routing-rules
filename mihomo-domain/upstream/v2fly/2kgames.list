@@ -1,0 +1,10 @@
+# name: upstream/v2fly/2kgames
+# origin: v2fly:data/2kgames
+# license: MIT
+# rules: 6
++.2k.com
++.2kcoretech.online
++.2kct.onl
++.2kgames.com
++.2ksports.com
++.2kweb.online

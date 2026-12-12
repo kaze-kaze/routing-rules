@@ -1,0 +1,9 @@
+# name: upstream/v2fly/metart
+# origin: v2fly:data/metart
+# license: MIT
+# rules: 5
++.metart.com
++.metartnetwork.com
++.metcams.com
++.naiadsystems.com
++.nsimg.net

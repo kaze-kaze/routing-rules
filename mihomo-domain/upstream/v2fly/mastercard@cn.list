@@ -1,0 +1,10 @@
+# name: upstream/v2fly/mastercard@cn
+# origin: v2fly:data/mastercard@cn
+# license: MIT
+# rules: 6
++.mastercard.cn
++.mastercard.com.cn
++.priceless.com.cn
++.pricelessbeijing.cn
++.pricelessbeijing.com.cn
++.travelex.com.cn

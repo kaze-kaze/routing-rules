@@ -1,0 +1,7 @@
+# name: finance/standardchartered
+# sources: v2fly (MIT)
+# rules: 4
+standchartbank.sc.omtrdc.net
+standchartbank.tt.omtrdc.net
++.sc.com
++.standardchartered.com

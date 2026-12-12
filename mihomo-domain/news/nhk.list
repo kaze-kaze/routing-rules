@@ -1,0 +1,7 @@
+# name: news/nhk
+# sources: v2fly (MIT)
+# rules: 4
++.nhk
++.nhk.jp
++.nhk.or.jp
++.nhkworld.jp

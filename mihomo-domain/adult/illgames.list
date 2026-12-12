@@ -1,0 +1,5 @@
+# name: adult/illgames
+# sources: v2fly (MIT)
+# rules: 2
++.illgames.jp
++.japan-illgames.com

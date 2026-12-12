@@ -1,0 +1,6 @@
+# name: finance/n26
+# sources: v2fly (MIT)
+# rules: 3
++.n26.com
++.number26.de
++.tech26.de

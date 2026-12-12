@@ -1,0 +1,16 @@
+# name: upstream/v2fly/anker
+# origin: v2fly:data/anker
+# license: MIT
+# rules: 12
++.anker-in.com
++.anker.com
++.anker.com.cn
++.ankersolix.com
++.ankerwork.cn
++.eufy.com
++.eufycn.com
++.eufylife.com
++.eufymake.com
++.eufymake.com.cn
++.soundcore.com
++.soundcore.com.cn

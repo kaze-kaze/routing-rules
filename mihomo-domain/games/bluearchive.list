@@ -1,0 +1,6 @@
+# name: games/bluearchive
+# sources: v2fly (MIT)
+# rules: 3
++.bluearchive-cn.com
++.bluearchive.jp
++.bluearchive.nexon.com

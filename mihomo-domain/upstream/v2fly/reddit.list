@@ -1,0 +1,16 @@
+# name: upstream/v2fly/reddit
+# origin: v2fly:data/reddit
+# license: MIT
+# rules: 12
++.redd.it
++.reddit.app.link
++.reddit.com
++.reddit.map.fastly.net
++.redditblog.com
++.reddithelp.com
++.redditinc.com
++.redditmail.com
++.redditmedia.com
++.redditspace.com
++.redditstatic.com
++.redditstatus.com

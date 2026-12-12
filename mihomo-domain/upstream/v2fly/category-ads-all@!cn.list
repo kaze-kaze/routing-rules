@@ -1,0 +1,7 @@
+# name: upstream/v2fly/category-ads-all@!cn
+# origin: v2fly:data/category-ads-all@!cn
+# license: MIT
+# rules: 3
++.analytics.tiktok.com
++.dt.dbankcloud.ru
++.htrace.wetvinfo.com

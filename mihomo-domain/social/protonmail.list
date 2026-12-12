@@ -1,0 +1,12 @@
+# name: social/protonmail
+# sources: v2fly (MIT)
+# rules: 9
++.pm.me
++.proton.me
++.protonmail.ch
++.protonmail.com
++.protonstatus.com
++.protontech.ch
++.protonvpn.ch
++.protonvpn.com
++.protonweb.com

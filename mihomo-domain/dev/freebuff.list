@@ -1,0 +1,5 @@
+# name: dev/freebuff
+# sources: v2fly (MIT)
+# rules: 2
++.codebuff.com
++.freebuff.com

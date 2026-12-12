@@ -1,0 +1,5 @@
+# name: network/cdn77
+# sources: v2fly (MIT)
+# rules: 2
++.cdn77.com
++.cdn77.org

@@ -1,0 +1,7 @@
+# name: network/creativecommons
+# sources: v2fly (MIT)
+# rules: 4
++.ccstatic.org
++.creativecommons.engineering
++.creativecommons.org
++.licensebuttons.net

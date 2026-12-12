@@ -1,0 +1,7 @@
+# name: upstream/v2fly/teamspeak
+# origin: v2fly:data/teamspeak
+# license: MIT
+# rules: 3
++.myteamspeak.com
++.teamspeak-services.com
++.teamspeak.com

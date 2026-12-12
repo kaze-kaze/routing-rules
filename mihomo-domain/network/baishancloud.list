@@ -1,0 +1,12 @@
+# name: network/baishancloud
+# sources: v2fly (MIT)
+# rules: 9
++.baishan.com
++.baishancdnx.cn
++.baishancloud.com
++.bsclink.cn
++.qingcdn.com
++.saxyit.com
++.trpcdn.com
++.trpcdn.net
++.yundun.com

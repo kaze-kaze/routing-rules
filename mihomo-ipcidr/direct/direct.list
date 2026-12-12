@@ -1,0 +1,4 @@
+# name: direct/direct
+# sources: dler (NONE), sukka (AGPL-3.0)
+# rules: 1
+100.64.0.0/10

@@ -1,0 +1,10 @@
+# name: upstream/v2fly/hypergryph@!cn
+# origin: v2fly:data/hypergryph@!cn
+# license: MIT
+# rules: 6
++.gryphline.cn
++.gryphline.com
++.gryphline.com.cn
++.gryphline.net
++.hg-cdn.com
++.skport.com

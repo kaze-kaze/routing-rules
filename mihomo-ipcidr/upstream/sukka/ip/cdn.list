@@ -1,0 +1,7 @@
+# name: upstream/sukka/ip/cdn
+# origin: sukka:List/ip/cdn.conf
+# license: AGPL-3.0
+# rules: 3
+162.159.200.1/32
+162.159.200.123/32
+185.199.108.0/22

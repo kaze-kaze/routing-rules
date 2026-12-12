@@ -1,0 +1,8 @@
+# name: network/godaddy
+# sources: v2fly (MIT)
+# rules: 5
++.godaddy
++.godaddy.com
++.godaddy.net
++.wsimg.com
++.x.co

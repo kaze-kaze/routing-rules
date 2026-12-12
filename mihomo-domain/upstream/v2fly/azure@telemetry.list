@@ -1,0 +1,7 @@
+# name: upstream/v2fly/azure@telemetry
+# origin: v2fly:data/azure@telemetry
+# license: MIT
+# rules: 3
+dc.applicationinsights.azure.com
+live.applicationinsights.azure.com
++.in.applicationinsights.azure.com

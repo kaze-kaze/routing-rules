@@ -1,0 +1,5 @@
+# name: dev/segmentfault
+# sources: v2fly (MIT)
+# rules: 2
++.segmentfault.com
++.sifou.com

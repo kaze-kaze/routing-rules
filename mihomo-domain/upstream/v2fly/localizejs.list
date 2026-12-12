@@ -1,0 +1,7 @@
+# name: upstream/v2fly/localizejs
+# origin: v2fly:data/localizejs
+# license: MIT
+# rules: 3
++.localizecdn.com
++.localizejs.com
++.localizestatus.com

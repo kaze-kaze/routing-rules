@@ -1,0 +1,11 @@
+# name: upstream/dler/media/discovery-plus
+# origin: dler:Surge/Surge 3/Provider/Media/Discovery Plus.list
+# license: NONE
+# rules: 7
++.disco-api.com
++.discoveryplus.com
++.fwmrm.net
++.getblueshift.com
++.litix.io
++.mobile-collector.newrelic.com
++.uplynk.com

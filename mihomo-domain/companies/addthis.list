@@ -1,0 +1,6 @@
+# name: companies/addthis
+# sources: v2fly (MIT)
+# rules: 3
++.addthis.com
++.addthiscdn.com
++.addthisedge.com

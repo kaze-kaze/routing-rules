@@ -1,0 +1,11 @@
+# name: dev/hashicorp
+# sources: v2fly (MIT)
+# rules: 8
++.consul.io
++.hashicorp.com
++.nomadproject.io
++.packer.io
++.terraform.io
++.vagrantcloud.com
++.vagrantup.com
++.vaultproject.io

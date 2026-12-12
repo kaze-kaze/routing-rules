@@ -1,0 +1,4 @@
+# name: streaming/dazn
+# sources: dler (NONE), v2fly (MIT)
+# rules: 1
+PROCESS-NAME,com.dazn

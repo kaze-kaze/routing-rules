@@ -1,0 +1,8 @@
+# name: upstream/v2fly/2ch
+# origin: v2fly:data/2ch
+# license: MIT
+# rules: 4
++.2ch.hk
++.2ch.life
++.2ch.org
++.2ch.su

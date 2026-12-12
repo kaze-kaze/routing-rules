@@ -1,0 +1,12 @@
+# name: adult/pornhub
+# sources: dler (NONE), v2fly (MIT)
+# rules: 9
++.gaytube.com
++.phncdn.com
++.phprcdn.com
++.porngub.com
++.pornhub-deutsch.net
++.pornhub.com
++.pornhub.org
++.pornhubapparel.com
++.pornhubpremium.com

@@ -1,0 +1,5 @@
+# name: dev/apipost
+# sources: v2fly (MIT)
+# rules: 2
++.apipost.cn
++.apipost.net

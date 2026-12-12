@@ -1,0 +1,5 @@
+# name: adult/cuinc
+# sources: v2fly (MIT)
+# rules: 2
++.cuinc.oen.tw
++.cuinc.tw

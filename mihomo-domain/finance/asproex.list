@@ -1,0 +1,5 @@
+# name: finance/asproex
+# sources: v2fly (MIT)
+# rules: 2
++.asproex.com
++.asproexapi.com

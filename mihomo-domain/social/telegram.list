@@ -1,0 +1,25 @@
+# name: social/telegram
+# sources: dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
+# rules: 22
++.cdn-telegram.org
++.comments.app
++.contest.com
++.fragment.com
++.graph.org
++.legra.ph
++.quiz.directory
++.t.me
++.tdesktop.com
++.telega.one
++.telegra.ph
++.telegram-cdn.org
++.telegram.dog
++.telegram.me
++.telegram.org
++.telegram.space
++.telesco.pe
++.tg.dev
++.ton.org
++.toncenter.com
++.tx.me
++.usercontent.dev

@@ -1,0 +1,7 @@
+# name: adult/javdb
+# sources: v2fly (MIT)
+# rules: 4
++.jav.app
++.javdb.com
++.jdbimgs.com
++.jdbstatic.com

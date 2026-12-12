@@ -1,0 +1,12 @@
+# name: upstream/dler/media/f1-tv
+# origin: dler:Surge/Surge 3/Provider/Media/F1 TV.list
+# license: NONE
+# rules: 8
+d2n9h2wits23hf.cloudfront.net
+f1prodlive.akamaized.net
+mobile-collector.newrelic.com
++.bitmovin.com
++.f1esports.com
++.f1manager.com
++.f1play.com
++.formula1.com

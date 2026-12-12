@@ -1,0 +1,7 @@
+# name: finance/wisekey
+# sources: v2fly (MIT)
+# rules: 4
++.wisecoin.com
++.wiseid.com
++.wisekey.com
++.wisekey.com.hk

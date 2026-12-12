@@ -1,0 +1,5 @@
+# name: upstream/v2fly/demonoid
+# origin: v2fly:data/demonoid
+# license: MIT
+# rules: 1
++.demonoid.is

@@ -1,0 +1,4 @@
+# name: scholar/zotero
+# sources: v2fly (MIT)
+# rules: 1
++.zotero.org

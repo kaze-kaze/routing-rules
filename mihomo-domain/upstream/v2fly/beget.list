@@ -1,0 +1,18 @@
+# name: upstream/v2fly/beget
+# origin: v2fly:data/beget
+# license: MIT
+# rules: 14
++.beget.app
++.beget.cloud
++.beget.com
++.beget.de
++.beget.email
++.beget.hosting
++.beget.pro
++.beget.ru
++.beget.tech
++.begetcdn.cloud
++.beserver.ru
++.bget.ru
++.sprut.io
++.xn--90aefb9d.xn--p1ai

@@ -1,0 +1,8 @@
+# name: upstream/v2fly/vrzwk
+# origin: v2fly:data/vrzwk
+# license: MIT
+# rules: 4
++.vrzwk.cn
++.vrzwk.com
++.vrzwk.net
++.vrzwk.top

@@ -1,0 +1,5 @@
+# name: companies/musixmatch
+# sources: v2fly (MIT)
+# rules: 2
++.musixmatch.com
++.mxmcdn.net

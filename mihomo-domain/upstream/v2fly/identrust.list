@@ -1,0 +1,7 @@
+# name: upstream/v2fly/identrust
+# origin: v2fly:data/identrust
+# license: MIT
+# rules: 3
++.identrust.co.uk
++.identrust.com
++.identrust.net

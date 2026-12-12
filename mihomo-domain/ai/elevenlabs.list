@@ -1,0 +1,6 @@
+# name: ai/elevenlabs
+# sources: v2fly (MIT)
+# rules: 3
++.elevenlabs.com
++.elevenlabs.io
++.elevenlabsusercontent.com

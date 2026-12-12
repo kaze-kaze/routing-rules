@@ -1,0 +1,6 @@
+# name: scholar/hkedcity
+# sources: v2fly (MIT)
+# rules: 3
++.edcity.hk
++.hkedcity.net
++.hkreadingcity.net

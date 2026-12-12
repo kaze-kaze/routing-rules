@@ -1,0 +1,8 @@
+# name: games/forza
+# sources: v2fly (MIT)
+# rules: 5
+prodforza.blob.core.windows.net
++.forza.net
++.forzamotorsport.net
++.forzaracingchampionship.com
++.forzarc.com

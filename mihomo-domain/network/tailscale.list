@@ -1,0 +1,6 @@
+# name: network/tailscale
+# sources: v2fly (MIT)
+# rules: 3
++.tailscale.com
++.tailscale.io
++.ts.net

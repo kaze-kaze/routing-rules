@@ -1,0 +1,10 @@
+# name: upstream/v2fly/bilibili-game
+# origin: v2fly:data/bilibili-game
+# license: MIT
+# rules: 6
++.bilibiligame.cn
++.bilibiligame.co
++.bilibiligame.net
++.biligame.co
++.biligame.com
++.biligame.net

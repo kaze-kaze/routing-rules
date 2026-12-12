@@ -1,0 +1,9 @@
+# name: dev/python
+# sources: v2fly (MIT)
+# rules: 6
++.pycon.org
++.pypa.io
++.pypi.io
++.pypi.org
++.python.org
++.pythonhosted.org

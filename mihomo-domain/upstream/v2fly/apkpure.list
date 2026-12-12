@@ -1,0 +1,10 @@
+# name: upstream/v2fly/apkpure
+# origin: v2fly:data/apkpure
+# license: MIT
+# rules: 6
++.apkpure.com
++.apkpure.net
++.apkpures.xyz
++.cdnpure.com
++.pureapk.com
++.winudf.com

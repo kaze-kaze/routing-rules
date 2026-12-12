@@ -1,0 +1,5 @@
+# name: upstream/v2fly/test
+# origin: v2fly:data/test
+# license: MIT
+# rules: 1
+test.example.com

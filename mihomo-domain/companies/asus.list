@@ -1,0 +1,7 @@
+# name: companies/asus
+# sources: v2fly (MIT)
+# rules: 4
++.asus.com
++.asus.com.cn
++.asuscloud.com
++.asuswebstorage.com

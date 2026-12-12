@@ -1,0 +1,8 @@
+# name: companies/duolingo
+# sources: v2fly (MIT)
+# rules: 5
++.ads-api.duolingo.com
++.analytics.vpc.duolingo.com
++.duolingo.cn
++.duolingo.com
++.metrics.duolingo.com

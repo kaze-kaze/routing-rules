@@ -1,0 +1,11 @@
+# name: upstream/v2fly/familymart
+# origin: v2fly:data/familymart
+# license: MIT
+# rules: 7
++.famifun.com.tw
++.family.co.jp
++.family.com.tw
++.familymart.com.cn
++.familymart.com.my
++.familymart.com.ph
++.famima.vn

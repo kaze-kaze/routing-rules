@@ -1,0 +1,5 @@
+# name: upstream/v2fly/gravatar
+# origin: v2fly:data/gravatar
+# license: MIT
+# rules: 1
++.gravatar.com

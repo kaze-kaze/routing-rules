@@ -1,0 +1,5 @@
+# name: upstream/v2fly/zotero
+# origin: v2fly:data/zotero
+# license: MIT
+# rules: 1
++.zotero.org

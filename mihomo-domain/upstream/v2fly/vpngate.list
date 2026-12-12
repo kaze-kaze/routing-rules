@@ -1,0 +1,7 @@
+# name: upstream/v2fly/vpngate
+# origin: v2fly:data/vpngate
+# license: MIT
+# rules: 3
++.opengw.net
++.vpngate.jp
++.vpngate.net

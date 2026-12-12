@@ -1,0 +1,8 @@
+# name: upstream/v2fly/supersonic@ads
+# origin: v2fly:data/supersonic@ads
+# license: MIT
+# rules: 4
++.ssacdn.com
++.supersonic.com
++.supersonicads-a.akamaihd.net
++.supersonicads.com

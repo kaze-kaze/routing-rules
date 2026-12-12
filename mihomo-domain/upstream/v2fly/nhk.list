@@ -1,0 +1,8 @@
+# name: upstream/v2fly/nhk
+# origin: v2fly:data/nhk
+# license: MIT
+# rules: 4
++.nhk
++.nhk.jp
++.nhk.or.jp
++.nhkworld.jp

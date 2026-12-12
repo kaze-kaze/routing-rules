@@ -1,0 +1,11 @@
+# name: adult/ehentai
+# sources: v2fly (MIT)
+# rules: 8
++.e-hentai.org
++.ehgt.org
++.ehtracker.org
++.ehwiki.org
++.exhentai.org
++.hath.network
++.hentaiathome.net
++.hentaiverse.org

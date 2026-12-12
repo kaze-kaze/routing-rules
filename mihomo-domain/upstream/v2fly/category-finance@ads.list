@@ -1,0 +1,7 @@
+# name: upstream/v2fly/category-finance@ads
+# origin: v2fly:data/category-finance@ads
+# license: MIT
+# rules: 3
+visor.sberbank.ru
++.ads.sber.ru
++.clickstream.sberbank.ru

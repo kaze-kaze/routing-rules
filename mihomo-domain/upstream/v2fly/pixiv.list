@@ -1,0 +1,15 @@
+# name: upstream/v2fly/pixiv
+# origin: v2fly:data/pixiv
+# license: MIT
+# rules: 11
++.ads-pixiv.net
++.booth.pm
++.fanbox.cc
++.pixiv-recommend.net
++.pixiv.co.jp
++.pixiv.help
++.pixiv.me
++.pixiv.net
++.pixiv.org
++.pixivision.net
++.pximg.net

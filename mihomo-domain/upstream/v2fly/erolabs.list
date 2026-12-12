@@ -1,0 +1,17 @@
+# name: upstream/v2fly/erolabs
+# origin: v2fly:data/erolabs
+# license: MIT
+# rules: 13
++.ero-labs.cloud
++.ero-labs.com
++.ero-labs.fun
++.ero-labs.io
++.ero-labs.net
++.ero-labs.one
++.ero-labs.online
++.ero-labs.site
++.erolabs.cloud
++.erolabs.com
++.erolabs.net
++.erolabs.online
++.erolabsshare.xyz

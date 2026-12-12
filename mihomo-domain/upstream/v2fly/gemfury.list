@@ -1,0 +1,10 @@
+# name: upstream/v2fly/gemfury
+# origin: v2fly:data/gemfury
+# license: MIT
+# rules: 6
++.fury.blog
++.fury.co
++.fury.dev
++.fury.help
++.fury.io
++.gemfury.com

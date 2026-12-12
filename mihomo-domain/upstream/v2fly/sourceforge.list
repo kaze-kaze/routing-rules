@@ -1,0 +1,8 @@
+# name: upstream/v2fly/sourceforge
+# origin: v2fly:data/sourceforge
+# license: MIT
+# rules: 4
++.fsdn.com
++.sf.net
++.sourceforge.com
++.sourceforge.net

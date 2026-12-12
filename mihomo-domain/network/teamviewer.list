@@ -1,0 +1,8 @@
+# name: network/teamviewer
+# sources: v2fly (MIT)
+# rules: 5
+client-teamviewer-com.trafficmanager.net
+teamviewer.com.cdn.cloudflare.net
++.teamviewer.cn
++.teamviewer.com
++.teamviewer.us

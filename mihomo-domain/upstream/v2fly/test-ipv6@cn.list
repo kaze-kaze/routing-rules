@@ -1,0 +1,5 @@
+# name: upstream/v2fly/test-ipv6@cn
+# origin: v2fly:data/test-ipv6@cn
+# license: MIT
+# rules: 1
++.testipv6.cn

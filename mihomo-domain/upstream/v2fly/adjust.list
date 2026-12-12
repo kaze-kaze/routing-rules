@@ -1,0 +1,8 @@
+# name: upstream/v2fly/adjust
+# origin: v2fly:data/adjust
+# license: MIT
+# rules: 4
++.adjust.com
++.adjust.io
++.adjust.net.in
++.adjust.world

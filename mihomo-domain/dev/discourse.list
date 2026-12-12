@@ -1,0 +1,6 @@
+# name: dev/discourse
+# sources: v2fly (MIT)
+# rules: 3
++.discourse-cdn.com
++.discourse.group
++.discourse.org

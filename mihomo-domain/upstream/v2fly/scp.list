@@ -1,0 +1,7 @@
+# name: upstream/v2fly/scp
+# origin: v2fly:data/scp
+# license: MIT
+# rules: 3
++.scp-wiki.net
++.scpdb.org
++.scpwiki.com

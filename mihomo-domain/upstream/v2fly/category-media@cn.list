@@ -1,0 +1,9 @@
+# name: upstream/v2fly/category-media@cn
+# origin: v2fly:data/category-media@cn
+# license: MIT
+# rules: 5
++.cn-cdn1.skymansion.net
++.etnet.com.cn
++.etnetchina.com.cn
++.thetype.cloud
++.tvbc.com.cn

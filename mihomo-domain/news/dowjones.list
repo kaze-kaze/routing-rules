@@ -1,0 +1,7 @@
+# name: news/dowjones
+# sources: v2fly (MIT)
+# rules: 4
++.djreprints.com
++.dowjones.com
++.dowjones.io
++.dowjoneson.com

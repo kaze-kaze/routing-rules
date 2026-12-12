@@ -1,0 +1,7 @@
+# name: games/projectmoon
+# sources: v2fly (MIT)
+# rules: 4
++.limbuscompany.global
++.limbuscompanyapi.com
++.limbuscompanycdn.org
++.projectmoon.studio

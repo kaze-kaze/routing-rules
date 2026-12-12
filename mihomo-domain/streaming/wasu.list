@@ -1,0 +1,9 @@
+# name: streaming/wasu
+# sources: v2fly (MIT)
+# rules: 6
++.aichongzoo.cn
++.hzdtv.tv
++.hzman.net
++.wasu.cn
++.wasu.tv
++.wasumedia.cn

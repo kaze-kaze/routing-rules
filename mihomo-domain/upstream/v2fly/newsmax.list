@@ -1,0 +1,8 @@
+# name: upstream/v2fly/newsmax
+# origin: v2fly:data/newsmax
+# license: MIT
+# rules: 4
++.andysparis.com
++.newsmax.com
++.newsmax.in
++.newsmaxtv.com

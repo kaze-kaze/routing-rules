@@ -1,0 +1,11 @@
+# name: upstream/dler/media/netflix
+# origin: dler:Surge/Surge 3/Provider/Media/Netflix.list
+# license: NONE
+# rules: 7
++.netflix.com
++.netflix.net
++.nflxext.com
++.nflximg.com
++.nflximg.net
++.nflxso.net
++.nflxvideo.net

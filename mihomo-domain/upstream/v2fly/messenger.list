@@ -1,0 +1,8 @@
+# name: upstream/v2fly/messenger
+# origin: v2fly:data/messenger
+# license: MIT
+# rules: 4
++.fbmessenger.com
++.m.me
++.messenger.com
++.nbabot.net

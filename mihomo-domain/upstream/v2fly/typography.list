@@ -1,0 +1,5 @@
+# name: upstream/v2fly/typography
+# origin: v2fly:data/typography
+# license: MIT
+# rules: 1
++.typography.com

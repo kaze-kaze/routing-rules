@@ -1,0 +1,5 @@
+# name: upstream/v2fly/tidelift
+# origin: v2fly:data/tidelift
+# license: MIT
+# rules: 1
++.tidelift.com

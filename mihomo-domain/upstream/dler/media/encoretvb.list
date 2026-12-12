@@ -1,0 +1,7 @@
+# name: upstream/dler/media/encoretvb
+# origin: dler:Surge/Surge 3/Provider/Media/encoreTVB.list
+# license: NONE
+# rules: 3
+content.jwplatform.com
+videos-f.jwpsrv.com
++.encoretvb.com

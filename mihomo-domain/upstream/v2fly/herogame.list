@@ -1,0 +1,9 @@
+# name: upstream/v2fly/herogame
+# origin: v2fly:data/herogame
+# license: MIT
+# rules: 5
++.hero.com
++.heroesports.com
++.herogame.com
++.shyxhy.com
++.yingxiong.com

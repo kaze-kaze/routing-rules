@@ -1,0 +1,5 @@
+# name: dev/bootstrap
+# sources: v2fly (MIT)
+# rules: 2
++.bootstrapcdn.com
++.getbootstrap.com

@@ -1,0 +1,5 @@
+# name: dev/openwrt
+# sources: v2fly (MIT)
+# rules: 2
++.lede-project.org
++.openwrt.org

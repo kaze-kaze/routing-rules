@@ -1,0 +1,8 @@
+# name: scholar/springer
+# sources: v2fly (MIT)
+# rules: 5
++.apress.com
++.springer.com
++.springerlink.com
++.springernature.com
++.wkap.nl

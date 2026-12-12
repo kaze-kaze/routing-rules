@@ -1,0 +1,7 @@
+# name: companies/qwant
+# sources: v2fly (MIT)
+# rules: 4
++.qwant.com
++.qwant.de
++.qwant.fr
++.qwant.it

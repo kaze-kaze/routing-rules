@@ -1,0 +1,7 @@
+# name: dev/sourceforge
+# sources: v2fly (MIT)
+# rules: 4
++.fsdn.com
++.sf.net
++.sourceforge.com
++.sourceforge.net

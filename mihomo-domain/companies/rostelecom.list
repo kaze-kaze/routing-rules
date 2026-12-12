@@ -1,0 +1,16 @@
+# name: companies/rostelecom
+# sources: v2fly (MIT)
+# rules: 13
+sentry.iptv.rt.ru
++.azbukainterneta.ru
++.more.tv
++.o7.com
++.onlime.ru
++.restream-media.net
++.restream.ru
++.rostelecom-rb.ru
++.rostelecom.ru
++.rt.ru
++.wink.am
++.wink.ru
++.xn--e1aapchhekkk.xn--p1ai

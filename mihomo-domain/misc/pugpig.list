@@ -1,0 +1,6 @@
+# name: misc/pugpig
+# sources: v2fly (MIT)
+# rules: 3
++.pugpig-dev.com
++.pugpig-stage.com
++.pugpig.com

@@ -1,0 +1,8 @@
+# name: upstream/v2fly/kuaidi100
+# origin: v2fly:data/kuaidi100
+# license: MIT
+# rules: 4
++.ckd.im
++.kd100.com
++.kuaidi100.com
++.kuaidilab.com

@@ -1,0 +1,7 @@
+# name: upstream/v2fly/ck101
+# origin: v2fly:data/ck101
+# license: MIT
+# rules: 3
++.ck101.com
++.ckcdn.com
++.ckck.fun

@@ -1,0 +1,6 @@
+# name: streaming/ciweimao
+# sources: v2fly (MIT)
+# rules: 3
++.ciweimao.com
++.hbooker.com
++.kuangxiangit.com

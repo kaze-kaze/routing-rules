@@ -1,0 +1,10 @@
+# name: upstream/v2fly/qualcomm@cn
+# origin: v2fly:data/qualcomm@cn
+# license: MIT
+# rules: 6
++.gpsonextra.net
++.izatcloud.net
++.qceventscenter.com.cn
++.qualcomm.cn
++.qualcomm.cn.cdn.cloudflare.net
++.xtracloud.cn

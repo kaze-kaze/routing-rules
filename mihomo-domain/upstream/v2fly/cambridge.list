@@ -1,0 +1,11 @@
+# name: upstream/v2fly/cambridge
+# origin: v2fly:data/cambridge
+# license: MIT
+# rules: 7
++.cam.ac.uk
++.cambridge.org
++.cambridgedigital.net
++.cambridgemaths.org
++.cambridgeschoolshakespeare.com
++.ccdc.cam.ac.uk
++.dlib.eastview.com

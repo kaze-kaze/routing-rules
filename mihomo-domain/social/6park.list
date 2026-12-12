@@ -1,0 +1,10 @@
+# name: social/6park
+# sources: v2fly (MIT)
+# rules: 7
++.6park.com
++.6parkbbs.com
++.6parknews.com
++.cool18.com
++.parkvv.com
++.popo8.com
++.xwbo.com

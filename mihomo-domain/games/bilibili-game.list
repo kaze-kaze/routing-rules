@@ -1,0 +1,9 @@
+# name: games/bilibili-game
+# sources: v2fly (MIT)
+# rules: 6
++.bilibiligame.cn
++.bilibiligame.co
++.bilibiligame.net
++.biligame.co
++.biligame.com
++.biligame.net

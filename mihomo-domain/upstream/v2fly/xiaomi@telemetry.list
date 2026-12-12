@@ -1,0 +1,12 @@
+# name: upstream/v2fly/xiaomi@telemetry
+# origin: v2fly:data/xiaomi@telemetry
+# license: MIT
+# rules: 8
++.data.mistat.india.xiaomi.com
++.data.mistat.intl.xiaomi.com
++.data.mistat.rus.xiaomi.com
++.data.mistat.xiaomi.com
++.logupdate.avlyun.sec.miui.com
++.sentry.d.mi.com
++.sentry.d.xiaomi.net
++.stats.music.xiaomi.com

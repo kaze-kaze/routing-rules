@@ -1,0 +1,5 @@
+# name: upstream/v2fly/category-tech-media@cn
+# origin: v2fly:data/category-tech-media@cn
+# license: MIT
+# rules: 1
++.thetype.cloud

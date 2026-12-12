@@ -1,0 +1,7 @@
+# name: upstream/v2fly/regru
+# origin: v2fly:data/regru
+# license: MIT
+# rules: 3
++.reg.cloud
++.reg.com
++.reg.ru

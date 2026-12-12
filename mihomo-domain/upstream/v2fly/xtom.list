@@ -1,0 +1,16 @@
+# name: upstream/v2fly/xtom
+# origin: v2fly:data/xtom
+# license: MIT
+# rules: 12
++.v.ps
++.vps.hosting
++.xtom.au
++.xtom.com
++.xtom.de
++.xtom.ee
++.xtom.hk
++.xtom.jp
++.xtom.nl
++.xtom.sg
++.xtom.social
++.xtom.us

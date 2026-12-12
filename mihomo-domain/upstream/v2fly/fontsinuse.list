@@ -1,0 +1,5 @@
+# name: upstream/v2fly/fontsinuse
+# origin: v2fly:data/fontsinuse
+# license: MIT
+# rules: 1
++.fontsinuse.com

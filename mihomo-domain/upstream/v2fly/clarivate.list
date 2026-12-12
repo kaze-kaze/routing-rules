@@ -1,0 +1,9 @@
+# name: upstream/v2fly/clarivate
+# origin: v2fly:data/clarivate
+# license: MIT
+# rules: 5
++.clarivate.com
++.isiknowledge.com
++.newisiknowledge.com
++.webofknowledge.com
++.webofscience.com

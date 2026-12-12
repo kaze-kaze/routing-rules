@@ -1,0 +1,6 @@
+# name: adult/jable
+# sources: v2fly (MIT)
+# rules: 3
++.cdnlab.live
++.jable.tv
++.mushroomtrack.com

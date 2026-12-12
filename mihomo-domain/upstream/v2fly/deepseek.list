@@ -1,0 +1,6 @@
+# name: upstream/v2fly/deepseek
+# origin: v2fly:data/deepseek
+# license: MIT
+# rules: 2
++.deepseek.com
++.deepseeksvc.com

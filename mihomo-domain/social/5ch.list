@@ -1,0 +1,6 @@
+# name: social/5ch
+# sources: v2fly (MIT)
+# rules: 3
++.2ch.net
++.5ch.io
++.5ch.net

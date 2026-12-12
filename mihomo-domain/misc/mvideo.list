@@ -1,0 +1,6 @@
+# name: misc/mvideo
+# sources: v2fly (MIT)
+# rules: 3
+mvideo.edna.io
++.acmvid.com
++.mvideo.ru

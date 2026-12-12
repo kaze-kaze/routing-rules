@@ -1,0 +1,5 @@
+# name: news/londonreal
+# sources: v2fly (MIT)
+# rules: 2
++.freedomplatform.tv
++.londonreal.tv

@@ -1,0 +1,12 @@
+# name: companies/razer
+# sources: v2fly (MIT)
+# rules: 9
++.razer.com
++.razerapi.com
++.razerofficial.com
++.razersupport.com
++.razersynapse.com
++.razerzone.com
++.razerzone.jp
++.respawnbyrazer.com
++.rzr.to

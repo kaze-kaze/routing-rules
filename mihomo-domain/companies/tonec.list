@@ -1,0 +1,6 @@
+# name: companies/tonec
+# sources: v2fly (MIT)
+# rules: 3
++.internetdownloadmanager.com
++.registeridm.com
++.tonec.com

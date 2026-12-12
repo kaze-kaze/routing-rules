@@ -1,0 +1,11 @@
+# name: upstream/v2fly/moji
+# origin: v2fly:data/moji
+# license: MIT
+# rules: 7
++.ad.api.moji.com
++.airnut.com
++.moji.com
++.moji001.com
++.moji002.com
++.mojicdn.com
++.mojichina.com

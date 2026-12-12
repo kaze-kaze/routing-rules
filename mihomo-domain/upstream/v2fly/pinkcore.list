@@ -1,0 +1,6 @@
+# name: upstream/v2fly/pinkcore
+# origin: v2fly:data/pinkcore
+# license: MIT
+# rules: 2
++.pinkcore.com
++.pinkcore.net

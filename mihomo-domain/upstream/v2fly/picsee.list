@@ -1,0 +1,10 @@
+# name: upstream/v2fly/picsee
+# origin: v2fly:data/picsee
+# license: MIT
+# rules: 6
++.pics.ee
++.picsee.co
++.picsee.pro
++.pise.pw
++.pros.ee
++.pse.is

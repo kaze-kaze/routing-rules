@@ -1,0 +1,5 @@
+# name: network/isgd
+# sources: v2fly (MIT)
+# rules: 2
++.is.gd
++.v.gd

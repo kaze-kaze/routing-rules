@@ -1,0 +1,6 @@
+# name: life/ymtc
+# sources: v2fly (MIT)
+# rules: 3
++.ymtc.cn
++.ymtc.com
++.ymtc.com.cn

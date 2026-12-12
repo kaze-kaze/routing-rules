@@ -1,0 +1,16 @@
+# name: upstream/v2fly/wenshushu
+# origin: v2fly:data/wenshushu
+# license: MIT
+# rules: 12
++.wenshushu.cn
++.wenshushu.com
++.wenxiaozhan.cn
++.wenxiaozhan.com
++.wenxiaozhan.net
++.wss.cc
++.wss.email
++.wss.ink
++.wss.pet
++.wss.show
++.wss.zone
++.wss1.cn

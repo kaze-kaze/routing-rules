@@ -1,0 +1,7 @@
+# name: upstream/v2fly/termux
+# origin: v2fly:data/termux
+# license: MIT
+# rules: 3
++.termux.com
++.termux.dev
++.termux.org

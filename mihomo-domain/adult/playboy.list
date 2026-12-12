@@ -1,0 +1,6 @@
+# name: adult/playboy
+# sources: v2fly (MIT)
+# rules: 3
++.playboy.com
++.playboy.com.uk
++.playboyplus.com

@@ -1,0 +1,9 @@
+# name: games/bethesda
+# sources: v2fly (MIT)
+# rules: 6
++.beth.games
++.bethesda.net
++.bethesdagamestudios.com
++.bethsoft.com
++.doom.com
++.elderscrolls.com

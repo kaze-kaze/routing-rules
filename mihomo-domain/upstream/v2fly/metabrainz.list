@@ -1,0 +1,12 @@
+# name: upstream/v2fly/metabrainz
+# origin: v2fly:data/metabrainz
+# license: MIT
+# rules: 8
++.acousticbrainz.org
++.bookbrainz.org
++.coverartarchive.org
++.critiquebrainz.org
++.listenbrainz.org
++.messybrainz.org
++.metabrainz.org
++.musicbrainz.org

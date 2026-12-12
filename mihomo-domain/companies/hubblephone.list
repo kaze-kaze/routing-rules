@@ -1,0 +1,5 @@
+# name: companies/hubblephone
+# sources: v2fly (MIT)
+# rules: 2
++.hubblephone.com
++.tsi.ai

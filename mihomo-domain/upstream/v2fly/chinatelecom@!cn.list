@@ -1,0 +1,11 @@
+# name: upstream/v2fly/chinatelecom@!cn
+# origin: v2fly:data/chinatelecom@!cn
+# license: MIT
+# rules: 7
++.chinatelecomglobal.com
++.chinatelecomhk.com
++.ctexcel.ca
++.ctexcel.com
++.ctexcel.com.hk
++.ctexcel.fr
++.ctexcel.us

@@ -1,0 +1,5 @@
+# name: dev/polymer
+# sources: v2fly (MIT)
+# rules: 2
++.polymer-project.org
++.polymerproject.org

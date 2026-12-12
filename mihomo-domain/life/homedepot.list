@@ -1,0 +1,5 @@
+# name: life/homedepot
+# sources: v2fly (MIT)
+# rules: 2
++.homedepot-static.com
++.homedepot.com

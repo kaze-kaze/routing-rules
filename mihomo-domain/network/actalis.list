@@ -1,0 +1,5 @@
+# name: network/actalis
+# sources: v2fly (MIT)
+# rules: 2
++.actalis.com
++.actalis.it

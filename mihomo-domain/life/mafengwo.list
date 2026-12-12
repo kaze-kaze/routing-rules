@@ -1,0 +1,6 @@
+# name: life/mafengwo
+# sources: v2fly (MIT)
+# rules: 3
++.mafengwo.cn
++.mafengwo.com
++.mafengwo.net

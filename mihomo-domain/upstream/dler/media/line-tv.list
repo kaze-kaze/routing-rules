@@ -1,0 +1,7 @@
+# name: upstream/dler/media/line-tv
+# origin: dler:Surge/Surge 3/Provider/Media/Line TV.list
+# license: NONE
+# rules: 3
++.d3c7rimkq79yfu.cloudfront.net
++.linetv.tw
++.profile.line-scdn.net

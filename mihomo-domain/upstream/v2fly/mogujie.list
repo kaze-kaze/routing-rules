@@ -1,0 +1,7 @@
+# name: upstream/v2fly/mogujie
+# origin: v2fly:data/mogujie
+# license: MIT
+# rules: 3
++.mogu.com
++.mogucdn.com
++.mogujie.com

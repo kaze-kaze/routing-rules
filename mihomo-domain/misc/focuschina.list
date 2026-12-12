@@ -1,0 +1,8 @@
+# name: misc/focuschina
+# sources: v2fly (MIT)
+# rules: 5
++.focuschina.com
++.made-in-china.com
++.micstatic.com
++.trademessenger.com
++.vemic.com

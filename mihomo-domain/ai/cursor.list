@@ -1,0 +1,8 @@
+# name: ai/cursor
+# sources: v2fly (MIT)
+# rules: 5
++.cursor-cdn.com
++.cursor.com
++.cursor.sh
++.cursorapi.com
++.cursorvm.com

@@ -1,0 +1,7 @@
+# name: misc/patreon
+# sources: v2fly (MIT)
+# rules: 4
+live-patreon-marketing.pantheonsite.io
++.patreon.com
++.patreoncommunity.com
++.patreonusercontent.com

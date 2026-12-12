@@ -1,0 +1,10 @@
+# name: upstream/v2fly/nikkei
+# origin: v2fly:data/nikkei
+# license: MIT
+# rules: 6
++.nikkei-cnbc.co.jp
++.nikkei.co.jp
++.nikkei.com
++.nikkei.jp
++.nikkei4946.com
++.nikkeibp.co.jp

@@ -1,0 +1,7 @@
+# name: adult/projectpoi
+# sources: v2fly (MIT)
+# rules: 4
++.poi.icu
++.poi6.net
++.poihub.com
++.project-poi.com

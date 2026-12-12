@@ -1,0 +1,8 @@
+# name: upstream/v2fly/didi@!cn
+# origin: v2fly:data/didi@!cn
+# license: MIT
+# rules: 4
++.didi-food.com
++.didiaustralia.blog
++.didiglobal.com
++.didimobility.co.jp

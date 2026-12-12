@@ -1,0 +1,9 @@
+# name: misc/colorfulclouds
+# sources: v2fly (MIT)
+# rules: 6
++.caiyunai.com
++.caiyunapp.com
++.caiyuncdn.com
++.colorfulclouds.com
++.colorfulclouds.net
++.xiaomengai.com

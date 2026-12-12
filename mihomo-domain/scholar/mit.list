@@ -1,0 +1,7 @@
+# name: scholar/mit
+# sources: v2fly (MIT)
+# rules: 4
++.mit
++.mit.edu
++.mit.net
++.mitpressjournals.org

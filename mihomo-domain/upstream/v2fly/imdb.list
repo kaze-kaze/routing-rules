@@ -1,0 +1,9 @@
+# name: upstream/v2fly/imdb
+# origin: v2fly:data/imdb
+# license: MIT
+# rules: 5
++.boxofficemojo.com
++.imdb
++.imdb.com
++.imdb.to
++.media-imdb.com

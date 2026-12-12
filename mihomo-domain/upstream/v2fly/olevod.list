@@ -1,0 +1,13 @@
+# name: upstream/v2fly/olevod
+# origin: v2fly:data/olevod
+# license: MIT
+# rules: 9
++.haiwaikan.com
++.iole.tv
++.olehd.com
++.olelive.com
++.olemovienews.com
++.olevod.com
++.olevod.io
++.olevod.tv
++.olevodtv.com

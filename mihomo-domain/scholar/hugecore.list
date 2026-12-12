@@ -1,0 +1,6 @@
+# name: scholar/hugecore
+# sources: v2fly (MIT)
+# rules: 3
++.hugecore.net
++.mojidict.com
++.shareintelli.com

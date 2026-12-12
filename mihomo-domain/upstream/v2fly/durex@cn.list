@@ -1,0 +1,7 @@
+# name: upstream/v2fly/durex@cn
+# origin: v2fly:data/durex@cn
+# license: MIT
+# rules: 3
++.durex.com.cn
++.durexchina.com.cn
++.lovesexdurex.cn

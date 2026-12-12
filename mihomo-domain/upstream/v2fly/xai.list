@@ -1,0 +1,9 @@
+# name: upstream/v2fly/xai
+# origin: v2fly:data/xai
+# license: MIT
+# rules: 5
++.grok.com
++.grok.x.com
++.grokbot.com
++.grokipedia.com
++.x.ai

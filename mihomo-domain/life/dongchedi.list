@@ -1,0 +1,11 @@
+# name: life/dongchedi
+# sources: v2fly (MIT)
+# rules: 8
++.dcarapi.com
++.dcarimg.com
++.dcarlive.com
++.dcarstatic.com
++.dcarvod.com
++.dcdapp.com
++.dongchedi.com
++.dongchediapp.com

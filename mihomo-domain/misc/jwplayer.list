@@ -1,0 +1,9 @@
+# name: misc/jwplayer
+# sources: v2fly (MIT)
+# rules: 6
++.jwpcdn.com
++.jwplatform.com
++.jwplayer.com
++.jwpltx.com
++.jwpsrv.com
++.longtailvideo.com

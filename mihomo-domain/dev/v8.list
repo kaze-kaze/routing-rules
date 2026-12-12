@@ -1,0 +1,5 @@
+# name: dev/v8
+# sources: v2fly (MIT)
+# rules: 2
++.v8.dev
++.v8project.org

@@ -1,0 +1,9 @@
+# name: games/nikke
+# sources: v2fly (MIT)
+# rules: 6
++.nikke-de.com
++.nikke-en.com
++.nikke-fr.com
++.nikke-jp.com
++.nikke-kr.com
++.nikke-sea.com

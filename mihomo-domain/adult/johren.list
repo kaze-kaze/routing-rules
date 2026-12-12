@@ -1,0 +1,5 @@
+# name: adult/johren
+# sources: v2fly (MIT)
+# rules: 2
++.johren.games
++.johren.net

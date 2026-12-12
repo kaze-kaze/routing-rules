@@ -1,0 +1,6 @@
+# name: upstream/v2fly/fans66
+# origin: v2fly:data/fans66
+# license: MIT
+# rules: 2
++.fans66.tw
++.fansking.tw

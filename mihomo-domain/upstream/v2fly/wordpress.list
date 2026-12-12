@@ -1,0 +1,14 @@
+# name: upstream/v2fly/wordpress
+# origin: v2fly:data/wordpress
+# license: MIT
+# rules: 10
++.videopress.com
++.w.org
++.wordcamp.org
++.wordpress.com
++.wordpress.net
++.wordpress.org
++.wordpress.tv
++.wp-themes.com
++.wp.com
++.wpvip.com

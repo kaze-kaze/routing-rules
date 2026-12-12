@@ -1,0 +1,13 @@
+# name: upstream/v2fly/mdn
+# origin: v2fly:data/mdn
+# license: MIT
+# rules: 9
+mdn.mozillademos.org
++.developer.allizom.org
++.developer.mozilla.org
++.mdn.allizom.net
++.mdn.dev
++.mdn.mozilla.net
++.mdn.mozit.cloud
++.mdnplay.dev
++.mdnyalp.dev

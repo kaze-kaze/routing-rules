@@ -1,0 +1,20 @@
+# name: upstream/v2fly/category-proxy-tunnels
+# origin: v2fly:data/category-proxy-tunnels
+# license: MIT
+# rules: 16
++.equinox.io
++.ngrok-agent.com
++.ngrok-free.app
++.ngrok-free.dev
++.ngrok-free.pizza
++.ngrok.app
++.ngrok.com
++.ngrok.dev
++.ngrok.io
++.ngrok.pizza
++.ngrok.pro
++.pinggy.io
++.pinggy.link
++.tailscale.com
++.tailscale.io
++.ts.net

@@ -1,0 +1,7 @@
+# name: upstream/v2fly/n26
+# origin: v2fly:data/n26
+# license: MIT
+# rules: 3
++.n26.com
++.number26.de
++.tech26.de

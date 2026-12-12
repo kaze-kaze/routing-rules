@@ -1,0 +1,8 @@
+# name: upstream/v2fly/hentaivn
+# origin: v2fly:data/hentaivn
+# license: MIT
+# rules: 4
++.hentaivn.de
++.hentaivn.la
++.hentaivn.net
++.htvncdn.net

@@ -1,0 +1,10 @@
+# name: news/archivetoday
+# sources: v2fly (MIT)
+# rules: 7
++.archive.fo
++.archive.is
++.archive.li
++.archive.md
++.archive.ph
++.archive.today
++.archive.vn

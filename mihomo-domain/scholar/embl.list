@@ -1,0 +1,10 @@
+# name: scholar/embl
+# sources: v2fly (MIT)
+# rules: 7
++.ebi.ac.uk
++.embl-hamburg.de
++.embl.de
++.embl.fr
++.embl.it
++.embl.org
++.emblstatic.net

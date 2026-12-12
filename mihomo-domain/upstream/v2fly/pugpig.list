@@ -1,0 +1,7 @@
+# name: upstream/v2fly/pugpig
+# origin: v2fly:data/pugpig
+# license: MIT
+# rules: 3
++.pugpig-dev.com
++.pugpig-stage.com
++.pugpig.com

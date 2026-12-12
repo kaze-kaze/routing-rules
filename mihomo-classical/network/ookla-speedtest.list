@@ -1,0 +1,4 @@
+# name: network/ookla-speedtest
+# sources: v2fly (MIT)
+# rules: 1
+DOMAIN-REGEX,^speed\.(coe|open)\.ad\.[a-z]{2,6}\.prod\.hosts\.ooklaserver\.net$

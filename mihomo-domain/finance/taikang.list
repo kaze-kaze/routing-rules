@@ -1,0 +1,7 @@
+# name: finance/taikang
+# sources: v2fly (MIT)
+# rules: 4
++.taikang.com
++.taikanglife.com
++.taikangzhijia.com
++.tkhealthcare.com

@@ -1,0 +1,8 @@
+# name: streaming/soundcloud
+# sources: dler (NONE), v2fly (MIT)
+# rules: 5
++.sndcdn.com
++.soundcloud.app.goo.gl
++.soundcloud.cloud
++.soundcloud.com
++.soundcloudmail.com

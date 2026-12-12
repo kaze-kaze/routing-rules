@@ -1,0 +1,6 @@
+# name: finance/fibank
+# sources: v2fly (MIT)
+# rules: 3
++.fibank.bg
++.meawallet.app
++.myfin.bg

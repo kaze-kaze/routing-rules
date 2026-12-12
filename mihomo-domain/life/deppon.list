@@ -1,0 +1,6 @@
+# name: life/deppon
+# sources: v2fly (MIT)
+# rules: 3
++.deppon.com
++.deppon.com.cn
++.dpma.cc

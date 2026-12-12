@@ -1,0 +1,8 @@
+# name: upstream/v2fly/dcard
+# origin: v2fly:data/dcard
+# license: MIT
+# rules: 4
++.dcard.cc
++.dcard.io
++.dcard.link
++.dcard.tw

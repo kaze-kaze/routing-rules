@@ -1,0 +1,11 @@
+# name: streaming/discoveryplus
+# sources: dler (NONE), v2fly (MIT)
+# rules: 8
++.content-ause1-ur-discovery1.uplynk.com
++.disco-api.com
++.discoveryplus.com
++.fwmrm.net
++.getblueshift.com
++.litix.io
++.mobile-collector.newrelic.com
++.uplynk.com

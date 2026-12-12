@@ -1,0 +1,8 @@
+# name: social/hupu
+# sources: v2fly (MIT)
+# rules: 5
++.hoopchina.com.cn
++.hupu.com
++.hupucdn.com
++.shihuo.cn
++.shihuocdn.cn

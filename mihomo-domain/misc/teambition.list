@@ -1,0 +1,6 @@
+# name: misc/teambition
+# sources: v2fly (MIT)
+# rules: 3
++.teambition.com
++.teambition.net
++.teambitionapis.com

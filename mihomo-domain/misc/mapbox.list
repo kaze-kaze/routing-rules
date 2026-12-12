@@ -1,0 +1,5 @@
+# name: misc/mapbox
+# sources: v2fly (MIT)
+# rules: 2
++.mapbox.cn
++.mapbox.com

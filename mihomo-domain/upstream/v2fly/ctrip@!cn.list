@@ -1,0 +1,20 @@
+# name: upstream/v2fly/ctrip@!cn
+# origin: v2fly:data/ctrip@!cn
+# license: MIT
+# rules: 16
++.ak-p.tripcdn.com
++.ak-s-cw.tripcdn.com
++.ak-s.tripcdn.com
++.akatest.tripcdn.com
++.aw-d.tripcdn.com
++.aw-p.tripcdn.com
++.aw-s.tripcdn.com
++.ctrip.co.id
++.ctrip.co.kr
++.ctrip.co.th
++.ctrip.com.hk
++.ctrip.my
++.ctrip.sg
++.ctripbuy.hk
++.hhtravel.com.tw
++.trip.com

@@ -1,0 +1,7 @@
+# name: upstream/v2fly/cnbc
+# origin: v2fly:data/cnbc
+# license: MIT
+# rules: 3
++.cnbc.com
++.cnbccouncils.com
++.cnbcfm.com

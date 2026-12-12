@@ -1,0 +1,6 @@
+# name: streaming/pptv
+# sources: v2fly (MIT)
+# rules: 3
++.pplive.cn
++.pplive.com
++.pptv.com

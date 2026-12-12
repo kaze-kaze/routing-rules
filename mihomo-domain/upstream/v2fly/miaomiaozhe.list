@@ -1,0 +1,6 @@
+# name: upstream/v2fly/miaomiaozhe
+# origin: v2fly:data/miaomiaozhe
+# license: MIT
+# rules: 2
++.miaomiaoz.com
++.miaomiaozhe.com

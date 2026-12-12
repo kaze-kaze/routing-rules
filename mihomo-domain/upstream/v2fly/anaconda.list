@@ -1,0 +1,8 @@
+# name: upstream/v2fly/anaconda
+# origin: v2fly:data/anaconda
+# license: MIT
+# rules: 4
++.anaconda.cloud
++.anaconda.com
++.anaconda.org
++.conda.io

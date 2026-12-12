@@ -1,0 +1,5 @@
+# name: upstream/v2fly/vimeo
+# origin: v2fly:data/vimeo
+# license: MIT
+# rules: 1
+DOMAIN-REGEX,^[0-9]+vod-adaptive\.akamaized\.net$

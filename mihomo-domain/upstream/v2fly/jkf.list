@@ -1,0 +1,9 @@
+# name: upstream/v2fly/jkf
+# origin: v2fly:data/jkf
+# license: MIT
+# rules: 5
++.jkf.net
++.jkface.net
++.jkforum.net
++.jr24h.com
++.jvid.com

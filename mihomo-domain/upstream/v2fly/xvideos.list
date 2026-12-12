@@ -1,0 +1,9 @@
+# name: upstream/v2fly/xvideos
+# origin: v2fly:data/xvideos
+# license: MIT
+# rules: 5
++.xv-ru.com
++.xvideos-ar.com
++.xvideos-cdn.com
++.xvideos-india.com
++.xvideos.com

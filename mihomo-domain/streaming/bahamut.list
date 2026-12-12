@@ -1,0 +1,9 @@
+# name: streaming/bahamut
+# sources: dler (NONE), v2fly (MIT)
+# rules: 6
+bahamut.akamaized.net
+gamer-cds.cdn.hinet.net
+gamer2-cds.cdn.hinet.net
++.bahamut.akamaized.net
++.bahamut.com.tw
++.gamer.com.tw

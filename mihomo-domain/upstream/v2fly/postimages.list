@@ -1,0 +1,6 @@
+# name: upstream/v2fly/postimages
+# origin: v2fly:data/postimages
+# license: MIT
+# rules: 2
++.postimages.org
++.postimg.cc

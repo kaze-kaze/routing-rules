@@ -1,0 +1,9 @@
+# name: upstream/v2fly/symantec-pki
+# origin: v2fly:data/symantec-pki
+# license: MIT
+# rules: 5
++.pki.symantec.com
++.symauth.com
++.symcb.com
++.symcd.com
++.ws.symantec.com

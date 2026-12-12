@@ -1,0 +1,8 @@
+# name: network/buypass
+# sources: v2fly (MIT)
+# rules: 5
++.buypass-ssl.com
++.buypass.com
++.buypass.no
++.buypass.se
++.minid.no

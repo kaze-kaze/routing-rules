@@ -1,0 +1,7 @@
+# name: upstream/dler/media/youku
+# origin: dler:Surge/Surge 3/Provider/Media/Youku.list
+# license: NONE
+# rules: 3
++.soku.com
++.ykimg.com
++.youku.com

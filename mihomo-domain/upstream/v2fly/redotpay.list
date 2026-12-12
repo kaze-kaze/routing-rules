@@ -1,0 +1,9 @@
+# name: upstream/v2fly/redotpay
+# origin: v2fly:data/redotpay
+# license: MIT
+# rules: 5
++.pod-15-sunco-ws.zendesk.com
++.redotpay.com
++.redotpay.zendesk.com
++.rp-static-apne1.s3.ap-northeast-1.amazonaws.com
++.xhpjc6-cdn-settings.appsflyersdk.com

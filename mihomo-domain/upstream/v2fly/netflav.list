@@ -1,0 +1,7 @@
+# name: upstream/v2fly/netflav
+# origin: v2fly:data/netflav
+# license: MIT
+# rules: 3
++.netflav.com
++.netflav1.com
++.netflav5.com

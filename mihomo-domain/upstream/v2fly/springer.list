@@ -1,0 +1,9 @@
+# name: upstream/v2fly/springer
+# origin: v2fly:data/springer
+# license: MIT
+# rules: 5
++.apress.com
++.springer.com
++.springerlink.com
++.springernature.com
++.wkap.nl

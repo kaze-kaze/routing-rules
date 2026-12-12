@@ -1,0 +1,14 @@
+# name: upstream/v2fly/mainichi
+# origin: v2fly:data/mainichi
+# license: MIT
+# rules: 10
++.machigoto.jp
++.mainichi-athletepartners.jp
++.mainichi.jp
++.mainichibooks.com
++.meijinsen.jp
++.mirailab.tech
++.mottainai.info
++.newsgawakaru.com
++.sponichi.co.jp
++.weekly-economist.com

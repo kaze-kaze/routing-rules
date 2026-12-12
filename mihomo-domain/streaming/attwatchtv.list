@@ -1,0 +1,8 @@
+# name: streaming/attwatchtv
+# sources: v2fly (MIT)
+# rules: 5
++.att.tv
++.atttvnow.com
++.attwatchtv.com
++.dtvce.com
++.nettyinternet.com

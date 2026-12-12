@@ -1,0 +1,5 @@
+# name: news/ltn
+# sources: v2fly (MIT)
+# rules: 2
++.ltn.com.tw
++.yes123.com.tw

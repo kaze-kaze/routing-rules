@@ -1,0 +1,7 @@
+# name: misc/bjyouth
+# sources: v2fly (MIT)
+# rules: 4
++.bjyouth.gov.cn
++.bjyouth.net
++.sqqnh.cn
++.sqqnh.org

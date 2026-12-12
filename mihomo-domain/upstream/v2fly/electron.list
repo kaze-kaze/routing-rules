@@ -1,0 +1,5 @@
+# name: upstream/v2fly/electron
+# origin: v2fly:data/electron
+# license: MIT
+# rules: 1
++.electronjs.org

@@ -1,0 +1,14 @@
+# name: upstream/dler/media/bilibili
+# origin: dler:Surge/Surge 3/Provider/Media/Bilibili.list
+# license: NONE
+# rules: 10
+upos-hz-mirrorakam.akamaized.net
++.acg.tv
++.acgvideo.com
++.b23.tv
++.biliapi.com
++.biliapi.net
++.bilibili.com
++.bilibili.tv
++.bilivideo.com
++.hdslb.com

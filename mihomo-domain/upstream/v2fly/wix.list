@@ -1,0 +1,13 @@
+# name: upstream/v2fly/wix
+# origin: v2fly:data/wix
+# license: MIT
+# rules: 9
++.editorx.com
++.parastorage.com
++.wix-code.com
++.wix.com
++.wixanswers.com
++.wixapps.net
++.wixmp.com
++.wixsite.com
++.wixstatic.com

@@ -1,0 +1,6 @@
+# name: adult/kemono
+# sources: v2fly (MIT)
+# rules: 3
++.kemono.cr
++.kemono.party
++.kemono.su

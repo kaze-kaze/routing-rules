@@ -1,0 +1,5 @@
+# name: upstream/v2fly/category-container
+# origin: v2fly:data/category-container
+# license: MIT
+# rules: 1
+DOMAIN-REGEX,.+\.dkr\.ecr\.[^\.]+\.amazonaws\.com$

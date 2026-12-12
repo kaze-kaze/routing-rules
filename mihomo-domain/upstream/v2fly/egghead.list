@@ -1,0 +1,5 @@
+# name: upstream/v2fly/egghead
+# origin: v2fly:data/egghead
+# license: MIT
+# rules: 1
++.egghead.io

@@ -1,0 +1,8 @@
+# name: streaming/abc
+# sources: dler (NONE), v2fly (MIT)
+# rules: 5
++.abc-studios.com
++.abc.com
++.abcnews.com
++.edgedatg.com
++.go.com

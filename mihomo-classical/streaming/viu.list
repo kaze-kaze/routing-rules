@@ -1,0 +1,4 @@
+# name: streaming/viu
+# sources: dler (NONE), v2fly (MIT)
+# rules: 1
+DOMAIN-REGEX,^ewcdn[0-9]+\.nowe\.com$

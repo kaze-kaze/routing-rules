@@ -1,0 +1,12 @@
+# name: upstream/v2fly/beisen
+# origin: v2fly:data/beisen
+# license: MIT
+# rules: 8
++.beisen.cn
++.beisen.com
++.beisenapp.com
++.beisencloud.com
++.beisenpaas.com
++.bsurl.cc
++.bsurl.cn
++.zhiye.com

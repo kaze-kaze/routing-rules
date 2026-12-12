@@ -1,0 +1,6 @@
+# name: misc/jianshu
+# sources: v2fly (MIT)
+# rules: 3
++.jianshu.com
++.jianshu.io
++.jianshuapi.com

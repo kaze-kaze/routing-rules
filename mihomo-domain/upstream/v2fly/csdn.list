@@ -1,0 +1,20 @@
+# name: upstream/v2fly/csdn
+# origin: v2fly:data/csdn
+# license: MIT
+# rules: 16
++.atomgit.com
++.codechina.net
++.csdn.com
++.csdn.net
++.csdn.net.cn
++.csdnimg.cn
++.csto.com
++.datasea.cn
++.gitbook.cn
++.gitchat.cn
++.gitcode.com
++.gitcode.net
++.iteye.com
++.kaifayun.com
++.programmer.com.cn
++.programmer.net.cn

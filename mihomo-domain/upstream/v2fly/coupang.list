@@ -1,0 +1,6 @@
+# name: upstream/v2fly/coupang
+# origin: v2fly:data/coupang
+# license: MIT
+# rules: 2
++.coupang.com
++.coupangcdn.com

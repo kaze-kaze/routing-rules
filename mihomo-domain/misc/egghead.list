@@ -1,0 +1,4 @@
+# name: misc/egghead
+# sources: v2fly (MIT)
+# rules: 1
++.egghead.io

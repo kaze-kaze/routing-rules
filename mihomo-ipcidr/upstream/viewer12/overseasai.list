@@ -1,0 +1,6 @@
+# name: upstream/viewer12/overseasai
+# origin: viewer12:rule/Surge/OverseasAI/OverseasAI.list
+# license: GPL-2.0
+# rules: 2
+24.199.123.28/32
+64.23.132.171/32

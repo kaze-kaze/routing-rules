@@ -1,0 +1,6 @@
+# name: social/mixi
+# sources: v2fly (MIT)
+# rules: 3
++.mixi.co.jp
++.mixi.jp
++.mixi.net

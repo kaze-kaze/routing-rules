@@ -1,0 +1,12 @@
+# name: upstream/v2fly/limelight
+# origin: v2fly:data/limelight
+# license: MIT
+# rules: 8
++.delvenetworks.com
++.limelight.com
++.lldns.net
++.llnw-trials.com
++.llnw.com
++.llnw.net
++.llnwd.net
++.llnwi.net

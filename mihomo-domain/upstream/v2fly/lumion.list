@@ -1,0 +1,10 @@
+# name: upstream/v2fly/lumion
+# origin: v2fly:data/lumion
+# license: MIT
+# rules: 6
++.lumion-la.com
++.lumion.com
++.lumion3d.com.my
++.lumion3d.net
++.lumiontech.net
++.mylumion.com

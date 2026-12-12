@@ -24,12 +24,20 @@
 
 某个软件表达不了的规则类型，不会写进它的文件。下面是所有规则集加起来少了多少条。
 
+`mihomo-domain`、`mihomo-ipcidr`、`mihomo-classical` 是 Clash 的拆分文件，三个合起来是一份规则集；三个文件都放不下的规则记在 `mihomo-classical` 下；上游把同一个网段带和不带 `no-resolve` 各写了一行的，纯网段文件里只有一行，少掉的那行记在 `mihomo-ipcidr` 下。
+
 | 软件 | 类型 | 条数 |
 |---|---|---|
 | surge | DOMAIN-REGEX | 777 |
 | mihomo | USER-AGENT | 271 |
 | mihomo | URL-REGEX | 8 |
 | mihomo | AND | 53 |
+| mihomo-domain | — | 0 |
+| mihomo-ipcidr | — | 0 |
+| mihomo-classical | PROCESS-NAME | 2 |
+| mihomo-classical | USER-AGENT | 271 |
+| mihomo-classical | URL-REGEX | 8 |
+| mihomo-classical | AND | 53 |
 | sing-box | IP-ASN | 21 |
 | sing-box | PROCESS-NAME | 2 |
 | sing-box | USER-AGENT | 271 |
@@ -43,12 +51,15 @@
 
 ## 各软件没有对应文件的规则集数
 
-一条规则都表达不了的规则集，不给这个软件生成文件。
+一条规则都表达不了的规则集，不给这个软件生成文件。Clash 的三个拆分文件例外：每份规则集都有，没有规则的也生成，文件里只有开头的注释，比如只有 `USER-AGENT` 规则的规则集，三个拆分文件都是 0 条。
 
 | 软件 | 规则集数 |
 |---|---|
 | surge | 9 |
 | mihomo | 4 |
+| mihomo-domain | 0 |
+| mihomo-ipcidr | 0 |
+| mihomo-classical | 0 |
 | sing-box | 4 |
 | xray | 4 |
 

@@ -1,0 +1,6 @@
+# name: streaming/bamtech
+# sources: v2fly (MIT)
+# rules: 3
++.bamgrid.com
++.bamtech.net
++.dmed.technology

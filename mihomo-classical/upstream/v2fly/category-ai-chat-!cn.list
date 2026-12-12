@@ -1,0 +1,5 @@
+# name: upstream/v2fly/category-ai-chat-!cn
+# origin: v2fly:data/category-ai-chat-!cn
+# license: MIT
+# rules: 1
+DOMAIN-REGEX,^chatgpt-async-webps-prod-\S+-\d+\.webpubsub\.azure\.com$

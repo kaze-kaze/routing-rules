@@ -1,0 +1,9 @@
+# name: upstream/v2fly/category-food-cn@cn
+# origin: v2fly:data/category-food-cn@cn
+# license: MIT
+# rules: 5
++.4008-517-517.cn
++.mcd.cn
++.mcdchina.net
++.mcdonalds.com.cn
++.starbucks.com.cn

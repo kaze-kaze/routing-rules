@@ -1,0 +1,11 @@
+# name: upstream/v2fly/archivetoday
+# origin: v2fly:data/archivetoday
+# license: MIT
+# rules: 7
++.archive.fo
++.archive.is
++.archive.li
++.archive.md
++.archive.ph
++.archive.today
++.archive.vn

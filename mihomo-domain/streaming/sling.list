@@ -1,0 +1,8 @@
+# name: streaming/sling
+# sources: v2fly (MIT)
+# rules: 5
++.dishworld.com
++.movenetworks.com
++.movetv.com
++.sling.com
++.slinginternational.com

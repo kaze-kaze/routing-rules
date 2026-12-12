@@ -1,0 +1,5 @@
+# name: upstream/v2fly/category-forums@telemetry
+# origin: v2fly:data/category-forums@telemetry
+# license: MIT
+# rules: 1
++.log.dzen.ru

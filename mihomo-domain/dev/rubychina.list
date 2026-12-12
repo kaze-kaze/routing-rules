@@ -1,0 +1,5 @@
+# name: dev/rubychina
+# sources: v2fly (MIT)
+# rules: 2
++.ruby-china.org
++.rubyconfchina.org

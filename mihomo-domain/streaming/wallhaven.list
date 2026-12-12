@@ -1,0 +1,5 @@
+# name: streaming/wallhaven
+# sources: v2fly (MIT)
+# rules: 2
++.wallhaven.cc
++.whvn.cc

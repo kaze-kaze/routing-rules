@@ -1,0 +1,4 @@
+# name: games/mihoyo
+# sources: dler (NONE), v2fly (MIT)
+# rules: 1
+DOMAIN-REGEX,^.+-mihayo\.akamaized\.net$

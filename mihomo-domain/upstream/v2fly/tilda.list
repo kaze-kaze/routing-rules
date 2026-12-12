@@ -1,0 +1,10 @@
+# name: upstream/v2fly/tilda
+# origin: v2fly:data/tilda
+# license: MIT
+# rules: 6
++.tilda.cc
++.tilda.ru
++.tilda.ws
++.tildaapi.com
++.tildacdn.com
++.tildacdn.net

@@ -1,0 +1,12 @@
+# name: upstream/v2fly/mucinex
+# origin: v2fly:data/mucinex
+# license: MIT
+# rules: 8
++.mucinex.ca
++.mucinex.cn
++.mucinex.co.nz
++.mucinex.com
++.mucinex.com.cn
++.mucinex.net
++.mucinex.tv
++.mucinexprofessional.com

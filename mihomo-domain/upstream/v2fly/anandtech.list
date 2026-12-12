@@ -1,0 +1,5 @@
+# name: upstream/v2fly/anandtech
+# origin: v2fly:data/anandtech
+# license: MIT
+# rules: 1
++.anandtech.com

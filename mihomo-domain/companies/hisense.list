@@ -1,0 +1,11 @@
+# name: companies/hisense
+# sources: v2fly (MIT)
+# rules: 8
++.hisense-home.com
++.hisense.com
++.hisensehitachi.com
++.hisensekf.com
++.hismarttv.com
++.juhaokan.org
++.ronshen.com.cn
++.vidda.tv

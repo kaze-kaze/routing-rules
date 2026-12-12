@@ -1,0 +1,7 @@
+# name: upstream/v2fly/cnki
+# origin: v2fly:data/cnki
+# license: MIT
+# rules: 3
++.chndoi.org
++.cnki.com.cn
++.cnki.net

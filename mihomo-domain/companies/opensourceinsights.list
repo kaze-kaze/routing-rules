@@ -1,0 +1,7 @@
+# name: companies/opensourceinsights
+# sources: v2fly (MIT)
+# rules: 4
++.deps.dev
++.deps.info
++.opensourceinsight.dev
++.opensourceinsights.dev

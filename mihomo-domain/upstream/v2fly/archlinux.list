@@ -1,0 +1,10 @@
+# name: upstream/v2fly/archlinux
+# origin: v2fly:data/archlinux
+# license: MIT
+# rules: 6
++.archlinux.de
++.archlinux.org
++.archlinux.page
++.archlinuxarm.org
++.archlinuxcn.org
++.pkgbuild.com

@@ -1,0 +1,12 @@
+# name: upstream/v2fly/libgen
+# origin: v2fly:data/libgen
+# license: MIT
+# rules: 8
++.gen.lib.rus.ec
++.libgen.fun
++.libgen.is
++.libgen.life
++.libgen.me
++.libgen.rs
++.libgen.st
++.library.lol

@@ -1,0 +1,5 @@
+# name: upstream/v2fly/category-ip-geo-detect@!cn
+# origin: v2fly:data/category-ip-geo-detect@!cn
+# license: MIT
+# rules: 1
++.myip.la

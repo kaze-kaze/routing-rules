@@ -1,0 +1,5 @@
+# name: scholar/yuketang
+# sources: v2fly (MIT)
+# rules: 2
++.rainclassroom.com
++.yuketang.cn

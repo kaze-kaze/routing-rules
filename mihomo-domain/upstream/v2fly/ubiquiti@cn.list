@@ -1,0 +1,11 @@
+# name: upstream/v2fly/ubiquiti@cn
+# origin: v2fly:data/ubiquiti@cn
+# license: MIT
+# rules: 7
++.amplifi.com.cn
++.frontrow.com.cn
++.ubnt.com
++.ubnt.com.cn
++.ui.com.cn
++.uum.com.cn
++.uwn.com

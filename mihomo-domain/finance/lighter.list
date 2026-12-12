@@ -1,0 +1,6 @@
+# name: finance/lighter
+# sources: v2fly (MIT)
+# rules: 3
++.lighter.exchange
++.lighter.xyz
++.zklighter.elliot.ai

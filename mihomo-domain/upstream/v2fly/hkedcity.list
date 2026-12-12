@@ -1,0 +1,7 @@
+# name: upstream/v2fly/hkedcity
+# origin: v2fly:data/hkedcity
+# license: MIT
+# rules: 3
++.edcity.hk
++.hkedcity.net
++.hkreadingcity.net

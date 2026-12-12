@@ -1,0 +1,11 @@
+# name: upstream/v2fly/pinduoduo
+# origin: v2fly:data/pinduoduo
+# license: MIT
+# rules: 7
++.pddcdn.com
++.pddim.com
++.pddpic.com
++.pddugc.com
++.pinduoduo.com
++.pinduoduo.net
++.yangkeduo.com

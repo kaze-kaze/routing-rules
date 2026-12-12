@@ -1,0 +1,6 @@
+# name: scholar/cas
+# sources: v2fly (MIT)
+# rules: 3
++.csdl.ac.cn
++.iscas.ac.cn
++.las.ac.cn

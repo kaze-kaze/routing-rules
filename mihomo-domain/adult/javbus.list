@@ -1,0 +1,6 @@
+# name: adult/javbus
+# sources: v2fly (MIT)
+# rules: 3
++.javbus.com
++.javbus22.com
++.javcdn.cc

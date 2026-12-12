@@ -1,0 +1,11 @@
+# name: upstream/v2fly/rockstar
+# origin: v2fly:data/rockstar
+# license: MIT
+# rules: 7
+gamedownloads-rockstargames-com.akamaized.net
+media-rockstargames-com.akamaized.net
+videos-rockstargames-com.akamaized.net
++.rockstargames.com
++.rockstarnorth.com
++.rsg.ms
++.rsg.sc

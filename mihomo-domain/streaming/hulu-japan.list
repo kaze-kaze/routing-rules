@@ -1,0 +1,8 @@
+# name: streaming/hulu-japan
+# sources: dler (NONE)
+# rules: 5
++.happyon.jp
++.hulu.jp
++.prod.hjholdings.tv
++.streaks.jp
++.yb.uncn.jp

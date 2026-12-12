@@ -1,0 +1,8 @@
+# name: upstream/v2fly/pubg
+# origin: v2fly:data/pubg
+# license: MIT
+# rules: 4
+pubg1.battleye.com
++.kraftonde.com
++.playbattlegrounds.com
++.pubg.com

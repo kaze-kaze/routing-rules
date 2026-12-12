@@ -1,0 +1,7 @@
+# name: misc/disqus
+# sources: v2fly (MIT)
+# rules: 4
++.disq.us
++.disqus.com
++.disquscdn.com
++.disqusservice.com

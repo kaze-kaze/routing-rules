@@ -1,0 +1,6 @@
+# name: network/telekom
+# sources: v2fly (MIT)
+# rules: 3
++.telekom.com
++.telekom.de
++.telesec.de

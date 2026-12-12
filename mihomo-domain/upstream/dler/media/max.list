@@ -1,0 +1,21 @@
+# name: upstream/dler/media/max
+# origin: dler:Surge/Surge 3/Provider/Media/Max.list
+# license: NONE
+# rules: 17
+app-analytics-services.com
+kpck4q-launches.appsflyersdk.com
+kpck4q-skadsdkless.appsflyersdk.com
+o0137140.ingest.us.sentry.io
+out053a3bejgh7t0phqa0csou.litix.io
+sdk.iad-01.braze.com
++.arkoselabs.com
++.branch.io
++.brightline.tv
++.cdn.turner.com
++.discomax.com
++.hbo.com
++.hbomax.com
++.max.com
++.ngtv.io
++.pypestream.com
++.warnermediacdn.com

@@ -1,0 +1,6 @@
+# name: scholar/cnki
+# sources: v2fly (MIT)
+# rules: 3
++.chndoi.org
++.cnki.com.cn
++.cnki.net

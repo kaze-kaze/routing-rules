@@ -1,0 +1,11 @@
+# name: network/limelight
+# sources: v2fly (MIT)
+# rules: 8
++.delvenetworks.com
++.limelight.com
++.lldns.net
++.llnw-trials.com
++.llnw.com
++.llnw.net
++.llnwd.net
++.llnwi.net

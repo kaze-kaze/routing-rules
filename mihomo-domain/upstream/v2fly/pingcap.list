@@ -1,0 +1,11 @@
+# name: upstream/v2fly/pingcap
+# origin: v2fly:data/pingcap
+# license: MIT
+# rules: 7
++.asktug.com
++.pingcap.cn
++.pingcap.com
++.tidb.ai
++.tidb.net
++.tidbcloud.com
++.tikv.org

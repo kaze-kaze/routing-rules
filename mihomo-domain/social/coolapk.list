@@ -1,0 +1,6 @@
+# name: social/coolapk
+# sources: v2fly (MIT)
+# rules: 3
++.coolapk.com
++.coolapkmarket.com
++.coolapkmarket.net

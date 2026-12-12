@@ -1,0 +1,50 @@
+# name: upstream/sukka/non_ip/domestic_cdn
+# origin: sukka:List/non_ip/domestic_cdn.conf
+# license: AGPL-3.0
+# rules: 46
+7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
+app.jianguoyun.com
+c.weixin.com
+comet.jianguoyun.com
+longcloud.weixin.com
+mediastatic.tencent-cloud.com
+ntp.aliyun.com
+ntp1.aliyun.com
+ntp2.aliyun.com
+ntp3.aliyun.com
+ntp4.aliyun.com
+ntp5.aliyun.com
+ntp6.aliyun.com
+ntp7.aliyun.com
+registry.npmmirror.com
+shortcloud.weixin.com
+szilinklong.weixin.com
+szilinkshort.weixin.com
+time.xtracloud.net
+www.weixin.com
++.360buyimg.com
++.ali-safety-video.acfun.cn
++.alicdn.com
++.alipayobjects.com
++.biliimg.com
++.bilivideo.com
++.cloud.tencent.com
++.fp.ps.netease.com
++.goproxy.cn
++.gtimg.com
++.hdslb.com
++.music.126.net
++.qhimg.com
++.qhimgs.com
++.qhres.com
++.qhres2.com
++.qlogo.cn
++.qpic.cn
++.res.netease.com
++.shangri-la.com
++.sinaimg.cn
++.sinaimg.com
++.tbcdn.cn
++.tx-safety-video.acfun.cn
++.video.qq.com
++.zhimg.com

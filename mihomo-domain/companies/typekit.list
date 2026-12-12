@@ -1,0 +1,5 @@
+# name: companies/typekit
+# sources: v2fly (MIT)
+# rules: 2
++.typekit.com
++.typekit.net

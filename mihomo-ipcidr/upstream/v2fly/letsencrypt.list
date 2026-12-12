@@ -1,0 +1,4 @@
+# name: upstream/v2fly/letsencrypt
+# origin: v2fly:data/letsencrypt
+# license: MIT
+# rules: 0

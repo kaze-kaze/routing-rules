@@ -1,0 +1,5 @@
+# name: streaming/dandanzan
+# sources: v2fly (MIT)
+# rules: 2
++.dandanzan.cc
++.nunuyy.cc

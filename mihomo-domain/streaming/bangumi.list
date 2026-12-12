@@ -1,0 +1,6 @@
+# name: streaming/bangumi
+# sources: v2fly (MIT)
+# rules: 3
++.bangumi.tv
++.bgm.tv
++.chii.in

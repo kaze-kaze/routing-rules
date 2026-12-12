@@ -1,0 +1,7 @@
+# name: upstream/v2fly/mvideo
+# origin: v2fly:data/mvideo
+# license: MIT
+# rules: 3
+mvideo.edna.io
++.acmvid.com
++.mvideo.ru

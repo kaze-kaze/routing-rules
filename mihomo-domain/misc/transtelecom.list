@@ -1,0 +1,11 @@
+# name: misc/transtelecom
+# sources: v2fly (MIT)
+# rules: 8
++.baikal-ttk.ru
++.kttk.ru
++.myttk.ru
++.sakhttk.ru
++.ttc-net.ru
++.ttk.ru
++.ttkdv.ru
++.zsttk.net

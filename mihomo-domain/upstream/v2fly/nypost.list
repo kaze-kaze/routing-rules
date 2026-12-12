@@ -1,0 +1,7 @@
+# name: upstream/v2fly/nypost
+# origin: v2fly:data/nypost
+# license: MIT
+# rules: 3
++.nypost.com
++.nypost.help
++.nypostreprints.com

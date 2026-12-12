@@ -1,0 +1,10 @@
+# name: upstream/v2fly/aliyun-drive
+# origin: v2fly:data/aliyun-drive
+# license: MIT
+# rules: 6
++.alicloudccp.com
++.alipan.com
++.aliyundrive.cloud
++.aliyundrive.com
++.aliyundrive.net
++.yunpan.aliyun.com

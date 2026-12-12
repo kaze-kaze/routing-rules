@@ -1,0 +1,5 @@
+# name: upstream/v2fly/quantil
+# origin: v2fly:data/quantil
+# license: MIT
+# rules: 1
++.quantil.com

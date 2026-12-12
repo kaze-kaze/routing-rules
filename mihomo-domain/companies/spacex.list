@@ -1,0 +1,5 @@
+# name: companies/spacex
+# sources: v2fly (MIT)
+# rules: 2
++.spacex.com
++.starlink.com

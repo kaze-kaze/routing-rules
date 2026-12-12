@@ -1,0 +1,7 @@
+# name: games/pubg
+# sources: v2fly (MIT)
+# rules: 4
+pubg1.battleye.com
++.kraftonde.com
++.playbattlegrounds.com
++.pubg.com

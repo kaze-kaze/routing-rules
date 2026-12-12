@@ -1,0 +1,4 @@
+# name: misc/pingpe
+# sources: v2fly (MIT)
+# rules: 1
++.ping.pe

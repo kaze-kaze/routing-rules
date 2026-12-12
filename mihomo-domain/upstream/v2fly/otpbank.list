@@ -1,0 +1,16 @@
+# name: upstream/v2fly/otpbank
+# origin: v2fly:data/otpbank
+# license: MIT
+# rules: 12
++.ckb.me
++.dskbank.bg
++.ipotekabank.uz
++.mobiasbanca.md
++.otpbank.al
++.otpbank.com.ua
++.otpbank.hu
++.otpbank.ru
++.otpbanka.hr
++.otpbanka.rs
++.otpbanka.si
++.otpgroup.info

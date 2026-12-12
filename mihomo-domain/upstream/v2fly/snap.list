@@ -1,0 +1,13 @@
+# name: upstream/v2fly/snap
+# origin: v2fly:data/snap
+# license: MIT
+# rules: 9
+impala-media-production.s3.amazonaws.com
++.sc-cdn.net
++.sc-gw.com
++.sc-static.net
++.snap-dev.net
++.snap.com
++.snapads.com
++.snapchat.com
++.snapkit.co

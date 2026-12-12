@@ -1,0 +1,5 @@
+# name: upstream/v2fly/addtoany
+# origin: v2fly:data/addtoany
+# license: MIT
+# rules: 1
++.addtoany.com

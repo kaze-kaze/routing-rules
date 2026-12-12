@@ -1,0 +1,4 @@
+# name: companies/spacemail
+# sources: v2fly (MIT)
+# rules: 1
++.spacemail.com

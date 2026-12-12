@@ -1,0 +1,7 @@
+# name: upstream/v2fly/slideshare
+# origin: v2fly:data/slideshare
+# license: MIT
+# rules: 3
++.slideshare.com
++.slideshare.net
++.slidesharecdn.com

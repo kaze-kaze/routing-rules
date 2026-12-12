@@ -1,0 +1,7 @@
+# name: news/tubi
+# sources: v2fly (MIT)
+# rules: 4
++.tubi.io
++.tubi.tv
++.tubi.video
++.tubitv.com

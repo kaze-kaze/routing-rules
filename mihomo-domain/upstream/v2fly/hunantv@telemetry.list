@@ -1,0 +1,6 @@
+# name: upstream/v2fly/hunantv@telemetry
+# origin: v2fly:data/hunantv@telemetry
+# license: MIT
+# rules: 2
++.log.hunantv.com
++.log.v2.hunantv.com

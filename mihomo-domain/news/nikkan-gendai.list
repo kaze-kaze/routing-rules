@@ -1,0 +1,5 @@
+# name: news/nikkan-gendai
+# sources: v2fly (MIT)
+# rules: 2
++.gendai.net
++.nikkan-gendai.com

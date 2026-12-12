@@ -1,0 +1,11 @@
+# name: upstream/v2fly/gucci
+# origin: v2fly:data/gucci
+# license: MIT
+# rules: 7
++.chimeforchange.org
++.gucci
++.gucci.cn
++.gucci.com
++.guccimuseo.com
++.guccitimeless.com
++.regiongold.com

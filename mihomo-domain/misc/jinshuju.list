@@ -1,0 +1,6 @@
+# name: misc/jinshuju
+# sources: v2fly (MIT)
+# rules: 3
++.jinshuju.net
++.jinshujucdn.com
++.jsj.top

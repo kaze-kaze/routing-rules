@@ -1,0 +1,5 @@
+# name: upstream/v2fly/gfycat
+# origin: v2fly:data/gfycat
+# license: MIT
+# rules: 1
++.gfycat.com

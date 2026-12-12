@@ -1,0 +1,4 @@
+# name: life/craigslist
+# sources: v2fly (MIT)
+# rules: 1
++.craigslist.org

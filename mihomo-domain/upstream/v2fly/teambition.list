@@ -1,0 +1,7 @@
+# name: upstream/v2fly/teambition
+# origin: v2fly:data/teambition
+# license: MIT
+# rules: 3
++.teambition.com
++.teambition.net
++.teambitionapis.com

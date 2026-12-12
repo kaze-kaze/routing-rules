@@ -1,0 +1,10 @@
+# name: dev/pingcap
+# sources: v2fly (MIT)
+# rules: 7
++.asktug.com
++.pingcap.cn
++.pingcap.com
++.tidb.ai
++.tidb.net
++.tidbcloud.com
++.tikv.org

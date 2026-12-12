@@ -1,0 +1,6 @@
+# name: upstream/v2fly/fontawesome
+# origin: v2fly:data/fontawesome
+# license: MIT
+# rules: 2
++.fontawesome.com
++.fortawesome.com

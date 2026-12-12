@@ -1,0 +1,13 @@
+# name: upstream/v2fly/zeetv
+# origin: v2fly:data/zeetv
+# license: MIT
+# rules: 9
++.z5.app
++.z5.com
++.zee5.com
++.zee5.in
++.zee5.tv
++.zeebioskop.com
++.zeetv.co.uk
++.zeetv.com
++.zeeuk.com

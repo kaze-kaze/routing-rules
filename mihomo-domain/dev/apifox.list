@@ -1,0 +1,5 @@
+# name: dev/apifox
+# sources: v2fly (MIT)
+# rules: 2
++.apifox.cn
++.apifox.com

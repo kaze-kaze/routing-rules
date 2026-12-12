@@ -1,0 +1,6 @@
+# name: social/teamspeak
+# sources: v2fly (MIT)
+# rules: 3
++.myteamspeak.com
++.teamspeak-services.com
++.teamspeak.com

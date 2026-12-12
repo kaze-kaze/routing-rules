@@ -1,0 +1,8 @@
+# name: upstream/v2fly/comfy
+# origin: v2fly:data/comfy
+# license: MIT
+# rules: 4
++.comfy.org
++.comfyci.org
++.comfyregistry.org
++.oystermercury.top

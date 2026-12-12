@@ -1,0 +1,7 @@
+# name: upstream/v2fly/5ch
+# origin: v2fly:data/5ch
+# license: MIT
+# rules: 3
++.2ch.net
++.5ch.io
++.5ch.net

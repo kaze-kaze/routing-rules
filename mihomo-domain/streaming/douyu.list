@@ -1,0 +1,10 @@
+# name: streaming/douyu
+# sources: v2fly (MIT)
+# rules: 7
++.douyu.com
++.douyu.tv
++.douyucdn.cn
++.douyucdn2.cn
++.douyuscdn.com
++.douyutv.com
++.edgesrv.com

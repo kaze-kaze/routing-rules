@@ -1,0 +1,7 @@
+# name: upstream/v2fly/miniso@cn
+# origin: v2fly:data/miniso@cn
+# license: MIT
+# rules: 3
++.miniso.cn
++.minisohome.cn
++.minsio.cn

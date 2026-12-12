@@ -1,0 +1,8 @@
+# name: misc/ctexcel
+# sources: v2fly (MIT)
+# rules: 5
++.ctexcel.ca
++.ctexcel.com
++.ctexcel.com.hk
++.ctexcel.fr
++.ctexcel.us

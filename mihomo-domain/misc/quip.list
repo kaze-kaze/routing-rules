@@ -1,0 +1,6 @@
+# name: misc/quip
+# sources: v2fly (MIT)
+# rules: 3
++.quip-cdn.com
++.quip.com
++.quipelements.com

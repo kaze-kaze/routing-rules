@@ -1,0 +1,7 @@
+# name: upstream/v2fly/lighter
+# origin: v2fly:data/lighter
+# license: MIT
+# rules: 3
++.lighter.exchange
++.lighter.xyz
++.zklighter.elliot.ai

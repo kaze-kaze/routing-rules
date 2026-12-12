@@ -1,0 +1,5 @@
+# name: network/certinomis
+# sources: v2fly (MIT)
+# rules: 2
++.certinomis.com
++.certinomis.fr

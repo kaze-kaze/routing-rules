@@ -1,0 +1,12 @@
+# name: upstream/v2fly/kuaishou@ads
+# origin: v2fly:data/kuaishou@ads
+# license: MIT
+# rules: 8
+apilog-web.acfun.cn
+log-sdk.gifshow.com
+wlog.kuaishou.com
++.adbkwai.com
++.adkwai.com
++.adukwai.com
++.e.kuaishou.cn
++.e.kuaishou.com

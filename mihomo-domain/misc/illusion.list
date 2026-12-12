@@ -1,0 +1,5 @@
+# name: misc/illusion
+# sources: v2fly (MIT)
+# rules: 2
++.illusion.co.jp
++.illusion.jp

@@ -1,0 +1,7 @@
+# name: upstream/v2fly/v2ray
+# origin: v2fly:data/v2ray
+# license: MIT
+# rules: 3
++.v2fly.org
++.v2ray.com
++.v2ray.cool

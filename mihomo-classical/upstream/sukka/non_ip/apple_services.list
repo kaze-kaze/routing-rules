@@ -1,0 +1,12 @@
+# name: upstream/sukka/non_ip/apple_services
+# origin: sukka:List/non_ip/apple_services.conf
+# license: AGPL-3.0
+# rules: 8
+PROCESS-NAME,CoreLocationAgent
+PROCESS-NAME,WeatherWidget
+PROCESS-NAME,apsd
+PROCESS-NAME,com.apple.Maps
+PROCESS-NAME,com.apple.geod
+PROCESS-NAME,findmydevice-user-agent
+PROCESS-NAME,fmfd
+PROCESS-NAME,mapspushd

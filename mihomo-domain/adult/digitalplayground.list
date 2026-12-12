@@ -1,0 +1,5 @@
+# name: adult/digitalplayground
+# sources: v2fly (MIT)
+# rules: 2
++.digitalplayground.com
++.digitalplaygroundnetwork.com

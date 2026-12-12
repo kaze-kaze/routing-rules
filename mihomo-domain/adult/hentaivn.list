@@ -1,0 +1,7 @@
+# name: adult/hentaivn
+# sources: v2fly (MIT)
+# rules: 4
++.hentaivn.de
++.hentaivn.la
++.hentaivn.net
++.htvncdn.net

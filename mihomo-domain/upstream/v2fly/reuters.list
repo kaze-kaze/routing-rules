@@ -1,0 +1,8 @@
+# name: upstream/v2fly/reuters
+# origin: v2fly:data/reuters
+# license: MIT
+# rules: 4
++.reut.rs
++.reuters.com
++.reuters.tv
++.reutersmedia.net

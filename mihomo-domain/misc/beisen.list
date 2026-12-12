@@ -1,0 +1,11 @@
+# name: misc/beisen
+# sources: v2fly (MIT)
+# rules: 8
++.beisen.cn
++.beisen.com
++.beisenapp.com
++.beisencloud.com
++.beisenpaas.com
++.bsurl.cc
++.bsurl.cn
++.zhiye.com

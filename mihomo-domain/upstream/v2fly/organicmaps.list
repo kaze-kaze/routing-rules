@@ -1,0 +1,6 @@
+# name: upstream/v2fly/organicmaps
+# origin: v2fly:data/organicmaps
+# license: MIT
+# rules: 2
++.omaps.app
++.organicmaps.app

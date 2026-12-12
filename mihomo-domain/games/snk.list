@@ -1,0 +1,7 @@
+# name: games/snk
+# sources: v2fly (MIT)
+# rules: 4
++.snk-corp.co.jp
++.snk-corp.info
++.snkesports.com
++.snkplaymore.info

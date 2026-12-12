@@ -1,0 +1,8 @@
+# name: scholar/clarivate
+# sources: v2fly (MIT)
+# rules: 5
++.clarivate.com
++.isiknowledge.com
++.newisiknowledge.com
++.webofknowledge.com
++.webofscience.com

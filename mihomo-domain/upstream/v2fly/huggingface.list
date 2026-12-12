@@ -1,0 +1,7 @@
+# name: upstream/v2fly/huggingface
+# origin: v2fly:data/huggingface
+# license: MIT
+# rules: 3
++.hf.co
++.hf.space
++.huggingface.co

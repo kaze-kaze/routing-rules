@@ -1,0 +1,11 @@
+# name: upstream/v2fly/haier
+# origin: v2fly:data/haier
+# license: MIT
+# rules: 7
++.casarte.com
++.ehaier.com
++.haier.com
++.haier.net
++.haiercash.com
++.haiersmarthomes.com
++.leader.com.cn

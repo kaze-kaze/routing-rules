@@ -1,0 +1,16 @@
+# name: upstream/gfwlist/gfwlist
+# origin: gfwlist:gfwlist.txt
+# license: LGPL-2.1
+# rules: 12
+DOMAIN-WILDCARD,*.pimg.tw
+DOMAIN-WILDCARD,*.sf.net
+DOMAIN-WILDCARD,*.tuzaijidi.com
+DOMAIN-WILDCARD,*.wordpress.com
+DOMAIN-WILDCARD,*2.bahamut.com.tw
+DOMAIN-WILDCARD,boxun*.azurewebsites.net
+DOMAIN-WILDCARD,cdn*.i-scmp.com
+DOMAIN-WILDCARD,cdn*.search.xxx
+DOMAIN-WILDCARD,fbcdn*.akamaihd.net
+DOMAIN-WILDCARD,hum*.uchicago.edu
+DOMAIN-WILDCARD,img*.picturedip.com
+DOMAIN-WILDCARD,ss*.4sqi.net

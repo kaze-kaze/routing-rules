@@ -1,0 +1,9 @@
+# name: social/tutanota
+# sources: v2fly (MIT)
+# rules: 6
++.keemail.me
++.tuta.com
++.tuta.io
++.tutamail.com
++.tutanota.com
++.tutanota.de

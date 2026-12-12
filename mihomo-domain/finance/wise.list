@@ -1,0 +1,5 @@
+# name: finance/wise
+# sources: v2fly (MIT)
+# rules: 2
++.transferwise.com
++.wise.com

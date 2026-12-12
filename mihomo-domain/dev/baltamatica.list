@@ -1,0 +1,7 @@
+# name: dev/baltamatica
+# sources: v2fly (MIT)
+# rules: 4
++.baltamatica.cn
++.baltamatica.com
++.baltamatica.net
++.baltamatica.org.cn

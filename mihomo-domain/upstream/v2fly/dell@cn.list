@@ -1,0 +1,11 @@
+# name: upstream/v2fly/dell@cn
+# origin: v2fly:data/dell@cn
+# license: MIT
+# rules: 7
++.dell-alw.com
++.dell-brand.com
++.dell.com.cn
++.dellemc.com.cn
++.dellmobile.cn
++.delltechnologies.com.cn
++.platform.dell.com

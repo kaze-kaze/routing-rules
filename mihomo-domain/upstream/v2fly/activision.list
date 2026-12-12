@@ -1,0 +1,25 @@
+# name: upstream/v2fly/activision
+# origin: v2fly:data/activision
+# license: MIT
+# rules: 21
++.activision.com
++.callofduty.com
++.callofdutyendowment.com
++.callofdutyendowment.org
++.callofdutyleague.com
++.callofdutymobile.com
++.crashbandicoot.com
++.demonware.net
++.highmoonstudios.com
++.infinityward.com
++.ravensoftware.com
++.sekirothegame.com
++.sierragames.com
++.skylanders.com
++.sledgehammergames.com
++.solidstate.com
++.spyrothedragon.com
++.tonyhawk.com
++.tonyhawkthegame.com
++.treyarch.com
++.worldseriesofwarzone.com

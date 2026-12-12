@@ -1,0 +1,5 @@
+# name: upstream/v2fly/freenode
+# origin: v2fly:data/freenode
+# license: MIT
+# rules: 1
++.freenode.net

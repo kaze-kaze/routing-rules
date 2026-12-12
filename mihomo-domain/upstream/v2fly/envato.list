@@ -1,0 +1,8 @@
+# name: upstream/v2fly/envato
+# origin: v2fly:data/envato
+# license: MIT
+# rules: 4
++.envato-static.com
++.envato.com
++.envatousercontent.com
++.themeforest.net

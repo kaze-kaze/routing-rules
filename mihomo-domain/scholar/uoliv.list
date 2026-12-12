@@ -1,0 +1,7 @@
+# name: scholar/uoliv
+# sources: v2fly (MIT)
+# rules: 4
++.liv.ac.uk
++.liverpool.ac.uk
++.livinno.org
++.opac-project.eu

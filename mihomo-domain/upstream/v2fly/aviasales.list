@@ -1,0 +1,7 @@
+# name: upstream/v2fly/aviasales
+# origin: v2fly:data/aviasales
+# license: MIT
+# rules: 3
++.aviasales.com
++.aviasales.ru
++.avs.io

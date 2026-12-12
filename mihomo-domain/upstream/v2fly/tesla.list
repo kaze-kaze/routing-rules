@@ -1,0 +1,15 @@
+# name: upstream/v2fly/tesla
+# origin: v2fly:data/tesla
+# license: MIT
+# rules: 11
++.solarcity.com
++.tesla.cn
++.tesla.com
++.tesla.com.cn
++.tesla.services
++.teslaenergy.services
++.teslamotors.cn
++.teslamotors.com
++.teslamotors.com.cn
++.teslazta.net
++.ts.la

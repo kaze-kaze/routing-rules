@@ -1,0 +1,8 @@
+# name: ai/xai
+# sources: v2fly (MIT)
+# rules: 5
++.grok.com
++.grok.x.com
++.grokbot.com
++.grokipedia.com
++.x.ai

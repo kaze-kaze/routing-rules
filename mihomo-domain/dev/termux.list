@@ -1,0 +1,6 @@
+# name: dev/termux
+# sources: v2fly (MIT)
+# rules: 3
++.termux.com
++.termux.dev
++.termux.org

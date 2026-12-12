@@ -1,0 +1,10 @@
+# name: upstream/v2fly/suning
+# origin: v2fly:data/suning
+# license: MIT
+# rules: 6
++.cnsuning.com
++.suning.cn
++.suning.com
++.suningcloud.com
++.suningestate.com
++.suningholdings.com

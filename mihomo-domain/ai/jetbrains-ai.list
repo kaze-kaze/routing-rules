@@ -1,0 +1,6 @@
+# name: ai/jetbrains-ai
+# sources: v2fly (MIT)
+# rules: 3
++.grazie.ai
++.grazie.aws.intellij.net
++.jetbrains.ai

@@ -1,0 +1,10 @@
+# name: upstream/v2fly/sto-express
+# origin: v2fly:data/sto-express
+# license: MIT
+# rules: 6
++.sto-express.cn
++.sto-express.com
++.sto-express.com.cn
++.sto.cn
++.stointl.com
++.stosolution.com

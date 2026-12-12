@@ -1,0 +1,6 @@
+# name: network/bitly
+# sources: v2fly (MIT)
+# rules: 3
++.bit.ly
++.bitly.com
++.bitly.is

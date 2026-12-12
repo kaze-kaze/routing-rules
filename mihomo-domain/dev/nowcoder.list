@@ -1,0 +1,7 @@
+# name: dev/nowcoder
+# sources: v2fly (MIT)
+# rules: 4
++.newcoder.com
++.nowcoder.com
++.nowcoder.net
++.nowcoder.org

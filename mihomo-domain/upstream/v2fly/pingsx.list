@@ -1,0 +1,6 @@
+# name: upstream/v2fly/pingsx
+# origin: v2fly:data/pingsx
+# license: MIT
+# rules: 2
+public-us-pingsx.api.clonoth.com
++.ping.sx

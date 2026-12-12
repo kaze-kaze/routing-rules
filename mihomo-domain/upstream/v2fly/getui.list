@@ -1,0 +1,11 @@
+# name: upstream/v2fly/getui
+# origin: v2fly:data/getui
+# license: MIT
+# rules: 7
++.gepush.com
++.getui.cn
++.getui.com
++.getui.net
++.igehuo.com
++.igetui.com
++.igexin.com

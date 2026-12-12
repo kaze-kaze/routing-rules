@@ -1,0 +1,10 @@
+# name: upstream/v2fly/ficbook
+# origin: v2fly:data/ficbook
+# license: MIT
+# rules: 6
++.fanfictionero.com
++.fic.fan
++.ficador.com
++.ficbook.net
++.ficmania.com
++.teinon.net

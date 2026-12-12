@@ -1,0 +1,7 @@
+# name: upstream/v2fly/cnbeta
+# origin: v2fly:data/cnbeta
+# license: MIT
+# rules: 3
++.cnbeta.com
++.cnbeta.com.tw
++.cnbetacdn.com

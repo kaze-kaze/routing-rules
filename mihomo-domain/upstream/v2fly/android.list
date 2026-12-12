@@ -1,0 +1,8 @@
+# name: upstream/v2fly/android
+# origin: v2fly:data/android
+# license: MIT
+# rules: 4
+android.googlesource.com
++.android
++.android.com
++.androidify.com

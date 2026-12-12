@@ -1,0 +1,6 @@
+# name: network/n3ro
+# sources: v2fly (MIT)
+# rules: 3
++.n3ro.lol
++.n3ro.net
++.n3ro.wtf

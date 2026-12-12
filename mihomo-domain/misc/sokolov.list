@@ -1,0 +1,5 @@
+# name: misc/sokolov
+# sources: v2fly (MIT)
+# rules: 2
++.sokolov.io
++.sokolov.ru

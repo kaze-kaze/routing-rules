@@ -1,0 +1,5 @@
+# name: network/nordvpn
+# sources: v2fly (MIT)
+# rules: 2
++.nordcdn.com
++.nordvpn.com

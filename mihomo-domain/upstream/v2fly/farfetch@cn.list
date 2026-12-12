@@ -1,0 +1,7 @@
+# name: upstream/v2fly/farfetch@cn
+# origin: v2fly:data/farfetch@cn
+# license: MIT
+# rules: 3
++.farfetch.cn
++.farfetch.com.cn
++.farfetch.net.cn

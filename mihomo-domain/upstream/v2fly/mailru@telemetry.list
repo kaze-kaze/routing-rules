@@ -1,0 +1,18 @@
+# name: upstream/v2fly/mailru@telemetry
+# origin: v2fly:data/mailru@telemetry
+# license: MIT
+# rules: 14
+sentry-ng.g.smailru.net
+sentry.dev-my.com
+sentry.dev-my.games
+sentry.rustore.ru
+sentry.viqeo.tv
+srch-telemeter10.g.smailru.net
+stats.dahlmessenger.com
+stats.dev.telega.info
+stats.rustore.ru
+stats.telega.info
+stats.vk-portal.net
++.apptracer.ru
++.log.dzen.ru
++.metrics.viqeo.tv

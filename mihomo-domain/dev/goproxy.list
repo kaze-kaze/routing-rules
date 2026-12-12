@@ -1,0 +1,5 @@
+# name: dev/goproxy
+# sources: v2fly (MIT)
+# rules: 2
++.goproxy.cn
++.goproxy.io

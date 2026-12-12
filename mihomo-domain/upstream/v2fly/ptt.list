@@ -1,0 +1,7 @@
+# name: upstream/v2fly/ptt
+# origin: v2fly:data/ptt
+# license: MIT
+# rules: 3
++.ptt.cc
++.ptt2.cc
++.ptt3.cc

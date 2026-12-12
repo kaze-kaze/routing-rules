@@ -1,0 +1,5 @@
+# name: news/rthk
+# sources: v2fly (MIT)
+# rules: 2
++.etvonline.hk
++.rthk.hk

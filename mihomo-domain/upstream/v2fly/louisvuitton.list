@@ -1,0 +1,7 @@
+# name: upstream/v2fly/louisvuitton
+# origin: v2fly:data/louisvuitton
+# license: MIT
+# rules: 3
++.louisvuitton.cn
++.louisvuitton.com
++.lvcampaign.com

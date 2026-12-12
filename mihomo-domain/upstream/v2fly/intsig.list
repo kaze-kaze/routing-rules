@@ -1,0 +1,9 @@
+# name: upstream/v2fly/intsig
+# origin: v2fly:data/intsig
+# license: MIT
+# rules: 5
++.camcard.com
++.camscanner.com
++.intsig.com
++.intsig.net
++.qixin.com

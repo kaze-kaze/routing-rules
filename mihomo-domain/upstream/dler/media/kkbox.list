@@ -1,0 +1,7 @@
+# name: upstream/dler/media/kkbox
+# origin: dler:Surge/Surge 3/Provider/Media/KKBOX.list
+# license: NONE
+# rules: 3
++.kfs.io
++.kkbox.com
++.kkbox.com.tw

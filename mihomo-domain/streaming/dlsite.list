@@ -1,0 +1,13 @@
+# name: streaming/dlsite
+# sources: v2fly (MIT)
+# rules: 10
++.chobit.cc
++.ci-en.jp
++.ci-en.net
++.dlaf.jp
++.dlsite.com
++.dlsite.com.tw
++.dlsite.jp
++.dlsitestudio.com
++.nijiyome.jp
++.triokini.com

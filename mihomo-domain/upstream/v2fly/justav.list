@@ -1,0 +1,7 @@
+# name: upstream/v2fly/justav
+# origin: v2fly:data/justav
+# license: MIT
+# rules: 3
++.hkporn.net
++.justav.net
++.twporn.net

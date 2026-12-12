@@ -1,0 +1,6 @@
+# name: upstream/sukka/ip/domestic
+# origin: sukka:List/ip/domestic.conf
+# license: AGPL-3.0
+# rules: 2
+140.205.1.0/24
+162.14.0.0/18

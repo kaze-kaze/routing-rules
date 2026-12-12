@@ -1,0 +1,15 @@
+# name: upstream/v2fly/slack
+# origin: v2fly:data/slack
+# license: MIT
+# rules: 11
++.slack-core.com
++.slack-edge.com
++.slack-files.com
++.slack-imgs.com
++.slack-msgs.com
++.slack-redir.net
++.slack.com
++.slackb.com
++.slackcertified.com
++.slackdemo.com
++.slackhq.com

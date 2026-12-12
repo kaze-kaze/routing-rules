@@ -1,0 +1,7 @@
+# name: upstream/v2fly/flutter
+# origin: v2fly:data/flutter
+# license: MIT
+# rules: 3
++.flutter.dev
++.flutterapp.com
++.pub.dev

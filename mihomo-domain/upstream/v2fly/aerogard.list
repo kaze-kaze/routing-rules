@@ -1,0 +1,7 @@
+# name: upstream/v2fly/aerogard
+# origin: v2fly:data/aerogard
+# license: MIT
+# rules: 3
++.aerogard.com.au
++.aerogard.com.cn
++.aerogardcn.com

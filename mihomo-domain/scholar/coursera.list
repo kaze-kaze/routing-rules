@@ -1,0 +1,7 @@
+# name: scholar/coursera
+# sources: v2fly (MIT)
+# rules: 4
++.coursera-for-business.org
++.coursera.community
++.coursera.help
++.coursera.org

@@ -1,0 +1,5 @@
+# name: upstream/dler/media/fox-plus
+# origin: dler:Surge/Surge 3/Provider/Media/Fox+.list
+# license: NONE
+# rules: 1
++.foxplus.com

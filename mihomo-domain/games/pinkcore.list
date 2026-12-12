@@ -1,0 +1,5 @@
+# name: games/pinkcore
+# sources: v2fly (MIT)
+# rules: 2
++.pinkcore.com
++.pinkcore.net

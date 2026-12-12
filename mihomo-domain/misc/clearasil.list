@@ -1,0 +1,6 @@
+# name: misc/clearasil
+# sources: v2fly (MIT)
+# rules: 3
++.clearasil.cn
++.clearasil.com.cn
++.clearasil.us

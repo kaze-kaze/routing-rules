@@ -1,0 +1,6 @@
+# name: social/zoom
+# sources: v2fly (MIT)
+# rules: 3
++.zoom.com
++.zoom.com.cn
++.zoom.us

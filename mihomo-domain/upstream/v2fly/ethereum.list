@@ -1,0 +1,8 @@
+# name: upstream/v2fly/ethereum
+# origin: v2fly:data/ethereum
+# license: MIT
+# rules: 4
++.devcon.org
++.ethereum.foundation
++.ethereum.org
++.etherscan.io

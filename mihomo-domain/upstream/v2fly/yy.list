@@ -1,0 +1,9 @@
+# name: upstream/v2fly/yy
+# origin: v2fly:data/yy
+# license: MIT
+# rules: 5
++.duowan.com
++.dwstatic.com
++.yy.com
++.yyeshop.cn
++.yystatic.com

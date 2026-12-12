@@ -1,0 +1,9 @@
+# name: upstream/v2fly/gitlab
+# origin: v2fly:data/gitlab
+# license: MIT
+# rules: 5
+gitlab-assets.oss-cn-hongkong.aliyuncs.com
++.gitlab-static.net
++.gitlab.com
++.gitlab.io
++.gitlab.net

@@ -1,0 +1,7 @@
+# name: upstream/v2fly/ku6
+# origin: v2fly:data/ku6
+# license: MIT
+# rules: 3
++.ku6.com
++.ku6cdn.com
++.ku6img.com

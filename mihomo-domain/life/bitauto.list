@@ -1,0 +1,8 @@
+# name: life/bitauto
+# sources: v2fly (MIT)
+# rules: 5
++.bitauto.com
++.bitautoimg.com
++.cheyisou.com
++.yccdn.com
++.yiche.com

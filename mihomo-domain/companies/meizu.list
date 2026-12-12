@@ -1,0 +1,9 @@
+# name: companies/meizu
+# sources: v2fly (MIT)
+# rules: 6
++.flyme.cn
++.flyme.com
++.flymeauto.com
++.meizu.cn
++.meizu.com
++.mzres.com

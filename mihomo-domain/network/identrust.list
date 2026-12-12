@@ -1,0 +1,6 @@
+# name: network/identrust
+# sources: v2fly (MIT)
+# rules: 3
++.identrust.co.uk
++.identrust.com
++.identrust.net

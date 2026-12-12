@@ -1,0 +1,4 @@
+# name: news/techtimes
+# sources: v2fly (MIT)
+# rules: 1
++.techtimes.com

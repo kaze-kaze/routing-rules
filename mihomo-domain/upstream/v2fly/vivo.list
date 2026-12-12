@@ -1,0 +1,12 @@
+# name: upstream/v2fly/vivo
+# origin: v2fly:data/vivo
+# license: MIT
+# rules: 8
++.blueos.com.cn
++.budingscan.com
++.iqoo.com
++.vivo.cn
++.vivo.com
++.vivo.com.cn
++.vivoglobal.com
++.vvstc.com

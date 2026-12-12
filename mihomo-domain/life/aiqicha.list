@@ -1,0 +1,6 @@
+# name: life/aiqicha
+# sources: v2fly (MIT)
+# rules: 3
++.aiqicha.baidu.com
++.aiqicha.cn
++.aiqicha.com

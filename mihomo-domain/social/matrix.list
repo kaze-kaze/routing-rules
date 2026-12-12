@@ -1,0 +1,12 @@
+# name: social/matrix
+# sources: v2fly (MIT)
+# rules: 9
++.arewereadyyet.com
++.cinny.in
++.element.io
++.fluffychat.im
++.matrix.org
++.matrix.to
++.modular.im
++.riot.im
++.vector.im

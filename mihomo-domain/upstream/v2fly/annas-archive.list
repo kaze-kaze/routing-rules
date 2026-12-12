@@ -1,0 +1,12 @@
+# name: upstream/v2fly/annas-archive
+# origin: v2fly:data/annas-archive
+# license: MIT
+# rules: 8
++.annas-archive.gd
++.annas-archive.gl
++.annas-archive.in
++.annas-archive.li
++.annas-archive.org
++.annas-archive.pk
++.annas-archive.pm
++.annas-archive.se

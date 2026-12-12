@@ -1,0 +1,6 @@
+# name: network/cowtransfer
+# sources: v2fly (MIT)
+# rules: 3
++.c-t.work
++.cowcs.com
++.cowtransfer.com

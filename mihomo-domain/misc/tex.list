@@ -1,0 +1,7 @@
+# name: misc/tex
+# sources: v2fly (MIT)
+# rules: 4
++.ctan.org
++.latex-project.org
++.miktex.org
++.tug.org

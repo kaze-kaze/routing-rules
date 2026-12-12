@@ -1,0 +1,13 @@
+# name: upstream/v2fly/ixbt
+# origin: v2fly:data/ixbt
+# license: MIT
+# rules: 9
++.ixbt.com
++.ixbt.games
++.ixbt.market
++.ixbt.media
++.ixbt.pro
++.ixbt.ru
++.ixbt.shop
++.ixbt.site
++.ixbt.video

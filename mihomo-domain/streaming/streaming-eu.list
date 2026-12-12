@@ -1,0 +1,9 @@
+# name: streaming/streaming-eu
+# sources: sukka (AGPL-3.0)
+# rules: 6
+bbc.mp-pxcdn.com
+itvpnpmobile-a.akamaihd.net
++.bbc.co.uk
++.bbci.co.uk
++.itv.com
++.tvlicensing.co.uk

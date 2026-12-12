@@ -1,0 +1,6 @@
+# name: upstream/v2fly/ruby
+# origin: v2fly:data/ruby
+# license: MIT
+# rules: 2
++.ruby-lang.org
++.rubygems.org

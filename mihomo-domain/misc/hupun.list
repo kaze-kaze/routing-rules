@@ -1,0 +1,8 @@
+# name: misc/hupun
+# sources: v2fly (MIT)
+# rules: 5
++.hupun.com
++.hupun.com.cn
++.kata.com.cn
++.newniu.com
++.wanliniu.com

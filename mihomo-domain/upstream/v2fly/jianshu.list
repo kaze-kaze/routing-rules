@@ -1,0 +1,7 @@
+# name: upstream/v2fly/jianshu
+# origin: v2fly:data/jianshu
+# license: MIT
+# rules: 3
++.jianshu.com
++.jianshu.io
++.jianshuapi.com

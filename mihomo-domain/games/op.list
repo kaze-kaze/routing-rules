@@ -1,0 +1,5 @@
+# name: games/op
+# sources: v2fly (MIT)
+# rules: 2
+opgg-static.akamaized.net
++.op.gg

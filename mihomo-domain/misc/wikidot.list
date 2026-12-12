@@ -1,0 +1,5 @@
+# name: misc/wikidot
+# sources: v2fly (MIT)
+# rules: 2
++.wdfiles.com
++.wikidot.com

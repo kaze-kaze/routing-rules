@@ -1,0 +1,10 @@
+# name: upstream/v2fly/jwplayer
+# origin: v2fly:data/jwplayer
+# license: MIT
+# rules: 6
++.jwpcdn.com
++.jwplatform.com
++.jwplayer.com
++.jwpltx.com
++.jwpsrv.com
++.longtailvideo.com

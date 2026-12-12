@@ -1,0 +1,15 @@
+# name: upstream/v2fly/category-hospital-cn
+# origin: v2fly:data/category-hospital-cn
+# license: MIT
+# rules: 11
+hospital.pku.edu.cn
+ss.bjmu.edu.cn
++.ba-hospital.com
++.cd120.com
++.cd120.info
++.fuwai.com
++.hnxzctec.com
++.pkuh6.cn
++.puh3.net.cn
++.smuszh.com
++.yctdyy.com

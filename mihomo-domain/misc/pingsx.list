@@ -1,0 +1,5 @@
+# name: misc/pingsx
+# sources: v2fly (MIT)
+# rules: 2
+public-us-pingsx.api.clonoth.com
++.ping.sx

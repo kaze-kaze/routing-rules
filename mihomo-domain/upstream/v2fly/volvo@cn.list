@@ -1,0 +1,10 @@
+# name: upstream/v2fly/volvo@cn
+# origin: v2fly:data/volvo@cn
+# license: MIT
+# rules: 6
++.vfsco.com.cn
++.volvo.cn
++.volvo.com.cn
++.volvogroup.cn
++.volvogroup.com.cn
++.volvotrucks.com.cn

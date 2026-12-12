@@ -1,0 +1,5 @@
+# name: upstream/v2fly/disney
+# origin: v2fly:data/disney
+# license: MIT
+# rules: 1
+DOMAIN-REGEX,^hses[1-7]?\.akamaized\.net$

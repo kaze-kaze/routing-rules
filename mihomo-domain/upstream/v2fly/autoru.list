@@ -1,0 +1,9 @@
+# name: upstream/v2fly/autoru
+# origin: v2fly:data/autoru
+# license: MIT
+# rules: 5
++.apiauto.ru
++.auto.ru
++.autoru.me
++.avto.ru
++.cm.expert

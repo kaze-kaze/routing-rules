@@ -1,0 +1,11 @@
+# name: finance/eastmoney
+# sources: v2fly (MIT)
+# rules: 8
++.1234567.com.cn
++.18.cn
++.18.com.cn
++.dfcfw.com
++.eastmoney.com
++.eastmoneyfutures.com
++.emsec.hk
++.guba.com.cn

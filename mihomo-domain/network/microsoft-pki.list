@@ -1,0 +1,9 @@
+# name: network/microsoft-pki
+# sources: v2fly (MIT)
+# rules: 6
+crl.microsoft.com
+mscrl.microsoft.com
+ocsp.microsoft.com
+oneocsp.microsoft.com
+www.microsoft.com
++.msocsp.com

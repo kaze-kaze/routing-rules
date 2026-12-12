@@ -1,0 +1,8 @@
+# name: upstream/v2fly/tex
+# origin: v2fly:data/tex
+# license: MIT
+# rules: 4
++.ctan.org
++.latex-project.org
++.miktex.org
++.tug.org

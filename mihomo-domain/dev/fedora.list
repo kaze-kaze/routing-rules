@@ -1,0 +1,9 @@
+# name: dev/fedora
+# sources: v2fly (MIT)
+# rules: 6
++.fedoraforum.org
++.fedorainfracloud.org
++.fedoramagazine.org
++.fedorapeople.org
++.fedoraproject.org
++.getfedora.org

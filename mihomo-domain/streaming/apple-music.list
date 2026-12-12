@@ -1,0 +1,28 @@
+# name: streaming/apple-music
+# sources: dler (NONE), v2fly (MIT)
+# rules: 25
+amp-api-edge.music.apple.com
+amp-api.music.apple.com
+aod-ssl.itunes.apple.com
+aod.itunes.apple.com
+audio-ssl.itunes.apple.com
+audio.itunes.apple.com
+js-cdn.music.apple.com
+music.apple.com
+musicstatus.music.apple.com
+mvod.itunes.apple.com
+play.music.apple.com
+speedysub.music.apple.com
+streamingaudio.itunes.apple.com
++.applemusic.berlin
++.applemusic.co
++.applemusic.com
++.applemusic.com.au
++.applemusic.hamburg
++.applemusic.wang
++.applemusicconnect.com
++.applemusicfestival.com
++.blobstore.apple.com
++.music.apple.com
++.musickit.net
++.wwwapplemusic.com

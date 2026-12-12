@@ -1,0 +1,6 @@
+# name: social/ck101
+# sources: v2fly (MIT)
+# rules: 3
++.ck101.com
++.ckcdn.com
++.ckck.fun

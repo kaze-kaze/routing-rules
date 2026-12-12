@@ -1,0 +1,4 @@
+# name: misc/lavteam
+# sources: v2fly (MIT)
+# rules: 1
++.lavteam.org

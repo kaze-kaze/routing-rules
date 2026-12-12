@@ -1,0 +1,5 @@
+# name: upstream/v2fly/category-communication@ads
+# origin: v2fly:data/category-communication@ads
+# license: MIT
+# rules: 1
++.adsgram.ai

@@ -1,0 +1,9 @@
+# name: upstream/v2fly/sber@telemetry
+# origin: v2fly:data/sber@telemetry
+# license: MIT
+# rules: 5
+error-tracking.megamarket.tech
+metrics.21-school.ru
+sentry.sberauto.com
+tracing-http.megamarket.tech
++.clickstream.sberbank.ru

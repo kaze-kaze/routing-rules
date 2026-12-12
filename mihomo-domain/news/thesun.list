@@ -1,0 +1,10 @@
+# name: news/thesun
+# sources: v2fly (MIT)
+# rules: 7
++.dreamteamfc.com
++.page3.com
++.sunbingo.co.uk
++.talksport.com
++.thescottishsun.co.uk
++.thesun.co.uk
++.thesun.ie

@@ -1,0 +1,11 @@
+# name: upstream/v2fly/qianxin
+# origin: v2fly:data/qianxin
+# license: MIT
+# rules: 7
++.95015.com
++.ceati.org.cn
++.datacon.org.cn
++.qianxin.com
++.qianxincdn.com
++.seclab.online
++.tianshucup.com

@@ -1,0 +1,8 @@
+# name: companies/chinatower
+# sources: v2fly (MIT)
+# rules: 5
++.china-tower.com
++.chinatowercom.cn
++.tower.com.cn
++.tower0788.cn
++.tower0788.com

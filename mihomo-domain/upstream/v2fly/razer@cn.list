@@ -1,0 +1,7 @@
+# name: upstream/v2fly/razer@cn
+# origin: v2fly:data/razer@cn
+# license: MIT
+# rules: 3
++.razerapi.com
++.razersynapse.com
++.razerzone.com

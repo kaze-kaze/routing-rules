@@ -1,0 +1,10 @@
+# name: upstream/v2fly/microsoft-pki
+# origin: v2fly:data/microsoft-pki
+# license: MIT
+# rules: 6
+crl.microsoft.com
+mscrl.microsoft.com
+ocsp.microsoft.com
+oneocsp.microsoft.com
+www.microsoft.com
++.msocsp.com

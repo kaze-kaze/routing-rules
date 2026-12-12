@@ -1,0 +1,5 @@
+# name: upstream/v2fly/kurogames@ads
+# origin: v2fly:data/kurogames@ads
+# license: MIT
+# rules: 1
++.kurogames-ads.com

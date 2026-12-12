@@ -1,0 +1,12 @@
+# name: upstream/v2fly/yunfanjiasu
+# origin: v2fly:data/yunfanjiasu
+# license: MIT
+# rules: 8
++.yfcache.com
++.yfcalc.com
++.yfcdn.net
++.yfcloud.com
++.yfdts.net
++.yfp2p.net
++.yfscdn.net
++.yunfancdn.com

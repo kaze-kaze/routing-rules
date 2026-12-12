@@ -1,0 +1,17 @@
+# name: upstream/v2fly/gaijin
+# origin: v2fly:data/gaijin
+# license: MIT
+# rules: 13
++.acesofthunder.net
++.activematter.game
++.artstorm.com
++.crossout.net
++.crsed.net
++.cubicodyssey.game
++.enlisted.net
++.gaijin.net
++.gaijinent.com
++.modernwarships.com
++.star-conflict.com
++.warthunder.com
++.wtmobile.com

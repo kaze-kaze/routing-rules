@@ -1,0 +1,9 @@
+# name: upstream/dler/media/hulu-japan
+# origin: dler:Surge/Surge 3/Provider/Media/Hulu Japan.list
+# license: NONE
+# rules: 5
++.happyon.jp
++.hulu.jp
++.prod.hjholdings.tv
++.streaks.jp
++.yb.uncn.jp

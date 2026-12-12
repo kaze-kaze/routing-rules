@@ -1,0 +1,6 @@
+# name: news/ynet
+# sources: v2fly (MIT)
+# rules: 3
++.ynet.cn
++.ynet.com
++.ynet.com.cn

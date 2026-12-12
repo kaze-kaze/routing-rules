@@ -1,0 +1,5 @@
+# name: news/medium
+# sources: v2fly (MIT)
+# rules: 2
++.medium.com
++.medium.systems

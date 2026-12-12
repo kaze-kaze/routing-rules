@@ -1,0 +1,7 @@
+# name: upstream/v2fly/dmm-porn
+# origin: v2fly:data/dmm-porn
+# license: MIT
+# rules: 3
++.dmm.co.jp
++.dmmrex.com
++.fanza.jp

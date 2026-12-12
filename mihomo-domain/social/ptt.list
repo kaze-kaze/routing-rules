@@ -1,0 +1,6 @@
+# name: social/ptt
+# sources: v2fly (MIT)
+# rules: 3
++.ptt.cc
++.ptt2.cc
++.ptt3.cc

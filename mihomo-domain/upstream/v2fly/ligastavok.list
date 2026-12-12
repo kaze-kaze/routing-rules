@@ -1,0 +1,8 @@
+# name: upstream/v2fly/ligastavok
+# origin: v2fly:data/ligastavok
+# license: MIT
+# rules: 4
++.ligadobra.ru
++.ligastavok-csr.ru
++.ligastavok.ru
++.sozvezdie-dobra.ru

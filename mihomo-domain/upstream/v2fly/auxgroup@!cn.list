@@ -1,0 +1,11 @@
+# name: upstream/v2fly/auxgroup@!cn
+# origin: v2fly:data/auxgroup@!cn
+# license: MIT
+# rules: 7
++.aufit-air.com
++.aux-global.com
++.auxair.com
++.auxcac.cn
++.auxsmart.com
++.sanxingelectric.com
++.shinflow.com

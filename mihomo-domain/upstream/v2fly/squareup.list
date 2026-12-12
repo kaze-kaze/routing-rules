@@ -1,0 +1,16 @@
+# name: upstream/v2fly/squareup
+# origin: v2fly:data/squareup
+# license: MIT
+# rules: 12
++.cash.app
++.cashbycashapp.com
++.gosq.co
++.gosq.com
++.issquaredown.com
++.issquareup.com
++.mkt.com
++.sellercommunity.com
++.squarecapital.com
++.squarecdn.com
++.squarecloudservices.com
++.squareup.com

@@ -1,0 +1,8 @@
+# name: upstream/v2fly/standardchartered
+# origin: v2fly:data/standardchartered
+# license: MIT
+# rules: 4
+standchartbank.sc.omtrdc.net
+standchartbank.tt.omtrdc.net
++.sc.com
++.standardchartered.com

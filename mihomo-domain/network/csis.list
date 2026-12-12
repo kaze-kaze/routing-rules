@@ -1,0 +1,5 @@
+# name: network/csis
+# sources: v2fly (MIT)
+# rules: 2
+csis-prod.s3.amazonaws.com
++.csis.org

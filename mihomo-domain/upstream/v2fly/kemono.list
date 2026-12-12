@@ -1,0 +1,7 @@
+# name: upstream/v2fly/kemono
+# origin: v2fly:data/kemono
+# license: MIT
+# rules: 3
++.kemono.cr
++.kemono.party
++.kemono.su

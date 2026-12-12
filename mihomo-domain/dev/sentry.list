@@ -1,0 +1,7 @@
+# name: dev/sentry
+# sources: v2fly (MIT)
+# rules: 4
++.getsentry.com
++.sentry-cdn.com
++.sentry.dev
++.sentry.io

@@ -1,0 +1,14 @@
+# name: upstream/dler/domestic
+# origin: dler:Surge/Surge 3/Provider/Domestic.list
+# license: NONE
+# rules: 10
+1.255.62.0/24
+182.254.116.0/24
+185.188.32.0/24
+185.188.33.0/24
+185.188.34.0/24
+185.188.35.0/24
+2a0b:b580::/48
+2a0b:b581::/48
+2a0b:b582::/48
+2a0b:b583::/48

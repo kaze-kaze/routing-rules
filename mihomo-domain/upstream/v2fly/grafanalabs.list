@@ -1,0 +1,6 @@
+# name: upstream/v2fly/grafanalabs
+# origin: v2fly:data/grafanalabs
+# license: MIT
+# rules: 2
++.grafana.com
++.grafana.net

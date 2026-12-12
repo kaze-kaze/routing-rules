@@ -1,0 +1,11 @@
+# name: upstream/v2fly/kontur
+# origin: v2fly:data/kontur
+# license: MIT
+# rules: 7
+metrika.kontur.ru
+sentry.kontur.host
++.kontur-inc.com
++.kontur.host
++.kontur.ru
++.ktalk.host
++.ktalk.ru

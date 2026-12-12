@@ -1,0 +1,12 @@
+# name: upstream/v2fly/sogou@ads
+# origin: v2fly:data/sogou@ads
+# license: MIT
+# rules: 8
++.inte.sogou.com
++.inte.sogoucdn.com
++.lu.sogou.com
++.lu.sogoucdn.com
++.pb.i.sogou.com
++.theta.sogoucdn.com
++.uranus.sogou.com
++.wuliao.epro.sogou.com

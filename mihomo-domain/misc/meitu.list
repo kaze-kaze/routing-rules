@@ -1,0 +1,16 @@
+# name: misc/meitu
+# sources: v2fly (MIT)
+# rules: 13
++.designkit.cn
++.kaipai.com
++.meipai.com
++.meitu.com
++.meitudata.com
++.meitustat.com
++.meituxiuxiu.com
++.meiyan.com
++.miraclevision.com
++.roboneo.com
++.whee.com
++.wink.cn
++.zcool.com.cn

@@ -1,0 +1,22 @@
+# name: upstream/dler/steam
+# origin: dler:Surge/Surge 3/Provider/Steam.list
+# license: NONE
+# rules: 18
+steammobile.akamaized.net
+steampipe.akamaized.net
+steamvideo-a.akamaihd.net
++.dota2.com
++.s.team
++.steam-api.com
++.steam-chat.com
++.steam.tv
++.steamcommunity.com
++.steamconnecttest.com
++.steamdeck.com
++.steamgames.com
++.steampowered.com
++.steamstatic.com
++.steamusercontent.com
++.underlords.com
++.valve.net
++.valvesoftware.com

@@ -1,0 +1,7 @@
+# name: upstream/v2fly/icloudprivaterelay
+# origin: v2fly:data/icloudprivaterelay
+# license: MIT
+# rules: 3
++.mask-api.icloud.com
++.mask-h2.icloud.com
++.mask.icloud.com

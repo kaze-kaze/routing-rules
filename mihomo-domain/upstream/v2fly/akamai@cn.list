@@ -1,0 +1,15 @@
+# name: upstream/v2fly/akamai@cn
+# origin: v2fly:data/akamai@cn
+# license: MIT
+# rules: 11
++.accdn.com.cn
++.akadns88.net
++.akadns99.net
++.akamai.com
++.akcdn.com.cn
++.aptdn.net
++.edgekey88.net
++.janrain.biz
++.janrainservices.com
++.skycdn.com.cn
++.tl88.net

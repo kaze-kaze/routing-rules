@@ -1,0 +1,8 @@
+# name: upstream/v2fly/rutube
+# origin: v2fly:data/rutube
+# license: MIT
+# rules: 4
++.rtbcdn.ru
++.rutube.ru
++.rutube.sport
++.rutubelist.ru

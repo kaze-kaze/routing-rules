@@ -1,0 +1,10 @@
+# name: upstream/v2fly/upai
+# origin: v2fly:data/upai
+# license: MIT
+# rules: 6
++.aicdn.com
++.oncdp.com
++.upai.com
++.upaiyun.com
++.upcdn.net
++.upyun.com

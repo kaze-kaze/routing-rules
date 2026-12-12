@@ -1,0 +1,12 @@
+# name: upstream/dler/media/japonx
+# origin: dler:Surge/Surge 3/Provider/Media/Japonx.list
+# license: NONE
+# rules: 8
++.japonx.com
++.japonx.net
++.japonx.tv
++.japonx.vip
++.japronx.com
++.japronx.net
++.japronx.tv
++.japronx.vip

@@ -1,0 +1,6 @@
+# name: adult/truyen-hentai
+# sources: v2fly (MIT)
+# rules: 3
++.truyen-hentai.com
++.truyen-hentai.fr
++.truyen-hentai.ru

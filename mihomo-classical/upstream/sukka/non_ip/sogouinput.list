@@ -1,0 +1,7 @@
+# name: upstream/sukka/non_ip/sogouinput
+# origin: sukka:List/non_ip/sogouinput.conf
+# license: AGPL-3.0
+# rules: 3
+PROCESS-NAME,SogouInput
+PROCESS-NAME,SogouServices
+PROCESS-NAME,SogouTaskManager

@@ -1,0 +1,14 @@
+# name: upstream/v2fly/walmart
+# origin: v2fly:data/walmart
+# license: MIT
+# rules: 10
++.w-mt.co
++.wal-mart.com
++.wal.co
++.walmart
++.walmart-content.com
++.walmart.cn
++.walmart.com
++.walmart.pharmacy
++.walmartimages.com
++.wmt.co

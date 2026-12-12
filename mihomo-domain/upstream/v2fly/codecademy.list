@@ -1,0 +1,5 @@
+# name: upstream/v2fly/codecademy
+# origin: v2fly:data/codecademy
+# license: MIT
+# rules: 1
++.codecademy.com

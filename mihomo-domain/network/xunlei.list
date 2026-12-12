@@ -1,0 +1,16 @@
+# name: network/xunlei
+# sources: v2fly (MIT)
+# rules: 13
++.00cdn.com
++.88cdn.com
++.8uri.cn
++.guangyacdn.com
++.guangyapan.com
++.kanimg.com
++.p2cdn.com
++.sandai.net
++.thundercdn.com
++.thunderurl.com
++.xunlei.com
++.xycdn.com
++.xycloud.com

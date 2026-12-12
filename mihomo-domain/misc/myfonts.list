@@ -1,0 +1,5 @@
+# name: misc/myfonts
+# sources: v2fly (MIT)
+# rules: 2
++.myfonts.com
++.myfonts.net

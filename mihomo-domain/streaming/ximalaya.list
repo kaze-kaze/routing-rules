@@ -1,0 +1,8 @@
+# name: streaming/ximalaya
+# sources: v2fly (MIT)
+# rules: 5
++.adbehavior.ximalaya.com
++.adse.wsa.ximalaya.com
++.adse.ximalaya.com
++.ximalaya.com
++.xmcdn.com

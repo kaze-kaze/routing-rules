@@ -1,0 +1,12 @@
+# name: upstream/v2fly/qnap
+# origin: v2fly:data/qnap
+# license: MIT
+# rules: 8
++.mycloudnas.com
++.myqnapcloud.cn
++.myqnapcloud.com
++.qlink.to
++.qlinkto.cn
++.qnap.com
++.qnap.com.cn
++.qnapsupport.net

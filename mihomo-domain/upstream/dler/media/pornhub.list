@@ -1,0 +1,8 @@
+# name: upstream/dler/media/pornhub
+# origin: dler:Surge/Surge 3/Provider/Media/Pornhub.list
+# license: NONE
+# rules: 4
++.phncdn.com
++.phprcdn.com
++.pornhub.com
++.pornhubpremium.com

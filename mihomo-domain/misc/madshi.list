@@ -1,0 +1,7 @@
+# name: misc/madshi
+# sources: v2fly (MIT)
+# rules: 4
++.madshi.net
++.madvr.com
++.madvr.net
++.madvrlabs.llc

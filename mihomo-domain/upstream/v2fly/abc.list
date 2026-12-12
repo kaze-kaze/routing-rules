@@ -1,0 +1,8 @@
+# name: upstream/v2fly/abc
+# origin: v2fly:data/abc
+# license: MIT
+# rules: 4
++.abc-studios.com
++.abc.com
++.abcnews.com
++.edgedatg.com

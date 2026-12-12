@@ -1,0 +1,12 @@
+# name: upstream/v2fly/jiemian
+# origin: v2fly:data/jiemian
+# license: MIT
+# rules: 8
++.cailianpress.com
++.chinastarmarket.cn
++.cls.cn
++.jiemian.com
++.jiemian.com.cn
++.jingpt.com
++.lanjinger.com
++.moer.cn

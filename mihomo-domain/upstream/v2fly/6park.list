@@ -1,0 +1,11 @@
+# name: upstream/v2fly/6park
+# origin: v2fly:data/6park
+# license: MIT
+# rules: 7
++.6park.com
++.6parkbbs.com
++.6parknews.com
++.cool18.com
++.parkvv.com
++.popo8.com
++.xwbo.com

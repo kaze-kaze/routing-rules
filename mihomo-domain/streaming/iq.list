@@ -1,0 +1,8 @@
+# name: streaming/iq
+# sources: dler (NONE)
+# rules: 5
+intl-rcd.iqiyi.com
+intl-subscription.iqiyi.com
++.inter.iqiyi.com
++.intl.iqiyi.com
++.iq.com

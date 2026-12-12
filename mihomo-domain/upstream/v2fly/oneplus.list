@@ -1,0 +1,12 @@
+# name: upstream/v2fly/oneplus
+# origin: v2fly:data/oneplus
+# license: MIT
+# rules: 8
+community.oneplus.com
++.h2os.com
++.oneplus.cn
++.oneplus.com
++.oneplus.net
++.oneplusbbs.com
++.oneplusmobile.com
++.opstatics.com

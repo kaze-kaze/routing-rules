@@ -1,0 +1,6 @@
+# name: streaming/ku6
+# sources: v2fly (MIT)
+# rules: 3
++.ku6.com
++.ku6cdn.com
++.ku6img.com

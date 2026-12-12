@@ -1,0 +1,12 @@
+# name: upstream/v2fly/seasun
+# origin: v2fly:data/seasun
+# license: MIT
+# rules: 8
++.cbjq.com
++.seasungames.cn
++.seasungames.com
++.seasunwbl.com
++.testplus.cn
++.xishanju.com
++.xoyo.com
++.xoyocdn.com

@@ -1,0 +1,7 @@
+# name: upstream/v2fly/avmoo
+# origin: v2fly:data/avmoo
+# license: MIT
+# rules: 3
++.avmoo.click
++.avmoo.com
++.tellme.pw

@@ -1,0 +1,22 @@
+# name: upstream/v2fly/category-enhance-gaming
+# origin: v2fly:data/category-enhance-gaming
+# license: MIT
+# rules: 18
++.battleye.com
++.bluestacks.com
++.fflogs.com
++.heavenlywind.cc
++.ldmnq.com
++.lsplayer.com
++.maa.plus
++.playcover.io
++.playcover.workers.dev
++.poi.moe
++.prts.plus
++.rpglogs.cn
++.rpglogs.com
++.steampp.net
++.thetrackernetwork.com
++.tracker.gg
++.tracker.network
++.yeshen.com

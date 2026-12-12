@@ -1,0 +1,10 @@
+# name: upstream/v2fly/amp
+# origin: v2fly:data/amp
+# license: MIT
+# rules: 6
+amp.akamaized.net
+cdn.ampproject.org
++.amp.dev
++.ampproject.com
++.ampproject.net
++.ampproject.org

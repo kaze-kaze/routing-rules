@@ -1,0 +1,8 @@
+# name: adult/chatwhores
+# sources: v2fly (MIT)
+# rules: 5
++.chatwhores.com
++.chatwhores.net
++.chatwhores.org
++.chatwhores.sex
++.chatwhores.tv

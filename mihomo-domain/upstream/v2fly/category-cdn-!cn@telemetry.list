@@ -1,0 +1,7 @@
+# name: upstream/v2fly/category-cdn-!cn@telemetry
+# origin: v2fly:data/category-cdn-!cn@telemetry
+# license: MIT
+# rules: 3
++.akstat.io
++.cloudflareinsights-cn.com
++.cloudflareinsights.com

@@ -1,0 +1,8 @@
+# name: upstream/v2fly/projectmoon
+# origin: v2fly:data/projectmoon
+# license: MIT
+# rules: 4
++.limbuscompany.global
++.limbuscompanyapi.com
++.limbuscompanycdn.org
++.projectmoon.studio

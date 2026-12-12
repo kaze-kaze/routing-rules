@@ -1,0 +1,6 @@
+# name: upstream/dler/media/netease-music
+# origin: dler:Surge/Surge 3/Provider/Media/Netease Music.list
+# license: NONE
+# rules: 2
++.music.126.net
++.music.163.com

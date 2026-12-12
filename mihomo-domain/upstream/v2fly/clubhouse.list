@@ -1,0 +1,7 @@
+# name: upstream/v2fly/clubhouse
+# origin: v2fly:data/clubhouse
+# license: MIT
+# rules: 3
++.clubhouse.com
++.clubhouseapi.com
++.joinclubhouse.com

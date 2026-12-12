@@ -1,0 +1,13 @@
+# name: upstream/v2fly/ruanmei
+# origin: v2fly:data/ruanmei
+# license: MIT
+# rules: 9
++.6655.com
++.cooldock.com
++.ithome.com
++.lapin365.com
++.ruanmei.com
++.saayaa.com
++.win7china.com
++.win8china.com
++.zuihuimai.com

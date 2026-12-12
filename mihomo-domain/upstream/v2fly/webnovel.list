@@ -1,0 +1,5 @@
+# name: upstream/v2fly/webnovel
+# origin: v2fly:data/webnovel
+# license: MIT
+# rules: 1
++.webnovel.com

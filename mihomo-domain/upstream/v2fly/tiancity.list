@@ -1,0 +1,6 @@
+# name: upstream/v2fly/tiancity
+# origin: v2fly:data/tiancity
+# license: MIT
+# rules: 2
++.tiancity.com
++.tiancitycdn.com

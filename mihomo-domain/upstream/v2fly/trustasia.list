@@ -1,0 +1,15 @@
+# name: upstream/v2fly/trustasia
+# origin: v2fly:data/trustasia
+# license: MIT
+# rules: 11
++.51ssl.cn
++.51ssl.com
++.geossl.cn
++.litessl.cn
++.litessl.com
++.myssl-uri.com
++.myssl.com
++.trustasia.cn
++.trustasia.com
++.trustasia.com.cn
++.trustasia.net

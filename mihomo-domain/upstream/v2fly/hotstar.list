@@ -1,0 +1,9 @@
+# name: upstream/v2fly/hotstar
+# origin: v2fly:data/hotstar
+# license: MIT
+# rules: 5
++.hotstar-cdn.net
++.hotstar-labs.com
++.hotstar.com
++.hotstarext.com
++.hsprepack.akamaized.net

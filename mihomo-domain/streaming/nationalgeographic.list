@@ -1,0 +1,7 @@
+# name: streaming/nationalgeographic
+# sources: v2fly (MIT)
+# rules: 4
++.natgeomaps.com
++.nationalgeographic.com
++.nationalgeographicpartners.com
++.ngeo.com

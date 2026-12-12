@@ -1,0 +1,6 @@
+# name: upstream/v2fly/entermediadb
+# origin: v2fly:data/entermediadb
+# license: MIT
+# rules: 2
++.entermediadb.net
++.entermediadb.org

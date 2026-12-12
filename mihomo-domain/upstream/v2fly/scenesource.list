@@ -1,0 +1,7 @@
+# name: upstream/v2fly/scenesource
+# origin: v2fly:data/scenesource
+# license: MIT
+# rules: 3
++.predb.me
++.scenesource.me
++.scnsrc.me

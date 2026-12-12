@@ -1,0 +1,5 @@
+# name: upstream/v2fly/36kr@ads
+# origin: v2fly:data/36kr@ads
+# license: MIT
+# rules: 1
++.adx.36kr.com

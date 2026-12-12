@@ -1,0 +1,12 @@
+# name: upstream/v2fly/google-play
+# origin: v2fly:data/google-play
+# license: MIT
+# rules: 8
+redirector.c.play.google.com
++.googleplay.com
++.play-fe.googleapis.com
++.play-games.googleusercontent.com
++.play-lh.googleusercontent.com
++.play.google.com
++.play.googleapis.com
++.xn--ngstr-lra8j.com

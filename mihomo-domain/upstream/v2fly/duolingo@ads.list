@@ -1,0 +1,7 @@
+# name: upstream/v2fly/duolingo@ads
+# origin: v2fly:data/duolingo@ads
+# license: MIT
+# rules: 3
++.ads-api.duolingo.com
++.analytics.vpc.duolingo.com
++.metrics.duolingo.com

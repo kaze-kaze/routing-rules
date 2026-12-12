@@ -1,0 +1,5 @@
+# name: upstream/v2fly/trustwave
+# origin: v2fly:data/trustwave
+# license: MIT
+# rules: 1
++.trustwave.com

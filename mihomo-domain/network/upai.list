@@ -1,0 +1,9 @@
+# name: network/upai
+# sources: v2fly (MIT)
+# rules: 6
++.aicdn.com
++.oncdp.com
++.upai.com
++.upaiyun.com
++.upcdn.net
++.upyun.com

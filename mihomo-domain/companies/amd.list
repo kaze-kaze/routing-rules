@@ -1,0 +1,9 @@
+# name: companies/amd
+# sources: v2fly (MIT)
+# rules: 6
+drivers.amd.com
++.amd.com
++.amd.com.cn
++.amdfanstore.com
++.amdgaming.com
++.radeon.com

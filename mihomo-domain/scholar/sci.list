@@ -1,0 +1,5 @@
+# name: scholar/sci
+# sources: v2fly (MIT)
+# rules: 2
++.isiknowledge.com
++.newisiknowledge.com

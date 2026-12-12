@@ -1,0 +1,12 @@
+# name: life/ddmaicai
+# sources: v2fly (MIT)
+# rules: 9
++.100.me
++.ddcorp.net
++.ddfresh.net
++.ddimg.mobi
++.ddmaicai.net
++.ddmc.mobi
++.dduser.mobi
++.ddxq.mobi
++.imaicai.mobi

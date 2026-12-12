@@ -1,0 +1,19 @@
+# name: upstream/v2fly/hetzner
+# origin: v2fly:data/hetzner
+# license: MIT
+# rules: 15
+sentry.hetzner.company
++.first-ns.de
++.hetzner-cloud.de
++.hetzner.cloud
++.hetzner.com
++.hetzner.company
++.hetzner.de
++.hetzner.social
++.htznr.li
++.second-ns.com
++.second-ns.de
++.your-objectstorage.com
++.your-server.de
++.your-storagebox.de
++.your-storageshare.de

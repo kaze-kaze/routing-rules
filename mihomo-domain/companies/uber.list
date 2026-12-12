@@ -1,0 +1,6 @@
+# name: companies/uber
+# sources: v2fly (MIT)
+# rules: 3
++.uber-assets.com
++.uber.com
++.ubereats.com

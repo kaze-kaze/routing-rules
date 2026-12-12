@@ -1,0 +1,7 @@
+# name: upstream/v2fly/quip
+# origin: v2fly:data/quip
+# license: MIT
+# rules: 3
++.quip-cdn.com
++.quip.com
++.quipelements.com

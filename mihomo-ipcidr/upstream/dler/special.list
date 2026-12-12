@@ -1,0 +1,5 @@
+# name: upstream/dler/special
+# origin: dler:Surge/Surge 3/Provider/Special.list
+# license: NONE
+# rules: 1
+100.64.0.0/10

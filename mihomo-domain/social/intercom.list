@@ -1,0 +1,7 @@
+# name: social/intercom
+# sources: v2fly (MIT)
+# rules: 4
++.intercom.com
++.intercom.io
++.intercomassets.com
++.intercomcdn.com

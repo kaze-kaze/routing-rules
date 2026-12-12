@@ -1,0 +1,11 @@
+# name: misc/sb
+# sources: v2fly (MIT)
+# rules: 8
++.dns.sb
++.ip.gs
++.ip.sb
++.loli.net
++.sb.sb
++.sm.ms
++.u.nu
++.www.sb

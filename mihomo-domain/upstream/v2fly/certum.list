@@ -1,0 +1,7 @@
+# name: upstream/v2fly/certum
+# origin: v2fly:data/certum
+# license: MIT
+# rules: 3
++.certum.pl
++.ocsp-certum.com
++.ocsp-responder.com

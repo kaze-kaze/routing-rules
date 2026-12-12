@@ -1,0 +1,7 @@
+# name: upstream/v2fly/thetype
+# origin: v2fly:data/thetype
+# license: MIT
+# rules: 3
++.thetype.cloud
++.thetype.com
++.typeisbeautiful.com

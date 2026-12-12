@@ -1,0 +1,5 @@
+# name: finance/kucoin
+# sources: v2fly (MIT)
+# rules: 2
++.kucoin.com
++.kucoin.plus

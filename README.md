@@ -22,8 +22,13 @@
 |---|---|
 | Surge | `https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/<名字>.list` |
 | Clash（mihomo） | `https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/<名字>.list` |
+| Clash 拆分：域名 | `https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo-domain/<名字>.list`（`behavior: domain`，`format: text`） |
+| Clash 拆分：网段 | `https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo-ipcidr/<名字>.list`（`behavior: ipcidr`，`format: text`） |
+| Clash 拆分：剩下的 | `https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo-classical/<名字>.list`（`behavior: classical`，`format: text`） |
 | sing-box | `https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/<名字>.srs` |
 | Xray | `ext:rr-site.dat:<名字>`，网段用 `ext:rr-ip.dat:<名字>`；这两个文件在 [`release-bin` 分支的 `xray/`](https://github.com/kaze-kaze/routing-rules/tree/release-bin/xray) 下。名字里的 `@` 要写成 `_at_` |
+
+Clash 的三个拆分文件每份规则集都有，没有规则的也有；三个都引用上，和整份 `mihomo/` 文件基本一样（几处差别见[仓库首页的“Clash 用拆分文件”](https://github.com/kaze-kaze/routing-rules#clash-用拆分文件)），Stash 也能用。它们都是文本，`format: text` 一定要写：不写的话 mihomo 按 YAML 读，读不进去。
 
 各个软件的配置怎么写，看[仓库首页的“怎么引用”](https://github.com/kaze-kaze/routing-rules#怎么引用)。
 

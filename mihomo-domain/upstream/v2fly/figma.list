@@ -1,0 +1,5 @@
+# name: upstream/v2fly/figma
+# origin: v2fly:data/figma
+# license: MIT
+# rules: 1
++.figma.com

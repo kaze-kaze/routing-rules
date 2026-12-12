@@ -1,0 +1,13 @@
+# name: upstream/v2fly/talkatone
+# origin: v2fly:data/talkatone
+# license: MIT
+# rules: 9
++.agkn.com
++.cohere.com
++.inmobi.com
++.ip-api.com
++.kochava.com
++.mobilefuse.com
++.talkatone.com
++.tktn.at
++.tktn.be

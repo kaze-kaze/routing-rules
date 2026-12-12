@@ -1,0 +1,6 @@
+# name: misc/localizejs
+# sources: v2fly (MIT)
+# rules: 3
++.localizecdn.com
++.localizejs.com
++.localizestatus.com

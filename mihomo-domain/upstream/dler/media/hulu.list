@@ -1,0 +1,16 @@
+# name: upstream/dler/media/hulu
+# origin: dler:Surge/Surge 3/Provider/Media/Hulu.list
+# license: NONE
+# rules: 12
+cs428.wpc.edgecastcdn.net
+cws-hulu.conviva.com
+hulu.com.c.footprint.net
+hulu.map.fastly.net
++.hulu.com
++.hulu.hb.omtrdc.net
++.hulu.sc.omtrdc.net
++.huluad.com
++.huluim.com
++.hulumail.com
++.huluqa.com
++.hulustream.com

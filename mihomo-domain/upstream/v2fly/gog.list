@@ -1,0 +1,12 @@
+# name: upstream/v2fly/gog
+# origin: v2fly:data/gog
+# license: MIT
+# rules: 8
+gog-cdn-lumen.secure2.footprint.net
+gog-cdn.akamaized.net
+gog.qtlglb.com
++.gog-services.com
++.gog-statics.com
++.gog.com
++.gogalaxy.com
++.insights-collector.gog.com

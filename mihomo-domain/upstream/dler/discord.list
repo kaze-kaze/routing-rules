@@ -1,0 +1,13 @@
+# name: upstream/dler/discord
+# origin: dler:Surge/Surge 3/Provider/Discord.list
+# license: NONE
+# rules: 9
++.dis.gd
++.discord.com
++.discord.gg
++.discord.gift
++.discord.media
++.discordapp.com
++.discordapp.net
++.discordsays.com
++.discordstatus.com

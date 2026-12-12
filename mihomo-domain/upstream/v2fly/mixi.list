@@ -1,0 +1,7 @@
+# name: upstream/v2fly/mixi
+# origin: v2fly:data/mixi
+# license: MIT
+# rules: 3
++.mixi.co.jp
++.mixi.jp
++.mixi.net

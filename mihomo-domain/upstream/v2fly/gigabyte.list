@@ -1,0 +1,11 @@
+# name: upstream/v2fly/gigabyte
+# origin: v2fly:data/gigabyte
+# license: MIT
+# rules: 7
+gigabyte2.azureedge.net
+sa78gs.wpc.edgecastcdn.net
+sni1dcb6gl.wpc.edgecastcdn.net
++.aorus.com
++.aoruszone.cn
++.gigabyte.cn
++.gigabyte.com

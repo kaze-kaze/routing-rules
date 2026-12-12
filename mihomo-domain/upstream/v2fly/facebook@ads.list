@@ -1,0 +1,7 @@
+# name: upstream/v2fly/facebook@ads
+# origin: v2fly:data/facebook@ads
+# license: MIT
+# rules: 3
++.analytics.facebook.com
++.facebookads.com
++.pixel.facebook.com

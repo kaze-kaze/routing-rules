@@ -1,0 +1,12 @@
+# name: upstream/v2fly/acfun
+# origin: v2fly:data/acfun
+# license: MIT
+# rules: 8
+apilog-web.acfun.cn
++.ac.fun
++.acfun.cn
++.acfun.net
++.acfunchina.cn
++.acfunchina.com
++.acfunchina.net
++.aixifan.com

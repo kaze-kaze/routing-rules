@@ -1,0 +1,10 @@
+# name: upstream/v2fly/fedora
+# origin: v2fly:data/fedora
+# license: MIT
+# rules: 6
++.fedoraforum.org
++.fedorainfracloud.org
++.fedoramagazine.org
++.fedorapeople.org
++.fedoraproject.org
++.getfedora.org

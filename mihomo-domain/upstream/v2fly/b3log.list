@@ -1,0 +1,8 @@
+# name: upstream/v2fly/b3log
+# origin: v2fly:data/b3log
+# license: MIT
+# rules: 4
++.b3log.org
++.b3logfile.com
++.hacpai.com
++.ld246.com

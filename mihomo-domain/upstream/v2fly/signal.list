@@ -1,0 +1,12 @@
+# name: upstream/v2fly/signal
+# origin: v2fly:data/signal
+# license: MIT
+# rules: 8
++.signal.art
++.signal.group
++.signal.link
++.signal.me
++.signal.org
++.signal.tube
++.signalusers.org
++.whispersystems.org

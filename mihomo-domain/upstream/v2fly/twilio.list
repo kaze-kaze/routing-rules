@@ -1,0 +1,7 @@
+# name: upstream/v2fly/twilio
+# origin: v2fly:data/twilio
+# license: MIT
+# rules: 3
++.twilio.com
++.twilio.jp
++.tytch.com

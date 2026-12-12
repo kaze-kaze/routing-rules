@@ -1,0 +1,7 @@
+# name: upstream/v2fly/wistia
+# origin: v2fly:data/wistia
+# license: MIT
+# rules: 3
++.embedwistia-a.akamaihd.net
++.wistia.com
++.wistia.net

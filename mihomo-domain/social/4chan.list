@@ -1,0 +1,6 @@
+# name: social/4chan
+# sources: v2fly (MIT)
+# rules: 3
++.4cdn.org
++.4chan.org
++.4channel.org

@@ -1,0 +1,8 @@
+# name: companies/corel
+# sources: v2fly (MIT)
+# rules: 5
++.corel.com
++.corel.net
++.coreldraw.app
++.coreldraw.com
++.corelstore.com

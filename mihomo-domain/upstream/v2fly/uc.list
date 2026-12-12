@@ -1,0 +1,13 @@
+# name: upstream/v2fly/uc
+# origin: v2fly:data/uc
+# license: MIT
+# rules: 9
++.ads.uc.cn
++.adslot.uc.cn
++.open-uc.cn
++.uc-engine.cn
++.uc.cn
++.uc123.com
++.ucfly.com
++.ucweb.com
++.uczzd.cn

@@ -1,0 +1,14 @@
+# name: upstream/v2fly/mindbox@ads
+# origin: v2fly:data/mindbox@ads
+# license: MIT
+# rules: 10
+api-js.mindbox.ru
+api-ru.mindbox.cloud
+api-staging.mindbox.ru
+api.mindbox.cloud
+api.mindbox.ru
+sentry.mindbox.ru
+sentry.popmechanic.ru
++.e.mindbox.ru
++.g.mindbox.ru
++.s.mindbox.ru

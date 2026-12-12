@@ -1,0 +1,10 @@
+# name: news/aljazeera
+# sources: v2fly (MIT)
+# rules: 7
++.ajplus.net
++.aljazeera.com
++.aljazeera.net
++.palestineremix.com
++.sarajevopodopsadom.com
++.srebrenica360.com
++.syhacked.com

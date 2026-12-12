@@ -1,0 +1,7 @@
+# name: news/weiphone
+# sources: v2fly (MIT)
+# rules: 4
++.feng.com
++.fengimg.com
++.weiphone.net
++.wfdata.club

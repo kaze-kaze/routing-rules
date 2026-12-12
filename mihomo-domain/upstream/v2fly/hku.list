@@ -1,0 +1,8 @@
+# name: upstream/v2fly/hku
+# origin: v2fly:data/hku
+# license: MIT
+# rules: 4
++.hku.edu.hk
++.hku.hk
++.xn--pssu7cv61af44b.hk
++.xn--pssu7cv61af44b.xn--j6w193g

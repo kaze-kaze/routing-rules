@@ -1,0 +1,6 @@
+# name: upstream/v2fly/ceno
+# origin: v2fly:data/ceno
+# license: MIT
+# rules: 2
++.ceno.app
++.censorship.no

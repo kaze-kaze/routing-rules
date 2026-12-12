@@ -1,0 +1,5 @@
+# name: network/928plus
+# sources: v2fly (MIT)
+# rules: 2
++.928.plus
++.zind.cloud

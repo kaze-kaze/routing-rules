@@ -1,0 +1,7 @@
+# name: network/bootcdn
+# sources: v2fly (MIT)
+# rules: 4
++.bootcdn.cn
++.bootcdn.net
++.bootcss.com
++.phpcomposer.com

@@ -1,0 +1,6 @@
+# name: misc/aviasales
+# sources: v2fly (MIT)
+# rules: 3
++.aviasales.com
++.aviasales.ru
++.avs.io

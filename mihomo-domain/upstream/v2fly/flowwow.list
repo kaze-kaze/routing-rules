@@ -1,0 +1,6 @@
+# name: upstream/v2fly/flowwow
+# origin: v2fly:data/flowwow
+# license: MIT
+# rules: 2
++.flowwow-images.com
++.flowwow.com

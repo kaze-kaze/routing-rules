@@ -1,0 +1,16 @@
+# name: upstream/v2fly/wargaming
+# origin: v2fly:data/wargaming
+# license: MIT
+# rules: 12
++.masteroforion.com
++.wargaming.com
++.wargaming.net
++.wgcdn.co
++.wgcrowd.io
++.worldoftanks.com
++.worldoftanks.eu
++.worldofwarplanes.com
++.worldofwarships.asia
++.worldofwarships.com
++.wotblitz.com
++.wowsblitz.com

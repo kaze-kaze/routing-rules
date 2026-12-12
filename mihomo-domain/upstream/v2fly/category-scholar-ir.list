@@ -1,0 +1,13 @@
+# name: upstream/v2fly/category-scholar-ir
+# origin: v2fly:data/category-scholar-ir
+# license: MIT
+# rules: 9
++.ac.ir
++.edu.ir
++.iau.ac.ir
++.iranlms.ir
++.jtt.ir
++.sanjesh.org
++.sharif.edu
++.sharif.ir
++.srttu.edu

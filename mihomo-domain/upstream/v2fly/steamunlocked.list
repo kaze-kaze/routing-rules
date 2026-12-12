@@ -1,0 +1,5 @@
+# name: upstream/v2fly/steamunlocked
+# origin: v2fly:data/steamunlocked
+# license: MIT
+# rules: 1
++.steamunlocked.net

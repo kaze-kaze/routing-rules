@@ -1,0 +1,7 @@
+# name: upstream/v2fly/kktv
+# origin: v2fly:data/kktv
+# license: MIT
+# rules: 3
++.kktv.com.tw
++.kktv.me
++.theater-kktv.cdn.hinet.net

@@ -1,0 +1,6 @@
+# name: upstream/v2fly/cloudflare-ipfs
+# origin: v2fly:data/cloudflare-ipfs
+# license: MIT
+# rules: 2
++.cf-ipfs.com
++.cloudflare-ipfs.com

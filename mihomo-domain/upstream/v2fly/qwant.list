@@ -1,0 +1,8 @@
+# name: upstream/v2fly/qwant
+# origin: v2fly:data/qwant
+# license: MIT
+# rules: 4
++.qwant.com
++.qwant.de
++.qwant.fr
++.qwant.it

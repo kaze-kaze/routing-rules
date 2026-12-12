@@ -1,0 +1,8 @@
+# name: misc/awempire
+# sources: v2fly (MIT)
+# rules: 5
++.awempire.com
++.dditsadn.com
++.dditscdn.com
++.docleradn.com
++.doclercdn.com

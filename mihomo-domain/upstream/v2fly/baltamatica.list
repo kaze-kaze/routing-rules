@@ -1,0 +1,8 @@
+# name: upstream/v2fly/baltamatica
+# origin: v2fly:data/baltamatica
+# license: MIT
+# rules: 4
++.baltamatica.cn
++.baltamatica.com
++.baltamatica.net
++.baltamatica.org.cn

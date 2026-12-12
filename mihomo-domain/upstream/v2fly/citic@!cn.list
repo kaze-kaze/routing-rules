@@ -1,0 +1,7 @@
+# name: upstream/v2fly/citic@!cn
+# origin: v2fly:data/citic@!cn
+# license: MIT
+# rules: 3
++.citics.com.hk
++.cncbinternational.com
++.csci.hk

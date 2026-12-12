@@ -1,0 +1,7 @@
+# name: upstream/v2fly/4chan
+# origin: v2fly:data/4chan
+# license: MIT
+# rules: 3
++.4cdn.org
++.4chan.org
++.4channel.org

@@ -1,0 +1,10 @@
+# name: companies/gree
+# sources: v2fly (MIT)
+# rules: 7
++.gree.cn
++.gree.com
++.gree.com.cn
++.greeyun.com
++.kinghomechina.com
++.tosot.com.cn
++.zhlyen.com

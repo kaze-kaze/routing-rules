@@ -1,0 +1,9 @@
+# name: streaming/ficbook
+# sources: v2fly (MIT)
+# rules: 6
++.fanfictionero.com
++.fic.fan
++.ficador.com
++.ficbook.net
++.ficmania.com
++.teinon.net

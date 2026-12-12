@@ -1,0 +1,19 @@
+# name: finance/raiffeisenbank
+# sources: v2fly (MIT)
+# rules: 16
++.aval.ua
++.priorbank.by
++.raiffeisen-kosovo.com
++.raiffeisen-media.ru
++.raiffeisen.al
++.raiffeisen.hu
++.raiffeisen.ro
++.raiffeisen.ru
++.raiffeisen.ua
++.raiffeisenbank.ba
++.raiffeisenbank.rs
++.rb.cz
++.rba.hr
++.rbinternational.com
++.rzb.at
++.tatrabanka.sk

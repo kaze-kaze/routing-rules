@@ -1,0 +1,6 @@
+# name: social/nicegram
+# sources: v2fly (MIT)
+# rules: 3
++.adsgram.ai
++.nicegram.app
++.nicegram.cloud

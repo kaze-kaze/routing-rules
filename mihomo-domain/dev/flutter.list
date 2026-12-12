@@ -1,0 +1,6 @@
+# name: dev/flutter
+# sources: v2fly (MIT)
+# rules: 3
++.flutter.dev
++.flutterapp.com
++.pub.dev

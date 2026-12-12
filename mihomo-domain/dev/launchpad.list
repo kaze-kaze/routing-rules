@@ -1,0 +1,8 @@
+# name: dev/launchpad
+# sources: v2fly (MIT)
+# rules: 5
++.launchpad.net
++.launchpadcontent.net
++.launchpadlibrarian.com
++.launchpadlibrarian.net
++.launchpadlibrarian.org

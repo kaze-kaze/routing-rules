@@ -1,0 +1,6 @@
+# name: upstream/v2fly/sciencedirect
+# origin: v2fly:data/sciencedirect
+# license: MIT
+# rules: 2
++.sciencedirect.com
++.sciencedirectassets.com

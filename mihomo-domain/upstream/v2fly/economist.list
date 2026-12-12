@@ -1,0 +1,8 @@
+# name: upstream/v2fly/economist
+# origin: v2fly:data/economist
+# license: MIT
+# rules: 4
++.economist.com
++.economistgroup.com
++.economistgroupcareers.com
++.eiu.com

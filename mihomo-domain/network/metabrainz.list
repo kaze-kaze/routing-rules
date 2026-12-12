@@ -1,0 +1,11 @@
+# name: network/metabrainz
+# sources: v2fly (MIT)
+# rules: 8
++.acousticbrainz.org
++.bookbrainz.org
++.coverartarchive.org
++.critiquebrainz.org
++.listenbrainz.org
++.messybrainz.org
++.metabrainz.org
++.musicbrainz.org

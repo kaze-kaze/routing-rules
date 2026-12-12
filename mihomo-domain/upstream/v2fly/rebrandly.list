@@ -1,0 +1,6 @@
+# name: upstream/v2fly/rebrandly
+# origin: v2fly:data/rebrandly
+# license: MIT
+# rules: 2
++.rb.gy
++.rebrandly.com

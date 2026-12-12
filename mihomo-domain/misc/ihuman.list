@@ -1,0 +1,5 @@
+# name: misc/ihuman
+# sources: v2fly (MIT)
+# rules: 2
++.hongen.com
++.ihuman.com

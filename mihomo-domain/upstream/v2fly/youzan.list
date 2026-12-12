@@ -1,0 +1,11 @@
+# name: upstream/v2fly/youzan
+# origin: v2fly:data/youzan
+# license: MIT
+# rules: 7
++.daogou.ai
++.koudaitong.com
++.quntuantuan.cn
++.xinlingshou.com
++.youzan.com
++.youzanyun.com
++.yzcdn.cn

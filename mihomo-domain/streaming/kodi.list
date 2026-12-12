@@ -1,0 +1,5 @@
+# name: streaming/kodi
+# sources: v2fly (MIT)
+# rules: 2
++.kodi.tv
++.kodi.wiki

@@ -1,0 +1,11 @@
+# name: upstream/v2fly/asahi
+# origin: v2fly:data/asahi
+# license: MIT
+# rules: 7
+asahishimbun.sc.omtrdc.net
++.aiasahi.jp
++.asagaku.com
++.asahi.com
++.asahicom.jp
++.asakonet.co.jp
++.nikkansports.com

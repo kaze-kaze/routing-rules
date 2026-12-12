@@ -1,0 +1,11 @@
+# name: upstream/v2fly/category-travel-ir
+# origin: v2fly:data/category-travel-ir
+# license: MIT
+# rules: 7
++.alibaba.ir
++.flightio.com
++.mrbilit.com
++.tap30.services
++.tap33.me
++.tapsi.cab
++.tapsi.ir

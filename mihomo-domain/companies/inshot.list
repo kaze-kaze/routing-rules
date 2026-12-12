@@ -1,0 +1,6 @@
+# name: companies/inshot
+# sources: v2fly (MIT)
+# rules: 3
++.inshot.cc
++.inshot.com
++.inshotapp.com

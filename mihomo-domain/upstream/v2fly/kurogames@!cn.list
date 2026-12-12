@@ -1,0 +1,9 @@
+# name: upstream/v2fly/kurogames@!cn
+# origin: v2fly:data/kurogames@!cn
+# license: MIT
+# rules: 5
++.aki-game.net
++.aki-game2.net
++.kurogame-service.com
++.kurogame.net
++.kurogames.net

@@ -1,0 +1,7 @@
+# name: upstream/v2fly/ciweimao
+# origin: v2fly:data/ciweimao
+# license: MIT
+# rules: 3
++.ciweimao.com
++.hbooker.com
++.kuangxiangit.com

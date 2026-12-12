@@ -1,0 +1,17 @@
+# name: upstream/v2fly/wps
+# origin: v2fly:data/wps
+# license: MIT
+# rules: 13
++.51dzt.com
++.docer.com
++.iciba.com
++.kdocs.cn
++.kimxz.com
++.papocket.com
++.qwps.cn
++.wps.cn
++.wps.com
++.wpscdn.cn
++.wpscdn.com
++.wpsmail.net
++.wpspdf.cn

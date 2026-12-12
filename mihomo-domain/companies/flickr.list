@@ -1,0 +1,8 @@
+# name: companies/flickr
+# sources: v2fly (MIT)
+# rules: 5
++.flic.kr
++.flickr
++.flickr.com
++.flickr.net
++.staticflickr.com

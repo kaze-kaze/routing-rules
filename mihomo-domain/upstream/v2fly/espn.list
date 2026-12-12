@@ -1,0 +1,15 @@
+# name: upstream/v2fly/espn
+# origin: v2fly:data/espn
+# license: MIT
+# rules: 11
+espn.api.edge.bamgrid.com
+espn.hb.omtrdc.net
+espndotcom.tt.omtrdc.net
++.dtci.co
++.dtci.technology
++.espn.co.uk
++.espn.com
++.espn.net
++.espncdn.com
++.espnqa.com
++.watchespn.com

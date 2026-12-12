@@ -1,0 +1,7 @@
+# name: upstream/v2fly/npmjs
+# origin: v2fly:data/npmjs
+# license: MIT
+# rules: 3
++.npm.community
++.npmjs.com
++.npmjs.org

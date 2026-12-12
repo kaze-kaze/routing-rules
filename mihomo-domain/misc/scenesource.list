@@ -1,0 +1,6 @@
+# name: misc/scenesource
+# sources: v2fly (MIT)
+# rules: 3
++.predb.me
++.scenesource.me
++.scnsrc.me

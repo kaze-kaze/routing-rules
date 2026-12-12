@@ -1,0 +1,6 @@
+# name: life/costco
+# sources: v2fly (MIT)
+# rules: 3
++.costco-static.com
++.costco.com
++.costcobusinessdelivery.com

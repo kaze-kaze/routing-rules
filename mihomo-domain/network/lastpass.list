@@ -1,0 +1,6 @@
+# name: network/lastpass
+# sources: v2fly (MIT)
+# rules: 3
++.lastpass.com
++.lastpass.eu
++.lputil.com

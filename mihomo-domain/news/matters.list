@@ -1,0 +1,7 @@
+# name: news/matters
+# sources: v2fly (MIT)
+# rules: 4
++.matters.news
++.matters.one
++.matters.town
++.mattersprotocol.io

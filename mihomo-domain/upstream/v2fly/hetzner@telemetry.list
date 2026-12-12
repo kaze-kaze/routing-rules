@@ -1,0 +1,5 @@
+# name: upstream/v2fly/hetzner@telemetry
+# origin: v2fly:data/hetzner@telemetry
+# license: MIT
+# rules: 1
+sentry.hetzner.company

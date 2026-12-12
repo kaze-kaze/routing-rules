@@ -1,0 +1,19 @@
+# name: upstream/dler/telegram
+# origin: dler:Surge/Surge 3/Provider/Telegram.list
+# license: NONE
+# rules: 15
++.cdn-telegram.org
++.graph.org
++.legra.ph
++.t.me
++.tdesktop.com
++.telega.one
++.telegra.ph
++.telegram-cdn.org
++.telegram.dog
++.telegram.me
++.telegram.org
++.telegram.space
++.telesco.pe
++.tg.dev
++.tx.me

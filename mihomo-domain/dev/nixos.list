@@ -1,0 +1,16 @@
+# name: dev/nixos
+# sources: v2fly (MIT)
+# rules: 13
+nix-community.github.io
++.builtwithnix.org
++.cachix.org
++.mynixos.com
++.nix-community.org
++.nix.dev
++.nix.store
++.nixcon.org
++.nixcon2017.org
++.nixlang.com
++.nixos.org
++.nixos.wiki
++.nixpkgs.org

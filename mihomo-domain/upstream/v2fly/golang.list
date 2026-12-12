@@ -1,0 +1,12 @@
+# name: upstream/v2fly/golang
+# origin: v2fly:data/golang
+# license: MIT
+# rules: 8
++.go-lang.com
++.go-lang.net
++.go-lang.org
++.go.dev
++.godoc.org
++.golang.com
++.golang.net
++.golang.org

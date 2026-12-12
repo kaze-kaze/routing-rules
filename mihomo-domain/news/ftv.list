@@ -1,0 +1,6 @@
+# name: news/ftv
+# sources: v2fly (MIT)
+# rules: 3
++.4gtv.tv
++.ftv.com.tw
++.ftvnews.com.tw

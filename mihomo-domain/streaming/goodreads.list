@@ -1,0 +1,5 @@
+# name: streaming/goodreads
+# sources: v2fly (MIT)
+# rules: 2
++.goodreads.com
++.gr-assets.com

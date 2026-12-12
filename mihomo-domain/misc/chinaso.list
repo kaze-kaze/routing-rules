@@ -1,0 +1,5 @@
+# name: misc/chinaso
+# sources: v2fly (MIT)
+# rules: 2
++.chinaso.com
++.pg0.cn

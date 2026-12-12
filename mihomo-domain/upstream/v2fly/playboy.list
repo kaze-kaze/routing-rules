@@ -1,0 +1,7 @@
+# name: upstream/v2fly/playboy
+# origin: v2fly:data/playboy
+# license: MIT
+# rules: 3
++.playboy.com
++.playboy.com.uk
++.playboyplus.com

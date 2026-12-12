@@ -1,0 +1,11 @@
+# name: upstream/v2fly/embl
+# origin: v2fly:data/embl
+# license: MIT
+# rules: 7
++.ebi.ac.uk
++.embl-hamburg.de
++.embl.de
++.embl.fr
++.embl.it
++.embl.org
++.emblstatic.net

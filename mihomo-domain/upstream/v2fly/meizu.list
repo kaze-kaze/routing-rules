@@ -1,0 +1,10 @@
+# name: upstream/v2fly/meizu
+# origin: v2fly:data/meizu
+# license: MIT
+# rules: 6
++.flyme.cn
++.flyme.com
++.flymeauto.com
++.meizu.cn
++.meizu.com
++.mzres.com

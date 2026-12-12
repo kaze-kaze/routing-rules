@@ -1,0 +1,11 @@
+# name: upstream/v2fly/missav
+# origin: v2fly:data/missav
+# license: MIT
+# rules: 7
++.missav.ai
++.missav.com
++.missav.live
++.missav.uno
++.missav.vip
++.missav.ws
++.missav123.com

@@ -1,0 +1,5 @@
+# name: network/softether
+# sources: v2fly (MIT)
+# rules: 2
++.softether-download.com
++.softether.org

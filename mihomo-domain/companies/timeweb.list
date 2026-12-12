@@ -1,0 +1,8 @@
+# name: companies/timeweb
+# sources: v2fly (MIT)
+# rules: 5
++.timeweb.cloud
++.timeweb.com
++.timeweb.tech
++.timewebcloud.kz
++.twcstorage.ru

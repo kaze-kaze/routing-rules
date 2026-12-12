@@ -1,0 +1,6 @@
+# name: adult/coomer
+# sources: v2fly (MIT)
+# rules: 3
++.coomer.party
++.coomer.st
++.coomer.su

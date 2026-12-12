@@ -1,0 +1,13 @@
+# name: upstream/v2fly/yokaverse
+# origin: v2fly:data/yokaverse
+# license: MIT
+# rules: 9
++.dobest.com
++.langrenclub.com
++.sanguosha.cn
++.sanguosha.com
++.xhlsgs.com
++.xinwuji.com
++.yokagames.com
++.yokaverse.com
++.zhuoyou.com

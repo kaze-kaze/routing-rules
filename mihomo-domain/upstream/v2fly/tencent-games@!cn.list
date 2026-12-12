@@ -1,0 +1,7 @@
+# name: upstream/v2fly/tencent-games@!cn
+# origin: v2fly:data/tencent-games@!cn
+# license: MIT
+# rules: 3
++.levelinfinite.com
++.nikke-en.com
++.tencentgames.com

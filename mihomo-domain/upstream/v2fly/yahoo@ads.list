@@ -1,0 +1,7 @@
+# name: upstream/v2fly/yahoo@ads
+# origin: v2fly:data/yahoo@ads
+# license: MIT
+# rules: 3
++.ads.yahoo.com
++.gemini.yahoo.com
++.ysm.yahoo.com

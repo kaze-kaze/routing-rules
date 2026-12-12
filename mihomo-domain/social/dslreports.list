@@ -1,0 +1,6 @@
+# name: social/dslreports
+# sources: v2fly (MIT)
+# rules: 3
++.broadbandreports.com
++.dslr.net
++.dslreports.com

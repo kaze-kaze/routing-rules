@@ -1,0 +1,9 @@
+# name: upstream/v2fly/zuoyebang
+# origin: v2fly:data/zuoyebang
+# license: MIT
+# rules: 5
++.kuaiduizuoye.com
++.syh.zybang.com
++.zuoyebang.cc
++.zuoyebang.com
++.zybang.com

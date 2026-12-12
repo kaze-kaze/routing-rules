@@ -1,0 +1,12 @@
+# name: upstream/v2fly/firefox
+# origin: v2fly:data/firefox
+# license: MIT
+# rules: 8
+mozilla-ohttp.fastly-edge.com
+mozilla.map.fastly.net
++.extendfirefox.com
++.firefox-portal-detection.com
++.firefox.com
++.firefox.hu
++.firefoxtweetmachine.com
++.firefoxusercontent.com

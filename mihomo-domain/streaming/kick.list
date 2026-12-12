@@ -1,0 +1,4 @@
+# name: streaming/kick
+# sources: v2fly (MIT)
+# rules: 1
++.kick.com

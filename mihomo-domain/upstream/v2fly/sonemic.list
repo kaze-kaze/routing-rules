@@ -1,0 +1,10 @@
+# name: upstream/v2fly/sonemic
+# origin: v2fly:data/sonemic
+# license: MIT
+# rules: 6
++.glitchwave.com
++.rateyourmusic.com
++.rym.fm
++.snmc.io
++.sonematic.net
++.sonemic.com

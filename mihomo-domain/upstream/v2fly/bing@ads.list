@@ -1,0 +1,5 @@
+# name: upstream/v2fly/bing@ads
+# origin: v2fly:data/bing@ads
+# license: MIT
+# rules: 1
++.bingads.com

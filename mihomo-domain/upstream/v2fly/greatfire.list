@@ -1,0 +1,16 @@
+# name: upstream/v2fly/greatfire
+# origin: v2fly:data/greatfire
+# license: MIT
+# rules: 12
++.applecensorship.com
++.freebrowser.org
++.freewechat.com
++.freeweibo.com
++.freezhihu.org
++.googlecensorship.org
++.googleplaycensorship.com
++.greatfire.org
++.greatfirevpn.com
++.manyvoices.news
++.pao-pao.net
++.wikiunblocked.org

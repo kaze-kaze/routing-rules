@@ -1,0 +1,6 @@
+# name: misc/imagecurl
+# sources: v2fly (MIT)
+# rules: 3
++.imagecurl.com
++.imagecurl.org
++.imgcrl.org

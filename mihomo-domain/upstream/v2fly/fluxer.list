@@ -1,0 +1,15 @@
+# name: upstream/v2fly/fluxer
+# origin: v2fly:data/fluxer
+# license: MIT
+# rules: 11
++.fluxer.app
++.fluxer.com
++.fluxer.dev
++.fluxer.gg
++.fluxer.gift
++.fluxer.media
++.fluxer.tools
++.fluxerapp.com
++.fluxerstatic.com
++.fluxerstatus.com
++.fluxerusercontent.com

@@ -1,0 +1,16 @@
+# name: upstream/v2fly/canonical
+# origin: v2fly:data/canonical
+# license: MIT
+# rules: 12
++.canonical.com
++.launchpad.net
++.launchpadcontent.net
++.launchpadlibrarian.com
++.launchpadlibrarian.net
++.launchpadlibrarian.org
++.snapcraft.io
++.snapstore.io
++.ubuntu-touch.io
++.ubuntu.com
++.ubuntu.net
++.ubuntuforums.org

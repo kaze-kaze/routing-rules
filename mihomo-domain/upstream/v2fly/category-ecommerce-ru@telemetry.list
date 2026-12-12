@@ -1,0 +1,11 @@
+# name: upstream/v2fly/category-ecommerce-ru@telemetry
+# origin: v2fly:data/category-ecommerce-ru@telemetry
+# license: MIT
+# rules: 7
+analytics-stage.wildberries.ru
+analytics.wildberries.ru
+marketplace-sentry.wb.ru
+sentry.ozon.ru
+sentry.wb.ru
+stats.avito.ru
+web-analytics.wildberries.ru

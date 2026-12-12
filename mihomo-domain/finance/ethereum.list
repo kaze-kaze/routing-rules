@@ -1,0 +1,7 @@
+# name: finance/ethereum
+# sources: v2fly (MIT)
+# rules: 4
++.devcon.org
++.ethereum.foundation
++.ethereum.org
++.etherscan.io

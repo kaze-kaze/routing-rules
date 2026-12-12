@@ -1,0 +1,5 @@
+# name: upstream/v2fly/netease@!cn
+# origin: v2fly:data/netease@!cn
+# license: MIT
+# rules: 1
++.easebar.com

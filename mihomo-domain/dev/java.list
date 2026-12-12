@@ -1,0 +1,6 @@
+# name: dev/java
+# sources: v2fly (MIT)
+# rules: 3
++.java
++.java.com
++.java.net

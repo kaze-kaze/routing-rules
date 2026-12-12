@@ -1,0 +1,5 @@
+# name: upstream/v2fly/youtube@ads
+# origin: v2fly:data/youtube@ads
+# license: MIT
+# rules: 1
++.ads.youtube.com

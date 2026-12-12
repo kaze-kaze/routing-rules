@@ -1,0 +1,13 @@
+# name: upstream/v2fly/unitychina
+# origin: v2fly:data/unitychina
+# license: MIT
+# rules: 9
++.ads.unitychina.cn
++.splash-ads.cdn.unity.cn
++.splash-ads.unitychina.cn
++.u3d.cn
++.unity.cn
++.unity3dcloud.cn
++.unityads.unity.cn
++.unityads.unitychina.cn
++.unitychina.cn

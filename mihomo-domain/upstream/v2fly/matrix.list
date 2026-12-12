@@ -1,0 +1,13 @@
+# name: upstream/v2fly/matrix
+# origin: v2fly:data/matrix
+# license: MIT
+# rules: 9
++.arewereadyyet.com
++.cinny.in
++.element.io
++.fluffychat.im
++.matrix.org
++.matrix.to
++.modular.im
++.riot.im
++.vector.im

@@ -1,0 +1,5 @@
+# name: finance/nexo
+# sources: v2fly (MIT)
+# rules: 2
++.nexo.com
++.nexo.io

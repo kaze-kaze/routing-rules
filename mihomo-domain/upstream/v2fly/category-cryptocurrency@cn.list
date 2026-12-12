@@ -1,0 +1,5 @@
+# name: upstream/v2fly/category-cryptocurrency@cn
+# origin: v2fly:data/category-cryptocurrency@cn
+# license: MIT
+# rules: 1
++.oklink.com

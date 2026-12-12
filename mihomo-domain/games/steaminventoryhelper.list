@@ -1,0 +1,6 @@
+# name: games/steaminventoryhelper
+# sources: v2fly (MIT)
+# rules: 3
++.sih-db.com
++.sih.app
++.steaminventoryhelper.com

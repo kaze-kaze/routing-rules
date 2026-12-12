@@ -1,0 +1,5 @@
+# name: games/humblebundle
+# sources: v2fly (MIT)
+# rules: 2
+hb.imgix.net
++.humblebundle.com

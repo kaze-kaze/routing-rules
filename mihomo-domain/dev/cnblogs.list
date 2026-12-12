@@ -1,0 +1,11 @@
+# name: dev/cnblogs
+# sources: v2fly (MIT)
+# rules: 8
++.blogjava.net
++.cnblogs.com
++.cnblogs.vip
++.cnitblog.com
++.cnweblog.com
++.cppblog.com
++.phpweblog.net
++.teachblog.net

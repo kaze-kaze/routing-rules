@@ -1,0 +1,6 @@
+# name: upstream/v2fly/morisawa
+# origin: v2fly:data/morisawa
+# license: MIT
+# rules: 2
++.morisawa.co.jp
++.typesquare.com

@@ -1,0 +1,9 @@
+# name: news/nikkei
+# sources: v2fly (MIT)
+# rules: 6
++.nikkei-cnbc.co.jp
++.nikkei.co.jp
++.nikkei.com
++.nikkei.jp
++.nikkei4946.com
++.nikkeibp.co.jp

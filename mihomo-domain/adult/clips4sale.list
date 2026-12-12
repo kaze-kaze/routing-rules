@@ -1,0 +1,6 @@
+# name: adult/clips4sale
+# sources: v2fly (MIT)
+# rules: 3
++.c4slive.com
++.clips4sale.com
++.videos4sale.com

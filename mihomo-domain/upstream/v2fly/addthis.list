@@ -1,0 +1,7 @@
+# name: upstream/v2fly/addthis
+# origin: v2fly:data/addthis
+# license: MIT
+# rules: 3
++.addthis.com
++.addthiscdn.com
++.addthisedge.com

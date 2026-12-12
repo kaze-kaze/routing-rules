@@ -1,0 +1,23 @@
+# name: upstream/dler/apple
+# origin: dler:Surge/Surge 3/Provider/Apple.list
+# license: NONE
+# rules: 19
++.aaplimg.com
++.apple-cloudkit.com
++.apple-dns.net
++.apple-livephotoskit.com
++.apple-mapkit.com
++.apple-support.akadns.net
++.apple.co
++.apple.com
++.apple.com.akadns.net
++.appsto.re
++.cdn-apple.com
++.icloud-content.com
++.icloud.com
++.icloud.com.akadns.net
++.itunes.com
++.ls-apple.com.akadns.net
++.me.com
++.me.com.akadns.net
++.mzstatic.com

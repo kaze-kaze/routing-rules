@@ -1,0 +1,8 @@
+# name: adult/metart
+# sources: v2fly (MIT)
+# rules: 5
++.metart.com
++.metartnetwork.com
++.metcams.com
++.naiadsystems.com
++.nsimg.net

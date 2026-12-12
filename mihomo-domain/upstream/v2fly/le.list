@@ -1,0 +1,17 @@
+# name: upstream/v2fly/le
+# origin: v2fly:data/le
+# license: MIT
+# rules: 13
++.apple.www.letv.com
++.ark.letv.com
++.dc.letv.com
++.g3.letv.com
++.le.com
++.leautolink.com
++.lecloud.com
++.lecloudapi.com
++.lemall.com
++.leso.cn
++.letv.com
++.letvcdn.com
++.letvimg.com

@@ -1,0 +1,5 @@
+# name: news/tokyo-sports
+# sources: v2fly (MIT)
+# rules: 2
++.tokyo-sports.co.jp
++.tospo-keiba.jp

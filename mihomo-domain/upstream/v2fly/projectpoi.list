@@ -1,0 +1,8 @@
+# name: upstream/v2fly/projectpoi
+# origin: v2fly:data/projectpoi
+# license: MIT
+# rules: 4
++.poi.icu
++.poi6.net
++.poihub.com
++.project-poi.com

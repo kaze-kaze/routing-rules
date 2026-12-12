@@ -1,0 +1,10 @@
+# name: upstream/v2fly/hkbn
+# origin: v2fly:data/hkbn
+# license: MIT
+# rules: 6
++.csifund.org
++.hkbn.com.hk
++.hkbn.net
++.hkbnes.net
++.jos.com
++.speedtest.com.hk

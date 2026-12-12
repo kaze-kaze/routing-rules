@@ -1,0 +1,5 @@
+# name: upstream/v2fly/udacity
+# origin: v2fly:data/udacity
+# license: MIT
+# rules: 1
++.udacity.com

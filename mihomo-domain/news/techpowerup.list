@@ -1,0 +1,5 @@
+# name: news/techpowerup
+# sources: v2fly (MIT)
+# rules: 2
++.techpowerup.com
++.tpucdn.com

@@ -1,0 +1,7 @@
+# name: upstream/v2fly/clearbit
+# origin: v2fly:data/clearbit
+# license: MIT
+# rules: 3
++.clearbit.com
++.clearbitjs.com
++.clearbitscripts.com

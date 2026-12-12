@@ -1,0 +1,6 @@
+# name: games/vrchat
+# sources: v2fly (MIT)
+# rules: 3
++.vrchat.cloud
++.vrchat.com
++.vrchat.net

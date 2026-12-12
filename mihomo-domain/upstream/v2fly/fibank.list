@@ -1,0 +1,7 @@
+# name: upstream/v2fly/fibank
+# origin: v2fly:data/fibank
+# license: MIT
+# rules: 3
++.fibank.bg
++.meawallet.app
++.myfin.bg

@@ -1,0 +1,6 @@
+# name: life/funpay
+# sources: v2fly (MIT)
+# rules: 3
++.funpay.com
++.funpay.ru
++.sfunpay.com

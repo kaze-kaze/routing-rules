@@ -1,0 +1,6 @@
+# name: social/clubhouse
+# sources: v2fly (MIT)
+# rules: 3
++.clubhouse.com
++.clubhouseapi.com
++.joinclubhouse.com

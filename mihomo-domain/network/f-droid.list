@@ -1,0 +1,7 @@
+# name: network/f-droid
+# sources: v2fly (MIT)
+# rules: 4
++.f-dro1d.org
++.f-droid.com
++.f-droid.org
++.fdroid.org

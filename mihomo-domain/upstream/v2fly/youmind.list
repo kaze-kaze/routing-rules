@@ -1,0 +1,7 @@
+# name: upstream/v2fly/youmind
+# origin: v2fly:data/youmind
+# license: MIT
+# rules: 3
++.youmind.ai
++.youmind.com
++.youmind.site

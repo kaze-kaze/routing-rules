@@ -1,0 +1,9 @@
+# name: upstream/v2fly/netcraze
+# origin: v2fly:data/netcraze
+# license: MIT
+# rules: 5
++.crazedns.ru
++.netcraze.club
++.netcraze.link
++.netcraze.pro
++.netcraze.ru

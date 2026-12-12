@@ -1,0 +1,11 @@
+# name: upstream/v2fly/bestv
+# origin: v2fly:data/bestv
+# license: MIT
+# rules: 7
++.bbtv.cn
++.bestv.com.cn
++.bestvcdn.cn
++.bestvcdn.com
++.bestvcdn.com.cn
++.bestvcdn.net
++.smgbb.cn

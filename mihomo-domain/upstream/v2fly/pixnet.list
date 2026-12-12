@@ -1,0 +1,13 @@
+# name: upstream/v2fly/pixnet
+# origin: v2fly:data/pixnet
+# license: MIT
+# rules: 9
++.pimg.tw
++.pixanalytics.com
++.pixfs.net
++.pixinsight.com.tw
++.pixnet.cc
++.pixnet.net
++.pixnet.pro
++.pixnet.tw
++.pixplug.in

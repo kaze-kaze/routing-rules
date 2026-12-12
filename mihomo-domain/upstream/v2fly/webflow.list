@@ -1,0 +1,8 @@
+# name: upstream/v2fly/webflow
+# origin: v2fly:data/webflow
+# license: MIT
+# rules: 4
++.webflow-ext.com
++.webflow.com
++.webflow.io
++.website-files.com

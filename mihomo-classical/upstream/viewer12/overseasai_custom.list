@@ -1,0 +1,9 @@
+# name: upstream/viewer12/overseasai_custom
+# origin: viewer12:rule/Surge/OverseasAI/OverseasAI_Custom.list
+# license: GPL-2.0
+# rules: 5
+DOMAIN-KEYWORD,bedrock
+DOMAIN-KEYWORD,bedrock-runtime
+DOMAIN-KEYWORD,chatgpt-async-webps
+DOMAIN-KEYWORD,generativeai
+DOMAIN-KEYWORD,paypal

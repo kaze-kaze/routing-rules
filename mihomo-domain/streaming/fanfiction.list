@@ -1,0 +1,4 @@
+# name: streaming/fanfiction
+# sources: v2fly (MIT)
+# rules: 1
++.fanfiction.net

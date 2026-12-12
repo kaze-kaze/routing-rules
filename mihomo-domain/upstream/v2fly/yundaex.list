@@ -1,0 +1,13 @@
+# name: upstream/v2fly/yundaex
+# origin: v2fly:data/yundaex
+# license: MIT
+# rules: 9
++.udalogistic.cn
++.udalogistic.com
++.ydsys.cn
++.yunda56.com
++.yundaex.cn
++.yundaex.com
++.yundalog.com
++.yundaltl.com
++.yundasys.com

@@ -1,0 +1,6 @@
+# name: upstream/v2fly/clearasil@cn
+# origin: v2fly:data/clearasil@cn
+# license: MIT
+# rules: 2
++.clearasil.cn
++.clearasil.com.cn

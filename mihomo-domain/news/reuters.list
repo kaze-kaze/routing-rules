@@ -1,0 +1,7 @@
+# name: news/reuters
+# sources: v2fly (MIT)
+# rules: 4
++.reut.rs
++.reuters.com
++.reuters.tv
++.reutersmedia.net

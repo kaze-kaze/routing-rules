@@ -1,0 +1,14 @@
+# name: upstream/v2fly/youku@telemetry
+# origin: v2fly:data/youku@telemetry
+# license: MIT
+# rules: 10
++.adashx.ut.youku.com
++.e.stat.ykimg.com
++.h-adashx.ut.youku.com
++.lstat.youku.com
++.p-log.ykimg.com
++.passport-log.youku.com
++.s-adashx.ut.youku.com
++.stat.youku.com
++.statis.api.3g.youku.com
++.v6-adashx.ut.youku.com

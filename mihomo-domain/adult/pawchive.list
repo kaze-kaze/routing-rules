@@ -1,0 +1,5 @@
+# name: adult/pawchive
+# sources: v2fly (MIT)
+# rules: 2
++.pawchive.pw
++.pawchive.st

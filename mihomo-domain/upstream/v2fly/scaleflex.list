@@ -1,0 +1,7 @@
+# name: upstream/v2fly/scaleflex
+# origin: v2fly:data/scaleflex
+# license: MIT
+# rules: 3
++.cloudimage.io
++.cloudimg.io
++.scaleflex.com

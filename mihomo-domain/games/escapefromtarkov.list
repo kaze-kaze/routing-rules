@@ -1,0 +1,6 @@
+# name: games/escapefromtarkov
+# sources: v2fly (MIT)
+# rules: 3
++.eft-store.com
++.escapefromtarkov.com
++.tarkov.com

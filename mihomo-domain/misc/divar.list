@@ -1,0 +1,6 @@
+# name: misc/divar
+# sources: v2fly (MIT)
+# rules: 3
++.divar.cloud
++.divar.ir
++.divarcdn.com

@@ -1,0 +1,8 @@
+# name: streaming/wink
+# sources: v2fly (MIT)
+# rules: 5
++.more.tv
++.restream-media.net
++.restream.ru
++.wink.am
++.wink.ru

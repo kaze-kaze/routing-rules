@@ -1,0 +1,6 @@
+# name: social/bluesky
+# sources: v2fly (MIT)
+# rules: 3
++.bsky.app
++.bsky.network
++.bsky.social

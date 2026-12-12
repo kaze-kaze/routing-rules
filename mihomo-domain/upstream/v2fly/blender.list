@@ -1,0 +1,7 @@
+# name: upstream/v2fly/blender
+# origin: v2fly:data/blender
+# license: MIT
+# rules: 3
++.bigbuckbunny.org
++.blender.org
++.elephantsdream.org

@@ -1,0 +1,15 @@
+# name: upstream/v2fly/category-mooc-cn
+# origin: v2fly:data/category-mooc-cn
+# license: MIT
+# rules: 11
+moocs.unipus.cn
+opencourse.pku.edu.cn
+study.163.com
++.chinesemooc.org
++.cnmooc.org
++.icourse163.org
++.icourses.cn
++.icve.com.cn
++.mooc.cn
++.openlearning.com
++.pmphmooc.com

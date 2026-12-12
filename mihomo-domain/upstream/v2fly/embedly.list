@@ -1,0 +1,7 @@
+# name: upstream/v2fly/embedly
+# origin: v2fly:data/embedly
+# license: MIT
+# rules: 3
++.embed.ly
++.embedly.com
++.playerjs.io

@@ -1,0 +1,6 @@
+# name: network/v2ray
+# sources: v2fly (MIT)
+# rules: 3
++.v2fly.org
++.v2ray.com
++.v2ray.cool

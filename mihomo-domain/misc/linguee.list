@@ -1,0 +1,5 @@
+# name: misc/linguee
+# sources: v2fly (MIT)
+# rules: 2
++.deepl.com
++.linguee.com

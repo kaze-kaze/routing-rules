@@ -1,0 +1,5 @@
+# name: upstream/v2fly/reabble@cn
+# origin: v2fly:data/reabble@cn
+# license: MIT
+# rules: 1
++.reabble.cn

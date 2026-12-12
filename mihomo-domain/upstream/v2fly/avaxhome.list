@@ -1,0 +1,11 @@
+# name: upstream/v2fly/avaxhome
+# origin: v2fly:data/avaxhome
+# license: MIT
+# rules: 7
++.avh.world
++.avxde.org
++.avxhm.is
++.avxhm.se
++.avxlive.icu
++.xsava.xyz
++.zavat.pw

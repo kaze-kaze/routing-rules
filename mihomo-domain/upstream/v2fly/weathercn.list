@@ -1,0 +1,9 @@
+# name: upstream/v2fly/weathercn
+# origin: v2fly:data/weathercn
+# license: MIT
+# rules: 5
++.hf-aw.cn
++.hf-aw.com
++.huafeng-accuweather.cn
++.huafengaw.com
++.weathercn.com

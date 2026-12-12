@@ -1,0 +1,5 @@
+# name: life/ggsel
+# sources: v2fly (MIT)
+# rules: 2
++.ggsel.com
++.ggsel.net
