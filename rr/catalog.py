@@ -14,7 +14,9 @@ from rr.rawlayer import RawLayer
 from rr.recipes import Recipes
 from rr.sources import Source
 
-SOFTWARE = ("surge", "mihomo", "sing-box", "xray")  # fixed order, after "standard"
+# Fixed order, after "standard". The three mihomo-* are the mihomo files split by behavior
+# (rr/adapters/mihomo_split.py): together they are one rule set.
+SOFTWARE = ("surge", "mihomo", "mihomo-domain", "mihomo-ipcidr", "mihomo-classical", "sing-box", "xray")
 LAYER_LABELS = (("upstream", "原料"), ("merged", "合成"), ("bundle", "全集"))
 REGION_LABELS = (("cn", "国内"), ("global", "国外"), ("none", "未定"))
 NOTHING = "（无）"
@@ -204,6 +206,9 @@ def render_overview(catalog: dict, sources: Sequence[Source]) -> str:
 
     lines += ["", "## 各软件少了的规则", "",
               "某个软件表达不了的规则类型，不会写进它的文件。下面是所有规则集加起来少了多少条。", "",
+              "`mihomo-domain`、`mihomo-ipcidr`、`mihomo-classical` 是 Clash 的拆分文件，三个合起来是一份规则集；"
+              "三个文件都放不下的规则记在 `mihomo-classical` 下；上游把同一个网段带和不带 `no-resolve` 各写了一行的，"
+              "纯网段文件里只有一行，少掉的那行记在 `mihomo-ipcidr` 下。", "",
               "| 软件 | 类型 | 条数 |", "|---|---|---|"]
     for name in software:
         totals = dict.fromkeys((kind.value for kind in Kind), 0)
@@ -216,7 +221,8 @@ def render_overview(catalog: dict, sources: Sequence[Source]) -> str:
         lines.extend(f"| {name} | {kind} | {count} |" for kind, count in missing)
 
     lines += ["", "## 各软件没有对应文件的规则集数", "",
-              "一条规则都表达不了的规则集，不给这个软件生成文件。", "",
+              "一条规则都表达不了的规则集，不给这个软件生成文件。Clash 的三个拆分文件例外：每份规则集都有，"
+              "没有规则的也生成，文件里只有开头的注释，比如只有 `USER-AGENT` 规则的规则集，三个拆分文件都是 0 条。", "",
               "| 软件 | 规则集数 |", "|---|---|"]
     for name in software:
         without = sum(1 for entry in rulesets if not _has_file(entry["formats"].get(name, {})))

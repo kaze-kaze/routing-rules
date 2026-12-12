@@ -11,7 +11,8 @@ NAME = "mihomo"
 _TYPE_NAMES = {Kind.DEST_PORT: "DST-PORT"}  # where mihomo spells a type differently
 
 
-def _line(rule: Rule) -> str:
+def line(rule: Rule) -> str:
+    """One rule as a line of a classical text file."""
     if rule.kind is Kind.PROCESS_NAME and is_pattern(rule.value):
         # PROCESS-NAME is an exact match in mihomo; patterns have a rule type of their own.
         return f"PROCESS-NAME-WILDCARD,{rule.value}"
@@ -21,4 +22,4 @@ def _line(rule: Rule) -> str:
 
 
 def emit_all(rulesets: Sequence[RuleSet], licenses: Mapping[str, str]) -> AdapterOutput:
-    return emit_text(NAME, rulesets, licenses, _line)
+    return emit_text(NAME, rulesets, licenses, line)

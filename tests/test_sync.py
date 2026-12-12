@@ -260,6 +260,21 @@ class CompareTest(unittest.TestCase):
                          snapshot(BASE, formats={"ai/openai": EVERY_PROGRAM}))
         self.assertEqual((result.lost, result.problems), ((), ()))
 
+    def test_the_split_mihomo_files_are_new_addresses_and_kept_like_any_other(self):
+        split = {f"mihomo-{behavior}": {"path": f"mihomo-{behavior}/ai/openai.list", "rules": 0}
+                 for behavior in ("domain", "ipcidr", "classical")}
+        with_split = {**EVERY_PROGRAM, **split}
+        # The release that has none of them yet: three new files per rule set are no problem.
+        result = compare(snapshot(BASE, formats={"ai/openai": EVERY_PROGRAM}),
+                         snapshot(BASE, formats={"ai/openai": with_split}))
+        self.assertEqual((result.lost, result.problems), ((), ()))
+        # Once published, one of them no longer made is a problem, as for every other file.
+        without = {key: value for key, value in with_split.items() if key != "mihomo-ipcidr"}
+        result = compare(snapshot(BASE, formats={"ai/openai": with_split}),
+                         snapshot(BASE, formats={"ai/openai": without}))
+        self.assertEqual(result.lost, (("ai/openai", ("mihomo-ipcidr/ai/openai.list",)),))
+        self.assertFalse(result.passes)
+
     def test_the_files_of_a_rule_set_that_is_gone_are_not_counted_again(self):
         new = {key: total for key, total in BASE.items() if key != "ai/openai"}
         result = compare(snapshot(BASE, formats={"ai/openai": EVERY_PROGRAM}), snapshot(new))
