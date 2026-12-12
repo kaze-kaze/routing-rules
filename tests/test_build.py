@@ -97,6 +97,8 @@ class BuildTest(unittest.TestCase):
             "standard/misc/all.list", "standard/misc/mix.list",
             "surge/upstream/t/asn.list", "surge/upstream/t/mix.list", "surge/misc/all.list", "surge/misc/mix.list",
             "mihomo/upstream/t/asn.list", "mihomo/upstream/t/mix.list", "mihomo/misc/all.list", "mihomo/misc/mix.list",
+            *(f"{split}/{name}.list" for split in ("mihomo-domain", "mihomo-ipcidr", "mihomo-classical")
+              for name in ("upstream/t/asn", "upstream/t/mix", "misc/all", "misc/mix")),
             "sing-box/upstream/t/mix.json", "sing-box/misc/all.json", "sing-box/misc/mix.json",
             "provenance/misc/all.tsv", "provenance/misc/mix.tsv",
             "xray/rr-site.dat", "xray/rr-ip.dat"]))
@@ -118,6 +120,10 @@ class BuildTest(unittest.TestCase):
             "standard": {"path": "standard/misc/mix.list"},
             "surge": {"path": "surge/misc/mix.list"},
             "mihomo": {"path": "mihomo/misc/mix.list", "omitted": {"USER-AGENT": 1}},
+            "mihomo-domain": {"path": "mihomo-domain/misc/mix.list", "rules": 1},
+            "mihomo-ipcidr": {"path": "mihomo-ipcidr/misc/mix.list", "rules": 1},
+            "mihomo-classical": {"path": "mihomo-classical/misc/mix.list", "rules": 0,
+                                 "omitted": {"USER-AGENT": 1}},
             "sing-box": {"path": "sing-box/misc/mix.json", "binary": "sing-box/misc/mix.srs",
                          "omitted": {"USER-AGENT": 1}},
             "xray": {"site": {"file": "rr-site.dat", "tag": "misc/mix"},
@@ -145,12 +151,26 @@ class BuildTest(unittest.TestCase):
                 "standard": {"path": "standard/upstream/t/mix.list"},
                 "surge": {"path": "surge/upstream/t/mix.list"},
                 "mihomo": {"path": "mihomo/upstream/t/mix.list", "omitted": {"USER-AGENT": 1}},
+                "mihomo-domain": {"path": "mihomo-domain/upstream/t/mix.list", "rules": 1},
+                "mihomo-ipcidr": {"path": "mihomo-ipcidr/upstream/t/mix.list", "rules": 1},
+                "mihomo-classical": {"path": "mihomo-classical/upstream/t/mix.list", "rules": 0,
+                                     "omitted": {"USER-AGENT": 1}},
                 "sing-box": {"path": "sing-box/upstream/t/mix.json",
                              "binary": "sing-box/upstream/t/mix.srs", "omitted": {"USER-AGENT": 1}},
                 "xray": {"site": {"file": "rr-site.dat", "tag": "upstream/t/mix"},
                          "ip": {"file": "rr-ip.dat", "tag": "upstream/t/mix"},
                          "omitted": {"USER-AGENT": 1}}}})
         self.assertEqual(catalog["rulesets"][2]["formats"]["sing-box"], {"omitted": {"IP-ASN": 1}})
+        # The split files are there for every rule set, those without rules included.
+        self.assertEqual({key: catalog["rulesets"][2]["formats"][key]
+                          for key in ("mihomo-domain", "mihomo-ipcidr", "mihomo-classical")}, {
+            "mihomo-domain": {"path": "mihomo-domain/upstream/t/asn.list", "rules": 0},
+            "mihomo-ipcidr": {"path": "mihomo-ipcidr/upstream/t/asn.list", "rules": 0},
+            "mihomo-classical": {"path": "mihomo-classical/upstream/t/asn.list", "rules": 1}})
+        self.assertEqual((out / "mihomo-domain/upstream/t/asn.list").read_text(),
+                         "# name: upstream/t/asn\n# origin: t:Asn.list\n# license: MIT\n# rules: 0\n")
+        self.assertEqual((out / "mihomo-ipcidr/misc/mix.list").read_text(),
+                         "# name: misc/mix\n# sources: t (MIT)\n# rules: 1\n203.0.113.0/24\n")
         self.assertEqual(catalog["rulesets"][2]["formats"]["xray"], {"omitted": {"IP-ASN": 1}})
 
     def test_manifest_sources_and_overview(self):
@@ -169,7 +189,8 @@ class BuildTest(unittest.TestCase):
         overview = (out / "overview.md").read_text()
         for line in ["- 规则集：4 份", "- 规则：10 条", "- 空清单：1 份", "| t | 2 | 4 |",
                      "| sing-box | IP-ASN | 1 |", "| sing-box | USER-AGENT | 3 |",
-                     "| surge | — | 0 |", "- upstream/t/empty"]:
+                     "| surge | — | 0 |", "- upstream/t/empty",
+                     "| mihomo-classical | USER-AGENT | 3 |", "| mihomo-domain | — | 0 |"]:
             with self.subTest(line=line):
                 self.assertIn(line, overview)
         for line in ["- 规则集：4 份（原料 2、合成 1、全集 1）", "- 规则：10 条", "| t | 2 | 4 |"]:
