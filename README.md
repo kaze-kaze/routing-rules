@@ -42,7 +42,7 @@
 https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/<软件>/<名字>.list
 ```
 
-`<软件>` 填 `surge` 或 `mihomo`，Clash 用 `mihomo`（它是现在各种 Clash 客户端的内核）。这些地址始终指向最新一次发布。
+`<软件>` 填 `surge` 或 `mihomo`，Clash 用 `mihomo`（它是现在各种 Clash 客户端的内核）。Clash 另有按类型拆开的三个文件，`<软件>` 填 `mihomo-domain`、`mihomo-ipcidr`、`mihomo-classical`，见下面的 [Clash 用拆分文件](#clash-用拆分文件)。这些地址始终指向最新一次发布。
 
 下面都用海外 AI 的全集 `ai/ai` 举例，策略名（`PROXY`、`proxy`）换成你自己配置里的。
 
@@ -67,6 +67,51 @@ rule-providers:
 rules:
   - RULE-SET,ai,PROXY
 ```
+
+### Clash 用拆分文件
+
+每份规则集另有三个文件，把规则按类型分开：
+
+| 文件 | 里面是什么 | `behavior` |
+|---|---|---|
+| `mihomo-domain/<名字>.list` | 域名：`DOMAIN` 写成 `example.com`，`DOMAIN-SUFFIX` 写成 `+.example.com` | `domain` |
+| `mihomo-ipcidr/<名字>.list` | 网段，一行一个，不带 `no-resolve` | `ipcidr` |
+| `mihomo-classical/<名字>.list` | 剩下的：关键字、通配符、正则、`IP-ASN`、进程名、端口，写法和 `mihomo/` 文件一样 | `classical` |
+
+`domain` 和 `ipcidr` 两种，Clash 是整份建成一个集合来查的，`classical` 则是一条一条地比。规则多的规则集（比如 `cn/cn` 有十一万条）用拆分文件，占的内存少得多，查得也快，手机上尤其明显。三个文件都引用上，和整份 `mihomo/` 文件的效果一样（差别见下面两条）：
+
+```yaml
+rule-providers:
+  ai-domain:
+    type: http
+    behavior: domain
+    format: text
+    url: "https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo-domain/ai/ai.list"
+    interval: 86400
+  ai-classical:
+    type: http
+    behavior: classical
+    format: text
+    url: "https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo-classical/ai/ai.list"
+    interval: 86400
+  ai-ipcidr:
+    type: http
+    behavior: ipcidr
+    format: text
+    url: "https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo-ipcidr/ai/ai.list"
+    interval: 86400
+
+rules:
+  - RULE-SET,ai-domain,PROXY
+  - RULE-SET,ai-classical,PROXY
+  - RULE-SET,ai-ipcidr,PROXY
+```
+
+- **每份规则集三个文件都有。** 某一类没有规则时，文件里只有开头几行 `#` 注释，一条规则也没有，比如 `mihomo-domain/geoip/cn.list`。所以按上面的规律拼地址，三个都引用，不会缺文件。
+- **纯网段文件写不了 `no-resolve`**，里面的网段都按“要解析”算。不想让它触发解析，在引用它的那一行末尾加：`RULE-SET,ai-ipcidr,PROXY,no-resolve`，见[几件要留意的事](#几件要留意的事)。`IP-ASN` 在 `mihomo-classical/` 里，照旧逐条带着上游写的 `no-resolve`。
+- **带通配符的进程名（如 `qbittorrent*`）不在拆分文件里**：Clash 把它写成 `PROCESS-NAME-WILDCARD`，Stash 不认这种写法。它只在整份的 `mihomo/` 文件里；拆分文件少了几条，记在 `catalog.json` 里这份规则集的 `mihomo-classical` → `omitted` 下，和 Clash 本来就表达不了的规则记在一起。
+
+Stash 也能用这三个文件，`behavior`、`format` 照填，不写 `type: http` 这一行（Stash 的文档里没有它，有 `url` 就是远程规则集）。
 
 ### sing-box
 
@@ -129,13 +174,16 @@ rules:
 
 原料层的名字是上游原名规整来的：转小写，空格换成连字符，比如 `upstream/sukka/non_ip/ai`、`upstream/gaoyifan/china`。
 
-每份规则集有五种文件：
+每份规则集有八种文件：
 
 | 给谁用 | 文件 | 在哪个分支 |
 |---|---|---|
 | 标准版（一行一条 `类型,值`，不触发解析的 IP 规则行尾多一个 `,no-resolve`） | `standard/<名字>.list` | `release` |
 | Surge | `surge/<名字>.list` | `release` |
 | mihomo（Clash.Meta） | `mihomo/<名字>.list` | `release` |
+| mihomo 拆分：域名（`behavior: domain`） | `mihomo-domain/<名字>.list` | `release` |
+| mihomo 拆分：网段（`behavior: ipcidr`） | `mihomo-ipcidr/<名字>.list` | `release` |
+| mihomo 拆分：剩下的（`behavior: classical`） | `mihomo-classical/<名字>.list` | `release` |
 | sing-box 规则集源文件 | `sing-box/<名字>.json` | `release` |
 | sing-box 二进制规则集 | `sing-box/<名字>.srs` | `release-bin` |
 
@@ -161,7 +209,7 @@ https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/xray/rr-ip
 - 要某一份规则集的地址：看[规则总目录](https://github.com/kaze-kaze/routing-rules/blob/release/README.md)，每份规则集一行，带各个软件的链接；它下面的 `index/` 是各个大类和各家上游的分页。
 - 每个大类有什么、每个全集由什么组成、每份上游清单去了哪里：看 [`taxonomy.md`](https://github.com/kaze-kaze/routing-rules/blob/release/taxonomy.md)。
 - 总共多少份、每个上游贡献多少、每个软件少了哪些类型：看 [`overview.md`](https://github.com/kaze-kaze/routing-rules/blob/release/overview.md)。
-- 每份规则集有多少条、由什么合成、每个软件怎么引用：看 [`catalog.json`](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/catalog.json)。
+- 每份规则集有多少条、由什么合成、每个软件怎么引用：看 [`catalog.json`](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/catalog.json)。Clash 的三个拆分文件各有几条，写在 `mihomo-domain`、`mihomo-ipcidr`、`mihomo-classical` 下的 `rules`。
 - 合成版和全集里每条规则出自哪份上游清单：看 `provenance/<名字>.tsv`，一行一条规则，写着 `类型`、`值`、`出处`；不触发解析的 IP 规则，`值`的末尾带 `,no-resolve`，和标准版里那一行对得上。
 
 ## 自己加减规则
@@ -185,7 +233,7 @@ https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/xray/rr-ip
 
 **名字里带 `@` 的规则集，在 Xray 里的分类名不一样。** Xray 会把 `@` 后面的内容当成属性筛选，所以分类名里的 `@` 都换成了 `_at_`。比如 `upstream/v2fly/apple@cn`，在 Xray 里要写 `ext:rr-site.dat:upstream/v2fly/apple_at_cn`。拿不准就以 `catalog.json` 里这份规则集的 `xray` → `tag` 为准。其他软件的文件名不受影响。
 
-**各个软件支持的规则类型不一样。** 某个软件表达不了的规则不会写进它的文件，所以同一份规则集在不同软件里条数可能不同。少了哪些类型、各多少条，记在 `catalog.json` 里这份规则集对应软件的 `omitted` 下。比如 `upstream/v2fly/openai` 的 Surge 版少 1 条 `DOMAIN-REGEX`。如果一条都表达不了，这个软件就没有这份文件。另外，进程名规则来自各个上游，桌面程序名和安卓包名的写法混在一起，在 sing-box 和 mihomo 里不一定每条都生效；带通配符的进程名（如 `qbittorrent*`）sing-box 表达不了，同样记在 `omitted` 里。
+**各个软件支持的规则类型不一样。** 某个软件表达不了的规则不会写进它的文件，所以同一份规则集在不同软件里条数可能不同。少了哪些类型、各多少条，记在 `catalog.json` 里这份规则集对应软件的 `omitted` 下。比如 `upstream/v2fly/openai` 的 Surge 版少 1 条 `DOMAIN-REGEX`。如果一条都表达不了，这个软件就没有这份文件；Clash 的三个拆分文件例外，每份规则集都有。另外，进程名规则来自各个上游，桌面程序名和安卓包名的写法混在一起，在 sing-box 和 mihomo 里不一定每条都生效；带通配符的进程名（如 `qbittorrent*`）sing-box 表达不了，Clash 的拆分文件也不收（Stash 不认 `PROCESS-NAME-WILDCARD`），同样记在 `omitted` 里。
 
 **`gfw/gfw` 是 GFW list 的域名近似版，比原始清单命中得多。** 原始清单是写给浏览器扩展的，规则可以细到某个网址；分流规则只认域名，转换时有两处放宽：
 
@@ -209,7 +257,7 @@ rules:
   - RULE-SET,cn-ip,DIRECT,no-resolve
 ```
 
-依据：Surge 手册的 [Options on the RULE-SET Line](https://manual.nssurge.com/rules/ruleset.html)（加在这一行上的 `no-resolve` 对整份规则集里的每条规则生效）；mihomo 文档的[附加参数 `no-resolve`](https://wiki.metacubex.one/config/rules/#no-resolve) 和[快捷配置](https://wiki.metacubex.one/example/conf/)里的 `RULE-SET,private_ip,直连,no-resolve`。sing-box 和 Xray 没有这个选项，同一个网段的两种写法在它们的文件里是同一条。
+依据：Surge 手册的 [Options on the RULE-SET Line](https://manual.nssurge.com/rules/ruleset.html)（加在这一行上的 `no-resolve` 对整份规则集里的每条规则生效）；mihomo 文档的[附加参数 `no-resolve`](https://wiki.metacubex.one/config/rules/#no-resolve) 和[快捷配置](https://wiki.metacubex.one/example/conf/)里的 `RULE-SET,private_ip,直连,no-resolve`。sing-box 和 Xray 没有这个选项，同一个网段的两种写法在它们的文件里是同一条。Clash 的纯网段文件（`mihomo-ipcidr/`）也一样：这种文件写不了 `no-resolve`，里面的网段都按要解析算，要不触发解析就在引用它的那一行加 `no-resolve`。
 
 ## 上游和许可证
 

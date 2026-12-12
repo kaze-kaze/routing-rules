@@ -127,6 +127,9 @@ def _front(repo: str, rulesets: Sequence[Mapping], folders: Sequence[Mapping],
         "|---|---|",
         f"| Surge | `{_raw(repo, 'release')}/surge/<名字>.list` |",
         f"| Clash（mihomo） | `{_raw(repo, 'release')}/mihomo/<名字>.list` |",
+        f"| Clash 拆分文件 | `{_raw(repo, 'release')}/mihomo-domain/<名字>.list`、`mihomo-ipcidr/<名字>.list`、"
+        "`mihomo-classical/<名字>.list`，`behavior` 分别填 `domain`、`ipcidr`、`classical`；"
+        "每份规则集三个都有，Stash 也能用 |",
         f"| sing-box | `{_raw(repo, 'release-bin')}/sing-box/<名字>.srs` |",
         "| Xray | `ext:rr-site.dat:<名字>`，网段用 `ext:rr-ip.dat:<名字>`；这两个文件在 "
         f"[`release-bin` 分支的 `xray/`](https://github.com/{repo}/tree/release-bin/xray) 下。"
