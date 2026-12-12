@@ -1,0 +1,13 @@
+# B 站、爱奇艺的国际版不是国内影音：留在这里会被固定直连，在国内打不开。
+# 它们在 streaming/streaming 和 streaming/biliintl、streaming/iq 里。
+# proxy-hub 第二期推荐配置，第 66、67 轮审查。
+DOMAIN-SUFFIX,bilibili.tv
+DOMAIN-SUFFIX,biliintl.com
+DOMAIN-SUFFIX,iq.com
+
+# 这几条按 App 的 User-Agent 认 B 站、爱奇艺，国内版和国际版一起认：B 站国际版的请求带着
+# bili-inter/…，也会被 bili* 截来直连。去掉以后，国内版靠这份规则集里的域名认出来。
+USER-AGENT,bili*
+USER-AGENT,bili-inter*
+USER-AGENT,*QIYI*
+USER-AGENT,iQiYi*

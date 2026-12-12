@@ -1,0 +1,42 @@
+# 整段的后缀（整个顶级域或公共后缀）不进国内直连：同一个后缀下的网站服务器不一定在国内，
+# .top、.wang 这类还是全世界都在用的通用后缀。名单外的网站交给最后的国内 IP 按服务器地址判断。
+# 这里按字面删掉，只去掉这 30 条后缀本身，它们下面的具体域名都留着、照常直连。
+# proxy-hub 第二期推荐配置，第 67 轮。
+
+# 国家和地区后缀，及 .cn 下的公共后缀
+DOMAIN-SUFFIX,cn
+DOMAIN-SUFFIX,ac.cn
+DOMAIN-SUFFIX,com.cn
+DOMAIN-SUFFIX,edu.cn
+DOMAIN-SUFFIX,gov.cn
+DOMAIN-SUFFIX,mil.cn
+DOMAIN-SUFFIX,net.cn
+DOMAIN-SUFFIX,org.cn
+
+# 通用后缀
+DOMAIN-SUFFIX,top
+DOMAIN-SUFFIX,wang
+
+# 品牌后缀
+DOMAIN-SUFFIX,alibaba
+DOMAIN-SUFFIX,alipay
+DOMAIN-SUFFIX,anquan
+DOMAIN-SUFFIX,baidu
+DOMAIN-SUFFIX,citic
+DOMAIN-SUFFIX,icbc
+DOMAIN-SUFFIX,shouji
+DOMAIN-SUFFIX,sina
+DOMAIN-SUFFIX,sohu
+DOMAIN-SUFFIX,taobao
+DOMAIN-SUFFIX,tmall
+DOMAIN-SUFFIX,unicom
+DOMAIN-SUFFIX,weibo
+DOMAIN-SUFFIX,yun
+
+# 中文后缀：.中国 .公司 .网络 .联通 .微博 .中信
+DOMAIN-SUFFIX,xn--fiqs8s
+DOMAIN-SUFFIX,xn--55qx5d
+DOMAIN-SUFFIX,xn--io0a7i
+DOMAIN-SUFFIX,xn--8y0a063a
+DOMAIN-SUFFIX,xn--9krt00a
+DOMAIN-SUFFIX,xn--fiq64b

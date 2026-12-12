@@ -166,9 +166,9 @@ https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/xray/rr-ip
 
 ## 自己加减规则
 
-想给某份合成版或全集多加几条、或者去掉几条，不要改成品，写在 `custom/` 下：加的写在 `custom/add/<名字>.list`，去掉的写在 `custom/exclude/<名字>.list`。排除是按效果算的：排除之后这份规则集必须真的不再命中它，否则构建失败并指出是哪条规则还盖着。写法和注意事项见 [`custom/README.md`](custom/README.md)。
+想给某份合成版或全集多加几条、或者去掉几条，不要改成品，写在 `custom/` 下：加的写在 `custom/add/<名字>.list`，去掉的写在 `custom/exclude/<名字>.list`。排除是按效果算的：排除之后这份规则集必须真的不再命中它，否则构建失败并指出是哪条规则还盖着。只想去掉一条宽的规则、留着它下面的具体规则（比如去掉整个 `.cn` 的 `DOMAIN-SUFFIX,cn`、留着一个个具体的 `.cn` 网站），写在 `custom/drop/<名字>.list`，它只去掉写法完全相同的那一条，见 [`custom/README.md`](custom/README.md#按字面删掉) 的“按字面删掉”。写法和注意事项见 [`custom/README.md`](custom/README.md)。
 
-原料层永远是上游的原样，不受这两种清单影响。
+原料层永远是上游的原样，不受这几种清单影响。
 
 ## 归并关系在哪
 

@@ -1,0 +1,4 @@
+# DOMAIN-KEYWORD,1drv 会误中国内网站 51drv.com。去掉它，OneDrive 的两个域名改用后缀写
+# （见 custom/add/companies/microsoft.list）。
+# proxy-hub 第二期推荐配置，第 66、67 轮审查。
+DOMAIN-KEYWORD,1drv

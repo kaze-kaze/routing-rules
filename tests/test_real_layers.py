@@ -5,6 +5,7 @@ import unittest
 from rr.custom import load_custom
 from rr.draft import draft
 from rr.layers import build_layers
+from rr.match import Matcher
 from rr.merge import covering, network_key
 from rr.model import Kind, Rule
 from rr.parsers.v2fly import include_graph
@@ -174,3 +175,40 @@ class RealLayersTest(unittest.TestCase):
                     if rule.kind is kind and rule.no_resolve:
                         self.assertIsNone(covering(ipaddress.ip_network(rule.value), resolving),
                                           (built.ruleset.name, rule))
+
+    def test_the_data_fixes_for_the_proxy_hub_recommended_profile_hold(self):
+        # What custom/ takes out of, or moves between, the rule sets the proxy-hub recommended profile
+        # uses: a few representative names and lines for each fix, never a count.
+        hosts = [  # (rule set, host name, matched)
+            ("ai/ai", "www.paypal.com", False), ("ai/ai", "js.stripe.com", False), ("ai/ai", "venmo.com", False),
+            ("ai/ai", "link.com", False), ("ai/ai", "www.braintreegateway.com", False),
+            ("ai/ai", "challenges.cloudflare.com", False), ("ai/ai", "fonts.gstatic.com", False),
+            ("cn/cn", "amazonaws.com.cn", True), ("cn/cn", "ntp.ntsc.ac.cn", True),
+            ("direct/direct", "avistaz.to", False),
+            ("streaming/streaming-cn", "www.bilibili.tv", False), ("streaming/streaming-cn", "www.iq.com", False),
+            ("streaming/streaming-cn", "www.bilibili.com", True), ("streaming/streaming-cn", "www.iqiyi.com", True),
+            ("scholar/scholar", "leetcode.cn", False), ("scholar/scholar", "www.luogu.com.cn", False),
+            ("scholar/scholar", "www.acwing.com", False), ("scholar/scholar-cn", "leetcode.cn", True),
+            ("scholar/scholar-cn", "www.luogu.com.cn", True), ("scholar/scholar-cn", "www.acwing.com", True),
+            ("companies/microsoft", "51drv.com", False), ("companies/microsoft", "files.1drv.com", True),
+            ("streaming/disney", "www.shanghaidisneyresort.com", False),
+            ("streaming/streaming", "www.shanghaidisneyresort.com", False),
+        ]
+        matchers = {name: Matcher(self.by[name].ruleset.rules) for name in {name for name, _host, _hit in hosts}}
+        for name, host, matched in hosts:
+            with self.subTest(name=name, host=host):
+                self.assertEqual(bool(matchers[name].hits(host)), matched)
+        gone = [  # (rule set, a line that must not be in it, in either no-resolve spelling)
+            ("cn/cn", "DOMAIN-SUFFIX,cn"), ("cn/cn", "DOMAIN-SUFFIX,com.cn"), ("cn/cn", "DOMAIN-SUFFIX,top"),
+            ("cn/cn", "DOMAIN-SUFFIX,wang"), ("ai/ai", "DOMAIN-KEYWORD,paypal"), ("ai/ai", "DOMAIN-KEYWORD,stripe"),
+            ("ai/ai", "IP-ASN,14061"), ("ai/ai", "IP-ASN,20473"), ("direct/direct", "USER-AGENT,Steam*"),
+            ("companies/microsoft", "DOMAIN-KEYWORD,1drv"), ("streaming/streaming", "PROCESS-NAME,music"),
+            ("streaming/streaming", "PROCESS-NAME,tv"), ("streaming/streaming", "PROCESS-NAME,com.netflix.mediaclient"),
+            ("streaming/streaming-cn", "USER-AGENT,bili*"), ("streaming/streaming-cn", "USER-AGENT,bili-inter*"),
+            ("streaming/streaming-cn", "USER-AGENT,*QIYI*"), ("streaming/streaming-cn", "USER-AGENT,iQiYi*"),
+        ]
+        for name, line in gone:
+            with self.subTest(name=name, line=line):
+                kind, value = line.split(",", 1)
+                self.assertNotIn((Kind(kind), value),
+                                 {(rule.kind, rule.value) for rule in self.by[name].ruleset.rules})

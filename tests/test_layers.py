@@ -70,11 +70,11 @@ class LayersTest(unittest.TestCase):
         self.addCleanup(self._tmp.cleanup)
         self.rules.mkdir()
 
-    def build(self, streaming=STREAMING, lists=LISTS, add=None, exclude=None, upstream=UPSTREAM):
+    def build(self, streaming=STREAMING, lists=LISTS, add=None, exclude=None, upstream=UPSTREAM, drop=None):
         (self.rules / "upstream.toml").write_text(upstream, encoding="utf-8")
         (self.rules / "streaming.toml").write_text(streaming, encoding="utf-8")
         layers = build_layers(raw_layer(lists), load_recipes(self.rules),
-                              Custom(add=add or {}, exclude=exclude or {}), LICENSES)
+                              Custom(add=add or {}, exclude=exclude or {}, drop=drop or {}), LICENSES)
         return layers, {built.ruleset.name: built for built in layers.built}
 
     def test_a_service_is_the_union_of_its_sources(self):
@@ -189,6 +189,8 @@ class LayersTest(unittest.TestCase):
             self.build(add={"streaming/nope": (Rule(S, "a.example"),)})
         with self.assertRaisesRegex(BuildError, "custom/exclude/misc/netflix.list: no rule set named misc/netflix"):
             self.build(exclude={"misc/netflix": (Rule(S, "a.example"),)})
+        with self.assertRaisesRegex(BuildError, "custom/drop/streaming/x.list: no rule set named streaming/x"):
+            self.build(drop={"streaming/x": (Rule(S, "a.example"),)})
 
     def test_a_regex_that_cannot_be_evaluated_blocks_the_checks(self):
         lists = {**LISTS, "upstream/v/netflix": LISTS["upstream/v/netflix"] + [r"DOMAIN-REGEX,^\pL+\.nflx\.example$"]}
@@ -295,3 +297,36 @@ class LayersTest(unittest.TestCase):
         _layers, by = self.build(streaming=streaming, lists=lists)
         # The category list loses the rule (it is in the `without` list); the steam service keeps it.
         self.assertEqual(by["streaming/streaming"].origins[Rule(S, "steampowered.com")], ("upstream/v/steam",))
+
+    def test_a_drop_list_takes_out_the_rule_written_the_same_and_keeps_what_is_under_it(self):
+        lists = {**LISTS, "upstream/v/netflix": LISTS["upstream/v/netflix"] + ["DOMAIN,api.netflix.com"]}
+        layers, by = self.build(lists=lists, drop={"streaming/netflix": (
+            Rule(S, "netflix.com"), Rule(C4, "45.57.0.0/17", True), Rule(S, "absent.example"))})
+        netflix = by["streaming/netflix"]
+        self.assertEqual([rule.value for rule in netflix.ruleset.rules],
+                         ["api.netflix.com", "nflxvideo.net", "Argo*"])
+        self.assertEqual(netflix.excluded, 2)
+        # Nothing is checked afterwards, and a line that removed nothing is listed with the exclusions.
+        self.assertEqual(layers.unused_excludes, (("streaming/netflix", "DOMAIN-SUFFIX,absent.example"),))
+        self.assertEqual((layers.leaks, layers.unverified), ((), ()))
+
+    def test_drop_goes_first_so_an_exclusion_is_checked_against_what_it_left(self):
+        lists = {**LISTS, "upstream/v/netflix": LISTS["upstream/v/netflix"] + ["DOMAIN-KEYWORD,nflx"]}
+        exclude = {"streaming/netflix": (Rule(S, "nflxvideo.net"),)}
+        with self.assertRaisesRegex(BuildError, "excluded DOMAIN-SUFFIX,nflxvideo.net is still matched by "
+                                                "DOMAIN-KEYWORD,nflx"):
+            self.build(lists=lists, exclude=exclude)
+        _layers, by = self.build(lists=lists, exclude=exclude,
+                                 drop={"streaming/netflix": (Rule(Kind.DOMAIN_KEYWORD, "nflx"),)})
+        netflix = by["streaming/netflix"]
+        self.assertEqual([rule.value for rule in netflix.ruleset.rules], ["netflix.com", "45.57.0.0/17", "Argo*"])
+        self.assertEqual(netflix.excluded, 2)               # one dropped, one excluded
+
+    def test_a_drop_list_works_on_the_merged_rules_so_a_network_swallowed_by_the_dropped_one_goes_too(self):
+        # 45.57.8.0/24 from custom/add lies inside 45.57.0.0/17 from upstream: the merge folds it into
+        # the /17 first, so dropping the /17 afterwards leaves neither of them.
+        add = {"streaming/netflix": (Rule(C4, "45.57.8.0/24"),)}
+        _layers, by = self.build(add=add)
+        self.assertNotIn(Rule(C4, "45.57.8.0/24"), by["streaming/netflix"].ruleset.rules)
+        _layers, by = self.build(add=add, drop={"streaming/netflix": (Rule(C4, "45.57.0.0/17"),)})
+        self.assertEqual([rule for rule in by["streaming/netflix"].ruleset.rules if rule.kind is C4], [])

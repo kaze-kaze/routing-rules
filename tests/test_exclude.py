@@ -4,7 +4,7 @@ import random
 import re
 import time
 import unittest
-from rr.exclude import apply_excludes, regex_names, wildcard_witness
+from rr.exclude import apply_drops, apply_excludes, regex_names, wildcard_witness
 from rr.match import Matcher, parse_probe
 from rr.merge import merge, tag
 from rr.model import Kind, Rule
@@ -378,3 +378,33 @@ class UnverifiableTest(unittest.TestCase):
         self.assertEqual(run([self.REGEX], [Rule(C4, "10.0.0.0/8")]).unverified, ())
         # A rule that is itself excluded is not left, so there is nothing to wonder about.
         self.assertEqual(run([self.ASN, Rule(C4, "10.0.0.0/8")], [self.ASN, Rule(C4, "10.0.0.0/8")]).unverified, ())
+
+
+class DropTest(unittest.TestCase):
+    """custom/drop/: only the rule written the same goes, and nothing is checked afterwards."""
+
+    def test_a_suffix_line_takes_only_itself_never_the_rules_under_it(self):
+        rules = [Rule(S, "cn"), Rule(S, "com.cn"), Rule(S, "baidu.cn"), Rule(D, "www.gov.cn"), Rule(D, "cn"),
+                 Rule(K, "cn"), Rule(R, r"^.+\.awsdns-cn-[0-9]+\.cn$")]
+        out = apply_drops(tag(rules, X), [Rule(S, "cn")])
+        self.assertEqual(list(out.rules), rules[1:])        # what is under it, and other kinds, stay
+        self.assertEqual((out.removed, out.unused), (1, ()))
+        self.assertEqual(out.rules[Rule(S, "baidu.cn")], (X,))
+
+    def test_an_ip_rule_goes_in_either_spelling_and_a_network_is_never_cut(self):
+        rules = [Rule(C4, "10.0.0.0/8", True), Rule(C4, "10.1.0.0/16"), Rule(C6, "2001:db8::/32"),
+                 Rule(Kind.IP_ASN, "13335"), Rule(Kind.IP_ASN, "62041", True)]
+        lines = [Rule(C4, "10.0.0.0/8"), Rule(C6, "2001:db8::/33"), Rule(Kind.IP_ASN, "13335", True),
+                 Rule(Kind.IP_ASN, "62041")]
+        out = apply_drops(tag(rules, X), lines)
+        # 10.1.0.0/16 lies inside the dropped /8 and stays whole; a /33 is not the /32 written in the set.
+        # (In a build the merge comes first and has usually folded such a network into the /8 already.)
+        self.assertEqual(list(out.rules), [Rule(C4, "10.1.0.0/16"), Rule(C6, "2001:db8::/32")])
+        self.assertEqual((out.removed, out.unused), (3, (Rule(C6, "2001:db8::/33"),)))
+
+    def test_lines_that_removed_nothing_are_reported_once_as_written(self):
+        out = apply_drops(tag([Rule(K, "foo"), Rule(S, "foo.com")], X),
+                          [Rule(S, "a.foo.com"), Rule(K, "foo"), Rule(C4, "192.0.2.0/24", True),
+                           Rule(S, "a.foo.com")])
+        self.assertEqual(list(out.rules), [Rule(S, "foo.com")])
+        self.assertEqual(out.unused, (Rule(S, "a.foo.com"), Rule(C4, "192.0.2.0/24", True)))

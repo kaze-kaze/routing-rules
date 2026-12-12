@@ -1,5 +1,6 @@
 """Exclusion by effect: after an exclusion list is applied, the rule set must
-really stop matching what was excluded, and whatever still covers it is named."""
+really stop matching what was excluded, and whatever still covers it is named.
+Dropping by the letter, for custom/drop/: only the rule written the same goes."""
 
 from __future__ import annotations
 
@@ -40,6 +41,13 @@ class Excluded:
     witnesses: Mapping[tuple[Rule, Rule], str] = field(default_factory=dict)
     # What could not be checked: (kind of rule that is left, exclusion lines it may defeat, such rules left).
     unverified: tuple[tuple[Kind, int, int], ...] = ()
+
+
+@dataclass(frozen=True)
+class Dropped:
+    rules: dict[Rule, tuple[str, ...]]  # what is left, in the given order
+    removed: int  # rules that were dropped
+    unused: tuple[Rule, ...]  # lines that removed nothing, in the given order
 
 
 def _span(network: Network) -> tuple[int, int]:
@@ -411,3 +419,18 @@ def apply_excludes(rules: Origins, excludes: Sequence[Rule]) -> Excluded:
     unused = tuple(line for line in dict.fromkeys(excludes) if line not in used)
     return Excluded(rules=left, removed=removed, unused=unused, still_matched=tuple(still_matched),
                     witnesses=witnesses, unverified=tuple(unverified))
+
+
+def apply_drops(rules: Origins, drops: Sequence[Rule]) -> Dropped:
+    """Remove the rules written the same as a line: the kind and the value, nothing else.
+
+    Unlike an exclusion, a line never reaches the subdomains under a suffix or the
+    networks inside a network, and nothing is checked afterwards: it takes out one
+    wide rule and keeps the narrower ones. Whether an IP rule says no-resolve never
+    matters, as in an exclusion.
+    """
+    written = {(line.kind, line.value) for line in drops}
+    left = {rule: origins for rule, origins in rules.items() if (rule.kind, rule.value) not in written}
+    hit = {(rule.kind, rule.value) for rule in rules if rule not in left}
+    unused = tuple(line for line in dict.fromkeys(drops) if (line.kind, line.value) not in hit)
+    return Dropped(rules=left, removed=len(rules) - len(left), unused=unused)
