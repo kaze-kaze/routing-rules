@@ -79,9 +79,25 @@ class MihomoSplitTest(unittest.TestCase):
         self.assertEqual(body(text), ["10.0.0.0/25", "10.0.0.128/25", "2001:db8::/32"])
         self.assertNotIn(b"no-resolve", text)
         self.assertEqual(out["mihomo-ipcidr"].refs["upstream/t/both"]["rules"], 3)
+        self.assertEqual(out["mihomo-ipcidr"].omitted, {"upstream/t/both": {"IP-CIDR": 1}})
         # An AS number is no network: it stays in the classical file, with its option.
         self.assertEqual(body(out["mihomo-classical"].files["mihomo-classical/upstream/t/both.list"]),
                          ["IP-ASN,62041,no-resolve"])
+
+    def test_a_network_merged_into_one_line_is_counted_so_the_files_add_up_to_the_whole(self):
+        for kind, network in ((Kind.IP_CIDR, "10.0.0.0/25"), (Kind.IP_CIDR6, "2001:db8::/32")):
+            with self.subTest(kind=kind.value):
+                rs = ruleset("twice", Rule(kind, network), Rule(kind, network, True), Rule(Kind.DOMAIN, "a.com"))
+                whole = body(mihomo.emit_all([rs], {"t": "MIT"}).files["mihomo/upstream/t/twice.list"])
+                self.assertEqual(len(whole), 3)  # the network is there twice, once with no-resolve
+                out = mihomo_split.emit_all([rs], {"t": "MIT"})
+                self.assertEqual(body(out["mihomo-ipcidr"].files["mihomo-ipcidr/upstream/t/twice.list"]), [network])
+                self.assertEqual(out["mihomo-ipcidr"].omitted, {"upstream/t/twice": {kind.value: 1}})
+                self.assertEqual(out["mihomo-classical"].omitted, {})
+                lines = sum(out[name].refs[rs.name]["rules"] for name in mihomo_split.NAMES)
+                counted = sum(count for name in mihomo_split.NAMES
+                              for count in out[name].omitted.get(rs.name, {}).values())
+                self.assertEqual(lines + counted, len(whole))
 
     def test_process_names_with_wildcards_are_left_out_and_counted(self):
         procs = ruleset("procs", Rule(Kind.PROCESS_NAME, "Telegram"), Rule(Kind.PROCESS_NAME, "qbittorrent*"),

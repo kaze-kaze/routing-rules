@@ -108,7 +108,7 @@ rules:
 ```
 
 - **每份规则集三个文件都有。** 某一类没有规则时，文件里只有开头几行 `#` 注释，一条规则也没有，比如 `mihomo-domain/geoip/cn.list`。所以按上面的规律拼地址，三个都引用，不会缺文件。
-- **纯网段文件写不了 `no-resolve`**，里面的网段都按“要解析”算。不想让它触发解析，在引用它的那一行末尾加：`RULE-SET,ai-ipcidr,PROXY,no-resolve`，见[几件要留意的事](#几件要留意的事)。`IP-ASN` 在 `mihomo-classical/` 里，照旧逐条带着上游写的 `no-resolve`。
+- **纯网段文件写不了 `no-resolve`**，里面的网段都按“要解析”算。不想让它触发解析，在引用它的那一行末尾加：`RULE-SET,ai-ipcidr,PROXY,no-resolve`，见[几件要留意的事](#几件要留意的事)。`IP-ASN` 在 `mihomo-classical/` 里，照旧逐条带着上游写的 `no-resolve`。上游把同一个网段带和不带 `no-resolve` 各写了一行的，这里只有一行，少掉的那行记在 `catalog.json` 里这份规则集的 `mihomo-ipcidr` → `omitted` 下。
 - **带通配符的进程名（如 `qbittorrent*`）不在拆分文件里**：Clash 把它写成 `PROCESS-NAME-WILDCARD`，Stash 不认这种写法。它只在整份的 `mihomo/` 文件里；拆分文件少了几条，记在 `catalog.json` 里这份规则集的 `mihomo-classical` → `omitted` 下，和 Clash 本来就表达不了的规则记在一起。
 
 Stash 也能用这三个文件，`behavior`、`format` 照填，不写 `type: http` 这一行（Stash 的文档里没有它，有 `url` 就是远程规则集）。

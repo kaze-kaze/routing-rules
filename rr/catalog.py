@@ -207,7 +207,8 @@ def render_overview(catalog: dict, sources: Sequence[Source]) -> str:
     lines += ["", "## 各软件少了的规则", "",
               "某个软件表达不了的规则类型，不会写进它的文件。下面是所有规则集加起来少了多少条。", "",
               "`mihomo-domain`、`mihomo-ipcidr`、`mihomo-classical` 是 Clash 的拆分文件，三个合起来是一份规则集；"
-              "三个文件都放不下的规则记在 `mihomo-classical` 下。", "",
+              "三个文件都放不下的规则记在 `mihomo-classical` 下；上游把同一个网段带和不带 `no-resolve` 各写了一行的，"
+              "纯网段文件里只有一行，少掉的那行记在 `mihomo-ipcidr` 下。", "",
               "| 软件 | 类型 | 条数 |", "|---|---|---|"]
     for name in software:
         totals = dict.fromkeys((kind.value for kind in Kind), 0)
