@@ -79,8 +79,12 @@ DOMAIN	afa7f374f51cc8991.awsglobalaccelerator.com	upstream/v2fly/geolocation-!cn
 DOMAIN	agb9r0ad.qllfkl.com	upstream/v2fly/geolocation-!cn
 DOMAIN	agency-adv.ozon.ru	upstream/v2fly/geolocation-!cn
 DOMAIN	ai.google.dev	upstream/v2fly/geolocation-!cn
+DOMAIN	aicode.clients.google.com	upstream/v2fly/geolocation-!cn
+DOMAIN	aicode.clients6.google.com	upstream/v2fly/geolocation-!cn
 DOMAIN	alibaba.cdn.steampipe.steamcontent.com	upstream/v2fly/geolocation-!cn
+DOMAIN	alkalicore-pa.clients.google.com	upstream/v2fly/geolocation-!cn
 DOMAIN	alkalicore-pa.clients6.google.com	upstream/v2fly/geolocation-!cn
+DOMAIN	alkalimakersuite-pa.clients.google.com	upstream/v2fly/geolocation-!cn
 DOMAIN	alkalimakersuite-pa.clients6.google.com	upstream/v2fly/geolocation-!cn
 DOMAIN	alt-r.my.com	upstream/v2fly/geolocation-!cn
 DOMAIN	alt1-mtalk.google.com	upstream/v2fly/geolocation-!cn
@@ -115,6 +119,7 @@ DOMAIN	angle.com.tw	upstream/v2fly/geolocation-!cn
 DOMAIN	anime-rule34-world.b-cdn.net	upstream/v2fly/geolocation-!cn
 DOMAIN	antigravity-pa.googleapis.com	upstream/v2fly/geolocation-!cn
 DOMAIN	antigravity.googleapis.com	upstream/v2fly/geolocation-!cn
+DOMAIN	antigravity.static.usercontent.goog	upstream/v2fly/geolocation-!cn
 DOMAIN	aod-pod-uk-live.akamaized.net	upstream/v2fly/geolocation-!cn
 DOMAIN	aod-ssl.itunes.apple.com	upstream/v2fly/geolocation-!cn
 DOMAIN	aod.itunes.apple.com	upstream/v2fly/geolocation-!cn
@@ -1309,6 +1314,7 @@ DOMAIN	weather-map.apple.com	upstream/v2fly/geolocation-!cn
 DOMAIN	weather-map2.apple.com	upstream/v2fly/geolocation-!cn
 DOMAIN	weatherkit.apple.com	upstream/v2fly/geolocation-!cn
 DOMAIN	web-analytics.wildberries.ru	upstream/v2fly/geolocation-!cn
+DOMAIN	webchannel-alkalimakersuite-pa.clients.google.com	upstream/v2fly/geolocation-!cn
 DOMAIN	webchannel-alkalimakersuite-pa.clients6.google.com	upstream/v2fly/geolocation-!cn
 DOMAIN	weblive-hamivideo.cdn.hinet.net	upstream/v2fly/geolocation-!cn
 DOMAIN	weblivea-hamivideo.cdn.hinet.net	upstream/v2fly/geolocation-!cn
@@ -3235,6 +3241,7 @@ DOMAIN-SUFFIX	anthropic.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	anthropic.team	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	antigravity-unleash.goog	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	antigravity.google	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	antigravity.google.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	antiphishing.nl	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	antiphishing.ru	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	antspace.dev	upstream/v2fly/geolocation-!cn

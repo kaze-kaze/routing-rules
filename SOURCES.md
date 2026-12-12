@@ -5,13 +5,13 @@
 | 代号 | 仓库 | 分支 | 提交 | 提交时间 | 许可证 | 文件数 |
 |---|---|---|---|---|---|---|
 | dler | https://github.com/dler-io/Rules | main | 1893c8accfcbeb8f3e3ba2ab8740c40d92d662da | 2026-11-24T14:55:41Z | NONE | 66 |
-| sukka | https://github.com/SukkaLab/ruleset.skk.moe | master | fd3e611292fbc89605bc7c7d3ffb727ba6a56264 | 2026-12-10T20:56:16Z | AGPL-3.0 | 61 |
-| v2fly | https://github.com/v2fly/domain-list-community | master | af726614e140010acaafbc8f2c26899ba048de1e | 2026-12-10T04:00:35Z | MIT | 1562 |
-| gfwlist | https://github.com/gfwlist/gfwlist | master | ed9785b06db17e4d7b3c76224939361422227c1d | 2026-12-04T09:44:29Z | LGPL-2.1 | 2 |
-| chinalist | https://github.com/felixonmars/dnsmasq-china-list | master | 48c267725ddaa6e840f4eef653cf2b84f320b3d4 | 2026-12-10T19:42:38Z | WTFPL | 4 |
-| gaoyifan | https://github.com/gaoyifan/china-operator-ip | ip-lists | f6279398e9b182eea2efb924386e0451f73b4d26 | 2026-12-10T17:23:38Z | MIT | 28 |
-| chnroutes2 | https://github.com/misakaio/chnroutes2 | master | 601109949a0f554f50d9ca15590c13ec91fb1643 | 2026-12-11T04:00:04Z | CC-BY-SA-4.0 | 2 |
-| viewer12 | https://github.com/viewer12/OverseasAI.list | main | 60b909ebd3244ab60aa9a5a48503fece7ff2acfc | 2026-12-10T16:06:01Z | GPL-2.0 | 4 |
+| sukka | https://github.com/SukkaLab/ruleset.skk.moe | master | a4b94f108245048af01ea360a349399cb64ce857 | 2026-12-11T22:00:21Z | AGPL-3.0 | 61 |
+| v2fly | https://github.com/v2fly/domain-list-community | master | 22575fe669734d58b6bd9da26801ebe1979ca619 | 2026-12-12T03:29:29Z | MIT | 1562 |
+| gfwlist | https://github.com/gfwlist/gfwlist | master | 5916fc6c4f7e6766908e6463495fadd3f3ade2c1 | 2026-12-11T10:07:42Z | LGPL-2.1 | 2 |
+| chinalist | https://github.com/felixonmars/dnsmasq-china-list | master | 5fda1020c097228b488666d2c8750d1a1a600ccb | 2026-12-11T16:44:14Z | WTFPL | 4 |
+| gaoyifan | https://github.com/gaoyifan/china-operator-ip | ip-lists | c41a3ccb3b44fba1a0550d6a9e1120849d10c4f0 | 2026-12-11T18:46:09Z | MIT | 28 |
+| chnroutes2 | https://github.com/misakaio/chnroutes2 | master | 7c9be69397e93fbc643818040a835846788967a2 | 2026-12-12T04:00:04Z | CC-BY-SA-4.0 | 2 |
+| viewer12 | https://github.com/viewer12/OverseasAI.list | main | 24b87f331111b66c93611b3696214278c40690fb | 2026-12-11T17:18:03Z | GPL-2.0 | 4 |
 
 下面这些文件的许可证和所属上游的其余部分不同：
 

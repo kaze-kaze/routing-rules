@@ -2,7 +2,7 @@
 # layer: upstream
 # origin: gaoyifan:cernet46.txt
 # license: MIT
-# rules: 213
+# rules: 212
 IP-CIDR,1.184.0.0/15
 IP-CIDR,1.51.0.0/16
 IP-CIDR,101.4.0.0/14
@@ -179,7 +179,6 @@ IP-CIDR6,240a:a010::/28
 IP-CIDR6,240a:a020::/30
 IP-CIDR6,240a:a024::/31
 IP-CIDR6,240a:a026::/32
-IP-CIDR6,240a:a027:190::/48
 IP-CIDR6,240a:a027:1::/48
 IP-CIDR6,240a:a027:2::/47
 IP-CIDR6,240a:a031::/32

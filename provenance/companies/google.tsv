@@ -3,7 +3,11 @@ DOMAIN	2mdn.net	upstream/v2fly/google
 DOMAIN	admob-cn.com	upstream/v2fly/google
 DOMAIN	adservice.google.com	upstream/v2fly/google
 DOMAIN	ai.google.dev	upstream/v2fly/google
+DOMAIN	aicode.clients.google.com	upstream/v2fly/google
+DOMAIN	aicode.clients6.google.com	upstream/v2fly/google
+DOMAIN	alkalicore-pa.clients.google.com	upstream/v2fly/google
 DOMAIN	alkalicore-pa.clients6.google.com	upstream/v2fly/google
+DOMAIN	alkalimakersuite-pa.clients.google.com	upstream/v2fly/google
 DOMAIN	alkalimakersuite-pa.clients6.google.com	upstream/v2fly/google
 DOMAIN	alt1-mtalk.google.com	upstream/v2fly/google
 DOMAIN	alt2-mtalk.google.com	upstream/v2fly/google
@@ -17,6 +21,7 @@ DOMAIN	analytics.google.com	upstream/v2fly/google
 DOMAIN	android.googlesource.com	upstream/v2fly/google
 DOMAIN	antigravity-pa.googleapis.com	upstream/v2fly/google
 DOMAIN	antigravity.googleapis.com	upstream/v2fly/google
+DOMAIN	antigravity.static.usercontent.goog	upstream/v2fly/google
 DOMAIN	app-analytics-services.com	upstream/v2fly/google
 DOMAIN	app-measurement-cn.com	upstream/v2fly/google
 DOMAIN	app-measurement.com	upstream/v2fly/google
@@ -228,6 +233,7 @@ DOMAIN	tools.google.com	upstream/v2fly/google
 DOMAIN	update.crashlytics.com	upstream/v2fly/google
 DOMAIN	update.googleapis.com	upstream/v2fly/google
 DOMAIN	wear.googleapis.com	upstream/v2fly/google
+DOMAIN	webchannel-alkalimakersuite-pa.clients.google.com	upstream/v2fly/google
 DOMAIN	webchannel-alkalimakersuite-pa.clients6.google.com	upstream/v2fly/google
 DOMAIN	www-google-analytics.l.google.com	upstream/v2fly/google
 DOMAIN	www-googletagmanager.l.google.com	upstream/v2fly/google
@@ -272,6 +278,7 @@ DOMAIN-SUFFIX	androidify.com	upstream/v2fly/google
 DOMAIN-SUFFIX	angulardart.org	upstream/v2fly/google
 DOMAIN-SUFFIX	antigravity-unleash.goog	upstream/v2fly/google
 DOMAIN-SUFFIX	antigravity.google	upstream/v2fly/google
+DOMAIN-SUFFIX	antigravity.google.com	upstream/v2fly/google
 DOMAIN-SUFFIX	api.ai	upstream/v2fly/google
 DOMAIN-SUFFIX	apigee.com	upstream/v2fly/google
 DOMAIN-SUFFIX	app-ads-services.com	upstream/v2fly/google

@@ -276,7 +276,7 @@ DOMAIN-SUFFIX	freebsd.org	upstream/v2fly/category-dev
 DOMAIN-SUFFIX	freebuff.com	upstream/v2fly/category-dev,upstream/v2fly/freebuff
 DOMAIN-SUFFIX	freecodecamp.org	upstream/v2fly/freecodecamp
 DOMAIN-SUFFIX	frescolib.org	upstream/v2fly/category-dev,upstream/v2fly/facebook-dev
-DOMAIN-SUFFIX	fsdn.com	upstream/v2fly/sourceforge
+DOMAIN-SUFFIX	fsdn.com	upstream/v2fly/category-dev,upstream/v2fly/sourceforge
 DOMAIN-SUFFIX	fury.blog	upstream/v2fly/category-dev,upstream/v2fly/gemfury
 DOMAIN-SUFFIX	fury.co	upstream/v2fly/category-dev,upstream/v2fly/gemfury
 DOMAIN-SUFFIX	fury.dev	upstream/v2fly/category-dev,upstream/v2fly/gemfury
@@ -603,15 +603,15 @@ DOMAIN-SUFFIX	sentry.dev	upstream/v2fly/category-dev,upstream/v2fly/sentry
 DOMAIN-SUFFIX	sentry.io	upstream/v2fly/category-dev,upstream/v2fly/sentry
 DOMAIN-SUFFIX	serverfault.com	upstream/v2fly/category-dev,upstream/v2fly/stackexchange
 DOMAIN-SUFFIX	servicetalk.io	upstream/v2fly/apple-dev,upstream/v2fly/category-dev
-DOMAIN-SUFFIX	sf.net	upstream/v2fly/sourceforge
+DOMAIN-SUFFIX	sf.net	upstream/v2fly/category-dev,upstream/v2fly/sourceforge
 DOMAIN-SUFFIX	shellcheck.net	upstream/v2fly/category-dev
 DOMAIN-SUFFIX	shields.io	upstream/v2fly/category-dev
 DOMAIN-SUFFIX	skills.sh	upstream/v2fly/vercel
 DOMAIN-SUFFIX	snap-telemetry.io	upstream/v2fly/category-dev,upstream/v2fly/intel-dev
 DOMAIN-SUFFIX	snapcraft.io	upstream/v2fly/canonical,upstream/v2fly/category-dev,upstream/v2fly/snapcraft
 DOMAIN-SUFFIX	snapstore.io	upstream/v2fly/canonical,upstream/v2fly/category-dev,upstream/v2fly/snapcraft
-DOMAIN-SUFFIX	sourceforge.com	upstream/v2fly/sourceforge
-DOMAIN-SUFFIX	sourceforge.net	upstream/v2fly/sourceforge
+DOMAIN-SUFFIX	sourceforge.com	upstream/v2fly/category-dev,upstream/v2fly/sourceforge
+DOMAIN-SUFFIX	sourceforge.net	upstream/v2fly/category-dev,upstream/v2fly/sourceforge
 DOMAIN-SUFFIX	sourcegraph.com	upstream/v2fly/category-dev,upstream/v2fly/github1s
 DOMAIN-SUFFIX	sourcehut.org	upstream/v2fly/category-dev,upstream/v2fly/sourcehut
 DOMAIN-SUFFIX	sqlite.org	upstream/v2fly/category-dev

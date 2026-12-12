@@ -1,8 +1,13 @@
 DOMAIN	ai.google.dev	upstream/v2fly/google-gemini
+DOMAIN	aicode.clients.google.com	upstream/v2fly/google-gemini
+DOMAIN	aicode.clients6.google.com	upstream/v2fly/google-gemini
+DOMAIN	alkalicore-pa.clients.google.com	upstream/v2fly/google-gemini
 DOMAIN	alkalicore-pa.clients6.google.com	upstream/v2fly/google-gemini
+DOMAIN	alkalimakersuite-pa.clients.google.com	upstream/v2fly/google-gemini
 DOMAIN	alkalimakersuite-pa.clients6.google.com	upstream/v2fly/google-gemini
 DOMAIN	antigravity-pa.googleapis.com	upstream/v2fly/google-gemini
 DOMAIN	antigravity.googleapis.com	upstream/v2fly/google-gemini
+DOMAIN	antigravity.static.usercontent.goog	upstream/v2fly/google-gemini
 DOMAIN	appsgenaiserver-pa.clients.google.com	upstream/v2fly/google-gemini
 DOMAIN	appsgenaiserver-pa.clients6.google.com	upstream/v2fly/google-gemini
 DOMAIN	appsgenaiserver-pa.googleapis.com	upstream/v2fly/google-gemini
@@ -13,6 +18,7 @@ DOMAIN	geminiweb-pa.clients.google.com	upstream/v2fly/google-gemini
 DOMAIN	geminiweb-pa.clients6.google.com	upstream/v2fly/google-gemini
 DOMAIN	notebooklm-pa.googleapis.com	upstream/v2fly/google-gemini
 DOMAIN	notebooklm.googleapis.com	upstream/v2fly/google-gemini
+DOMAIN	webchannel-alkalimakersuite-pa.clients.google.com	upstream/v2fly/google-gemini
 DOMAIN	webchannel-alkalimakersuite-pa.clients6.google.com	upstream/v2fly/google-gemini
 DOMAIN-SUFFIX	ai.studio	upstream/v2fly/google-gemini
 DOMAIN-SUFFIX	aicode.googleapis.com	upstream/v2fly/google-gemini
@@ -21,6 +27,7 @@ DOMAIN-SUFFIX	aisandbox-pa.googleapis.com	upstream/v2fly/google-gemini
 DOMAIN-SUFFIX	aistudio.google.com	upstream/v2fly/google-gemini
 DOMAIN-SUFFIX	antigravity-unleash.goog	upstream/v2fly/google-gemini
 DOMAIN-SUFFIX	antigravity.google	upstream/v2fly/google-gemini
+DOMAIN-SUFFIX	antigravity.google.com	upstream/v2fly/google-gemini
 DOMAIN-SUFFIX	bard.google.com	upstream/v2fly/google-gemini
 DOMAIN-SUFFIX	deepmind.com	upstream/v2fly/google-gemini
 DOMAIN-SUFFIX	deepmind.google	upstream/v2fly/google-gemini

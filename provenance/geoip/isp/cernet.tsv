@@ -174,7 +174,6 @@ IP-CIDR6	240a:a010::/28	upstream/gaoyifan/cernet46,upstream/gaoyifan/cernet6
 IP-CIDR6	240a:a020::/30	upstream/gaoyifan/cernet46,upstream/gaoyifan/cernet6
 IP-CIDR6	240a:a024::/31	upstream/gaoyifan/cernet46,upstream/gaoyifan/cernet6
 IP-CIDR6	240a:a026::/32	upstream/gaoyifan/cernet46,upstream/gaoyifan/cernet6
-IP-CIDR6	240a:a027:190::/48	upstream/gaoyifan/cernet46,upstream/gaoyifan/cernet6
 IP-CIDR6	240a:a027:1::/48	upstream/gaoyifan/cernet46,upstream/gaoyifan/cernet6
 IP-CIDR6	240a:a027:2::/47	upstream/gaoyifan/cernet46,upstream/gaoyifan/cernet6
 IP-CIDR6	240a:a031::/32	upstream/gaoyifan/cernet46,upstream/gaoyifan/cernet6

@@ -1,8 +1,13 @@
 DOMAIN	ai.google.dev	upstream/v2fly/google-deepmind
+DOMAIN	aicode.clients.google.com	upstream/v2fly/google-deepmind
+DOMAIN	aicode.clients6.google.com	upstream/v2fly/google-deepmind
+DOMAIN	alkalicore-pa.clients.google.com	upstream/v2fly/google-deepmind
 DOMAIN	alkalicore-pa.clients6.google.com	upstream/v2fly/google-deepmind
+DOMAIN	alkalimakersuite-pa.clients.google.com	upstream/v2fly/google-deepmind
 DOMAIN	alkalimakersuite-pa.clients6.google.com	upstream/v2fly/google-deepmind
 DOMAIN	antigravity-pa.googleapis.com	upstream/v2fly/google-deepmind
 DOMAIN	antigravity.googleapis.com	upstream/v2fly/google-deepmind
+DOMAIN	antigravity.static.usercontent.goog	upstream/v2fly/google-deepmind
 DOMAIN	appsgenaiserver-pa.clients.google.com	upstream/v2fly/google-deepmind
 DOMAIN	appsgenaiserver-pa.clients6.google.com	upstream/v2fly/google-deepmind
 DOMAIN	appsgenaiserver-pa.googleapis.com	upstream/v2fly/google-deepmind
@@ -13,6 +18,7 @@ DOMAIN	geminiweb-pa.clients.google.com	upstream/v2fly/google-deepmind
 DOMAIN	geminiweb-pa.clients6.google.com	upstream/v2fly/google-deepmind
 DOMAIN	notebooklm-pa.googleapis.com	upstream/v2fly/google-deepmind
 DOMAIN	notebooklm.googleapis.com	upstream/v2fly/google-deepmind
+DOMAIN	webchannel-alkalimakersuite-pa.clients.google.com	upstream/v2fly/google-deepmind
 DOMAIN	webchannel-alkalimakersuite-pa.clients6.google.com	upstream/v2fly/google-deepmind
 DOMAIN-SUFFIX	ai.studio	upstream/v2fly/google-deepmind
 DOMAIN-SUFFIX	aicode.googleapis.com	upstream/v2fly/google-deepmind
@@ -21,6 +27,7 @@ DOMAIN-SUFFIX	aisandbox-pa.googleapis.com	upstream/v2fly/google-deepmind
 DOMAIN-SUFFIX	aistudio.google.com	upstream/v2fly/google-deepmind
 DOMAIN-SUFFIX	antigravity-unleash.goog	upstream/v2fly/google-deepmind
 DOMAIN-SUFFIX	antigravity.google	upstream/v2fly/google-deepmind
+DOMAIN-SUFFIX	antigravity.google.com	upstream/v2fly/google-deepmind
 DOMAIN-SUFFIX	bard.google.com	upstream/v2fly/google-deepmind
 DOMAIN-SUFFIX	deepmind.com	upstream/v2fly/google-deepmind
 DOMAIN-SUFFIX	deepmind.google	upstream/v2fly/google-deepmind
