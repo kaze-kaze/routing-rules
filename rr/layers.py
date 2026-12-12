@@ -7,7 +7,7 @@ from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 
 from rr.custom import CUSTOM_LICENSE, Custom
-from rr.exclude import apply_excludes
+from rr.exclude import apply_drops, apply_excludes
 from rr.match import Matcher
 from rr.merge import Origins, merge, tag
 from rr.model import Rule, RuleSet
@@ -29,7 +29,7 @@ class Built:
     origins: Mapping[Rule, tuple[str, ...]]  # every rule -> the upstream lists (or custom/add/<name>) it comes from
     match: tuple[str, ...]
     no_match: tuple[str, ...]
-    excluded: int  # rules removed by its custom/exclude list
+    excluded: int  # rules removed by its custom/drop and custom/exclude lists
     markers_dropped: int = 0  # marker rules ([markers] drop) kept out of it, directly or through its members
 
 
@@ -74,7 +74,7 @@ def _reconcile(raw_names: frozenset[str], recipes: Recipes, custom: Custom,
         shown = ", ".join(unplaced[:_SHOWN_UNPLACED]) + (", ..." if len(unplaced) > _SHOWN_UNPLACED else "")
         problems.append(f"{len(unplaced)} upstream list(s) are not placed: {shown}; run python3 -m rr draft")
 
-    for kind, names in (("add", custom.add), ("exclude", custom.exclude)):
+    for kind, names in (("add", custom.add), ("exclude", custom.exclude), ("drop", custom.drop)):
         for name in sorted(names):
             if name not in services and name not in bundles:
                 problems.append(f"custom/{kind}/{name}.list: no rule set named {name}")
@@ -142,9 +142,15 @@ def build_layers(raw: RawLayer, recipes: Recipes, custom: Custom, licenses: Mapp
             del origins[rule]
         kept_out[name] = inherited.union(dropped)
         excluded = 0
+        # Dropping goes first, so that an exclusion is checked against what the drop list left.
+        if name in custom.drop:
+            literal = apply_drops(origins, custom.drop[name])
+            origins, excluded = literal.rules, literal.removed
+            unused.extend((name, _line(line)) for line in literal.unused)
         if name in custom.exclude:
             result = apply_excludes(origins, custom.exclude[name])
-            origins, excluded = result.rules, result.removed
+            origins = result.rules
+            excluded += result.removed
             unused.extend((name, _line(line)) for line in result.unused)
             unverified.extend((name, kind.value, lines, rules) for kind, lines, rules in result.unverified)
             for line, rule in result.still_matched:

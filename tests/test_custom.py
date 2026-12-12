@@ -18,18 +18,20 @@ class CustomTest(unittest.TestCase):
 
     def test_a_missing_directory_is_empty(self):
         custom = load_custom(self.dir)
-        self.assertEqual((dict(custom.add), dict(custom.exclude)), ({}, {}))
+        self.assertEqual((dict(custom.add), dict(custom.exclude), dict(custom.drop)), ({}, {}, {}))
 
     def test_lists_are_keyed_by_rule_set_name(self):
         self.write("README.md", "说明\n")
         self.write("add/ai/openai.list", "# mine\nDOMAIN-SUFFIX,example-ai.com\n")
         self.write("exclude/geoip/isp/chinanet.list", "IP-CIDR,10.0.0.0/8\n")
+        self.write("drop/cn/cn.list", "# whole suffixes\nDOMAIN-SUFFIX,cn\n")
         custom = load_custom(self.dir)
         self.assertEqual(dict(custom.add), {"ai/openai": (Rule(Kind.DOMAIN_SUFFIX, "example-ai.com"),)})
         self.assertEqual(dict(custom.exclude), {"geoip/isp/chinanet": (Rule(Kind.IP_CIDR, "10.0.0.0/8"),)})
+        self.assertEqual(dict(custom.drop), {"cn/cn": (Rule(Kind.DOMAIN_SUFFIX, "cn"),)})
 
     def test_anything_unexpected_is_an_error(self):
-        for rel in ["notes.txt", "add/ai/openai.txt", "remove/ai/openai.list", "add/README.md"]:
+        for rel in ["notes.txt", "add/ai/openai.txt", "remove/ai/openai.list", "add/README.md", "drop/cn.txt"]:
             with self.subTest(rel=rel):
                 self.write(rel, "DOMAIN,a.com\n")
                 with self.assertRaisesRegex(ValueError, f"custom/{rel}"):
