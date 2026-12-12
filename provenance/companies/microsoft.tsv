@@ -119,8 +119,8 @@ DOMAIN	vsmarketplacebadge.apphb.com	upstream/v2fly/microsoft
 DOMAIN	vz.download.prss.microsoft.com	upstream/v2fly/microsoft
 DOMAIN	windbg.download.prss.microsoft.com	upstream/v2fly/microsoft
 DOMAIN	www.microsoft.com	upstream/v2fly/microsoft
-DOMAIN-SUFFIX	1drv.com	upstream/dler/microsoft,upstream/v2fly/microsoft
-DOMAIN-SUFFIX	1drv.ms	upstream/dler/microsoft,upstream/v2fly/microsoft
+DOMAIN-SUFFIX	1drv.com	custom/add/companies/microsoft,upstream/dler/microsoft,upstream/v2fly/microsoft
+DOMAIN-SUFFIX	1drv.ms	custom/add/companies/microsoft,upstream/dler/microsoft,upstream/v2fly/microsoft
 DOMAIN-SUFFIX	21vbc.com	upstream/v2fly/microsoft
 DOMAIN-SUFFIX	21vbluecloud.com	upstream/v2fly/microsoft
 DOMAIN-SUFFIX	21vbluecloud.net	upstream/v2fly/microsoft
@@ -893,6 +893,5 @@ DOMAIN-SUFFIX	xboxstudios.com	upstream/dler/microsoft,upstream/v2fly/microsoft
 DOMAIN-SUFFIX	xbx.lv	upstream/dler/microsoft,upstream/v2fly/microsoft
 DOMAIN-SUFFIX	yammer.com	upstream/dler/microsoft,upstream/sukka/non_ip/microsoft,upstream/v2fly/microsoft
 DOMAIN-SUFFIX	yammerusercontent.com	upstream/dler/microsoft,upstream/sukka/non_ip/microsoft
-DOMAIN-KEYWORD	1drv	upstream/sukka/non_ip/microsoft
 DOMAIN-KEYWORD	hotmail	upstream/sukka/non_ip/microsoft
 DOMAIN-KEYWORD	microsoft	upstream/sukka/non_ip/microsoft

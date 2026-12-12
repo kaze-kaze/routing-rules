@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "main_commit": "b13c12d0d393aec6bb006c5d106c785c9fe8efb1",
+  "main_commit": "a0a62584021758c9980a61ef094a969de53cae7b",
   "sources": {
     "dler": {
       "repo": "dler-io/Rules",
@@ -65,7 +65,7 @@
   },
   "totals": {
     "rulesets": 3678,
-    "rules": 553041,
+    "rules": 552961,
     "empty": 3,
     "layers": {
       "upstream": 2195,

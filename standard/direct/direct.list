@@ -1,7 +1,7 @@
 # name: direct/direct
 # layer: bundle
 # sources: dler (NONE), sukka (AGPL-3.0)
-# rules: 301
+# rules: 299
 DOMAIN,127.skk.moe
 DOMAIN,aod.itunes.apple.com
 DOMAIN,api.smoot.apple.cn
@@ -93,7 +93,6 @@ DOMAIN-SUFFIX,asusrouter.com
 DOMAIN-SUFFIX,audiences.me
 DOMAIN-SUFFIX,auth.com
 DOMAIN-SUFFIX,avgv.cc
-DOMAIN-SUFFIX,avistaz.to
 DOMAIN-SUFFIX,awesome-hd.me
 DOMAIN-SUFFIX,bank.za.group
 DOMAIN-SUFFIX,beitai.pt
@@ -300,6 +299,5 @@ PROCESS-NAME,v2ray
 PROCESS-NAME,xray
 USER-AGENT,%E8%BF%85%E9%9B%B7
 USER-AGENT,Microsoft%20Remote%20Desktop*
-USER-AGENT,Steam*
 USER-AGENT,com.apple.appstored*
 USER-AGENT,duet*

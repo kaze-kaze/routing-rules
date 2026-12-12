@@ -10,8 +10,8 @@
 
 | 规则集 | 内容 | 规则数 | Surge | Clash | sing-box |
 |---|---|--:|:-:|:-:|:-:|
-| `scholar/scholar` | 42 个服务 + 5 份上游清单 | 702 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/scholar/scholar.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/scholar/scholar.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/scholar/scholar.srs) |
-| `scholar/scholar-cn` | 15 个服务 + 3 份上游清单 | 310 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/scholar/scholar-cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/scholar/scholar-cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/scholar/scholar-cn.srs) |
+| `scholar/scholar` | 42 个服务 + 5 份上游清单 | 683 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/scholar/scholar.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/scholar/scholar.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/scholar/scholar.srs) |
+| `scholar/scholar-cn` | 15 个服务 + 3 份上游清单 + 自己加的规则 | 329 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/scholar/scholar-cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/scholar/scholar-cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/scholar/scholar-cn.srs) |
 
 ## <a name="global"></a>🌍 国外（42）
 

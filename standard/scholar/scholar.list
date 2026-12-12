@@ -1,7 +1,7 @@
 # name: scholar/scholar
 # layer: bundle
 # sources: dler (NONE), v2fly (MIT)
-# rules: 702
+# rules: 683
 DOMAIN,angle.com.tw
 DOMAIN,beck-online.beck.de
 DOMAIN,databank.worldbank.org
@@ -104,7 +104,6 @@ DOMAIN-SUFFIX,1lib.to
 DOMAIN-SUFFIX,1lib.tw
 DOMAIN-SUFFIX,2lib.org
 DOMAIN-SUFFIX,3lib.net
-DOMAIN-SUFFIX,51nod.com
 DOMAIN-SUFFIX,aacrjournals.org
 DOMAIN-SUFFIX,ac.ir
 DOMAIN-SUFFIX,ac.uk
@@ -116,8 +115,6 @@ DOMAIN-SUFFIX,acs.org
 DOMAIN-SUFFIX,activelearnprimary.co.uk
 DOMAIN-SUFFIX,activelearnprimary.com.au
 DOMAIN-SUFFIX,activeteachonline.com
-DOMAIN-SUFFIX,acwing.com
-DOMAIN-SUFFIX,adacpp.com
 DOMAIN-SUFFIX,addison-wesley.ch
 DOMAIN-SUFFIX,adobepress.ch
 DOMAIN-SUFFIX,agu.org
@@ -293,7 +290,6 @@ DOMAIN-SUFFIX,grss-ieee.org
 DOMAIN-SUFFIX,hanzhen.xmulib.org
 DOMAIN-SUFFIX,heinonline.org
 DOMAIN-SUFFIX,highwirepress.com
-DOMAIN-SUFFIX,hihocoder.com
 DOMAIN-SUFFIX,hindawi.com
 DOMAIN-SUFFIX,hk1lib.org
 DOMAIN-SUFFIX,hkbu.edu.hk
@@ -371,7 +367,6 @@ DOMAIN-SUFFIX,japanknowledge.com
 DOMAIN-SUFFIX,jbc.org
 DOMAIN-SUFFIX,jbe-platform.com
 DOMAIN-SUFFIX,jhu.edu
-DOMAIN-SUFFIX,jisuanke.com
 DOMAIN-SUFFIX,jmlr.org
 DOMAIN-SUFFIX,jneurosci.org
 DOMAIN-SUFFIX,jove.com
@@ -381,12 +376,9 @@ DOMAIN-SUFFIX,jtt.ir
 DOMAIN-SUFFIX,karger.com
 DOMAIN-SUFFIX,kastatic.org
 DOMAIN-SUFFIX,khanacademy.org
-DOMAIN-SUFFIX,kidsccshow.com
 DOMAIN-SUFFIX,knovel.com
 DOMAIN-SUFFIX,kuke.com
 DOMAIN-SUFFIX,lawdata.com.tw
-DOMAIN-SUFFIX,leetcode-cn.com
-DOMAIN-SUFFIX,leetcode.cn
 DOMAIN-SUFFIX,lexisnexis.com
 DOMAIN-SUFFIX,libgen.fun
 DOMAIN-SUFFIX,libgen.is
@@ -401,15 +393,11 @@ DOMAIN-SUFFIX,libsolutions.domains
 DOMAIN-SUFFIX,libsolutions.net
 DOMAIN-SUFFIX,liebertpub.com
 DOMAIN-SUFFIX,linearcollider.org
-DOMAIN-SUFFIX,lingkou.cn
-DOMAIN-SUFFIX,lingkou.com
-DOMAIN-SUFFIX,lingkou.xyz
 DOMAIN-SUFFIX,literatumonline.com
 DOMAIN-SUFFIX,liv.ac.uk
 DOMAIN-SUFFIX,liverpool.ac.uk
 DOMAIN-SUFFIX,livinno.org
 DOMAIN-SUFFIX,longman.ch
-DOMAIN-SUFFIX,luogu.com.cn
 DOMAIN-SUFFIX,ma1lib.org
 DOMAIN-SUFFIX,madsrevolution.net
 DOMAIN-SUFFIX,masterclass.com
@@ -457,10 +445,8 @@ DOMAIN-SUFFIX,newisiknowledge.com
 DOMAIN-SUFFIX,nii.ac.jp
 DOMAIN-SUFFIX,oecd-ilibrary.org
 DOMAIN-SUFFIX,oed.com
-DOMAIN-SUFFIX,oi-wiki.com
 DOMAIN-SUFFIX,omscr.com
 DOMAIN-SUFFIX,opac-project.eu
-DOMAIN-SUFFIX,openjudge.cn
 DOMAIN-SUFFIX,openreview.net
 DOMAIN-SUFFIX,optica.org
 DOMAIN-SUFFIX,osapublishing.org
@@ -563,7 +549,6 @@ DOMAIN-SUFFIX,reaxys.com
 DOMAIN-SUFFIX,researchgate.net
 DOMAIN-SUFFIX,routledgehandbooks.com
 DOMAIN-SUFFIX,royalsocietypublishing.org
-DOMAIN-SUFFIX,rqnoj.cn
 DOMAIN-SUFFIX,rsc.org
 DOMAIN-SUFFIX,rupress.org
 DOMAIN-SUFFIX,sae.org
@@ -638,11 +623,9 @@ DOMAIN-SUFFIX,umass.edu
 DOMAIN-SUFFIX,un.org
 DOMAIN-SUFFIX,uni-bielefeld.de
 DOMAIN-SUFFIX,universitypressscholarship.com
-DOMAIN-SUFFIX,uoj.ac
 DOMAIN-SUFFIX,usaco.org
 DOMAIN-SUFFIX,usenix.org
 DOMAIN-SUFFIX,veryshortintroductions.com
-DOMAIN-SUFFIX,vijos.org
 DOMAIN-SUFFIX,vtsociety.org
 DOMAIN-SUFFIX,w.wiki
 DOMAIN-SUFFIX,webofknowledge.com
@@ -674,7 +657,6 @@ DOMAIN-SUFFIX,wolframcloud.com
 DOMAIN-SUFFIX,wolterskluwer.com
 DOMAIN-SUFFIX,worldbank.org
 DOMAIN-SUFFIX,worldscientific.com
-DOMAIN-SUFFIX,xmoj.tech
 DOMAIN-SUFFIX,xn----fr0b94b15d2ue8q7a1o3e.xn--wcvs22d.xn--j6w193g
 DOMAIN-SUFFIX,xn--fiq80y.hk
 DOMAIN-SUFFIX,xn--fiq80y.xn--j6w193g
@@ -692,7 +674,6 @@ DOMAIN-SUFFIX,xn--pssu7cz8nr8ibkx1e8a.xn--j6w193g
 DOMAIN-SUFFIX,xn--uis44a.xn--j6w193g
 DOMAIN-SUFFIX,xn--wcvs22d.xn--j6w193g
 DOMAIN-SUFFIX,yale.edu
-DOMAIN-SUFFIX,yundouxueyuan.com
 DOMAIN-SUFFIX,z-lib.fm
 DOMAIN-SUFFIX,z-lib.gd
 DOMAIN-SUFFIX,z-lib.gl

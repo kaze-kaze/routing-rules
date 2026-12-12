@@ -36,7 +36,7 @@
 
 ### ai/ai
 
-规则 1519 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）、viewer12（GPL-2.0）
+规则 1484 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）、viewer12（GPL-2.0）
 
 - upstream/dler/ai-suite
 - upstream/sukka/ip/ai
@@ -67,7 +67,7 @@
 
 ### cn/cn
 
-规则 111345 条；来源：chinalist（WTFPL）、dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
+规则 111315 条；来源：chinalist（WTFPL）、dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
 
 - upstream/chinalist/accelerated-domains.china
 - upstream/dler/domestic
@@ -105,7 +105,7 @@
 
 ### direct/direct
 
-规则 301 条；来源：dler（NONE）、sukka（AGPL-3.0）
+规则 299 条；来源：dler（NONE）、sukka（AGPL-3.0）
 
 - upstream/dler/special
 - upstream/sukka/non_ip/direct
@@ -294,7 +294,7 @@
 
 ### scholar/scholar
 
-规则 702 条；来源：dler（NONE）、v2fly（MIT）
+规则 683 条；来源：dler（NONE）、v2fly（MIT）
 
 - upstream/dler/scholar
 - upstream/v2fly/category-olympiad-in-informatics
@@ -305,7 +305,7 @@
 
 ### scholar/scholar-cn
 
-规则 310 条；来源：v2fly（MIT）
+规则 329 条；来源：custom（AGPL-3.0）、v2fly（MIT）
 
 - upstream/v2fly/category-education-cn
 - upstream/v2fly/category-mooc-cn
@@ -331,7 +331,7 @@
 
 ### streaming/streaming
 
-规则 1982 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
+规则 1978 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
 
 - news/bbc
 - news/fox
@@ -347,7 +347,7 @@
 
 ### streaming/streaming-cn
 
-规则 737 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
+规则 730 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
 
 - upstream/v2fly/category-entertainment-cn
 - 本大类全部国内服务，共 44 个
@@ -603,4 +603,17 @@
 
 ## 排除后核对不了的
 
-（无）
+排除之后，构建会检查被排除的域名和网段是不是真的不再命中。下面这几类规则它查不全：一个 AS 号包含哪些网段，
+离线查不出来；关键字规则会命中任何带着这个关键字的名字，包括被排除域名下面的子域名；正则可以不写出域名本身
+就命中它的子域名；逻辑规则里可以套着域名或网段条件。所以这些排除不保证完全生效。
+要保证生效，把“原因”一栏写的那类规则里相关的那一条，也写进同一份排除清单。
+
+| 规则集 | 原因 | 排除行 | 这类规则还剩 |
+|---|---|---|---|
+| ai/ai | 排除了域名后缀，但规则集里还有关键字规则，名字里带着关键字的子域名仍会命中（`DOMAIN-KEYWORD`） | 29 | 10 |
+| ai/ai | 排除了域名，但规则集里还有正则规则（`DOMAIN-REGEX`） | 29 | 1 |
+| ai/ai | 排除了域名，但规则集里还有按网址匹配的正则规则（`URL-REGEX`） | 29 | 1 |
+| direct/direct | 排除了域名后缀，但规则集里还有关键字规则，名字里带着关键字的子域名仍会命中（`DOMAIN-KEYWORD`） | 1 | 9 |
+| streaming/disney | 排除了域名，但规则集里还有正则规则（`DOMAIN-REGEX`） | 1 | 1 |
+| streaming/streaming | 排除了域名后缀，但规则集里还有关键字规则，名字里带着关键字的子域名仍会命中（`DOMAIN-KEYWORD`） | 1 | 14 |
+| streaming/streaming | 排除了域名，但规则集里还有正则规则（`DOMAIN-REGEX`） | 1 | 7 |

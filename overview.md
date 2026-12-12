@@ -1,7 +1,7 @@
 # 规则库概览
 
 - 规则集：3678 份（原料 2195、合成 1437、全集 46）
-- 规则：553041 条
+- 规则：552961 条
 - 空清单：3 份
 - 去掉了标记规则的合成版和全集：32 份（上游作者写在每个文件里的记号，只留在原料层；清单见 `rules/upstream.toml` 的 `[markers]`）
 
@@ -27,17 +27,17 @@
 | 软件 | 类型 | 条数 |
 |---|---|---|
 | surge | DOMAIN-REGEX | 777 |
-| mihomo | USER-AGENT | 276 |
+| mihomo | USER-AGENT | 271 |
 | mihomo | URL-REGEX | 8 |
 | mihomo | AND | 53 |
-| sing-box | IP-ASN | 23 |
+| sing-box | IP-ASN | 21 |
 | sing-box | PROCESS-NAME | 2 |
-| sing-box | USER-AGENT | 276 |
+| sing-box | USER-AGENT | 271 |
 | sing-box | URL-REGEX | 8 |
 | sing-box | AND | 53 |
-| xray | IP-ASN | 23 |
-| xray | PROCESS-NAME | 169 |
-| xray | USER-AGENT | 276 |
+| xray | IP-ASN | 21 |
+| xray | PROCESS-NAME | 166 |
+| xray | USER-AGENT | 271 |
 | xray | URL-REGEX | 8 |
 | xray | AND | 53 |
 
@@ -62,7 +62,7 @@
 
 | 规则集 | 规则 |
 |---|---|
-| cn/cn | 111345 |
+| cn/cn | 111315 |
 | upstream/chinalist/accelerated-domains.china | 107908 |
 | proxy/proxy | 27082 |
 | upstream/v2fly/geolocation-!cn | 26087 |
@@ -87,4 +87,17 @@
 
 ## 排除后核对不了的
 
-（无）
+排除之后，构建会检查被排除的域名和网段是不是真的不再命中。下面这几类规则它查不全：一个 AS 号包含哪些网段，
+离线查不出来；关键字规则会命中任何带着这个关键字的名字，包括被排除域名下面的子域名；正则可以不写出域名本身
+就命中它的子域名；逻辑规则里可以套着域名或网段条件。所以这些排除不保证完全生效。
+要保证生效，把“原因”一栏写的那类规则里相关的那一条，也写进同一份排除清单。
+
+| 规则集 | 原因 | 排除行 | 这类规则还剩 |
+|---|---|---|---|
+| ai/ai | 排除了域名后缀，但规则集里还有关键字规则，名字里带着关键字的子域名仍会命中（`DOMAIN-KEYWORD`） | 29 | 10 |
+| ai/ai | 排除了域名，但规则集里还有正则规则（`DOMAIN-REGEX`） | 29 | 1 |
+| ai/ai | 排除了域名，但规则集里还有按网址匹配的正则规则（`URL-REGEX`） | 29 | 1 |
+| direct/direct | 排除了域名后缀，但规则集里还有关键字规则，名字里带着关键字的子域名仍会命中（`DOMAIN-KEYWORD`） | 1 | 9 |
+| streaming/disney | 排除了域名，但规则集里还有正则规则（`DOMAIN-REGEX`） | 1 | 1 |
+| streaming/streaming | 排除了域名后缀，但规则集里还有关键字规则，名字里带着关键字的子域名仍会命中（`DOMAIN-KEYWORD`） | 1 | 14 |
+| streaming/streaming | 排除了域名，但规则集里还有正则规则（`DOMAIN-REGEX`） | 1 | 7 |

@@ -1431,7 +1431,6 @@ DOMAIN-SUFFIX	sfcj.org	upstream/v2fly/category-emby
 DOMAIN-SUFFIX	sgpstatp.com	upstream/dler/tiktok
 DOMAIN-SUFFIX	sgtv.ii00.cc	upstream/v2fly/category-emby
 DOMAIN-SUFFIX	shadowverse-evolve.com	upstream/v2fly/bushiroad,upstream/v2fly/category-entertainment
-DOMAIN-SUFFIX	shanghaidisneyresort.com	upstream/v2fly/category-entertainment,upstream/v2fly/disney
 DOMAIN-SUFFIX	sho.com	upstream/sukka/non_ip/stream
 DOMAIN-SUFFIX	shopdisney.com	upstream/v2fly/category-entertainment,upstream/v2fly/disney
 DOMAIN-SUFFIX	shops-disney.com	upstream/v2fly/category-entertainment,upstream/v2fly/disney
@@ -1911,14 +1910,11 @@ PROCESS-NAME	com.dazn	upstream/dler/media/dazn
 PROCESS-NAME	com.hktve.viutv	upstream/sukka/non_ip/stream
 PROCESS-NAME	com.hulu.plus	upstream/sukka/non_ip/stream
 PROCESS-NAME	com.linecorp.linetv	upstream/sukka/non_ip/stream
-PROCESS-NAME	com.netflix.mediaclient	upstream/sukka/non_ip/stream
 PROCESS-NAME	com.tencent.ibg.joox	upstream/sukka/non_ip/stream
 PROCESS-NAME	com.twgood.android	upstream/sukka/non_ip/stream
 PROCESS-NAME	com.viu.pad	upstream/sukka/non_ip/stream
 PROCESS-NAME	com.viu.phone	upstream/sukka/non_ip/stream
 PROCESS-NAME	com.vuclip.viu	upstream/sukka/non_ip/stream
-PROCESS-NAME	music	upstream/sukka/non_ip/stream
-PROCESS-NAME	tv	upstream/sukka/non_ip/stream
 PROCESS-NAME	tv.twitch.android.app	upstream/sukka/non_ip/stream
 USER-AGENT	*Spotify*	upstream/sukka/non_ip/stream
 USER-AGENT	*YouTubeMusic*	upstream/dler/media/youtube-music

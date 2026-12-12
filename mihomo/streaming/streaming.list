@@ -1,6 +1,6 @@
 # name: streaming/streaming
 # sources: dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
-# rules: 1922
+# rules: 1918
 DOMAIN,44wilhpljf.execute-api.ap-southeast-1.amazonaws.com
 DOMAIN,4gtvfreepcvod-cds.cdn.hinet.net
 DOMAIN,abematv.akamaized.net
@@ -1434,7 +1434,6 @@ DOMAIN-SUFFIX,sfcj.org
 DOMAIN-SUFFIX,sgpstatp.com
 DOMAIN-SUFFIX,sgtv.ii00.cc
 DOMAIN-SUFFIX,shadowverse-evolve.com
-DOMAIN-SUFFIX,shanghaidisneyresort.com
 DOMAIN-SUFFIX,sho.com
 DOMAIN-SUFFIX,shopdisney.com
 DOMAIN-SUFFIX,shops-disney.com
@@ -1914,12 +1913,9 @@ PROCESS-NAME,com.dazn
 PROCESS-NAME,com.hktve.viutv
 PROCESS-NAME,com.hulu.plus
 PROCESS-NAME,com.linecorp.linetv
-PROCESS-NAME,com.netflix.mediaclient
 PROCESS-NAME,com.tencent.ibg.joox
 PROCESS-NAME,com.twgood.android
 PROCESS-NAME,com.viu.pad
 PROCESS-NAME,com.viu.phone
 PROCESS-NAME,com.vuclip.viu
-PROCESS-NAME,music
-PROCESS-NAME,tv
 PROCESS-NAME,tv.twitch.android.app

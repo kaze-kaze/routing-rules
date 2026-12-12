@@ -1,7 +1,7 @@
 # name: scholar/scholar-cn
 # layer: bundle
-# sources: v2fly (MIT)
-# rules: 310
+# sources: custom (AGPL-3.0), v2fly (MIT)
+# rules: 329
 DOMAIN,moocs.unipus.cn
 DOMAIN,opencourse.pku.edu.cn
 DOMAIN,study.163.com
@@ -12,10 +12,13 @@ DOMAIN-SUFFIX,17zuoye.com
 DOMAIN-SUFFIX,17zuoye.net
 DOMAIN-SUFFIX,21cnjy.com
 DOMAIN-SUFFIX,51ccd.com
+DOMAIN-SUFFIX,51nod.com
 DOMAIN-SUFFIX,53inside.com
 DOMAIN-SUFFIX,53zaixian.com
 DOMAIN-SUFFIX,5read.com
 DOMAIN-SUFFIX,91yunxiao.com
+DOMAIN-SUFFIX,acwing.com
+DOMAIN-SUFFIX,adacpp.com
 DOMAIN-SUFFIX,aichaoxing.com
 DOMAIN-SUFFIX,airitilibrary.cn
 DOMAIN-SUFFIX,aiyunxiao.com
@@ -125,6 +128,7 @@ DOMAIN-SUFFIX,gzasc.com
 DOMAIN-SUFFIX,hanyuguoxue.com
 DOMAIN-SUFFIX,haofenshu.com
 DOMAIN-SUFFIX,hep.com.cn
+DOMAIN-SUFFIX,hihocoder.com
 DOMAIN-SUFFIX,hjapi.com
 DOMAIN-SUFFIX,hjfile.cn
 DOMAIN-SUFFIX,hongbo100.com
@@ -146,11 +150,13 @@ DOMAIN-SUFFIX,iscas.ac.cn
 DOMAIN-SUFFIX,iyunxiao.com
 DOMAIN-SUFFIX,j-test.com
 DOMAIN-SUFFIX,jinrongren.net
+DOMAIN-SUFFIX,jisuanke.com
 DOMAIN-SUFFIX,jyeoo.com
 DOMAIN-SUFFIX,jyeoo.net
 DOMAIN-SUFFIX,jzagile.com
 DOMAIN-SUFFIX,keboyunxiao.com
 DOMAIN-SUFFIX,ketangpai.com
+DOMAIN-SUFFIX,kidsccshow.com
 DOMAIN-SUFFIX,kmf.com
 DOMAIN-SUFFIX,koocdn.com
 DOMAIN-SUFFIX,koolearn.com
@@ -158,12 +164,18 @@ DOMAIN-SUFFIX,koopass.com
 DOMAIN-SUFFIX,kuaiduizuoye.com
 DOMAIN-SUFFIX,las.ac.cn
 DOMAIN-SUFFIX,lawyee.org
+DOMAIN-SUFFIX,leetcode-cn.com
+DOMAIN-SUFFIX,leetcode.cn
 DOMAIN-SUFFIX,libvideo.com
+DOMAIN-SUFFIX,lingkou.cn
+DOMAIN-SUFFIX,lingkou.com
+DOMAIN-SUFFIX,lingkou.xyz
 DOMAIN-SUFFIX,liulishuo.com
 DOMAIN-SUFFIX,llsapp.com
 DOMAIN-SUFFIX,llscdn.com
 DOMAIN-SUFFIX,llsserver.com
 DOMAIN-SUFFIX,lnlib.net
+DOMAIN-SUFFIX,luogu.com.cn
 DOMAIN-SUFFIX,lxzwedu.com
 DOMAIN-SUFFIX,magedu.com
 DOMAIN-SUFFIX,maimemo.com
@@ -192,7 +204,9 @@ DOMAIN-SUFFIX,nmrdata.com
 DOMAIN-SUFFIX,noi.cn
 DOMAIN-SUFFIX,nssd.cn
 DOMAIN-SUFFIX,offcn.com
+DOMAIN-SUFFIX,oi-wiki.com
 DOMAIN-SUFFIX,oldboyedu.com
+DOMAIN-SUFFIX,openjudge.cn
 DOMAIN-SUFFIX,openlearning.com
 DOMAIN-SUFFIX,peeavp.com.cn
 DOMAIN-SUFFIX,pep.com.cn
@@ -211,6 +225,7 @@ DOMAIN-SUFFIX,rainclassroom.com
 DOMAIN-SUFFIX,rdfybk.com
 DOMAIN-SUFFIX,resset.com
 DOMAIN-SUFFIX,rongdeji.cn
+DOMAIN-SUFFIX,rqnoj.cn
 DOMAIN-SUFFIX,rudder.com.cn
 DOMAIN-SUFFIX,saduck.top
 DOMAIN-SUFFIX,sbsjk.com
@@ -246,8 +261,10 @@ DOMAIN-SUFFIX,umajor.net
 DOMAIN-SUFFIX,unihan.com.cn
 DOMAIN-SUFFIX,unipus.cn
 DOMAIN-SUFFIX,univs.cn
+DOMAIN-SUFFIX,uoj.ac
 DOMAIN-SUFFIX,uonline-sh.com
 DOMAIN-SUFFIX,uonline-sh.net
+DOMAIN-SUFFIX,vijos.org
 DOMAIN-SUFFIX,vipexam.org
 DOMAIN-SUFFIX,wanfangdata.com.cn
 DOMAIN-SUFFIX,weilaiyunxiao.com
@@ -264,6 +281,7 @@ DOMAIN-SUFFIX,xir.cn
 DOMAIN-SUFFIX,xiyouyingyu.com
 DOMAIN-SUFFIX,xkw.com
 DOMAIN-SUFFIX,xmcimg.com
+DOMAIN-SUFFIX,xmoj.tech
 DOMAIN-SUFFIX,xueersi.com
 DOMAIN-SUFFIX,xuetangx.com
 DOMAIN-SUFFIX,xuexi365.com
@@ -283,6 +301,7 @@ DOMAIN-SUFFIX,yuansouti.com
 DOMAIN-SUFFIX,yuantiku.com
 DOMAIN-SUFFIX,yudou.cn
 DOMAIN-SUFFIX,yuketang.cn
+DOMAIN-SUFFIX,yundouxueyuan.com
 DOMAIN-SUFFIX,yunxiao.com
 DOMAIN-SUFFIX,yunzhuxue.com
 DOMAIN-SUFFIX,yushiyan.net

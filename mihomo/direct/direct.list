@@ -1,6 +1,6 @@
 # name: direct/direct
 # sources: dler (NONE), sukka (AGPL-3.0)
-# rules: 296
+# rules: 295
 DOMAIN,127.skk.moe
 DOMAIN,aod.itunes.apple.com
 DOMAIN,api.smoot.apple.cn
@@ -92,7 +92,6 @@ DOMAIN-SUFFIX,asusrouter.com
 DOMAIN-SUFFIX,audiences.me
 DOMAIN-SUFFIX,auth.com
 DOMAIN-SUFFIX,avgv.cc
-DOMAIN-SUFFIX,avistaz.to
 DOMAIN-SUFFIX,awesome-hd.me
 DOMAIN-SUFFIX,bank.za.group
 DOMAIN-SUFFIX,beitai.pt

@@ -100,7 +100,6 @@ DOMAIN-SUFFIX	1lib.to	upstream/v2fly/category-scholar-!cn,upstream/v2fly/z-libra
 DOMAIN-SUFFIX	1lib.tw	upstream/v2fly/category-scholar-!cn,upstream/v2fly/z-library
 DOMAIN-SUFFIX	2lib.org	upstream/v2fly/category-scholar-!cn,upstream/v2fly/z-library
 DOMAIN-SUFFIX	3lib.net	upstream/v2fly/category-scholar-!cn,upstream/v2fly/z-library
-DOMAIN-SUFFIX	51nod.com	upstream/v2fly/category-olympiad-in-informatics
 DOMAIN-SUFFIX	aacrjournals.org	upstream/v2fly/category-scholar-!cn
 DOMAIN-SUFFIX	ac.ir	upstream/v2fly/category-scholar-!cn
 DOMAIN-SUFFIX	ac.uk	upstream/v2fly/category-scholar-!cn,upstream/v2fly/category-scholar-uk
@@ -112,8 +111,6 @@ DOMAIN-SUFFIX	acs.org	upstream/dler/scholar,upstream/v2fly/category-scholar-!cn
 DOMAIN-SUFFIX	activelearnprimary.co.uk	upstream/v2fly/pearson
 DOMAIN-SUFFIX	activelearnprimary.com.au	upstream/v2fly/pearson
 DOMAIN-SUFFIX	activeteachonline.com	upstream/v2fly/pearson
-DOMAIN-SUFFIX	acwing.com	upstream/v2fly/category-olympiad-in-informatics
-DOMAIN-SUFFIX	adacpp.com	upstream/v2fly/category-olympiad-in-informatics
 DOMAIN-SUFFIX	addison-wesley.ch	upstream/v2fly/pearson
 DOMAIN-SUFFIX	adobepress.ch	upstream/v2fly/pearson
 DOMAIN-SUFFIX	agu.org	upstream/v2fly/category-scholar-!cn
@@ -289,7 +286,6 @@ DOMAIN-SUFFIX	grss-ieee.org	upstream/v2fly/category-scholar-!cn,upstream/v2fly/i
 DOMAIN-SUFFIX	hanzhen.xmulib.org	upstream/v2fly/category-scholar-!cn
 DOMAIN-SUFFIX	heinonline.org	upstream/v2fly/category-scholar-!cn
 DOMAIN-SUFFIX	highwirepress.com	upstream/v2fly/category-scholar-!cn
-DOMAIN-SUFFIX	hihocoder.com	upstream/v2fly/category-olympiad-in-informatics
 DOMAIN-SUFFIX	hindawi.com	upstream/v2fly/category-scholar-!cn
 DOMAIN-SUFFIX	hk1lib.org	upstream/v2fly/category-scholar-!cn,upstream/v2fly/z-library
 DOMAIN-SUFFIX	hkbu.edu.hk	upstream/v2fly/category-scholar-!cn,upstream/v2fly/category-scholar-hk,upstream/v2fly/hkbu
@@ -367,7 +363,6 @@ DOMAIN-SUFFIX	japanknowledge.com	upstream/v2fly/category-scholar-!cn
 DOMAIN-SUFFIX	jbc.org	upstream/dler/scholar
 DOMAIN-SUFFIX	jbe-platform.com	upstream/v2fly/category-scholar-!cn
 DOMAIN-SUFFIX	jhu.edu	upstream/dler/scholar
-DOMAIN-SUFFIX	jisuanke.com	upstream/v2fly/category-olympiad-in-informatics
 DOMAIN-SUFFIX	jmlr.org	upstream/v2fly/category-scholar-!cn
 DOMAIN-SUFFIX	jneurosci.org	upstream/v2fly/category-scholar-!cn
 DOMAIN-SUFFIX	jove.com	upstream/v2fly/category-scholar-!cn
@@ -377,12 +372,9 @@ DOMAIN-SUFFIX	jtt.ir	upstream/v2fly/category-scholar-!cn
 DOMAIN-SUFFIX	karger.com	upstream/dler/scholar,upstream/v2fly/category-scholar-!cn
 DOMAIN-SUFFIX	kastatic.org	upstream/v2fly/khanacademy
 DOMAIN-SUFFIX	khanacademy.org	upstream/v2fly/khanacademy
-DOMAIN-SUFFIX	kidsccshow.com	upstream/v2fly/category-olympiad-in-informatics
 DOMAIN-SUFFIX	knovel.com	upstream/v2fly/category-scholar-!cn,upstream/v2fly/elsevier
 DOMAIN-SUFFIX	kuke.com	upstream/v2fly/category-scholar-!cn
 DOMAIN-SUFFIX	lawdata.com.tw	upstream/v2fly/category-scholar-!cn
-DOMAIN-SUFFIX	leetcode-cn.com	upstream/v2fly/category-olympiad-in-informatics
-DOMAIN-SUFFIX	leetcode.cn	upstream/v2fly/category-olympiad-in-informatics
 DOMAIN-SUFFIX	lexisnexis.com	upstream/v2fly/category-scholar-!cn
 DOMAIN-SUFFIX	libgen.fun	upstream/v2fly/libgen
 DOMAIN-SUFFIX	libgen.is	upstream/v2fly/libgen
@@ -397,15 +389,11 @@ DOMAIN-SUFFIX	libsolutions.domains	upstream/v2fly/category-scholar-!cn,upstream/
 DOMAIN-SUFFIX	libsolutions.net	upstream/v2fly/category-scholar-!cn,upstream/v2fly/z-library
 DOMAIN-SUFFIX	liebertpub.com	upstream/dler/scholar
 DOMAIN-SUFFIX	linearcollider.org	upstream/v2fly/cern
-DOMAIN-SUFFIX	lingkou.cn	upstream/v2fly/category-olympiad-in-informatics
-DOMAIN-SUFFIX	lingkou.com	upstream/v2fly/category-olympiad-in-informatics
-DOMAIN-SUFFIX	lingkou.xyz	upstream/v2fly/category-olympiad-in-informatics
 DOMAIN-SUFFIX	literatumonline.com	upstream/v2fly/category-scholar-!cn
 DOMAIN-SUFFIX	liv.ac.uk	upstream/v2fly/category-scholar-!cn,upstream/v2fly/category-scholar-uk,upstream/v2fly/uoliv
 DOMAIN-SUFFIX	liverpool.ac.uk	upstream/v2fly/category-scholar-!cn,upstream/v2fly/category-scholar-uk,upstream/v2fly/uoliv
 DOMAIN-SUFFIX	livinno.org	upstream/v2fly/category-scholar-!cn,upstream/v2fly/category-scholar-uk,upstream/v2fly/uoliv
 DOMAIN-SUFFIX	longman.ch	upstream/v2fly/pearson
-DOMAIN-SUFFIX	luogu.com.cn	upstream/v2fly/category-olympiad-in-informatics
 DOMAIN-SUFFIX	ma1lib.org	upstream/v2fly/category-scholar-!cn,upstream/v2fly/z-library
 DOMAIN-SUFFIX	madsrevolution.net	upstream/dler/scholar
 DOMAIN-SUFFIX	masterclass.com	upstream/v2fly/masterclass
@@ -453,10 +441,8 @@ DOMAIN-SUFFIX	newisiknowledge.com	upstream/v2fly/category-scholar-!cn,upstream/v
 DOMAIN-SUFFIX	nii.ac.jp	upstream/v2fly/category-scholar-!cn
 DOMAIN-SUFFIX	oecd-ilibrary.org	upstream/dler/scholar,upstream/v2fly/category-scholar-!cn
 DOMAIN-SUFFIX	oed.com	upstream/v2fly/category-scholar-!cn,upstream/v2fly/category-scholar-uk,upstream/v2fly/oup
-DOMAIN-SUFFIX	oi-wiki.com	upstream/v2fly/category-olympiad-in-informatics
 DOMAIN-SUFFIX	omscr.com	upstream/v2fly/category-scholar-!cn,upstream/v2fly/category-scholar-uk,upstream/v2fly/oup
 DOMAIN-SUFFIX	opac-project.eu	upstream/v2fly/category-scholar-!cn,upstream/v2fly/category-scholar-uk,upstream/v2fly/uoliv
-DOMAIN-SUFFIX	openjudge.cn	upstream/v2fly/category-olympiad-in-informatics
 DOMAIN-SUFFIX	openreview.net	upstream/v2fly/category-scholar-!cn
 DOMAIN-SUFFIX	optica.org	upstream/v2fly/category-scholar-!cn
 DOMAIN-SUFFIX	osapublishing.org	upstream/dler/scholar,upstream/v2fly/category-scholar-!cn
@@ -559,7 +545,6 @@ DOMAIN-SUFFIX	reaxys.com	upstream/v2fly/category-scholar-!cn,upstream/v2fly/else
 DOMAIN-SUFFIX	researchgate.net	upstream/dler/scholar,upstream/v2fly/category-scholar-!cn
 DOMAIN-SUFFIX	routledgehandbooks.com	upstream/v2fly/category-scholar-!cn
 DOMAIN-SUFFIX	royalsocietypublishing.org	upstream/dler/scholar,upstream/v2fly/category-scholar-!cn
-DOMAIN-SUFFIX	rqnoj.cn	upstream/v2fly/category-olympiad-in-informatics
 DOMAIN-SUFFIX	rsc.org	upstream/dler/scholar,upstream/v2fly/category-scholar-!cn
 DOMAIN-SUFFIX	rupress.org	upstream/v2fly/category-scholar-!cn
 DOMAIN-SUFFIX	sae.org	upstream/v2fly/category-scholar-!cn
@@ -634,11 +619,9 @@ DOMAIN-SUFFIX	umass.edu	upstream/v2fly/category-scholar-!cn
 DOMAIN-SUFFIX	un.org	upstream/dler/scholar
 DOMAIN-SUFFIX	uni-bielefeld.de	upstream/dler/scholar
 DOMAIN-SUFFIX	universitypressscholarship.com	upstream/v2fly/category-scholar-!cn,upstream/v2fly/category-scholar-uk,upstream/v2fly/oup
-DOMAIN-SUFFIX	uoj.ac	upstream/v2fly/category-olympiad-in-informatics
 DOMAIN-SUFFIX	usaco.org	upstream/v2fly/category-scholar-!cn
 DOMAIN-SUFFIX	usenix.org	upstream/v2fly/category-scholar-!cn
 DOMAIN-SUFFIX	veryshortintroductions.com	upstream/v2fly/category-scholar-!cn,upstream/v2fly/category-scholar-uk,upstream/v2fly/oup
-DOMAIN-SUFFIX	vijos.org	upstream/v2fly/category-olympiad-in-informatics
 DOMAIN-SUFFIX	vtsociety.org	upstream/v2fly/category-scholar-!cn,upstream/v2fly/ieee
 DOMAIN-SUFFIX	w.wiki	upstream/v2fly/wikimedia
 DOMAIN-SUFFIX	webofknowledge.com	upstream/dler/scholar,upstream/v2fly/category-scholar-!cn,upstream/v2fly/clarivate
@@ -670,7 +653,6 @@ DOMAIN-SUFFIX	wolframcloud.com	upstream/dler/scholar
 DOMAIN-SUFFIX	wolterskluwer.com	upstream/v2fly/category-scholar-!cn
 DOMAIN-SUFFIX	worldbank.org	upstream/dler/scholar
 DOMAIN-SUFFIX	worldscientific.com	upstream/dler/scholar,upstream/v2fly/category-scholar-!cn
-DOMAIN-SUFFIX	xmoj.tech	upstream/v2fly/category-olympiad-in-informatics
 DOMAIN-SUFFIX	xn----fr0b94b15d2ue8q7a1o3e.xn--wcvs22d.xn--j6w193g	upstream/v2fly/category-scholar-!cn,upstream/v2fly/category-scholar-hk,upstream/v2fly/cityu-hk
 DOMAIN-SUFFIX	xn--fiq80y.hk	upstream/v2fly/category-scholar-!cn,upstream/v2fly/category-scholar-hk,upstream/v2fly/cuhk
 DOMAIN-SUFFIX	xn--fiq80y.xn--j6w193g	upstream/v2fly/category-scholar-!cn,upstream/v2fly/category-scholar-hk,upstream/v2fly/cuhk
@@ -688,7 +670,6 @@ DOMAIN-SUFFIX	xn--pssu7cz8nr8ibkx1e8a.xn--j6w193g	upstream/v2fly/category-schola
 DOMAIN-SUFFIX	xn--uis44a.xn--j6w193g	upstream/v2fly/category-scholar-!cn,upstream/v2fly/category-scholar-hk,upstream/v2fly/cityu-hk
 DOMAIN-SUFFIX	xn--wcvs22d.xn--j6w193g	upstream/v2fly/category-scholar-!cn,upstream/v2fly/category-scholar-hk
 DOMAIN-SUFFIX	yale.edu	upstream/v2fly/category-scholar-!cn
-DOMAIN-SUFFIX	yundouxueyuan.com	upstream/v2fly/category-olympiad-in-informatics
 DOMAIN-SUFFIX	z-lib.fm	upstream/v2fly/category-scholar-!cn,upstream/v2fly/z-library
 DOMAIN-SUFFIX	z-lib.gd	upstream/v2fly/category-scholar-!cn,upstream/v2fly/z-library
 DOMAIN-SUFFIX	z-lib.gl	upstream/v2fly/category-scholar-!cn,upstream/v2fly/z-library

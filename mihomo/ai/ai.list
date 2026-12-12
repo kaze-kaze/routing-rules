@@ -1,6 +1,6 @@
 # name: ai/ai
 # sources: dler (NONE), sukka (AGPL-3.0), v2fly (MIT), viewer12 (GPL-2.0)
-# rules: 1518
+# rules: 1483
 DOMAIN,account.jetbrains.com
 DOMAIN,accounts.spacex.ai
 DOMAIN,ai-gateway.vercel.sh
@@ -22,7 +22,6 @@ DOMAIN,antigravity.static.usercontent.goog
 DOMAIN,anysphere-binaries.s3.us-east-1.amazonaws.com
 DOMAIN,api.app.prod.grazie.aws.intellij.net
 DOMAIN,api.cloudflare.com
-DOMAIN,api.github.com
 DOMAIN,api.githubcopilot.com
 DOMAIN,api.jetbrains.ai
 DOMAIN,api.jetbrains.cloud
@@ -50,7 +49,6 @@ DOMAIN,build.nvidia.com
 DOMAIN,cdn.openaimerge.com
 DOMAIN,cdn.usefathom.com
 DOMAIN,cdn.workos.com
-DOMAIN,challenges.cloudflare.com
 DOMAIN,chat.openai.com.cdn.cloudflare.net
 DOMAIN,clau.de
 DOMAIN,claude.site
@@ -75,13 +73,7 @@ DOMAIN,daily-cloudcode-pa.googleapis.com
 DOMAIN,daily-cloudcode-pa.sandbox.googleapis.com
 DOMAIN,default.exp-tas.com
 DOMAIN,desktop-release.codewhisperer.us-east-1.amazonaws.com
-DOMAIN,encrypted-tbn0.gstatic.com
-DOMAIN,encrypted-tbn1.gstatic.com
-DOMAIN,encrypted-tbn2.gstatic.com
-DOMAIN,encrypted-tbn3.gstatic.com
 DOMAIN,firebaseappcheck.googleapis.com
-DOMAIN,fonts.googleapis.com
-DOMAIN,fonts.gstatic.com
 DOMAIN,forwarder.workos.com
 DOMAIN,gateway.ai.cloudflare.com
 DOMAIN,gateway.bingviz.microsoft.net
@@ -97,14 +89,12 @@ DOMAIN,grok.x.com
 DOMAIN,gspe1-ssl.ls.apple.com
 DOMAIN,http-intake.logs.us5.datadoghq.com
 DOMAIN,humb.apple.com
-DOMAIN,identitytoolkit.googleapis.com
 DOMAIN,idetoolkits-hostedfiles.amazonaws.com
 DOMAIN,idetoolkits.amazonwebservices.com
 DOMAIN,images.workoscdn.com
 DOMAIN,in.appcenter.ms
 DOMAIN,integrate.api.nvidia.com
 DOMAIN,jnn-pa.googleapis.com
-DOMAIN,js.stripe.com
 DOMAIN,jules.google.com
 DOMAIN,jules.googleapis.com
 DOMAIN,labs.google
@@ -113,11 +103,7 @@ DOMAIN,lh3.google.com
 DOMAIN,lh3.googleusercontent.com
 DOMAIN,lh5.googleusercontent.com
 DOMAIN,location.microsoft.com
-DOMAIN,login.live.com
-DOMAIN,login.microsoftonline.com
 DOMAIN,makersuite.google.com
-DOMAIN,maps.googleapis.com
-DOMAIN,maps.gstatic.com
 DOMAIN,notebooklm-pa.googleapis.com
 DOMAIN,notebooklm.googleapis.com
 DOMAIN,o1158394.ingest.us.sentry.io
@@ -139,7 +125,6 @@ DOMAIN,openrouter.ai
 DOMAIN,optimizationguide-pa.googleapis.com
 DOMAIN,origin-tracker.githubusercontent.com
 DOMAIN,pay.google.com
-DOMAIN,play.google.com
 DOMAIN,ppl-ai-file-upload.s3.amazonaws.com
 DOMAIN,pplx-res.cloudinary.com
 DOMAIN,production-copilot-host-westus.webpubsub.azure.com
@@ -149,7 +134,6 @@ DOMAIN,q.us-east-1.amazonaws.com
 DOMAIN,r.bing.com
 DOMAIN,robinfrontend-pa.googleapis.com
 DOMAIN,rum.browser-intake-datadoghq.com
-DOMAIN,securetoken.googleapis.com
 DOMAIN,self.events.data.microsoft.com
 DOMAIN,servd-anthropic-website.b-cdn.net
 DOMAIN,server.codeium.com
@@ -157,7 +141,6 @@ DOMAIN,server.self-serve.windsurf.com
 DOMAIN,services.bingapis.com
 DOMAIN,setup.workos.com
 DOMAIN,specs.q.us-east-1.amazonaws.com
-DOMAIN,ssl.gstatic.com
 DOMAIN,static.cloudflareinsights.com
 DOMAIN,streetviewpixels-pa.googleapis.com
 DOMAIN,sydney.bing.com
@@ -169,7 +152,6 @@ DOMAIN,waa-pa.clients6.google.com
 DOMAIN,webchannel-alkalimakersuite-pa.clients.google.com
 DOMAIN,webchannel-alkalimakersuite-pa.clients6.google.com
 DOMAIN,workos.imgix.net
-DOMAIN,www.bing.com
 DOMAIN-SUFFIX,abacus.ai
 DOMAIN-SUFFIX,agentclientprotocol.com
 DOMAIN-SUFFIX,ai.azure.com
@@ -214,7 +196,6 @@ DOMAIN-SUFFIX,assemblyai.com
 DOMAIN-SUFFIX,augment.com
 DOMAIN-SUFFIX,augment.dev
 DOMAIN-SUFFIX,augmentcode.com
-DOMAIN-SUFFIX,auth0.com
 DOMAIN-SUFFIX,awswaf.com
 DOMAIN-SUFFIX,azuredatabricks.net
 DOMAIN-SUFFIX,bard.google.com
@@ -227,9 +208,6 @@ DOMAIN-SUFFIX,bfl.ai
 DOMAIN-SUFFIX,bing-shopping.microsoft-falcon.io
 DOMAIN-SUFFIX,blackforestlabs.ai
 DOMAIN-SUFFIX,bolt.new
-DOMAIN-SUFFIX,braintree-api.com
-DOMAIN-SUFFIX,braintreegateway.com
-DOMAIN-SUFFIX,braintreepayments.com
 DOMAIN-SUFFIX,braintrust.dev
 DOMAIN-SUFFIX,brightdata.com
 DOMAIN-SUFFIX,browserbase.com
@@ -242,7 +220,6 @@ DOMAIN-SUFFIX,businessaicode.us.rep.googleapis.com
 DOMAIN-SUFFIX,captions.ai
 DOMAIN-SUFFIX,cartesia.ai
 DOMAIN-SUFFIX,cerebras.ai
-DOMAIN-SUFFIX,challenges.cloudflare.com
 DOMAIN-SUFFIX,character.ai
 DOMAIN-SUFFIX,characterai.io
 DOMAIN-SUFFIX,chargebee.com
@@ -372,7 +349,6 @@ DOMAIN-SUFFIX,generativeai.google
 DOMAIN-SUFFIX,generativelanguage.googleapis.com
 DOMAIN-SUFFIX,genmo.ai
 DOMAIN-SUFFIX,genspark.ai
-DOMAIN-SUFFIX,getbraintree.com
 DOMAIN-SUFFIX,githubcopilot.com
 DOMAIN-SUFFIX,glean.com
 DOMAIN-SUFFIX,grammarly.com
@@ -436,7 +412,6 @@ DOMAIN-SUFFIX,launchdarkly.com
 DOMAIN-SUFFIX,lemonsqueezy.com
 DOMAIN-SUFFIX,leonardo.ai
 DOMAIN-SUFFIX,lindy.ai
-DOMAIN-SUFFIX,link.com
 DOMAIN-SUFFIX,liquid.ai
 DOMAIN-SUFFIX,litellm.ai
 DOMAIN-SUFFIX,liveperson.net
@@ -515,9 +490,6 @@ DOMAIN-SUFFIX,otter.ai
 DOMAIN-SUFFIX,oystermercury.top
 DOMAIN-SUFFIX,paddle.com
 DOMAIN-SUFFIX,payments.google.com
-DOMAIN-SUFFIX,paypal.com
-DOMAIN-SUFFIX,paypal.me
-DOMAIN-SUFFIX,paypalobjects.com
 DOMAIN-SUFFIX,perplexity.ai
 DOMAIN-SUFFIX,perplexity.com
 DOMAIN-SUFFIX,phind.com
@@ -547,7 +519,6 @@ DOMAIN-SUFFIX,quillbot.com
 DOMAIN-SUFFIX,qwen.ai
 DOMAIN-SUFFIX,qwenlm.ai
 DOMAIN-SUFFIX,read.ai
-DOMAIN-SUFFIX,recaptcha.net
 DOMAIN-SUFFIX,recraft.ai
 DOMAIN-SUFFIX,refact.ai
 DOMAIN-SUFFIX,reka.ai
@@ -585,7 +556,6 @@ DOMAIN-SUFFIX,speechify.com
 DOMAIN-SUFFIX,spicywriter.com
 DOMAIN-SUFFIX,stability.ai
 DOMAIN-SUFFIX,stitch.withgoogle.com
-DOMAIN-SUFFIX,stripe.com
 DOMAIN-SUFFIX,stytch.com
 DOMAIN-SUFFIX,sudowrite.com
 DOMAIN-SUFFIX,suno.ai
@@ -620,7 +590,6 @@ DOMAIN-SUFFIX,v0.app
 DOMAIN-SUFFIX,v0.dev
 DOMAIN-SUFFIX,vast.ai
 DOMAIN-SUFFIX,vellum.ai
-DOMAIN-SUFFIX,venmo.com
 DOMAIN-SUFFIX,vibes.ai
 DOMAIN-SUFFIX,viggle.ai
 DOMAIN-SUFFIX,voice.ai
@@ -658,8 +627,6 @@ DOMAIN-KEYWORD,generativeai
 DOMAIN-KEYWORD,generativelanguage
 DOMAIN-KEYWORD,openai
 DOMAIN-KEYWORD,openaicom-api
-DOMAIN-KEYWORD,paypal
-DOMAIN-KEYWORD,stripe
 DOMAIN-REGEX,^chatgpt-async-webps-prod-\S+-\d+\.webpubsub\.azure\.com$
 IP-CIDR,102.37.57.54/32,no-resolve
 IP-CIDR,104.211.223.134/32,no-resolve
@@ -1516,6 +1483,4 @@ IP-CIDR,9.205.89.33/32,no-resolve
 IP-CIDR,9.205.91.41/32,no-resolve
 IP-CIDR,9.205.94.183/32,no-resolve
 IP-CIDR,9.205.94.184/31,no-resolve
-IP-ASN,14061
-IP-ASN,20473
 IP-ASN,399358

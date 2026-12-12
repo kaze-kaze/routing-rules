@@ -4245,17 +4245,17 @@
         }
       ],
       "license": "AGPL-3.0 + GPL-2.0 + MIT + NONE",
-      "total": 1519,
+      "total": 1484,
       "counts": {
-        "DOMAIN": 169,
-        "DOMAIN-SUFFIX": 478,
-        "DOMAIN-KEYWORD": 12,
+        "DOMAIN": 151,
+        "DOMAIN-SUFFIX": 465,
+        "DOMAIN-KEYWORD": 10,
         "DOMAIN-REGEX": 1,
         "IP-CIDR": 855,
-        "IP-ASN": 3,
+        "IP-ASN": 1,
         "URL-REGEX": 1
       },
-      "excluded": 0,
+      "excluded": 35,
       "provenance": "provenance/ai/ai.tsv",
       "assert": {
         "match": [
@@ -4287,7 +4287,7 @@
           "path": "sing-box/ai/ai.json",
           "binary": "sing-box/ai/ai.srs",
           "omitted": {
-            "IP-ASN": 3,
+            "IP-ASN": 1,
             "URL-REGEX": 1
           }
         },
@@ -4301,7 +4301,7 @@
             "tag": "ai/ai"
           },
           "omitted": {
-            "IP-ASN": 3,
+            "IP-ASN": 1,
             "URL-REGEX": 1
           }
         }
@@ -5918,17 +5918,17 @@
         }
       ],
       "license": "AGPL-3.0 + MIT + NONE + WTFPL",
-      "total": 111345,
+      "total": 111315,
       "counts": {
         "DOMAIN": 101,
-        "DOMAIN-SUFFIX": 111225,
+        "DOMAIN-SUFFIX": 111195,
         "DOMAIN-WILDCARD": 1,
         "DOMAIN-REGEX": 3,
         "IP-CIDR": 5,
         "IP-CIDR6": 4,
         "USER-AGENT": 6
       },
-      "excluded": 0,
+      "excluded": 30,
       "provenance": "provenance/cn/cn.tsv",
       "assert": {
         "match": [
@@ -11015,11 +11015,16 @@
       "region": "global",
       "aliases": [],
       "members": [
+        "custom/add/companies/microsoft",
         "upstream/dler/microsoft",
         "upstream/sukka/non_ip/microsoft",
         "upstream/v2fly/microsoft"
       ],
       "sources": [
+        {
+          "id": "custom",
+          "license": "AGPL-3.0"
+        },
         {
           "id": "dler",
           "license": "NONE"
@@ -11034,13 +11039,13 @@
         }
       ],
       "license": "AGPL-3.0 + MIT + NONE",
-      "total": 898,
+      "total": 897,
       "counts": {
         "DOMAIN": 121,
         "DOMAIN-SUFFIX": 774,
-        "DOMAIN-KEYWORD": 3
+        "DOMAIN-KEYWORD": 2
       },
-      "excluded": 0,
+      "excluded": 1,
       "provenance": "provenance/companies/microsoft.tsv",
       "assert": {
         "match": [],
@@ -20565,16 +20570,16 @@
         }
       ],
       "license": "AGPL-3.0 + NONE",
-      "total": 301,
+      "total": 299,
       "counts": {
         "DOMAIN": 55,
-        "DOMAIN-SUFFIX": 192,
+        "DOMAIN-SUFFIX": 191,
         "DOMAIN-KEYWORD": 9,
         "IP-CIDR": 1,
         "PROCESS-NAME": 39,
-        "USER-AGENT": 5
+        "USER-AGENT": 4
       },
-      "excluded": 0,
+      "excluded": 2,
       "provenance": "provenance/direct/direct.tsv",
       "assert": {
         "match": [],
@@ -20590,7 +20595,7 @@
         "mihomo": {
           "path": "mihomo/direct/direct.list",
           "omitted": {
-            "USER-AGENT": 5
+            "USER-AGENT": 4
           }
         },
         "sing-box": {
@@ -20598,7 +20603,7 @@
           "binary": "sing-box/direct/direct.srs",
           "omitted": {
             "PROCESS-NAME": 1,
-            "USER-AGENT": 5
+            "USER-AGENT": 4
           }
         },
         "xray": {
@@ -20612,7 +20617,7 @@
           },
           "omitted": {
             "PROCESS-NAME": 39,
-            "USER-AGENT": 5
+            "USER-AGENT": 4
           }
         }
       }
@@ -60651,12 +60656,12 @@
         }
       ],
       "license": "MIT + NONE",
-      "total": 702,
+      "total": 683,
       "counts": {
         "DOMAIN": 90,
-        "DOMAIN-SUFFIX": 612
+        "DOMAIN-SUFFIX": 593
       },
-      "excluded": 0,
+      "excluded": 19,
       "provenance": "provenance/scholar/scholar.tsv",
       "assert": {
         "match": [
@@ -60693,6 +60698,7 @@
       "region": "cn",
       "aliases": [],
       "members": [
+        "custom/add/scholar/scholar-cn",
         "scholar/17zuoye",
         "scholar/applysquare",
         "scholar/cas",
@@ -60714,15 +60720,19 @@
       ],
       "sources": [
         {
+          "id": "custom",
+          "license": "AGPL-3.0"
+        },
+        {
           "id": "v2fly",
           "license": "MIT"
         }
       ],
-      "license": "MIT",
-      "total": 310,
+      "license": "AGPL-3.0 + MIT",
+      "total": 329,
       "counts": {
         "DOMAIN": 3,
-        "DOMAIN-SUFFIX": 307
+        "DOMAIN-SUFFIX": 326
       },
       "excluded": 0,
       "provenance": "provenance/scholar/scholar-cn.tsv",
@@ -67215,14 +67225,14 @@
         }
       ],
       "license": "MIT + NONE",
-      "total": 237,
+      "total": 236,
       "counts": {
         "DOMAIN": 10,
-        "DOMAIN-SUFFIX": 225,
+        "DOMAIN-SUFFIX": 224,
         "DOMAIN-REGEX": 1,
         "USER-AGENT": 1
       },
-      "excluded": 0,
+      "excluded": 1,
       "provenance": "provenance/streaming/disney.tsv",
       "assert": {
         "match": [],
@@ -71648,18 +71658,18 @@
         }
       ],
       "license": "AGPL-3.0 + MIT + NONE",
-      "total": 1982,
+      "total": 1978,
       "counts": {
         "DOMAIN": 330,
-        "DOMAIN-SUFFIX": 1518,
+        "DOMAIN-SUFFIX": 1517,
         "DOMAIN-KEYWORD": 14,
         "DOMAIN-REGEX": 7,
         "IP-CIDR": 33,
         "IP-CIDR6": 5,
-        "PROCESS-NAME": 15,
+        "PROCESS-NAME": 12,
         "USER-AGENT": 60
       },
-      "excluded": 0,
+      "excluded": 4,
       "provenance": "provenance/streaming/streaming.tsv",
       "assert": {
         "match": [
@@ -71702,7 +71712,7 @@
             "tag": "streaming/streaming"
           },
           "omitted": {
-            "PROCESS-NAME": 15,
+            "PROCESS-NAME": 12,
             "USER-AGENT": 60
           }
         }
@@ -71776,14 +71786,14 @@
         }
       ],
       "license": "AGPL-3.0 + MIT + NONE",
-      "total": 737,
+      "total": 730,
       "counts": {
         "DOMAIN": 24,
-        "DOMAIN-SUFFIX": 690,
+        "DOMAIN-SUFFIX": 687,
         "IP-CIDR": 17,
-        "USER-AGENT": 6
+        "USER-AGENT": 2
       },
-      "excluded": 0,
+      "excluded": 7,
       "provenance": "provenance/streaming/streaming-cn.tsv",
       "assert": {
         "match": [
@@ -71803,14 +71813,14 @@
         "mihomo": {
           "path": "mihomo/streaming/streaming-cn.list",
           "omitted": {
-            "USER-AGENT": 6
+            "USER-AGENT": 2
           }
         },
         "sing-box": {
           "path": "sing-box/streaming/streaming-cn.json",
           "binary": "sing-box/streaming/streaming-cn.srs",
           "omitted": {
-            "USER-AGENT": 6
+            "USER-AGENT": 2
           }
         },
         "xray": {
@@ -71823,7 +71833,7 @@
             "tag": "streaming/streaming-cn"
           },
           "omitted": {
-            "USER-AGENT": 6
+            "USER-AGENT": 2
           }
         }
       }
@@ -149755,6 +149765,49 @@
     "marker_rules_dropped": 32,
     "unused_excludes": [],
     "leaks": [],
-    "unverified": []
+    "unverified": [
+      {
+        "ruleset": "ai/ai",
+        "reason": "DOMAIN-KEYWORD",
+        "lines": 29,
+        "rules": 10
+      },
+      {
+        "ruleset": "ai/ai",
+        "reason": "DOMAIN-REGEX",
+        "lines": 29,
+        "rules": 1
+      },
+      {
+        "ruleset": "ai/ai",
+        "reason": "URL-REGEX",
+        "lines": 29,
+        "rules": 1
+      },
+      {
+        "ruleset": "direct/direct",
+        "reason": "DOMAIN-KEYWORD",
+        "lines": 1,
+        "rules": 9
+      },
+      {
+        "ruleset": "streaming/disney",
+        "reason": "DOMAIN-REGEX",
+        "lines": 1,
+        "rules": 1
+      },
+      {
+        "ruleset": "streaming/streaming",
+        "reason": "DOMAIN-KEYWORD",
+        "lines": 1,
+        "rules": 14
+      },
+      {
+        "ruleset": "streaming/streaming",
+        "reason": "DOMAIN-REGEX",
+        "lines": 1,
+        "rules": 7
+      }
+    ]
   }
 }

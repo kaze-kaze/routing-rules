@@ -1,7 +1,7 @@
 # name: companies/microsoft
 # layer: merged
-# sources: dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
-# rules: 898
+# sources: custom (AGPL-3.0), dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
+# rules: 897
 DOMAIN,aurora-customization-usw2.lithium.com
 DOMAIN,az764295.vo.msecnd.net
 DOMAIN,azure.microsoft.com
@@ -897,6 +897,5 @@ DOMAIN-SUFFIX,xboxstudios.com
 DOMAIN-SUFFIX,xbx.lv
 DOMAIN-SUFFIX,yammer.com
 DOMAIN-SUFFIX,yammerusercontent.com
-DOMAIN-KEYWORD,1drv
 DOMAIN-KEYWORD,hotmail
 DOMAIN-KEYWORD,microsoft

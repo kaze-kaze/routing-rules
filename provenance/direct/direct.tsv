@@ -89,7 +89,6 @@ DOMAIN-SUFFIX	asusrouter.com	upstream/sukka/non_ip/direct
 DOMAIN-SUFFIX	audiences.me	upstream/dler/special
 DOMAIN-SUFFIX	auth.com	upstream/dler/special
 DOMAIN-SUFFIX	avgv.cc	upstream/sukka/non_ip/direct
-DOMAIN-SUFFIX	avistaz.to	upstream/sukka/non_ip/direct
 DOMAIN-SUFFIX	awesome-hd.me	upstream/dler/special,upstream/sukka/non_ip/direct
 DOMAIN-SUFFIX	bank.za.group	upstream/dler/special
 DOMAIN-SUFFIX	beitai.pt	upstream/sukka/non_ip/direct
@@ -296,6 +295,5 @@ PROCESS-NAME	v2ray	upstream/dler/special,upstream/sukka/non_ip/direct
 PROCESS-NAME	xray	upstream/sukka/non_ip/direct
 USER-AGENT	%E8%BF%85%E9%9B%B7	upstream/dler/special,upstream/sukka/non_ip/direct
 USER-AGENT	Microsoft%20Remote%20Desktop*	upstream/dler/special
-USER-AGENT	Steam*	upstream/dler/special
 USER-AGENT	com.apple.appstored*	upstream/dler/special
 USER-AGENT	duet*	upstream/dler/special

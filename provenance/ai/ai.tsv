@@ -19,7 +19,6 @@ DOMAIN	antigravity.static.usercontent.goog	upstream/v2fly/category-ai-!cn,upstre
 DOMAIN	anysphere-binaries.s3.us-east-1.amazonaws.com	upstream/dler/ai-suite
 DOMAIN	api.app.prod.grazie.aws.intellij.net	upstream/dler/ai-suite
 DOMAIN	api.cloudflare.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
-DOMAIN	api.github.com	upstream/dler/ai-suite,upstream/sukka/non_ip/ai
 DOMAIN	api.githubcopilot.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_resolve
 DOMAIN	api.jetbrains.ai	upstream/sukka/non_ip/ai,upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN	api.jetbrains.cloud	upstream/dler/ai-suite
@@ -47,7 +46,6 @@ DOMAIN	build.nvidia.com	upstream/viewer12/overseasai,upstream/viewer12/overseasa
 DOMAIN	cdn.openaimerge.com	upstream/dler/ai-suite
 DOMAIN	cdn.usefathom.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_resolve
 DOMAIN	cdn.workos.com	upstream/dler/ai-suite
-DOMAIN	challenges.cloudflare.com	upstream/dler/ai-suite
 DOMAIN	chat.openai.com.cdn.cloudflare.net	upstream/dler/ai-suite,upstream/viewer12/overseasai,upstream/viewer12/overseasai_resolve
 DOMAIN	clau.de	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN	claude.site	upstream/sukka/non_ip/ai
@@ -72,13 +70,7 @@ DOMAIN	daily-cloudcode-pa.googleapis.com	upstream/sukka/non_ip/ai,upstream/v2fly
 DOMAIN	daily-cloudcode-pa.sandbox.googleapis.com	upstream/sukka/non_ip/ai
 DOMAIN	default.exp-tas.com	upstream/dler/ai-suite
 DOMAIN	desktop-release.codewhisperer.us-east-1.amazonaws.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
-DOMAIN	encrypted-tbn0.gstatic.com	upstream/dler/ai-suite
-DOMAIN	encrypted-tbn1.gstatic.com	upstream/dler/ai-suite
-DOMAIN	encrypted-tbn2.gstatic.com	upstream/dler/ai-suite
-DOMAIN	encrypted-tbn3.gstatic.com	upstream/dler/ai-suite
 DOMAIN	firebaseappcheck.googleapis.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
-DOMAIN	fonts.googleapis.com	upstream/dler/ai-suite
-DOMAIN	fonts.gstatic.com	upstream/dler/ai-suite
 DOMAIN	forwarder.workos.com	upstream/dler/ai-suite
 DOMAIN	gateway.ai.cloudflare.com	upstream/dler/ai-suite,upstream/sukka/non_ip/ai,upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN	gateway.bingviz.microsoft.net	upstream/viewer12/overseasai,upstream/viewer12/overseasai_resolve
@@ -94,14 +86,12 @@ DOMAIN	grok.x.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_cust
 DOMAIN	gspe1-ssl.ls.apple.com	upstream/dler/ai-suite,upstream/sukka/non_ip/apple_intelligence,upstream/v2fly/apple-intelligence
 DOMAIN	http-intake.logs.us5.datadoghq.com	upstream/v2fly/anthropic,upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN	humb.apple.com	upstream/dler/ai-suite
-DOMAIN	identitytoolkit.googleapis.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN	idetoolkits-hostedfiles.amazonaws.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN	idetoolkits.amazonwebservices.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN	images.workoscdn.com	upstream/dler/ai-suite
 DOMAIN	in.appcenter.ms	upstream/viewer12/overseasai,upstream/viewer12/overseasai_resolve
 DOMAIN	integrate.api.nvidia.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN	jnn-pa.googleapis.com	upstream/dler/ai-suite
-DOMAIN	js.stripe.com	upstream/dler/ai-suite
 DOMAIN	jules.google.com	upstream/sukka/non_ip/ai
 DOMAIN	jules.googleapis.com	upstream/dler/ai-suite
 DOMAIN	labs.google	upstream/dler/ai-suite
@@ -110,11 +100,7 @@ DOMAIN	lh3.google.com	upstream/dler/ai-suite
 DOMAIN	lh3.googleusercontent.com	upstream/dler/ai-suite
 DOMAIN	lh5.googleusercontent.com	upstream/dler/ai-suite
 DOMAIN	location.microsoft.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_resolve
-DOMAIN	login.live.com	upstream/dler/ai-suite
-DOMAIN	login.microsoftonline.com	upstream/dler/ai-suite
 DOMAIN	makersuite.google.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_resolve
-DOMAIN	maps.googleapis.com	upstream/dler/ai-suite
-DOMAIN	maps.gstatic.com	upstream/dler/ai-suite
 DOMAIN	notebooklm-pa.googleapis.com	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/v2fly/google-deepmind,upstream/v2fly/google-gemini,upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN	notebooklm.googleapis.com	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/v2fly/google-deepmind,upstream/v2fly/google-gemini,upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN	o1158394.ingest.us.sentry.io	upstream/v2fly/anthropic,upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn
@@ -136,7 +122,6 @@ DOMAIN	openrouter.ai	upstream/sukka/non_ip/ai
 DOMAIN	optimizationguide-pa.googleapis.com	upstream/dler/ai-suite
 DOMAIN	origin-tracker.githubusercontent.com	upstream/dler/ai-suite
 DOMAIN	pay.google.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
-DOMAIN	play.google.com	upstream/dler/ai-suite
 DOMAIN	ppl-ai-file-upload.s3.amazonaws.com	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/v2fly/perplexity,upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN	pplx-res.cloudinary.com	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/v2fly/perplexity,upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN	production-copilot-host-westus.webpubsub.azure.com	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/v2fly/github-copilot
@@ -146,7 +131,6 @@ DOMAIN	q.us-east-1.amazonaws.com	upstream/dler/ai-suite,upstream/viewer12/overse
 DOMAIN	r.bing.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_resolve
 DOMAIN	robinfrontend-pa.googleapis.com	upstream/sukka/non_ip/ai,upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN	rum.browser-intake-datadoghq.com	upstream/dler/ai-suite
-DOMAIN	securetoken.googleapis.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN	self.events.data.microsoft.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_resolve
 DOMAIN	servd-anthropic-website.b-cdn.net	upstream/v2fly/anthropic,upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/viewer12/overseasai,upstream/viewer12/overseasai_resolve
 DOMAIN	server.codeium.com	upstream/sukka/non_ip/ai
@@ -154,7 +138,6 @@ DOMAIN	server.self-serve.windsurf.com	upstream/sukka/non_ip/ai
 DOMAIN	services.bingapis.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_resolve
 DOMAIN	setup.workos.com	upstream/dler/ai-suite
 DOMAIN	specs.q.us-east-1.amazonaws.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
-DOMAIN	ssl.gstatic.com	upstream/dler/ai-suite
 DOMAIN	static.cloudflareinsights.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_resolve
 DOMAIN	streetviewpixels-pa.googleapis.com	upstream/dler/ai-suite
 DOMAIN	sydney.bing.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_resolve
@@ -166,7 +149,6 @@ DOMAIN	waa-pa.clients6.google.com	upstream/dler/ai-suite,upstream/viewer12/overs
 DOMAIN	webchannel-alkalimakersuite-pa.clients.google.com	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/v2fly/google-deepmind,upstream/v2fly/google-gemini
 DOMAIN	webchannel-alkalimakersuite-pa.clients6.google.com	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/v2fly/google-deepmind,upstream/v2fly/google-gemini,upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN	workos.imgix.net	upstream/dler/ai-suite
-DOMAIN	www.bing.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	abacus.ai	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	agentclientprotocol.com	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	ai.azure.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
@@ -211,7 +193,6 @@ DOMAIN-SUFFIX	assemblyai.com	upstream/viewer12/overseasai,upstream/viewer12/over
 DOMAIN-SUFFIX	augment.com	upstream/dler/ai-suite
 DOMAIN-SUFFIX	augment.dev	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	augmentcode.com	upstream/dler/ai-suite,upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
-DOMAIN-SUFFIX	auth0.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	awswaf.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	azuredatabricks.net	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	bard.google.com	upstream/dler/ai-suite,upstream/sukka/non_ip/ai,upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/v2fly/google-deepmind,upstream/v2fly/google-gemini,upstream/viewer12/overseasai,upstream/viewer12/overseasai_resolve
@@ -224,9 +205,6 @@ DOMAIN-SUFFIX	bfl.ai	upstream/viewer12/overseasai,upstream/viewer12/overseasai_c
 DOMAIN-SUFFIX	bing-shopping.microsoft-falcon.io	upstream/viewer12/overseasai,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	blackforestlabs.ai	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	bolt.new	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
-DOMAIN-SUFFIX	braintree-api.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
-DOMAIN-SUFFIX	braintreegateway.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
-DOMAIN-SUFFIX	braintreepayments.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	braintrust.dev	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	brightdata.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	browserbase.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
@@ -239,7 +217,6 @@ DOMAIN-SUFFIX	businessaicode.us.rep.googleapis.com	upstream/dler/ai-suite
 DOMAIN-SUFFIX	captions.ai	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	cartesia.ai	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	cerebras.ai	upstream/dler/ai-suite,upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/v2fly/cerebras,upstream/viewer12/overseasai,upstream/viewer12/overseasai_resolve
-DOMAIN-SUFFIX	challenges.cloudflare.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	character.ai	upstream/viewer12/overseasai,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	characterai.io	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	chargebee.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
@@ -369,7 +346,6 @@ DOMAIN-SUFFIX	generativeai.google	upstream/dler/ai-suite,upstream/sukka/non_ip/a
 DOMAIN-SUFFIX	generativelanguage.googleapis.com	upstream/dler/ai-suite,upstream/sukka/non_ip/ai,upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/v2fly/google-deepmind,upstream/v2fly/google-gemini
 DOMAIN-SUFFIX	genmo.ai	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	genspark.ai	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
-DOMAIN-SUFFIX	getbraintree.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	githubcopilot.com	upstream/dler/ai-suite,upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/v2fly/github-copilot,upstream/viewer12/overseasai,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	glean.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	grammarly.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
@@ -433,7 +409,6 @@ DOMAIN-SUFFIX	launchdarkly.com	upstream/viewer12/overseasai,upstream/viewer12/ov
 DOMAIN-SUFFIX	lemonsqueezy.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	leonardo.ai	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	lindy.ai	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
-DOMAIN-SUFFIX	link.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	liquid.ai	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	litellm.ai	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	liveperson.net	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/v2fly/liveperson
@@ -512,9 +487,6 @@ DOMAIN-SUFFIX	otter.ai	upstream/viewer12/overseasai,upstream/viewer12/overseasai
 DOMAIN-SUFFIX	oystermercury.top	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/v2fly/comfy,upstream/v2fly/comfy-ui-launcher
 DOMAIN-SUFFIX	paddle.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	payments.google.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
-DOMAIN-SUFFIX	paypal.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
-DOMAIN-SUFFIX	paypal.me	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
-DOMAIN-SUFFIX	paypalobjects.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	perplexity.ai	upstream/dler/ai-suite,upstream/sukka/non_ip/ai,upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/v2fly/perplexity,upstream/viewer12/overseasai,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	perplexity.com	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/v2fly/perplexity,upstream/viewer12/overseasai,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	phind.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
@@ -544,7 +516,6 @@ DOMAIN-SUFFIX	quillbot.com	upstream/viewer12/overseasai,upstream/viewer12/overse
 DOMAIN-SUFFIX	qwen.ai	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn
 DOMAIN-SUFFIX	qwenlm.ai	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn
 DOMAIN-SUFFIX	read.ai	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
-DOMAIN-SUFFIX	recaptcha.net	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	recraft.ai	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	refact.ai	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	reka.ai	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
@@ -582,7 +553,6 @@ DOMAIN-SUFFIX	speechify.com	upstream/viewer12/overseasai,upstream/viewer12/overs
 DOMAIN-SUFFIX	spicywriter.com	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	stability.ai	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	stitch.withgoogle.com	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/v2fly/google-deepmind,upstream/v2fly/google-gemini,upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
-DOMAIN-SUFFIX	stripe.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	stytch.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	sudowrite.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	suno.ai	upstream/viewer12/overseasai,upstream/viewer12/overseasai_resolve
@@ -617,7 +587,6 @@ DOMAIN-SUFFIX	v0.app	upstream/viewer12/overseasai,upstream/viewer12/overseasai_c
 DOMAIN-SUFFIX	v0.dev	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	vast.ai	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	vellum.ai	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
-DOMAIN-SUFFIX	venmo.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	vibes.ai	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/v2fly/meta-ai
 DOMAIN-SUFFIX	viggle.ai	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	voice.ai	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
@@ -655,8 +624,6 @@ DOMAIN-KEYWORD	generativeai	upstream/viewer12/overseasai,upstream/viewer12/overs
 DOMAIN-KEYWORD	generativelanguage	upstream/viewer12/overseasai,upstream/viewer12/overseasai_resolve
 DOMAIN-KEYWORD	openai	upstream/sukka/non_ip/ai,upstream/viewer12/overseasai,upstream/viewer12/overseasai_resolve
 DOMAIN-KEYWORD	openaicom-api	upstream/viewer12/overseasai,upstream/viewer12/overseasai_resolve
-DOMAIN-KEYWORD	paypal	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
-DOMAIN-KEYWORD	stripe	upstream/viewer12/overseasai,upstream/viewer12/overseasai_resolve
 DOMAIN-REGEX	^chatgpt-async-webps-prod-\S+-\d+\.webpubsub\.azure\.com$	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/v2fly/openai
 IP-CIDR	102.37.57.54/32,no-resolve	upstream/dler/ai-suite,upstream/sukka/ip/ai
 IP-CIDR	104.211.223.134/32,no-resolve	upstream/sukka/ip/ai
@@ -1513,7 +1480,5 @@ IP-CIDR	9.205.89.33/32,no-resolve	upstream/sukka/ip/ai
 IP-CIDR	9.205.91.41/32,no-resolve	upstream/sukka/ip/ai
 IP-CIDR	9.205.94.183/32,no-resolve	upstream/sukka/ip/ai
 IP-CIDR	9.205.94.184/31,no-resolve	upstream/sukka/ip/ai
-IP-ASN	14061	upstream/viewer12/overseasai,upstream/viewer12/overseasai_resolve
-IP-ASN	20473	upstream/viewer12/overseasai,upstream/viewer12/overseasai_resolve
 IP-ASN	399358	upstream/sukka/ip/ai
 URL-REGEX	https://www\.google\.com/.*continue=https://gemini\.google\.com.+	upstream/sukka/non_ip/ai
