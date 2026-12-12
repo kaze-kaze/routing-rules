@@ -1,0 +1,4 @@
+# Windows 上的 qBittorrent 进程名是 qbittorrent.exe。原来靠通配的 qbittorrent* 认出它，
+# 拆分的 mihomo 文件不带通配进程名（Stash 不认），只好照原名写一条。BT 不能走代理。
+# proxy-hub 第二期拆分文件的审查（M7-A 的 T5 那一轮）。
+PROCESS-NAME,qbittorrent.exe
