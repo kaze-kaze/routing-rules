@@ -1,0 +1,22 @@
+# 国内的刷题站（力扣中国、洛谷、AcWing 等），是 v2fly 的 category-olympiad-in-informatics 整份，
+# v2fly 自己也把它归进 geolocation-cn。挪去 scholar/scholar-cn（见 custom/add/scholar/scholar-cn.list）。
+# proxy-hub 第二期推荐配置，第 66、67 轮审查。
+DOMAIN-SUFFIX,51nod.com
+DOMAIN-SUFFIX,acwing.com
+DOMAIN-SUFFIX,adacpp.com
+DOMAIN-SUFFIX,hihocoder.com
+DOMAIN-SUFFIX,jisuanke.com
+DOMAIN-SUFFIX,kidsccshow.com
+DOMAIN-SUFFIX,leetcode-cn.com
+DOMAIN-SUFFIX,leetcode.cn
+DOMAIN-SUFFIX,lingkou.cn
+DOMAIN-SUFFIX,lingkou.com
+DOMAIN-SUFFIX,lingkou.xyz
+DOMAIN-SUFFIX,luogu.com.cn
+DOMAIN-SUFFIX,oi-wiki.com
+DOMAIN-SUFFIX,openjudge.cn
+DOMAIN-SUFFIX,rqnoj.cn
+DOMAIN-SUFFIX,uoj.ac
+DOMAIN-SUFFIX,vijos.org
+DOMAIN-SUFFIX,xmoj.tech
+DOMAIN-SUFFIX,yundouxueyuan.com

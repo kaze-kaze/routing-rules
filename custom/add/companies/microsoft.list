@@ -1,0 +1,5 @@
+# OneDrive 的域名，代替去掉的 DOMAIN-KEYWORD,1drv（见 custom/exclude/companies/microsoft.list）。
+# 上游里带 1drv 的只有这两个域名和它们的子域名（files.1drv.com 等）。
+# proxy-hub 第二期推荐配置，第 66、67 轮审查。
+DOMAIN-SUFFIX,1drv.com
+DOMAIN-SUFFIX,1drv.ms

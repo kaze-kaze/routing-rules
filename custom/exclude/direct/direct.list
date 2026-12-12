@@ -1,0 +1,4 @@
+# avistaz.to 在国内被墙，不能固定直连；USER-AGENT,Steam* 会让 Steam 社区（被墙）也直连。
+# proxy-hub 第二期推荐配置，第 66、67 轮审查。
+DOMAIN-SUFFIX,avistaz.to
+USER-AGENT,Steam*

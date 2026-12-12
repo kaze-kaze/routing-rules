@@ -1,0 +1,8 @@
+# 进程名 music、tv 太宽，会把不相干的程序都截进流媒体；Netflix 安卓客户端归 streaming/netflix，
+# 留在这里会被"其他流媒体"截走。上海迪士尼度假区的官网是国内的网站，不是流媒体
+# （streaming/disney 里也排除了，这份全集里另有上游的总表带着它）。
+# proxy-hub 第二期推荐配置，第 66、67 轮审查。
+PROCESS-NAME,music
+PROCESS-NAME,tv
+PROCESS-NAME,com.netflix.mediaclient
+DOMAIN-SUFFIX,shanghaidisneyresort.com

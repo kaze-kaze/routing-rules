@@ -1,0 +1,33 @@
+# 这些不是 AI 服务，是各家网站共用的支付、人机验证、登录、字体和云主机网段；
+# 留在 ai/ai 里，会把别的网站的支付、验证、登录截到 AI 的线路上，容易反复弹验证。
+# proxy-hub 第二期推荐配置，第 66、67 轮审查。
+
+# PayPal、Braintree（支付）
+DOMAIN-SUFFIX,paypal.com
+DOMAIN-SUFFIX,paypal.me
+DOMAIN-SUFFIX,paypalobjects.com
+DOMAIN-KEYWORD,paypal
+DOMAIN-SUFFIX,braintree-api.com
+DOMAIN-SUFFIX,braintreegateway.com
+DOMAIN-SUFFIX,braintreepayments.com
+DOMAIN-SUFFIX,getbraintree.com
+
+# 人机验证
+DOMAIN-SUFFIX,challenges.cloudflare.com
+DOMAIN-SUFFIX,recaptcha.net
+
+# 登录
+DOMAIN-SUFFIX,auth0.com
+DOMAIN-SUFFIX,login.microsoftonline.com
+DOMAIN-SUFFIX,login.live.com
+
+# 其他共用的
+DOMAIN-SUFFIX,api.github.com
+DOMAIN-SUFFIX,www.bing.com
+DOMAIN-SUFFIX,play.google.com
+DOMAIN-SUFFIX,fonts.googleapis.com
+DOMAIN-SUFFIX,fonts.gstatic.com
+
+# 整个云厂商的网段：DigitalOcean、Vultr
+IP-ASN,14061
+IP-ASN,20473
