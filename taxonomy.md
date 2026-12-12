@@ -105,7 +105,7 @@
 
 ### direct/direct
 
-规则 299 条；来源：dler（NONE）、sukka（AGPL-3.0）
+规则 300 条；来源：custom（AGPL-3.0）、dler（NONE）、sukka（AGPL-3.0）
 
 - upstream/dler/special
 - upstream/sukka/non_ip/direct

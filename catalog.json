@@ -25506,10 +25506,15 @@
       "region": null,
       "aliases": [],
       "members": [
+        "custom/add/direct/direct",
         "upstream/dler/special",
         "upstream/sukka/non_ip/direct"
       ],
       "sources": [
+        {
+          "id": "custom",
+          "license": "AGPL-3.0"
+        },
         {
           "id": "dler",
           "license": "NONE"
@@ -25520,13 +25525,13 @@
         }
       ],
       "license": "AGPL-3.0 + NONE",
-      "total": 299,
+      "total": 300,
       "counts": {
         "DOMAIN": 55,
         "DOMAIN-SUFFIX": 191,
         "DOMAIN-KEYWORD": 9,
         "IP-CIDR": 1,
-        "PROCESS-NAME": 39,
+        "PROCESS-NAME": 40,
         "USER-AGENT": 4
       },
       "excluded": 2,
@@ -25558,7 +25563,7 @@
         },
         "mihomo-classical": {
           "path": "mihomo-classical/direct/direct.list",
-          "rules": 47,
+          "rules": 48,
           "omitted": {
             "PROCESS-NAME": 1,
             "USER-AGENT": 4
@@ -25582,7 +25587,7 @@
             "tag": "direct/direct"
           },
           "omitted": {
-            "PROCESS-NAME": 39,
+            "PROCESS-NAME": 40,
             "USER-AGENT": 4
           }
         }

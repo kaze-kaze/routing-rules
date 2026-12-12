@@ -282,6 +282,7 @@ PROCESS-NAME	qBittorrent	upstream/sukka/non_ip/direct
 PROCESS-NAME	qbittorrent	upstream/dler/special
 PROCESS-NAME	qbittorrent*	upstream/sukka/non_ip/direct
 PROCESS-NAME	qbittorrent-nox	upstream/dler/special,upstream/sukka/non_ip/direct
+PROCESS-NAME	qbittorrent.exe	custom/add/direct/direct
 PROCESS-NAME	ss-local	upstream/dler/special,upstream/sukka/non_ip/direct
 PROCESS-NAME	storedownloadd	upstream/dler/special
 PROCESS-NAME	tailscaled	upstream/dler/special,upstream/sukka/non_ip/direct

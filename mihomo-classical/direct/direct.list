@@ -1,6 +1,6 @@
 # name: direct/direct
-# sources: dler (NONE), sukka (AGPL-3.0)
-# rules: 47
+# sources: custom (AGPL-3.0), dler (NONE), sukka (AGPL-3.0)
+# rules: 48
 DOMAIN-KEYWORD,cnki.net
 DOMAIN-KEYWORD,deepdyve
 DOMAIN-KEYWORD,els-cdn
@@ -37,6 +37,7 @@ PROCESS-NAME,privoxy
 PROCESS-NAME,qBittorrent
 PROCESS-NAME,qbittorrent
 PROCESS-NAME,qbittorrent-nox
+PROCESS-NAME,qbittorrent.exe
 PROCESS-NAME,ss-local
 PROCESS-NAME,storedownloadd
 PROCESS-NAME,tailscaled

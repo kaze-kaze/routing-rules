@@ -1,7 +1,7 @@
 # name: direct/direct
 # layer: bundle
-# sources: dler (NONE), sukka (AGPL-3.0)
-# rules: 299
+# sources: custom (AGPL-3.0), dler (NONE), sukka (AGPL-3.0)
+# rules: 300
 DOMAIN,127.skk.moe
 DOMAIN,aod.itunes.apple.com
 DOMAIN,api.smoot.apple.cn
@@ -286,6 +286,7 @@ PROCESS-NAME,qBittorrent
 PROCESS-NAME,qbittorrent
 PROCESS-NAME,qbittorrent*
 PROCESS-NAME,qbittorrent-nox
+PROCESS-NAME,qbittorrent.exe
 PROCESS-NAME,ss-local
 PROCESS-NAME,storedownloadd
 PROCESS-NAME,tailscaled
