@@ -221,7 +221,8 @@ def render_overview(catalog: dict, sources: Sequence[Source]) -> str:
         lines.extend(f"| {name} | {kind} | {count} |" for kind, count in missing)
 
     lines += ["", "## 各软件没有对应文件的规则集数", "",
-              "一条规则都表达不了的规则集，不给这个软件生成文件。", "",
+              "一条规则都表达不了的规则集，不给这个软件生成文件。Clash 的三个拆分文件例外：每份规则集都有，"
+              "没有规则的也生成，文件里只有开头的注释，比如只有 `USER-AGENT` 规则的规则集，三个拆分文件都是 0 条。", "",
               "| 软件 | 规则集数 |", "|---|---|"]
     for name in software:
         without = sum(1 for entry in rulesets if not _has_file(entry["formats"].get(name, {})))

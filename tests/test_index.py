@@ -173,8 +173,9 @@ class RenderIndexTest(unittest.TestCase):
     def test_the_front_page_says_how_an_address_is_written(self):
         front = self.pages["README.md"]
         for line in [f"`{RAW}/release/surge/<名字>.list`", f"`{RAW}/release/mihomo/<名字>.list`",
-                     f"`{RAW}/release/mihomo-domain/<名字>.list`", "`mihomo-ipcidr/<名字>.list`",
-                     "`mihomo-classical/<名字>.list`",
+                     f"`{RAW}/release/mihomo-domain/<名字>.list`（`behavior: domain`，`format: text`）",
+                     f"`{RAW}/release/mihomo-ipcidr/<名字>.list`（`behavior: ipcidr`，`format: text`）",
+                     f"`{RAW}/release/mihomo-classical/<名字>.list`（`behavior: classical`，`format: text`）",
                      f"`{RAW}/release-bin/sing-box/<名字>.srs`", "`ext:rr-site.dat:<名字>`", "`_at_`",
                      "(https://github.com/o/r#怎么引用)"]:
             with self.subTest(line=line):

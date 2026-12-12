@@ -127,13 +127,17 @@ def _front(repo: str, rulesets: Sequence[Mapping], folders: Sequence[Mapping],
         "|---|---|",
         f"| Surge | `{_raw(repo, 'release')}/surge/<名字>.list` |",
         f"| Clash（mihomo） | `{_raw(repo, 'release')}/mihomo/<名字>.list` |",
-        f"| Clash 拆分文件 | `{_raw(repo, 'release')}/mihomo-domain/<名字>.list`、`mihomo-ipcidr/<名字>.list`、"
-        "`mihomo-classical/<名字>.list`，`behavior` 分别填 `domain`、`ipcidr`、`classical`；"
-        "每份规则集三个都有，Stash 也能用 |",
+        *(f"| Clash 拆分：{label} | `{_raw(repo, 'release')}/mihomo-{behavior}/<名字>.list`"
+          f"（`behavior: {behavior}`，`format: text`） |"
+          for label, behavior in (("域名", "domain"), ("网段", "ipcidr"), ("剩下的", "classical"))),
         f"| sing-box | `{_raw(repo, 'release-bin')}/sing-box/<名字>.srs` |",
         "| Xray | `ext:rr-site.dat:<名字>`，网段用 `ext:rr-ip.dat:<名字>`；这两个文件在 "
         f"[`release-bin` 分支的 `xray/`](https://github.com/{repo}/tree/release-bin/xray) 下。"
         "名字里的 `@` 要写成 `_at_` |",
+        "",
+        "Clash 的三个拆分文件每份规则集都有，没有规则的也有；三个都引用上，和整份 `mihomo/` 文件基本一样"
+        f"（几处差别见[仓库首页的“Clash 用拆分文件”](https://github.com/{repo}#clash-用拆分文件)），Stash 也能用。"
+        "它们都是文本，`format: text` 一定要写：不写的话 mihomo 按 YAML 读，读不进去。",
         "",
         f"各个软件的配置怎么写，看[仓库首页的“怎么引用”](https://github.com/{repo}#怎么引用)。",
         "",

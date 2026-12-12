@@ -190,7 +190,8 @@ class BuildTest(unittest.TestCase):
         for line in ["- 规则集：4 份", "- 规则：10 条", "- 空清单：1 份", "| t | 2 | 4 |",
                      "| sing-box | IP-ASN | 1 |", "| sing-box | USER-AGENT | 3 |",
                      "| surge | — | 0 |", "- upstream/t/empty",
-                     "| mihomo-classical | USER-AGENT | 3 |", "| mihomo-domain | — | 0 |"]:
+                     "| mihomo-classical | USER-AGENT | 3 |", "| mihomo-domain | — | 0 |",
+                     "Clash 的三个拆分文件例外：每份规则集都有，没有规则的也生成", "| mihomo-ipcidr | 0 |"]:
             with self.subTest(line=line):
                 self.assertIn(line, overview)
         for line in ["- 规则集：4 份（原料 2、合成 1、全集 1）", "- 规则：10 条", "| t | 2 | 4 |"]:
