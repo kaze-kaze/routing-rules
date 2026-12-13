@@ -1,6 +1,6 @@
 # name: proxy/proxy
 # sources: dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
-# rules: 26924
+# rules: 26925
 DOMAIN,1l-hit.mail.ru
 DOMAIN,1l-hit.vkplay.ru
 DOMAIN,1password.drift.click
@@ -20102,6 +20102,7 @@ DOMAIN-SUFFIX,qwant.fr
 DOMAIN-SUFFIX,qwant.it
 DOMAIN-SUFFIX,qwapi.com
 DOMAIN-SUFFIX,qwen.ai
+DOMAIN-SUFFIX,qwen.com
 DOMAIN-SUFFIX,qwenlm.ai
 DOMAIN-SUFFIX,qysg.cc
 DOMAIN-SUFFIX,qysg7.buzz

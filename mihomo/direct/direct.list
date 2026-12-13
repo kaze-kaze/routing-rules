@@ -1,6 +1,6 @@
 # name: direct/direct
 # sources: custom (AGPL-3.0), dler (NONE), sukka (AGPL-3.0)
-# rules: 296
+# rules: 300
 DOMAIN,127.skk.moe
 DOMAIN,aod.itunes.apple.com
 DOMAIN,api.smoot.apple.cn
@@ -14,6 +14,8 @@ DOMAIN,contentdelivery.itunes.apple.com
 DOMAIN,csgo.wmsj.cn
 DOMAIN,dl.steam.clngaa.com
 DOMAIN,dl.steam.ksyna.com
+DOMAIN,doh.dler.io
+DOMAIN,dot.dler.io
 DOMAIN,dota2.wmsj.cn
 DOMAIN,gs-loc-cn.apple.com
 DOMAIN,gstore.val.manlaxy.com
@@ -257,6 +259,8 @@ DOMAIN-KEYWORD,sciencedirect
 DOMAIN-KEYWORD,wanfangdata
 DOMAIN-KEYWORD,westlawchina
 IP-CIDR,100.64.0.0/10,no-resolve
+IP-CIDR,131.143.181.54/32,no-resolve
+IP-CIDR6,2605:52c0:2:46f9:be24:11ff:fef1:d2f9/128,no-resolve
 PROCESS-NAME,BaiduNetdisk_mac
 PROCESS-NAME,BitComet
 PROCESS-NAME,ClashX

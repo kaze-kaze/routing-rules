@@ -1,6 +1,6 @@
 # name: proxy/proxy
 # sources: dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
-# rules: 26854
+# rules: 26855
 1l-hit.mail.ru
 1l-hit.vkplay.ru
 1password.drift.click
@@ -20102,6 +20102,7 @@ zftksc.launches.appsflyersdk.com
 +.qwant.it
 +.qwapi.com
 +.qwen.ai
++.qwen.com
 +.qwenlm.ai
 +.qysg.cc
 +.qysg7.buzz

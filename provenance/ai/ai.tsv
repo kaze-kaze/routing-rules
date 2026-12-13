@@ -514,6 +514,7 @@ DOMAIN-SUFFIX	qodo.ai	upstream/viewer12/overseasai,upstream/viewer12/overseasai_
 DOMAIN-SUFFIX	qpoe.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	quillbot.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	qwen.ai	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn
+DOMAIN-SUFFIX	qwen.com	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn
 DOMAIN-SUFFIX	qwenlm.ai	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn
 DOMAIN-SUFFIX	read.ai	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	recraft.ai	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve

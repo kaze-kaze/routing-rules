@@ -20099,6 +20099,7 @@ DOMAIN-SUFFIX	qwant.fr	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	qwant.it	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	qwapi.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	qwen.ai	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	qwen.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	qwenlm.ai	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	qysg.cc	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	qysg7.buzz	upstream/v2fly/geolocation-!cn

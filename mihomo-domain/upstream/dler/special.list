@@ -1,7 +1,7 @@
 # name: upstream/dler/special
 # origin: dler:Surge/Surge 3/Provider/Special.list
 # license: NONE
-# rules: 98
+# rules: 100
 aod.itunes.apple.com
 api.smoot.apple.cn
 appldnld.apple.com
@@ -11,6 +11,8 @@ contentdelivery.itunes.apple.com
 csgo.wmsj.cn
 dl.steam.clngaa.com
 dl.steam.ksyna.com
+doh.dler.io
+dot.dler.io
 dota2.wmsj.cn
 gs-loc-cn.apple.com
 gstore.val.manlaxy.com

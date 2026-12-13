@@ -12,6 +12,8 @@
         "csgo.wmsj.cn",
         "dl.steam.clngaa.com",
         "dl.steam.ksyna.com",
+        "doh.dler.io",
+        "dot.dler.io",
         "dota2.wmsj.cn",
         "gs-loc-cn.apple.com",
         "gstore.val.manlaxy.com",
@@ -105,7 +107,9 @@
         "zabank.com"
       ],
       "ip_cidr": [
-        "100.64.0.0/10"
+        "100.64.0.0/10",
+        "131.143.181.54/32",
+        "2605:52c0:2:46f9:be24:11ff:fef1:d2f9/128"
       ]
     },
     {

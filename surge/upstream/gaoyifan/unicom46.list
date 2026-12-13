@@ -1,7 +1,7 @@
 # name: upstream/gaoyifan/unicom46
 # origin: gaoyifan:unicom46.txt
 # license: MIT
-# rules: 2554
+# rules: 2553
 IP-CIDR,1.1.8.0/24
 IP-CIDR,1.119.178.0/23
 IP-CIDR,1.119.192.0/21
@@ -976,7 +976,6 @@ IP-CIDR,175.160.0.0/12
 IP-CIDR,175.184.128.0/18
 IP-CIDR,175.42.0.0/15
 IP-CIDR,175.44.0.0/16
-IP-CIDR,175.45.177.0/24
 IP-CIDR,175.45.179.0/24
 IP-CIDR,175.46.0.0/15
 IP-CIDR,180.129.128.0/17

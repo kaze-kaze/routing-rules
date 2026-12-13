@@ -972,7 +972,6 @@ IP-CIDR	175.160.0.0/12	upstream/gaoyifan/unicom,upstream/gaoyifan/unicom46
 IP-CIDR	175.184.128.0/18	upstream/gaoyifan/unicom,upstream/gaoyifan/unicom46
 IP-CIDR	175.42.0.0/15	upstream/gaoyifan/unicom,upstream/gaoyifan/unicom46
 IP-CIDR	175.44.0.0/16	upstream/gaoyifan/unicom,upstream/gaoyifan/unicom46
-IP-CIDR	175.45.177.0/24	upstream/gaoyifan/unicom,upstream/gaoyifan/unicom46
 IP-CIDR	175.45.179.0/24	upstream/gaoyifan/unicom,upstream/gaoyifan/unicom46
 IP-CIDR	175.46.0.0/15	upstream/gaoyifan/unicom,upstream/gaoyifan/unicom46
 IP-CIDR	180.129.128.0/17	upstream/gaoyifan/unicom,upstream/gaoyifan/unicom46

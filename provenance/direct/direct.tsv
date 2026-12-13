@@ -11,6 +11,8 @@ DOMAIN	contentdelivery.itunes.apple.com	upstream/dler/special
 DOMAIN	csgo.wmsj.cn	upstream/dler/special
 DOMAIN	dl.steam.clngaa.com	upstream/dler/special
 DOMAIN	dl.steam.ksyna.com	upstream/dler/special
+DOMAIN	doh.dler.io	upstream/dler/special
+DOMAIN	dot.dler.io	upstream/dler/special
 DOMAIN	dota2.wmsj.cn	upstream/dler/special
 DOMAIN	gs-loc-cn.apple.com	upstream/dler/special
 DOMAIN	gstore.val.manlaxy.com	upstream/dler/special
@@ -254,6 +256,8 @@ DOMAIN-KEYWORD	sciencedirect	upstream/sukka/non_ip/direct
 DOMAIN-KEYWORD	wanfangdata	upstream/sukka/non_ip/direct
 DOMAIN-KEYWORD	westlawchina	upstream/sukka/non_ip/direct
 IP-CIDR	100.64.0.0/10,no-resolve	upstream/dler/special
+IP-CIDR	131.143.181.54/32,no-resolve	upstream/dler/special
+IP-CIDR6	2605:52c0:2:46f9:be24:11ff:fef1:d2f9/128,no-resolve	upstream/dler/special
 PROCESS-NAME	BaiduNetdisk_mac	upstream/sukka/non_ip/direct
 PROCESS-NAME	BitComet	upstream/sukka/non_ip/direct
 PROCESS-NAME	ClashX	upstream/sukka/non_ip/direct

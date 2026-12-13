@@ -1,4 +1,6 @@
 # name: direct/direct
 # sources: custom (AGPL-3.0), dler (NONE), sukka (AGPL-3.0)
-# rules: 1
+# rules: 3
 100.64.0.0/10
+131.143.181.54/32
+2605:52c0:2:46f9:be24:11ff:fef1:d2f9/128
