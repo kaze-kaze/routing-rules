@@ -1,6 +1,6 @@
 # name: network/speedtest
 # sources: dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
-# rules: 3867
+# rules: 3868
 1010.hkspeedtest.com
 172673828273027382738738.de
 2bnetwork.brsserver.com.br
@@ -1361,6 +1361,7 @@ speedtest.3jglobal.com
 speedtest.3s-labo.com
 speedtest.3wave.net
 speedtest.45networks.ca
+speedtest.4all.it
 speedtest.4isp.it
 speedtest.4qh.de
 speedtest.58243.as

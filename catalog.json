@@ -7289,10 +7289,10 @@
         }
       ],
       "license": "AGPL-3.0 + MIT + NONE + WTFPL",
-      "total": 111279,
+      "total": 111241,
       "counts": {
         "DOMAIN": 101,
-        "DOMAIN-SUFFIX": 111159,
+        "DOMAIN-SUFFIX": 111121,
         "DOMAIN-WILDCARD": 1,
         "DOMAIN-REGEX": 3,
         "IP-CIDR": 5,
@@ -7328,7 +7328,7 @@
         },
         "mihomo-domain": {
           "path": "mihomo-domain/cn/cn.list",
-          "rules": 111260
+          "rules": 111222
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/cn/cn.list",
@@ -34752,9 +34752,9 @@
         }
       ],
       "license": "CC-BY-SA-2.0 + CC-BY-SA-4.0 + MIT + NONE",
-      "total": 10081,
+      "total": 10082,
       "counts": {
-        "IP-CIDR": 6660,
+        "IP-CIDR": 6661,
         "IP-CIDR6": 3421
       },
       "excluded": 0,
@@ -34784,7 +34784,7 @@
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/geoip/cn.list",
-          "rules": 10081
+          "rules": 10082
         },
         "mihomo-classical": {
           "path": "mihomo-classical/geoip/cn.list",
@@ -35009,10 +35009,10 @@
         }
       ],
       "license": "MIT",
-      "total": 47,
+      "total": 50,
       "counts": {
-        "IP-CIDR": 38,
-        "IP-CIDR6": 9
+        "IP-CIDR": 40,
+        "IP-CIDR6": 10
       },
       "excluded": 0,
       "provenance": "provenance/geoip/isp/cstnet.tsv",
@@ -35036,7 +35036,7 @@
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/geoip/isp/cstnet.list",
-          "rules": 47
+          "rules": 50
         },
         "mihomo-classical": {
           "path": "mihomo-classical/geoip/isp/cstnet.list",
@@ -63548,9 +63548,9 @@
         }
       ],
       "license": "AGPL-3.0 + MIT + NONE",
-      "total": 3869,
+      "total": 3870,
       "counts": {
-        "DOMAIN": 3450,
+        "DOMAIN": 3451,
         "DOMAIN-SUFFIX": 417,
         "DOMAIN-REGEX": 1,
         "USER-AGENT": 1
@@ -63581,7 +63581,7 @@
         },
         "mihomo-domain": {
           "path": "mihomo-domain/network/speedtest.list",
-          "rules": 3867
+          "rules": 3868
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/network/speedtest.list",
@@ -91721,9 +91721,9 @@
       "source": "chinalist",
       "origin": "accelerated-domains.china.conf",
       "license": "WTFPL",
-      "total": 107870,
+      "total": 107832,
       "counts": {
-        "DOMAIN-SUFFIX": 107870
+        "DOMAIN-SUFFIX": 107832
       },
       "notes": {},
       "formats": {
@@ -91738,7 +91738,7 @@
         },
         "mihomo-domain": {
           "path": "mihomo-domain/upstream/chinalist/accelerated-domains.china.list",
-          "rules": 107870
+          "rules": 107832
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/upstream/chinalist/accelerated-domains.china.list",
@@ -91859,9 +91859,9 @@
       "source": "chnroutes2",
       "origin": "chnroutes.txt",
       "license": "CC-BY-SA-4.0",
-      "total": 3859,
+      "total": 3857,
       "counts": {
-        "IP-CIDR": 3859
+        "IP-CIDR": 3857
       },
       "notes": {},
       "formats": {
@@ -91880,7 +91880,7 @@
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/upstream/chnroutes2/chnroutes.list",
-          "rules": 3859
+          "rules": 3857
         },
         "mihomo-classical": {
           "path": "mihomo-classical/upstream/chnroutes2/chnroutes.list",
@@ -96151,9 +96151,9 @@
       "source": "gaoyifan",
       "origin": "cstnet.txt",
       "license": "MIT",
-      "total": 38,
+      "total": 40,
       "counts": {
-        "IP-CIDR": 38
+        "IP-CIDR": 40
       },
       "notes": {},
       "formats": {
@@ -96172,7 +96172,7 @@
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/upstream/gaoyifan/cstnet.list",
-          "rules": 38
+          "rules": 40
         },
         "mihomo-classical": {
           "path": "mihomo-classical/upstream/gaoyifan/cstnet.list",
@@ -96197,10 +96197,10 @@
       "source": "gaoyifan",
       "origin": "cstnet46.txt",
       "license": "MIT",
-      "total": 47,
+      "total": 50,
       "counts": {
-        "IP-CIDR": 38,
-        "IP-CIDR6": 9
+        "IP-CIDR": 40,
+        "IP-CIDR6": 10
       },
       "notes": {},
       "formats": {
@@ -96219,7 +96219,7 @@
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/upstream/gaoyifan/cstnet46.list",
-          "rules": 47
+          "rules": 50
         },
         "mihomo-classical": {
           "path": "mihomo-classical/upstream/gaoyifan/cstnet46.list",
@@ -96244,9 +96244,9 @@
       "source": "gaoyifan",
       "origin": "cstnet6.txt",
       "license": "MIT",
-      "total": 9,
+      "total": 10,
       "counts": {
-        "IP-CIDR6": 9
+        "IP-CIDR6": 10
       },
       "notes": {},
       "formats": {
@@ -96265,7 +96265,7 @@
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/upstream/gaoyifan/cstnet6.list",
-          "rules": 9
+          "rules": 10
         },
         "mihomo-classical": {
           "path": "mihomo-classical/upstream/gaoyifan/cstnet6.list",
@@ -96945,9 +96945,9 @@
       "source": "sukka",
       "origin": "List/domainset/speedtest.conf",
       "license": "AGPL-3.0",
-      "total": 3566,
+      "total": 3567,
       "counts": {
-        "DOMAIN": 3453,
+        "DOMAIN": 3454,
         "DOMAIN-SUFFIX": 113
       },
       "notes": {},
@@ -96963,7 +96963,7 @@
         },
         "mihomo-domain": {
           "path": "mihomo-domain/upstream/sukka/domainset/speedtest.list",
-          "rules": 3566
+          "rules": 3567
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/upstream/sukka/domainset/speedtest.list",
