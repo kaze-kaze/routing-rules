@@ -47,6 +47,7 @@ DOMAIN-SUFFIX	albank.ru	upstream/v2fly/category-finance
 DOMAIN-SUFFIX	alefbank.com	upstream/v2fly/category-finance
 DOMAIN-SUFFIX	alfa.me	upstream/v2fly/category-finance
 DOMAIN-SUFFIX	alfabank.ru	upstream/v2fly/category-finance
+DOMAIN-SUFFIX	alfabank.sale	upstream/v2fly/category-finance
 DOMAIN-SUFFIX	alfabank.st	upstream/v2fly/category-finance
 DOMAIN-SUFFIX	alfadirect.ru	upstream/v2fly/category-finance
 DOMAIN-SUFFIX	anfutong.cn	upstream/v2fly/paypal
@@ -1211,6 +1212,7 @@ DOMAIN-SUFFIX	t-investlab.ru	upstream/v2fly/category-finance,upstream/v2fly/tban
 DOMAIN-SUFFIX	t-j.ru	upstream/v2fly/category-finance,upstream/v2fly/tbank-ru
 DOMAIN-SUFFIX	t-ofp.ru	upstream/v2fly/category-finance,upstream/v2fly/tbank-ru
 DOMAIN-SUFFIX	t-pulse.ru	upstream/v2fly/category-finance,upstream/v2fly/tbank-ru
+DOMAIN-SUFFIX	t-static-wv.ru	upstream/v2fly/category-finance,upstream/v2fly/tbank-ru
 DOMAIN-SUFFIX	t-static.ru	upstream/v2fly/category-finance,upstream/v2fly/tbank-ru
 DOMAIN-SUFFIX	t-stekovka.ru	upstream/v2fly/category-finance,upstream/v2fly/tbank-ru
 DOMAIN-SUFFIX	t-tech.dev	upstream/v2fly/category-finance,upstream/v2fly/tbank-ru
@@ -1227,6 +1229,7 @@ DOMAIN-SUFFIX	tasteofpremium.jp	upstream/v2fly/mastercard
 DOMAIN-SUFFIX	tatrabanka.sk	upstream/v2fly/raiffeisenbank
 DOMAIN-SUFFIX	tatsotsbank.ru	upstream/v2fly/category-finance
 DOMAIN-SUFFIX	tb-esim.ru	upstream/v2fly/category-finance,upstream/v2fly/tbank-ru
+DOMAIN-SUFFIX	tb.ru	upstream/v2fly/category-finance,upstream/v2fly/tbank-ru
 DOMAIN-SUFFIX	tbank-online.com	upstream/v2fly/category-finance,upstream/v2fly/tbank-ru
 DOMAIN-SUFFIX	tbank.ru	upstream/v2fly/category-finance,upstream/v2fly/tbank-ru
 DOMAIN-SUFFIX	tconf.ru	upstream/v2fly/category-finance,upstream/v2fly/tbank-ru

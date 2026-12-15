@@ -436,6 +436,7 @@ DOMAIN-SUFFIX	docs.new	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	doubleclick-cn.net	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	doubleclick.cn	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	doubleclick.com	upstream/v2fly/alphabet
+DOMAIN-SUFFIX	doubleclick.ne.jp	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	doubleclick.net	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	episodic.com	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	fastlane.ci	upstream/v2fly/alphabet
@@ -459,6 +460,7 @@ DOMAIN-SUFFIX	foofle.com	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	froogle.com	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	fuchsia.dev	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	g-tun.com	upstream/v2fly/alphabet
+DOMAIN-SUFFIX	g.ai	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	g.cn	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	g.co	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	g.dev	upstream/v2fly/alphabet
@@ -969,6 +971,7 @@ DOMAIN-SUFFIX	xn--qcka1pmc	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	xplr.co	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	youtu.be	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	youtube	upstream/v2fly/alphabet
+DOMAIN-SUFFIX	youtube-3rd-party.com	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	youtube-nocookie.com	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	youtube-ui.l.google.com	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	youtube.ae	upstream/v2fly/alphabet

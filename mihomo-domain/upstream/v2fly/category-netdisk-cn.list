@@ -1,7 +1,7 @@
 # name: upstream/v2fly/category-netdisk-cn
 # origin: v2fly:data/category-netdisk-cn
 # license: MIT
-# rules: 91
+# rules: 90
 +.115.com
 +.115cdn.com
 +.115cdn.net
@@ -28,7 +28,6 @@
 +.123pan.cn
 +.123pan.com
 +.123panpay.com
-+.alicloudccp.com
 +.alipan.com
 +.aliyundrive.cloud
 +.aliyundrive.com

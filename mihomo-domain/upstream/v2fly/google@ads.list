@@ -1,7 +1,7 @@
 # name: upstream/v2fly/google@ads
 # origin: v2fly:data/google@ads
 # license: MIT
-# rules: 54
+# rules: 55
 analytics.google.com
 +.2mdn-cn.net
 +.2mdn.net
@@ -27,6 +27,7 @@ analytics.google.com
 +.doubleclick-cn.net
 +.doubleclick.cn
 +.doubleclick.com
++.doubleclick.ne.jp
 +.doubleclick.net
 +.fcmatch.google.com
 +.google-analytics-cn.com

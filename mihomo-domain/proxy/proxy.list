@@ -1,6 +1,6 @@
 # name: proxy/proxy
 # sources: dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
-# rules: 26855
+# rules: 26863
 1l-hit.mail.ru
 1l-hit.vkplay.ru
 1password.drift.click
@@ -2759,6 +2759,7 @@ zftksc.launches.appsflyersdk.com
 +.alexanderstreet.com
 +.alfa.me
 +.alfabank.ru
++.alfabank.sale
 +.alfabank.st
 +.alfadirect.ru
 +.alfera.com.hk
@@ -8415,6 +8416,7 @@ zftksc.launches.appsflyersdk.com
 +.doubleclick-cn.net
 +.doubleclick.cn
 +.doubleclick.com
++.doubleclick.ne.jp
 +.doubleclick.net
 +.doufurufabu.xyz
 +.doujin-eromanga.com
@@ -10789,6 +10791,7 @@ zftksc.launches.appsflyersdk.com
 +.g-tun.com
 +.g-tvapp.com
 +.g-xxxhub.com
++.g.ai
 +.g.cn
 +.g.co
 +.g.dev
@@ -22590,6 +22593,7 @@ zftksc.launches.appsflyersdk.com
 +.t-ofp.ru
 +.t-pulse.ru
 +.t-splines.com
++.t-static-wv.ru
 +.t-static.ru
 +.t-stekovka.ru
 +.t-tech.dev
@@ -22686,6 +22690,7 @@ zftksc.launches.appsflyersdk.com
 +.taylorfrancis.com
 +.tb-esim.ru
 +.tb.pro
++.tb.ru
 +.tbank-online.com
 +.tbank.ru
 +.tbib.org
@@ -23764,6 +23769,7 @@ zftksc.launches.appsflyersdk.com
 +.uncensoredsexparties.com
 +.underhentai.net
 +.underlords.com
++.undetectable.ai
 +.unext-info.jp
 +.unext.co.jp
 +.unext.jp
@@ -26463,6 +26469,7 @@ zftksc.launches.appsflyersdk.com
 +.youtrannytube.com
 +.youtu.be
 +.youtube
++.youtube-3rd-party.com
 +.youtube-nocookie.com
 +.youtube-ui.l.google.com
 +.youtube.ae
@@ -26747,6 +26754,7 @@ zftksc.launches.appsflyersdk.com
 +.zert.ch
 +.zettai-ero.com
 +.zeutch.com
++.zh.okaapps.com
 +.zh99.net
 +.zhaimankan.com
 +.zhainanjidi.xyz

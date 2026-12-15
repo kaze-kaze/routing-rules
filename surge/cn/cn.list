@@ -1,6 +1,6 @@
 # name: cn/cn
 # sources: chinalist (WTFPL), dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
-# rules: 111238
+# rules: 111236
 DOMAIN,account-cn.alibabacloud.com
 DOMAIN,acg.tv
 DOMAIN,ads3-normal-hl.zijieapi.com
@@ -7850,7 +7850,6 @@ DOMAIN-SUFFIX,9.biz
 DOMAIN-SUFFIX,9.plus
 DOMAIN-SUFFIX,9.xyz
 DOMAIN-SUFFIX,90.cc
-DOMAIN-SUFFIX,900.la
 DOMAIN-SUFFIX,900.vc
 DOMAIN-SUFFIX,9000wy.com
 DOMAIN-SUFFIX,900112.com
@@ -58065,7 +58064,6 @@ DOMAIN-SUFFIX,kuaishiedu.com
 DOMAIN-SUFFIX,kuaishou-gz.com
 DOMAIN-SUFFIX,kuaishou.cn
 DOMAIN-SUFFIX,kuaishou.com
-DOMAIN-SUFFIX,kuaishou.httpdns.pro
 DOMAIN-SUFFIX,kuaishouapp.com
 DOMAIN-SUFFIX,kuaishouapp.net
 DOMAIN-SUFFIX,kuaishouapps.com

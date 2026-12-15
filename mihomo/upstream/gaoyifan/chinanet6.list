@@ -1,10 +1,11 @@
 # name: upstream/gaoyifan/chinanet6
 # origin: gaoyifan:chinanet6.txt
 # license: MIT
-# rules: 429
+# rules: 430
 IP-CIDR6,2001:4510:400::/40
 IP-CIDR6,2001:c68::/32
-IP-CIDR6,2001:dc7:cd00::/46
+IP-CIDR6,2001:dc7:cd00::/48
+IP-CIDR6,2001:dc7:cd02::/47
 IP-CIDR6,2001:dc7:cd1a::/48
 IP-CIDR6,2001:dd8:1::/48
 IP-CIDR6,2400:5280:f803::/48

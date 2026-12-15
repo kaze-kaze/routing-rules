@@ -2756,6 +2756,7 @@ DOMAIN-SUFFIX	alexafund.com.cn	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	alexanderstreet.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	alfa.me	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	alfabank.ru	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	alfabank.sale	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	alfabank.st	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	alfadirect.ru	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	alfera.com.hk	upstream/v2fly/geolocation-!cn
@@ -8412,6 +8413,7 @@ DOMAIN-SUFFIX	doub.io	upstream/dler/proxy
 DOMAIN-SUFFIX	doubleclick-cn.net	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	doubleclick.cn	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	doubleclick.com	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	doubleclick.ne.jp	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	doubleclick.net	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	doufurufabu.xyz	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	doujin-eromanga.com	upstream/v2fly/geolocation-!cn
@@ -10786,6 +10788,7 @@ DOMAIN-SUFFIX	g-technology.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	g-tun.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	g-tvapp.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	g-xxxhub.com	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	g.ai	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	g.cn	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	g.co	upstream/dler/proxy,upstream/sukka/non_ip/global,upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	g.dev	upstream/v2fly/geolocation-!cn
@@ -22587,6 +22590,7 @@ DOMAIN-SUFFIX	t-msedge.net	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	t-ofp.ru	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	t-pulse.ru	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	t-splines.com	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	t-static-wv.ru	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	t-static.ru	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	t-stekovka.ru	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	t-tech.dev	upstream/v2fly/geolocation-!cn
@@ -22683,6 +22687,7 @@ DOMAIN-SUFFIX	taylorandfrancis.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	taylorfrancis.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	tb-esim.ru	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	tb.pro	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	tb.ru	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	tbank-online.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	tbank.ru	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	tbib.org	upstream/v2fly/geolocation-!cn
@@ -23761,6 +23766,7 @@ DOMAIN-SUFFIX	uncensoredhentai.xxx	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	uncensoredsexparties.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	underhentai.net	upstream/sukka/non_ip/global,upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	underlords.com	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	undetectable.ai	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	unext-info.jp	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	unext.co.jp	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	unext.jp	upstream/v2fly/geolocation-!cn
@@ -26460,6 +26466,7 @@ DOMAIN-SUFFIX	youtrack.cloud	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	youtrannytube.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	youtu.be	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	youtube	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	youtube-3rd-party.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	youtube-nocookie.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	youtube-ui.l.google.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	youtube.ae	upstream/v2fly/geolocation-!cn
@@ -26744,6 +26751,7 @@ DOMAIN-SUFFIX	zeronet.io	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	zert.ch	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	zettai-ero.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	zeutch.com	upstream/dler/proxy
+DOMAIN-SUFFIX	zh.okaapps.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	zh99.net	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	zhaimankan.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	zhainanjidi.xyz	upstream/v2fly/geolocation-!cn
@@ -27010,7 +27018,6 @@ DOMAIN-REGEX	.+\.awsdns-[0-9][0-9]\.(co\.uk|com|net|org)$	upstream/v2fly/geoloca
 DOMAIN-REGEX	.+\.awsdns-cn-[0-9][0-9]\.(biz|com|net|top)$	upstream/v2fly/geolocation-!cn
 DOMAIN-REGEX	.+\.awsdns-cn-[0-9][a-e0-9]\.cn$	upstream/v2fly/geolocation-!cn
 DOMAIN-REGEX	.+\.dkr\.ecr\.[^\.]+\.amazonaws\.com$	upstream/v2fly/geolocation-!cn
-DOMAIN-REGEX	^(.+\.)*zh\.okaapps\.com$	upstream/v2fly/geolocation-!cn
 DOMAIN-REGEX	^[0-9]+vod-adaptive\.akamaized\.net$	upstream/v2fly/geolocation-!cn
 DOMAIN-REGEX	^cdn\d-epicgames-\d+\.file\.myqcloud\.com$	upstream/v2fly/geolocation-!cn
 DOMAIN-REGEX	^chatgpt-async-webps-prod-\S+-\d+\.webpubsub\.azure\.com$	upstream/v2fly/geolocation-!cn

@@ -1,6 +1,6 @@
 # name: finance/tbank-ru
 # sources: v2fly (MIT)
-# rules: 112
+# rules: 114
 edu.tinkoff.ru
 education.tbank.ru
 +.2w.ru
@@ -75,6 +75,7 @@ education.tbank.ru
 +.t-j.ru
 +.t-ofp.ru
 +.t-pulse.ru
++.t-static-wv.ru
 +.t-static.ru
 +.t-stekovka.ru
 +.t-tech.dev
@@ -84,6 +85,7 @@ education.tbank.ru
 +.t-tolk.ru
 +.t.finance
 +.tb-esim.ru
++.tb.ru
 +.tbank-online.com
 +.tbank.ru
 +.tconf.ru

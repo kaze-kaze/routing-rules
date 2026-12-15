@@ -1,4 +1,5 @@
 # name: upstream/v2fly/okaapps@cn
 # origin: v2fly:data/okaapps@cn
 # license: MIT
-# rules: 0
+# rules: 1
++.zh.okaapps.com

@@ -2,8 +2,7 @@
 # layer: upstream
 # origin: v2fly:data/aliyun-drive
 # license: MIT
-# rules: 6
-DOMAIN-SUFFIX,alicloudccp.com
+# rules: 5
 DOMAIN-SUFFIX,alipan.com
 DOMAIN-SUFFIX,aliyundrive.cloud
 DOMAIN-SUFFIX,aliyundrive.com

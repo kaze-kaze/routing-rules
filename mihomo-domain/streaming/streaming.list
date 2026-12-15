@@ -1,6 +1,6 @@
 # name: streaming/streaming
 # sources: dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
-# rules: 1847
+# rules: 1849
 44wilhpljf.execute-api.ap-southeast-1.amazonaws.com
 4gtvfreepcvod-cds.cdn.hinet.net
 abematv.akamaized.net
@@ -1008,6 +1008,7 @@ yt3.googleusercontent.com
 +.hidive.com
 +.hikosen.co.jp
 +.himalaya.com
++.hjholdings.jp
 +.hobbigame.com
 +.homebox.com
 +.homeboxoffice.com
@@ -1667,6 +1668,7 @@ yt3.googleusercontent.com
 +.yourfantasybeginsnow.com
 +.youtu.be
 +.youtube
++.youtube-3rd-party.com
 +.youtube-nocookie.com
 +.youtube-ui.l.google.com
 +.youtube.ae

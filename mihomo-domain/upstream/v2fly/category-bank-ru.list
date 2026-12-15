@@ -1,7 +1,7 @@
 # name: upstream/v2fly/category-bank-ru
 # origin: v2fly:data/category-bank-ru
 # license: MIT
-# rules: 359
+# rules: 362
 edu.tinkoff.ru
 education.tbank.ru
 visor.sberbank.ru
@@ -20,6 +20,7 @@ visor.sberbank.ru
 +.alefbank.com
 +.alfa.me
 +.alfabank.ru
++.alfabank.sale
 +.alfabank.st
 +.alfadirect.ru
 +.ankb.ru
@@ -281,6 +282,7 @@ visor.sberbank.ru
 +.t-j.ru
 +.t-ofp.ru
 +.t-pulse.ru
++.t-static-wv.ru
 +.t-static.ru
 +.t-stekovka.ru
 +.t-tech.dev
@@ -292,6 +294,7 @@ visor.sberbank.ru
 +.tagbank.ru
 +.tatsotsbank.ru
 +.tb-esim.ru
++.tb.ru
 +.tbank-online.com
 +.tbank.ru
 +.tconf.ru

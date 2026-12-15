@@ -1,7 +1,7 @@
 # name: upstream/v2fly/geolocation-!cn
 # origin: v2fly:data/geolocation-!cn
 # license: MIT
-# rules: 158
+# rules: 157
 DOMAIN-REGEX,(^|\.)13mei[5-7]\.buzz$
 DOMAIN-REGEX,(^|\.)18j[efg]\.life$
 DOMAIN-REGEX,(^|\.)18jmttios[0-9]{2}\.com$
@@ -150,7 +150,6 @@ DOMAIN-REGEX,.+\.awsdns-[0-9][0-9]\.(co\.uk|com|net|org)$
 DOMAIN-REGEX,.+\.awsdns-cn-[0-9][0-9]\.(biz|com|net|top)$
 DOMAIN-REGEX,.+\.awsdns-cn-[0-9][a-e0-9]\.cn$
 DOMAIN-REGEX,.+\.dkr\.ecr\.[^\.]+\.amazonaws\.com$
-DOMAIN-REGEX,^(.+\.)*zh\.okaapps\.com$
 DOMAIN-REGEX,^[0-9]+vod-adaptive\.akamaized\.net$
 DOMAIN-REGEX,^cdn\d-epicgames-\d+\.file\.myqcloud\.com$
 DOMAIN-REGEX,^chatgpt-async-webps-prod-\S+-\d+\.webpubsub\.azure\.com$

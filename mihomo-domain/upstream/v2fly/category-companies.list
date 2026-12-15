@@ -1,7 +1,7 @@
 # name: upstream/v2fly/category-companies
 # origin: v2fly:data/category-companies
 # license: MIT
-# rules: 8687
+# rules: 8690
 1l-hit.mail.ru
 1l-hit.vkplay.ru
 2mdn-cn.net
@@ -3522,6 +3522,7 @@ yt3.googleusercontent.com
 +.doubleclick-cn.net
 +.doubleclick.cn
 +.doubleclick.com
++.doubleclick.ne.jp
 +.doubleclick.net
 +.douwriteright.com
 +.download.windowsupdate.com
@@ -4176,6 +4177,7 @@ yt3.googleusercontent.com
 +.g-ib.us
 +.g-technology.com
 +.g-tun.com
++.g.ai
 +.g.cn
 +.g.co
 +.g.dev
@@ -8491,6 +8493,7 @@ yt3.googleusercontent.com
 +.yourvserver.net
 +.youtu.be
 +.youtube
++.youtube-3rd-party.com
 +.youtube-nocookie.com
 +.youtube-ui.l.google.com
 +.youtube.ae

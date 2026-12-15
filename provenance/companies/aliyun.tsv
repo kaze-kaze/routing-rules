@@ -4,6 +4,7 @@ DOMAIN-SUFFIX	adash.man.aliyuncs.com	upstream/v2fly/aliyun
 DOMAIN-SUFFIX	alibabadns.com	upstream/v2fly/aliyun
 DOMAIN-SUFFIX	alicdn.com	upstream/v2fly/aliyun
 DOMAIN-SUFFIX	alicloudapi.com	upstream/v2fly/aliyun
+DOMAIN-SUFFIX	alicloudccp.com	upstream/v2fly/aliyun
 DOMAIN-SUFFIX	alidayu.com	upstream/v2fly/aliyun
 DOMAIN-SUFFIX	alidns.com	upstream/v2fly/aliyun
 DOMAIN-SUFFIX	aligfwaf.com	upstream/v2fly/aliyun

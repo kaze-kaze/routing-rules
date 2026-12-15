@@ -1,7 +1,7 @@
 # name: upstream/v2fly/category-ip-geo-detect
 # origin: v2fly:data/category-ip-geo-detect
 # license: MIT
-# rules: 1703
+# rules: 1704
 DOMAIN,2ip.kamensky-lab.ru
 DOMAIN,2ip.telecom24.link
 DOMAIN,am.i.mullvad.net
@@ -115,6 +115,7 @@ DOMAIN,myip.sdu.dk
 DOMAIN,myip.serverplus.tw
 DOMAIN,myip.telespex.com
 DOMAIN,myip.valkos.by
+DOMAIN,stat.ripe.net
 DOMAIN,twojeip.wp.pl
 DOMAIN,v6ip.mail.ru
 DOMAIN,v6test.ipgg.cn

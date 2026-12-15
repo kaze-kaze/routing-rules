@@ -1,7 +1,7 @@
 # name: upstream/v2fly/geolocation-cn@ads
 # origin: v2fly:data/geolocation-cn@ads
 # license: MIT
-# rules: 461
+# rules: 460
 ads3-normal-hl.zijieapi.com
 ads3-normal.zijieapi.com
 ads5-normal-hl.zijieapi.com
@@ -290,7 +290,6 @@ wlog.kuaishou.com
 +.ja1.gamersky.com
 +.ja2.gamersky.com
 +.jzt.jd.com
-+.kuaishou.httpdns.pro
 +.kurogames-ads.com
 +.lianmeng.360.cn
 +.lofter.httpdns.c.163.com

@@ -2,7 +2,7 @@
 # layer: upstream
 # origin: sukka:List/non_ip/stream_us.conf
 # license: AGPL-3.0
-# rules: 53
+# rules: 50
 DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
 DOMAIN,athome.fandango.com
 DOMAIN,bcbolt446c5271-a.akamaihd.net
@@ -30,10 +30,7 @@ DOMAIN-SUFFIX,encoretvb.com
 DOMAIN-SUFFIX,fox.com
 DOMAIN-SUFFIX,foxdcg.com
 DOMAIN-SUFFIX,foxplus.com
-DOMAIN-SUFFIX,happyon.jp
-DOMAIN-SUFFIX,hjholdings.jp
 DOMAIN-SUFFIX,hulu.com
-DOMAIN-SUFFIX,hulu.jp
 DOMAIN-SUFFIX,hulu.tv
 DOMAIN-SUFFIX,hulu.us
 DOMAIN-SUFFIX,huluim.com

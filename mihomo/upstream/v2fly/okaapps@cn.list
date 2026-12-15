@@ -2,4 +2,4 @@
 # origin: v2fly:data/okaapps@cn
 # license: MIT
 # rules: 1
-DOMAIN-REGEX,^(.+\.)*zh\.okaapps\.com$
+DOMAIN-SUFFIX,zh.okaapps.com

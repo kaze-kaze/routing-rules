@@ -66,7 +66,6 @@ DOMAIN-SUFFIX	httpdns1.cc.cdnhwc5.com	upstream/v2fly/category-httpdns-cn
 DOMAIN-SUFFIX	httpdnsmultiapivip.meituan.com	upstream/v2fly/category-httpdns-cn
 DOMAIN-SUFFIX	httpdnsvip.meituan.com	upstream/v2fly/category-httpdns-cn
 DOMAIN-SUFFIX	httpsdns.baidu.com	upstream/v2fly/category-httpdns-cn
-DOMAIN-SUFFIX	kuaishou.httpdns.pro	upstream/v2fly/category-httpdns-cn
 DOMAIN-SUFFIX	lofter.httpdns.c.163.com	upstream/v2fly/category-httpdns-cn
 DOMAIN-SUFFIX	music.httpdns.c.163.com	upstream/v2fly/category-httpdns-cn
 IP-CIDR	101.124.19.122/32,no-resolve	upstream/dler/httpdns

@@ -943,7 +943,7 @@ DOMAIN-SUFFIX	greatgame.asia	upstream/v2fly/category-entertainment
 DOMAIN-SUFFIX	gvt1.com	upstream/dler/media/youtube
 DOMAIN-SUFFIX	h264.io	upstream/v2fly/category-entertainment,upstream/v2fly/hbo
 DOMAIN-SUFFIX	haiwaikan.com	upstream/v2fly/category-entertainment,upstream/v2fly/olevod
-DOMAIN-SUFFIX	happyon.jp	upstream/dler/media/hulu-japan
+DOMAIN-SUFFIX	happyon.jp	upstream/dler/media/hulu-japan,upstream/sukka/non_ip/stream
 DOMAIN-SUFFIX	hayabusa.dev	upstream/sukka/non_ip/stream,upstream/v2fly/abema,upstream/v2fly/category-entertainment
 DOMAIN-SUFFIX	hayabusa.io	upstream/dler/media/abema-tv,upstream/sukka/non_ip/stream,upstream/v2fly/abema,upstream/v2fly/category-entertainment
 DOMAIN-SUFFIX	hayabusa.media	upstream/dler/media/abema-tv,upstream/sukka/non_ip/stream,upstream/v2fly/abema,upstream/v2fly/category-entertainment
@@ -1005,6 +1005,7 @@ DOMAIN-SUFFIX	hibiki-cast.jp	upstream/v2fly/bushiroad,upstream/v2fly/category-en
 DOMAIN-SUFFIX	hidive.com	upstream/v2fly/anime,upstream/v2fly/category-entertainment
 DOMAIN-SUFFIX	hikosen.co.jp	upstream/v2fly/bushiroad,upstream/v2fly/category-entertainment
 DOMAIN-SUFFIX	himalaya.com	upstream/sukka/non_ip/stream
+DOMAIN-SUFFIX	hjholdings.jp	upstream/sukka/non_ip/stream
 DOMAIN-SUFFIX	hobbigame.com	upstream/v2fly/category-entertainment
 DOMAIN-SUFFIX	homebox.com	upstream/v2fly/category-entertainment,upstream/v2fly/hbo
 DOMAIN-SUFFIX	homeboxoffice.com	upstream/v2fly/category-entertainment,upstream/v2fly/hbo
@@ -1023,7 +1024,7 @@ DOMAIN-SUFFIX	huloo.cc	upstream/v2fly/category-entertainment,upstream/v2fly/disn
 DOMAIN-SUFFIX	huloo.tv	upstream/v2fly/category-entertainment,upstream/v2fly/disney,upstream/v2fly/hulu
 DOMAIN-SUFFIX	hulu.com	upstream/dler/media/hulu,upstream/sukka/non_ip/stream,upstream/v2fly/category-entertainment,upstream/v2fly/disney,upstream/v2fly/hulu
 DOMAIN-SUFFIX	hulu.hb.omtrdc.net	upstream/dler/media/hulu
-DOMAIN-SUFFIX	hulu.jp	upstream/dler/media/hulu-japan,upstream/v2fly/category-entertainment,upstream/v2fly/disney,upstream/v2fly/hulu
+DOMAIN-SUFFIX	hulu.jp	upstream/dler/media/hulu-japan,upstream/sukka/non_ip/stream,upstream/v2fly/category-entertainment,upstream/v2fly/disney,upstream/v2fly/hulu
 DOMAIN-SUFFIX	hulu.sc.omtrdc.net	upstream/dler/media/hulu
 DOMAIN-SUFFIX	hulu.tv	upstream/sukka/non_ip/stream,upstream/v2fly/category-entertainment,upstream/v2fly/disney,upstream/v2fly/hulu
 DOMAIN-SUFFIX	hulu.us	upstream/sukka/non_ip/stream,upstream/v2fly/category-entertainment,upstream/v2fly/disney,upstream/v2fly/hulu
@@ -1664,6 +1665,7 @@ DOMAIN-SUFFIX	yorozoonews.jp	upstream/v2fly/category-entertainment
 DOMAIN-SUFFIX	yourfantasybeginsnow.com	upstream/v2fly/category-entertainment,upstream/v2fly/sonypictures
 DOMAIN-SUFFIX	youtu.be	upstream/dler/media/youtube,upstream/v2fly/category-entertainment,upstream/v2fly/youtube
 DOMAIN-SUFFIX	youtube	upstream/v2fly/category-entertainment,upstream/v2fly/youtube
+DOMAIN-SUFFIX	youtube-3rd-party.com	upstream/v2fly/category-entertainment,upstream/v2fly/youtube
 DOMAIN-SUFFIX	youtube-nocookie.com	upstream/dler/media/youtube,upstream/sukka/non_ip/stream,upstream/v2fly/category-entertainment,upstream/v2fly/youtube
 DOMAIN-SUFFIX	youtube-ui.l.google.com	upstream/dler/media/youtube,upstream/v2fly/category-entertainment,upstream/v2fly/youtube
 DOMAIN-SUFFIX	youtube.ae	upstream/dler/media/youtube,upstream/v2fly/category-entertainment,upstream/v2fly/youtube

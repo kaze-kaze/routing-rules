@@ -1,6 +1,6 @@
 # name: ai/ai
 # sources: dler (NONE), sukka (AGPL-3.0), v2fly (MIT), viewer12 (GPL-2.0)
-# rules: 1484
+# rules: 1485
 DOMAIN,account.jetbrains.com
 DOMAIN,accounts.spacex.ai
 DOMAIN,ai-gateway.vercel.sh
@@ -585,6 +585,7 @@ DOMAIN-SUFFIX,turn.livekit.cloud
 DOMAIN-SUFFIX,typesafe.ai
 DOMAIN-SUFFIX,udify.app
 DOMAIN-SUFFIX,udio.com
+DOMAIN-SUFFIX,undetectable.ai
 DOMAIN-SUFFIX,us-discoveryengine.googleapis.com
 DOMAIN-SUFFIX,us-discoveryengine.mtls.googleapis.com
 DOMAIN-SUFFIX,v0.app

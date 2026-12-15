@@ -2,7 +2,7 @@
 # layer: upstream
 # origin: v2fly:data/category-ai-ru
 # license: MIT
-# rules: 13
+# rules: 14
 DOMAIN-SUFFIX,aiesa.ru
 DOMAIN-SUFFIX,alice.yandex.net
 DOMAIN-SUFFIX,alice.yandex.ru
@@ -12,6 +12,7 @@ DOMAIN-SUFFIX,devmachine.ai
 DOMAIN-SUFFIX,gerwin.io
 DOMAIN-SUFFIX,giga.chat
 DOMAIN-SUFFIX,gptunnel.ru
+DOMAIN-SUFFIX,kvantora.ai
 DOMAIN-SUFFIX,polza.ai
 DOMAIN-SUFFIX,robotext.io
 DOMAIN-SUFFIX,rugpt.io

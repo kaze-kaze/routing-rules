@@ -2,7 +2,7 @@
 # layer: upstream
 # origin: sukka:List/non_ip/stream.conf
 # license: AGPL-3.0
-# rules: 336
+# rules: 339
 DOMAIN,44wilhpljf.execute-api.ap-southeast-1.amazonaws.com
 DOMAIN,4gtvfreepcvod-cds.cdn.hinet.net
 DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
@@ -129,6 +129,7 @@ DOMAIN-SUFFIX,fox.com
 DOMAIN-SUFFIX,foxdcg.com
 DOMAIN-SUFFIX,foxplus.com
 DOMAIN-SUFFIX,googlevideo.com
+DOMAIN-SUFFIX,happyon.jp
 DOMAIN-SUFFIX,hayabusa.dev
 DOMAIN-SUFFIX,hayabusa.io
 DOMAIN-SUFFIX,hayabusa.media
@@ -145,7 +146,9 @@ DOMAIN-SUFFIX,hbomax.com
 DOMAIN-SUFFIX,hbomaxcdn.com
 DOMAIN-SUFFIX,hbonow.com
 DOMAIN-SUFFIX,himalaya.com
+DOMAIN-SUFFIX,hjholdings.jp
 DOMAIN-SUFFIX,hulu.com
+DOMAIN-SUFFIX,hulu.jp
 DOMAIN-SUFFIX,hulu.tv
 DOMAIN-SUFFIX,hulu.us
 DOMAIN-SUFFIX,huluim.com

@@ -7847,7 +7847,6 @@ DOMAIN-SUFFIX	9.biz	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	9.plus	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	9.xyz	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	90.cc	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	900.la	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	900.vc	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	9000wy.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	900112.com	upstream/chinalist/accelerated-domains.china
@@ -58062,7 +58061,6 @@ DOMAIN-SUFFIX	kuaishiedu.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	kuaishou-gz.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	kuaishou.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	kuaishou.com	upstream/chinalist/accelerated-domains.china,upstream/sukka/non_ip/domestic,upstream/v2fly/geolocation-cn
-DOMAIN-SUFFIX	kuaishou.httpdns.pro	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	kuaishouapp.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	kuaishouapp.net	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	kuaishouapps.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn

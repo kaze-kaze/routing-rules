@@ -1,7 +1,7 @@
 # name: upstream/v2fly/cn@ads
 # origin: v2fly:data/cn@ads
 # license: MIT
-# rules: 461
+# rules: 460
 DOMAIN,ads3-normal-hl.zijieapi.com
 DOMAIN,ads3-normal.zijieapi.com
 DOMAIN,ads5-normal-hl.zijieapi.com
@@ -290,7 +290,6 @@ DOMAIN-SUFFIX,ja.gamersky.com
 DOMAIN-SUFFIX,ja1.gamersky.com
 DOMAIN-SUFFIX,ja2.gamersky.com
 DOMAIN-SUFFIX,jzt.jd.com
-DOMAIN-SUFFIX,kuaishou.httpdns.pro
 DOMAIN-SUFFIX,kurogames-ads.com
 DOMAIN-SUFFIX,lianmeng.360.cn
 DOMAIN-SUFFIX,lofter.httpdns.c.163.com

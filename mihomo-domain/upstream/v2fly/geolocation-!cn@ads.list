@@ -1,7 +1,7 @@
 # name: upstream/v2fly/geolocation-!cn@ads
 # origin: v2fly:data/geolocation-!cn@ads
 # license: MIT
-# rules: 299
+# rules: 300
 1l-hit.mail.ru
 1l-hit.vkplay.ru
 ad-channel.diwodiwo.xyz
@@ -208,6 +208,7 @@ xray.mail.ru
 +.doubleclick-cn.net
 +.doubleclick.cn
 +.doubleclick.com
++.doubleclick.ne.jp
 +.doubleclick.net
 +.e.mindbox.ru
 +.facebookads.com

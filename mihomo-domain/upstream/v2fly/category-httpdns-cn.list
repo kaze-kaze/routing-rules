@@ -1,7 +1,7 @@
 # name: upstream/v2fly/category-httpdns-cn
 # origin: v2fly:data/category-httpdns-cn
 # license: MIT
-# rules: 50
+# rules: 49
 +.apidns.kwd.inkuai.com
 +.dns.iqiyi.com
 +.dns.jd.com
@@ -49,6 +49,5 @@
 +.httpdnsmultiapivip.meituan.com
 +.httpdnsvip.meituan.com
 +.httpsdns.baidu.com
-+.kuaishou.httpdns.pro
 +.lofter.httpdns.c.163.com
 +.music.httpdns.c.163.com

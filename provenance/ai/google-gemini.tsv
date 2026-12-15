@@ -33,6 +33,7 @@ DOMAIN-SUFFIX	deepmind.com	upstream/v2fly/google-gemini
 DOMAIN-SUFFIX	deepmind.google	upstream/v2fly/google-gemini
 DOMAIN-SUFFIX	flow.google	upstream/v2fly/google-gemini
 DOMAIN-SUFFIX	flow.google.com	upstream/v2fly/google-gemini
+DOMAIN-SUFFIX	g.ai	upstream/v2fly/google-gemini
 DOMAIN-SUFFIX	geller-pa.googleapis.com	upstream/v2fly/google-gemini
 DOMAIN-SUFFIX	gemini.google	upstream/v2fly/google-gemini
 DOMAIN-SUFFIX	gemini.google.com	upstream/v2fly/google-gemini

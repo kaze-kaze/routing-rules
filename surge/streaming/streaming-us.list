@@ -1,6 +1,6 @@
 # name: streaming/streaming-us
 # sources: sukka (AGPL-3.0)
-# rules: 52
+# rules: 49
 DOMAIN,athome.fandango.com
 DOMAIN,bcbolt446c5271-a.akamaihd.net
 DOMAIN,cbsi.live.ott.irdeto.com
@@ -27,10 +27,7 @@ DOMAIN-SUFFIX,encoretvb.com
 DOMAIN-SUFFIX,fox.com
 DOMAIN-SUFFIX,foxdcg.com
 DOMAIN-SUFFIX,foxplus.com
-DOMAIN-SUFFIX,happyon.jp
-DOMAIN-SUFFIX,hjholdings.jp
 DOMAIN-SUFFIX,hulu.com
-DOMAIN-SUFFIX,hulu.jp
 DOMAIN-SUFFIX,hulu.tv
 DOMAIN-SUFFIX,hulu.us
 DOMAIN-SUFFIX,huluim.com

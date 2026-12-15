@@ -1,7 +1,7 @@
 # name: upstream/v2fly/category-ads
 # origin: v2fly:data/category-ads
 # license: MIT
-# rules: 857
+# rules: 856
 1l-hit.mail.ru
 1l-hit.vkplay.ru
 ad-channel.diwodiwo.xyz
@@ -165,7 +165,6 @@ xapi.ozonru.me
 xray.mail.ru
 +.2mdn-cn.net
 +.2mdn.net
-+.51.la
 +.51y5.net
 +.a.adtng.com
 +.a.alimama.cn
@@ -440,7 +439,6 @@ xray.mail.ru
 +.cxhub.ru
 +.da.hunantv.com
 +.da.mgtv.com
-+.data.flurry.com
 +.data.mistat.india.xiaomi.com
 +.data.mistat.intl.xiaomi.com
 +.data.mistat.rus.xiaomi.com
@@ -452,6 +450,7 @@ xray.mail.ru
 +.doubleclick-cn.net
 +.doubleclick.cn
 +.doubleclick.com
++.doubleclick.ne.jp
 +.doubleclick.net
 +.drmcmm.baidu.com
 +.dt.dbankcloud.ru

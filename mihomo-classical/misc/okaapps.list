@@ -1,4 +1,3 @@
 # name: misc/okaapps
 # sources: v2fly (MIT)
-# rules: 1
-DOMAIN-REGEX,^(.+\.)*zh\.okaapps\.com$
+# rules: 0

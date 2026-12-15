@@ -2,7 +2,7 @@
 # layer: upstream
 # origin: v2fly:data/geolocation-!cn@ads
 # license: MIT
-# rules: 299
+# rules: 300
 DOMAIN,1l-hit.mail.ru
 DOMAIN,1l-hit.vkplay.ru
 DOMAIN,ad-channel.diwodiwo.xyz
@@ -209,6 +209,7 @@ DOMAIN-SUFFIX,demdex.net
 DOMAIN-SUFFIX,doubleclick-cn.net
 DOMAIN-SUFFIX,doubleclick.cn
 DOMAIN-SUFFIX,doubleclick.com
+DOMAIN-SUFFIX,doubleclick.ne.jp
 DOMAIN-SUFFIX,doubleclick.net
 DOMAIN-SUFFIX,e.mindbox.ru
 DOMAIN-SUFFIX,facebookads.com

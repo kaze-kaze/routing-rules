@@ -1,6 +1,6 @@
 # name: network/httpdns
 # sources: dler (NONE), v2fly (MIT)
-# rules: 71
+# rules: 70
 dns.jd.com
 dns.weibo.cn
 dns.weixin.qq.com
@@ -69,6 +69,5 @@ music.httpdns.c.163.com
 +.httpdnsmultiapivip.meituan.com
 +.httpdnsvip.meituan.com
 +.httpsdns.baidu.com
-+.kuaishou.httpdns.pro
 +.lofter.httpdns.c.163.com
 +.music.httpdns.c.163.com

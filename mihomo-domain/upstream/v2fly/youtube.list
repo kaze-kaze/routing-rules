@@ -1,7 +1,7 @@
 # name: upstream/v2fly/youtube
 # origin: v2fly:data/youtube
 # license: MIT
-# rules: 178
+# rules: 179
 yt3.googleusercontent.com
 +.ads.youtube.com
 +.ggpht.cn
@@ -11,6 +11,7 @@ yt3.googleusercontent.com
 +.withyoutube.com
 +.youtu.be
 +.youtube
++.youtube-3rd-party.com
 +.youtube-nocookie.com
 +.youtube-ui.l.google.com
 +.youtube.ae

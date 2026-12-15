@@ -1,7 +1,7 @@
 # name: upstream/v2fly/category-companies@ads
 # origin: v2fly:data/category-companies@ads
 # license: MIT
-# rules: 223
+# rules: 224
 1l-hit.mail.ru
 1l-hit.vkplay.ru
 ad4.mail.ru
@@ -148,6 +148,7 @@ xray.mail.ru
 +.doubleclick-cn.net
 +.doubleclick.cn
 +.doubleclick.com
++.doubleclick.ne.jp
 +.doubleclick.net
 +.e.mindbox.ru
 +.facebookads.com

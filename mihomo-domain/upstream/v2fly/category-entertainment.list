@@ -1,7 +1,7 @@
 # name: upstream/v2fly/category-entertainment
 # origin: v2fly:data/category-entertainment
 # license: MIT
-# rules: 2173
+# rules: 2174
 a.ppy.sh
 a4e8s8k3.map2.ssl.hwcdn.net
 abematv.akamaized.net
@@ -1991,6 +1991,7 @@ yt3.googleusercontent.com
 +.yourfantasybeginsnow.com
 +.youtu.be
 +.youtube
++.youtube-3rd-party.com
 +.youtube-nocookie.com
 +.youtube-ui.l.google.com
 +.youtube.ae

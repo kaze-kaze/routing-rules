@@ -333,7 +333,7 @@ DOMAIN-SUFFIX	fireworks.ai	upstream/viewer12/overseasai,upstream/viewer12/overse
 DOMAIN-SUFFIX	fliki.ai	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	flow.google	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/v2fly/google-deepmind,upstream/v2fly/google-gemini,upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	flow.google.com	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/v2fly/google-deepmind,upstream/v2fly/google-gemini,upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
-DOMAIN-SUFFIX	g.ai	upstream/sukka/non_ip/ai
+DOMAIN-SUFFIX	g.ai	upstream/sukka/non_ip/ai,upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/v2fly/google-deepmind,upstream/v2fly/google-gemini
 DOMAIN-SUFFIX	gamma.app	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	gateway.ai.cloudflare.com	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn
 DOMAIN-SUFFIX	gcp.databricks.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
@@ -582,6 +582,7 @@ DOMAIN-SUFFIX	turn.livekit.cloud	upstream/v2fly/category-ai-!cn,upstream/v2fly/c
 DOMAIN-SUFFIX	typesafe.ai	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	udify.app	upstream/dler/ai-suite
 DOMAIN-SUFFIX	udio.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
+DOMAIN-SUFFIX	undetectable.ai	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn
 DOMAIN-SUFFIX	us-discoveryengine.googleapis.com	upstream/dler/ai-suite
 DOMAIN-SUFFIX	us-discoveryengine.mtls.googleapis.com	upstream/dler/ai-suite
 DOMAIN-SUFFIX	v0.app	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve

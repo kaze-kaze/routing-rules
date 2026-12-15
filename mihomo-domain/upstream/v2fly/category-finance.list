@@ -1,7 +1,7 @@
 # name: upstream/v2fly/category-finance
 # origin: v2fly:data/category-finance
 # license: MIT
-# rules: 664
+# rules: 667
 edu.tinkoff.ru
 education.tbank.ru
 standchartbank.sc.omtrdc.net
@@ -32,6 +32,7 @@ visor.sberbank.ru
 +.alefbank.com
 +.alfa.me
 +.alfabank.ru
++.alfabank.sale
 +.alfabank.st
 +.alfadirect.ru
 +.ankb.ru
@@ -558,6 +559,7 @@ visor.sberbank.ru
 +.t-j.ru
 +.t-ofp.ru
 +.t-pulse.ru
++.t-static-wv.ru
 +.t-static.ru
 +.t-stekovka.ru
 +.t-tech.dev
@@ -570,6 +572,7 @@ visor.sberbank.ru
 +.tajimabank.co.jp
 +.tatsotsbank.ru
 +.tb-esim.ru
++.tb.ru
 +.tbank-online.com
 +.tbank.ru
 +.tconf.ru

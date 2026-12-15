@@ -1,6 +1,6 @@
 # name: streaming/youtube
 # sources: dler (NONE), v2fly (MIT)
-# rules: 181
+# rules: 182
 yt3.googleusercontent.com
 +.ads.youtube.com
 +.ggpht.cn
@@ -12,6 +12,7 @@ yt3.googleusercontent.com
 +.withyoutube.com
 +.youtu.be
 +.youtube
++.youtube-3rd-party.com
 +.youtube-nocookie.com
 +.youtube-ui.l.google.com
 +.youtube.ae

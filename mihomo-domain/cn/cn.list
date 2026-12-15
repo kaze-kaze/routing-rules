@@ -1,6 +1,6 @@
 # name: cn/cn
 # sources: chinalist (WTFPL), dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
-# rules: 111222
+# rules: 111220
 account-cn.alibabacloud.com
 acg.tv
 ads3-normal-hl.zijieapi.com
@@ -7850,7 +7850,6 @@ ykimg.alicdn.com
 +.9.plus
 +.9.xyz
 +.90.cc
-+.900.la
 +.900.vc
 +.9000wy.com
 +.900112.com
@@ -58065,7 +58064,6 @@ ykimg.alicdn.com
 +.kuaishou-gz.com
 +.kuaishou.cn
 +.kuaishou.com
-+.kuaishou.httpdns.pro
 +.kuaishouapp.com
 +.kuaishouapp.net
 +.kuaishouapps.com

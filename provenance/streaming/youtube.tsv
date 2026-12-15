@@ -9,6 +9,7 @@ DOMAIN-SUFFIX	wide-youtube.l.google.com	upstream/v2fly/youtube
 DOMAIN-SUFFIX	withyoutube.com	upstream/v2fly/youtube
 DOMAIN-SUFFIX	youtu.be	upstream/dler/media/youtube,upstream/v2fly/youtube
 DOMAIN-SUFFIX	youtube	upstream/v2fly/youtube
+DOMAIN-SUFFIX	youtube-3rd-party.com	upstream/v2fly/youtube
 DOMAIN-SUFFIX	youtube-nocookie.com	upstream/dler/media/youtube,upstream/v2fly/youtube
 DOMAIN-SUFFIX	youtube-ui.l.google.com	upstream/dler/media/youtube,upstream/v2fly/youtube
 DOMAIN-SUFFIX	youtube.ae	upstream/dler/media/youtube,upstream/v2fly/youtube

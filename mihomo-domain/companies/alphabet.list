@@ -1,6 +1,6 @@
 # name: companies/alphabet
 # sources: v2fly (MIT)
-# rules: 1141
+# rules: 1144
 2mdn-cn.net
 2mdn.net
 admob-cn.com
@@ -439,6 +439,7 @@ yt3.googleusercontent.com
 +.doubleclick-cn.net
 +.doubleclick.cn
 +.doubleclick.com
++.doubleclick.ne.jp
 +.doubleclick.net
 +.episodic.com
 +.fastlane.ci
@@ -462,6 +463,7 @@ yt3.googleusercontent.com
 +.froogle.com
 +.fuchsia.dev
 +.g-tun.com
++.g.ai
 +.g.cn
 +.g.co
 +.g.dev
@@ -972,6 +974,7 @@ yt3.googleusercontent.com
 +.xplr.co
 +.youtu.be
 +.youtube
++.youtube-3rd-party.com
 +.youtube-nocookie.com
 +.youtube-ui.l.google.com
 +.youtube.ae

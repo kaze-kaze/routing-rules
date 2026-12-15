@@ -1,7 +1,6 @@
 # name: network/aliyun-drive
 # sources: v2fly (MIT)
-# rules: 6
-DOMAIN-SUFFIX,alicloudccp.com
+# rules: 5
 DOMAIN-SUFFIX,alipan.com
 DOMAIN-SUFFIX,aliyundrive.cloud
 DOMAIN-SUFFIX,aliyundrive.com

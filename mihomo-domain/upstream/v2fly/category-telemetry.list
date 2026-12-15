@@ -1,7 +1,7 @@
 # name: upstream/v2fly/category-telemetry
 # origin: v2fly:data/category-telemetry
 # license: MIT
-# rules: 239
+# rules: 241
 analytics-stage.wildberries.ru
 analytics.mobile.yandex.net
 analytics.wildberries.ru
@@ -68,6 +68,7 @@ tracing-http.megamarket.tech
 update.crashlytics.com
 web-analytics.wildberries.ru
 wlog.kuaishou.com
++.51.la
 +.adash-c.m.taobao.com
 +.adash-c.ut.taobao.com
 +.adash-emas.cn-hangzhou.aliyuncs.com
@@ -152,6 +153,7 @@ wlog.kuaishou.com
 +.engagement-static.eu.amplitude.com
 +.extlog.snssdk.com
 +.fclog.baidu.com
++.flurry.com
 +.gs.amplitude.com
 +.gs.eu.amplitude.com
 +.h-adashx.ut.ele.me

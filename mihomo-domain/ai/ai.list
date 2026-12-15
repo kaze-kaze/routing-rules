@@ -1,6 +1,6 @@
 # name: ai/ai
 # sources: dler (NONE), sukka (AGPL-3.0), v2fly (MIT), viewer12 (GPL-2.0)
-# rules: 617
+# rules: 618
 account.jetbrains.com
 accounts.spacex.ai
 ai-gateway.vercel.sh
@@ -585,6 +585,7 @@ workos.imgix.net
 +.typesafe.ai
 +.udify.app
 +.udio.com
++.undetectable.ai
 +.us-discoveryengine.googleapis.com
 +.us-discoveryengine.mtls.googleapis.com
 +.v0.app

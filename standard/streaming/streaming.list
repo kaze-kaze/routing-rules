@@ -1,7 +1,7 @@
 # name: streaming/streaming
 # layer: bundle
 # sources: dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
-# rules: 1978
+# rules: 1980
 DOMAIN,44wilhpljf.execute-api.ap-southeast-1.amazonaws.com
 DOMAIN,4gtvfreepcvod-cds.cdn.hinet.net
 DOMAIN,abematv.akamaized.net
@@ -1009,6 +1009,7 @@ DOMAIN-SUFFIX,hibiki-cast.jp
 DOMAIN-SUFFIX,hidive.com
 DOMAIN-SUFFIX,hikosen.co.jp
 DOMAIN-SUFFIX,himalaya.com
+DOMAIN-SUFFIX,hjholdings.jp
 DOMAIN-SUFFIX,hobbigame.com
 DOMAIN-SUFFIX,homebox.com
 DOMAIN-SUFFIX,homeboxoffice.com
@@ -1668,6 +1669,7 @@ DOMAIN-SUFFIX,yorozoonews.jp
 DOMAIN-SUFFIX,yourfantasybeginsnow.com
 DOMAIN-SUFFIX,youtu.be
 DOMAIN-SUFFIX,youtube
+DOMAIN-SUFFIX,youtube-3rd-party.com
 DOMAIN-SUFFIX,youtube-nocookie.com
 DOMAIN-SUFFIX,youtube-ui.l.google.com
 DOMAIN-SUFFIX,youtube.ae

@@ -1,7 +1,7 @@
 # name: upstream/v2fly/geolocation-!cn@cn
 # origin: v2fly:data/geolocation-!cn@cn
 # license: MIT
-# rules: 1120
+# rules: 1121
 DOMAIN,2mdn-cn.net
 DOMAIN,2mdn.net
 DOMAIN,a1.mzstatic.com
@@ -1122,3 +1122,4 @@ DOMAIN-SUFFIX,yandex-ad.cn
 DOMAIN-SUFFIX,yeshen.com
 DOMAIN-SUFFIX,yostar.cn
 DOMAIN-SUFFIX,z.cn
+DOMAIN-SUFFIX,zh.okaapps.com

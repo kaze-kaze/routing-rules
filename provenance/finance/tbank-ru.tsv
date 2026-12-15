@@ -72,6 +72,7 @@ DOMAIN-SUFFIX	t-investlab.ru	upstream/v2fly/tbank-ru
 DOMAIN-SUFFIX	t-j.ru	upstream/v2fly/tbank-ru
 DOMAIN-SUFFIX	t-ofp.ru	upstream/v2fly/tbank-ru
 DOMAIN-SUFFIX	t-pulse.ru	upstream/v2fly/tbank-ru
+DOMAIN-SUFFIX	t-static-wv.ru	upstream/v2fly/tbank-ru
 DOMAIN-SUFFIX	t-static.ru	upstream/v2fly/tbank-ru
 DOMAIN-SUFFIX	t-stekovka.ru	upstream/v2fly/tbank-ru
 DOMAIN-SUFFIX	t-tech.dev	upstream/v2fly/tbank-ru
@@ -81,6 +82,7 @@ DOMAIN-SUFFIX	t-technologies.ru	upstream/v2fly/tbank-ru
 DOMAIN-SUFFIX	t-tolk.ru	upstream/v2fly/tbank-ru
 DOMAIN-SUFFIX	t.finance	upstream/v2fly/tbank-ru
 DOMAIN-SUFFIX	tb-esim.ru	upstream/v2fly/tbank-ru
+DOMAIN-SUFFIX	tb.ru	upstream/v2fly/tbank-ru
 DOMAIN-SUFFIX	tbank-online.com	upstream/v2fly/tbank-ru
 DOMAIN-SUFFIX	tbank.ru	upstream/v2fly/tbank-ru
 DOMAIN-SUFFIX	tconf.ru	upstream/v2fly/tbank-ru

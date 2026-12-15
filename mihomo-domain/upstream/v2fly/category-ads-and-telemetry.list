@@ -1,7 +1,7 @@
 # name: upstream/v2fly/category-ads-and-telemetry
 # origin: v2fly:data/category-ads-and-telemetry
 # license: MIT
-# rules: 898
+# rules: 899
 1l-hit.mail.ru
 1l-hit.vkplay.ru
 ad-channel.diwodiwo.xyz
@@ -465,7 +465,6 @@ xray.mail.ru
 +.cxhub.ru
 +.da.hunantv.com
 +.da.mgtv.com
-+.data.flurry.com
 +.data.microsoft.com
 +.data.mistat.india.xiaomi.com
 +.data.mistat.intl.xiaomi.com
@@ -484,6 +483,7 @@ xray.mail.ru
 +.doubleclick-cn.net
 +.doubleclick.cn
 +.doubleclick.com
++.doubleclick.ne.jp
 +.doubleclick.net
 +.drmcmm.baidu.com
 +.dt.dbankcloud.ru
@@ -518,6 +518,7 @@ xray.mail.ru
 +.fcmatch.google.com
 +.fenxi.360.cn
 +.fenxi.com
++.flurry.com
 +.fourier.taobao.com
 +.fout.jp
 +.fpb.sohu.com

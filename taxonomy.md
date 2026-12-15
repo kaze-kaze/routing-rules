@@ -36,7 +36,7 @@
 
 ### ai/ai
 
-规则 1485 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）、viewer12（GPL-2.0）
+规则 1486 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）、viewer12（GPL-2.0）
 
 - upstream/dler/ai-suite
 - upstream/sukka/ip/ai
@@ -67,7 +67,7 @@
 
 ### cn/cn
 
-规则 111241 条；来源：chinalist（WTFPL）、dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
+规则 111239 条；来源：chinalist（WTFPL）、dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
 
 - upstream/chinalist/accelerated-domains.china
 - upstream/dler/domestic
@@ -134,7 +134,7 @@
 
 ### finance/finance
 
-规则 1539 条；来源：dler（NONE）、v2fly（MIT）
+规则 1542 条；来源：dler（NONE）、v2fly（MIT）
 
 - upstream/v2fly/category-bank-jp
 - upstream/v2fly/category-bank-mm
@@ -168,7 +168,7 @@
 
 ### geoip/cn
 
-规则 10082 条；来源：chnroutes2（CC-BY-SA-4.0）、dler（NONE）、gaoyifan（MIT）、sukka（CC-BY-SA-2.0）
+规则 10126 条；来源：chnroutes2（CC-BY-SA-4.0）、dler（NONE）、gaoyifan（MIT）、sukka（CC-BY-SA-2.0）
 
 - upstream/chnroutes2/chnroutes
 - upstream/dler/domestic-ips
@@ -228,7 +228,7 @@
 
 ### network/netdisk-cn
 
-规则 91 条；来源：v2fly（MIT）
+规则 90 条；来源：v2fly（MIT）
 
 - upstream/v2fly/category-netdisk-cn
 
@@ -279,7 +279,7 @@
 
 ### proxy/proxy
 
-规则 27083 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
+规则 27090 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
 
 - upstream/dler/proxy
 - upstream/sukka/non_ip/global
@@ -331,7 +331,7 @@
 
 ### streaming/streaming
 
-规则 1978 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
+规则 1980 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
 
 - news/bbc
 - news/fox
@@ -390,7 +390,7 @@
 
 ### streaming/streaming-us
 
-规则 52 条；来源：sukka（AGPL-3.0）
+规则 49 条；来源：sukka（AGPL-3.0）
 
 - upstream/sukka/ip/stream_us
 - upstream/sukka/non_ip/stream_us

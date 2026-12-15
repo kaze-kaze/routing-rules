@@ -1,7 +1,7 @@
 # name: upstream/sukka/non_ip/stream
 # origin: sukka:List/non_ip/stream.conf
 # license: AGPL-3.0
-# rules: 259
+# rules: 262
 44wilhpljf.execute-api.ap-southeast-1.amazonaws.com
 4gtvfreepcvod-cds.cdn.hinet.net
 7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
@@ -128,6 +128,7 @@ youtubei.googleapis.com
 +.foxdcg.com
 +.foxplus.com
 +.googlevideo.com
++.happyon.jp
 +.hayabusa.dev
 +.hayabusa.io
 +.hayabusa.media
@@ -144,7 +145,9 @@ youtubei.googleapis.com
 +.hbomaxcdn.com
 +.hbonow.com
 +.himalaya.com
++.hjholdings.jp
 +.hulu.com
++.hulu.jp
 +.hulu.tv
 +.hulu.us
 +.huluim.com

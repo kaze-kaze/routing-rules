@@ -1,7 +1,7 @@
 # name: upstream/v2fly/cn
 # origin: v2fly:data/cn
 # license: MIT
-# rules: 8689
+# rules: 8687
 account-cn.alibabacloud.com
 ads3-normal-hl.zijieapi.com
 ads3-normal.zijieapi.com
@@ -505,7 +505,6 @@ ykimg.alicdn.com
 +.8m2.net
 +.8n82b.cn
 +.8uri.cn
-+.900.la
 +.900cha.com
 +.91.com
 +.917.com
@@ -4716,7 +4715,6 @@ ykimg.alicdn.com
 +.kuailepipixia.com
 +.kuaishou.cn
 +.kuaishou.com
-+.kuaishou.httpdns.pro
 +.kuaishouapps.com
 +.kuaishoupay.com
 +.kuaishouzt.com
