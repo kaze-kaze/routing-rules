@@ -18387,6 +18387,7 @@ DOMAIN-SUFFIX	opal.google.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	openai.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	openai.com.cdn.cloudflare.net	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	openai.org	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	openaifoundation.org	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	openaimerge.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	openamt.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	openapiplatform.com	upstream/v2fly/geolocation-!cn
@@ -22603,6 +22604,7 @@ DOMAIN-SUFFIX	t.finance	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	t.me	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	t2.ru	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	t66y.com	upstream/dler/proxy,upstream/sukka/non_ip/global,upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	tabbit.ai	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	tablesgenerator.com	upstream/dler/proxy
 DOMAIN-SUFFIX	taboola.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	tabooporn.tv	upstream/v2fly/geolocation-!cn

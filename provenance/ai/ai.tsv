@@ -474,6 +474,7 @@ DOMAIN-SUFFIX	openai.com.cdn.cloudflare.net	upstream/v2fly/category-ai-!cn,upstr
 DOMAIN-SUFFIX	openai.org	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/v2fly/openai
 DOMAIN-SUFFIX	openaiapi-site.azureedge.net	upstream/viewer12/overseasai,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	openaicom.imgix.net	upstream/viewer12/overseasai,upstream/viewer12/overseasai_resolve
+DOMAIN-SUFFIX	openaifoundation.org	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/v2fly/openai
 DOMAIN-SUFFIX	openaimerge.com	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/v2fly/openai
 DOMAIN-SUFFIX	openart.ai	upstream/dler/ai-suite,upstream/sukka/non_ip/ai,upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	openclaw.ai	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
@@ -562,6 +563,7 @@ DOMAIN-SUFFIX	supermaven.com	upstream/viewer12/overseasai,upstream/viewer12/over
 DOMAIN-SUFFIX	sweep.dev	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	synthesia.io	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	syntx.ai	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn
+DOMAIN-SUFFIX	tabbit.ai	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn
 DOMAIN-SUFFIX	tabbyml.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	tabnine.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	talkai.info	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve

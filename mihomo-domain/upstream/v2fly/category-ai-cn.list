@@ -1,7 +1,7 @@
 # name: upstream/v2fly/category-ai-cn
 # origin: v2fly:data/category-ai-cn
 # license: MIT
-# rules: 131
+# rules: 133
 ai.zhaomi.cn
 cueme-api.quark.cn
 +.ai-indeed.com
@@ -10,6 +10,7 @@ cueme-api.quark.cn
 +.antaq.com
 +.aorizon.cn
 +.api-building.fun
++.appmiaoda.com
 +.askdiandian.com
 +.baichuan-ai.com
 +.bigmodel.cn
@@ -108,6 +109,7 @@ cueme-api.quark.cn
 +.shunjing.xin
 +.skillhub.cn
 +.sleeplesshorizon.cn
++.tabbit.com
 +.tapnow.top
 +.tcwqqdy.guru
 +.tiangong.cn

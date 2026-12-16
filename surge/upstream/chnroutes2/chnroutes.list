@@ -1,7 +1,7 @@
 # name: upstream/chnroutes2/chnroutes
 # origin: chnroutes2:chnroutes.txt
 # license: CC-BY-SA-4.0
-# rules: 3850
+# rules: 3849
 IP-CIDR,1.1.8.0/24
 IP-CIDR,1.116.0.0/15
 IP-CIDR,1.119.0.0/17
@@ -287,7 +287,6 @@ IP-CIDR,103.196.64.0/24
 IP-CIDR,103.196.88.0/21
 IP-CIDR,103.197.228.0/22
 IP-CIDR,103.198.124.0/22
-IP-CIDR,103.198.60.0/22
 IP-CIDR,103.2.108.0/22
 IP-CIDR,103.2.208.0/22
 IP-CIDR,103.20.112.0/22

@@ -1,7 +1,7 @@
 # name: upstream/v2fly/category-dev-cn
 # origin: v2fly:data/category-dev-cn
 # license: MIT
-# rules: 148
+# rules: 149
 DOMAIN,p1-juejin.byteimg.com
 DOMAIN,p2-juejin.byteimg.com
 DOMAIN,p3-juejin.byteimg.com
@@ -93,6 +93,7 @@ DOMAIN-SUFFIX,kaihong.com
 DOMAIN-SUFFIX,linglong.space
 DOMAIN-SUFFIX,linyaps.org.cn
 DOMAIN-SUFFIX,mindspore.cn
+DOMAIN-SUFFIX,moark.com
 DOMAIN-SUFFIX,mysxl.cn
 DOMAIN-SUFFIX,nnthink.com
 DOMAIN-SUFFIX,oend.net

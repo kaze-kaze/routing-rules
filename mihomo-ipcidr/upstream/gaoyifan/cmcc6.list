@@ -1,7 +1,7 @@
 # name: upstream/gaoyifan/cmcc6
 # origin: gaoyifan:cmcc6.txt
 # license: MIT
-# rules: 158
+# rules: 159
 2001:dc7:3::/48
 2001:dc7:fffb::/48
 2400:9020:f012::/47
@@ -10,6 +10,7 @@
 2400:a860:2::/47
 2400:a860:4::/46
 2400:a860:8::/47
+2400:a860:a::/48
 2400:ae00:1981::/48
 2400:ee00:ffec::/46
 2400:ee00:fff0::/44

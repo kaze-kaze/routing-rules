@@ -22,6 +22,7 @@ DOMAIN-SUFFIX	oaiusercontent.com	upstream/v2fly/openai
 DOMAIN-SUFFIX	openai.com	upstream/v2fly/openai
 DOMAIN-SUFFIX	openai.com.cdn.cloudflare.net	upstream/v2fly/openai
 DOMAIN-SUFFIX	openai.org	upstream/v2fly/openai
+DOMAIN-SUFFIX	openaifoundation.org	upstream/v2fly/openai
 DOMAIN-SUFFIX	openaimerge.com	upstream/v2fly/openai
 DOMAIN-SUFFIX	searchgpt.com	upstream/v2fly/openai
 DOMAIN-SUFFIX	sora.com	upstream/v2fly/openai

@@ -1,7 +1,8 @@
 # name: dev/oschina
 # sources: v2fly (MIT)
-# rules: 4
+# rules: 5
 +.gitee.com
 +.gitee.io
 +.giteeusercontent.com
++.moark.com
 +.oschina.net

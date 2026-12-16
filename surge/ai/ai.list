@@ -1,6 +1,6 @@
 # name: ai/ai
 # sources: dler (NONE), sukka (AGPL-3.0), v2fly (MIT), viewer12 (GPL-2.0)
-# rules: 1485
+# rules: 1487
 DOMAIN,account.jetbrains.com
 DOMAIN,accounts.spacex.ai
 DOMAIN,ai-gateway.vercel.sh
@@ -477,6 +477,7 @@ DOMAIN-SUFFIX,openai.com.cdn.cloudflare.net
 DOMAIN-SUFFIX,openai.org
 DOMAIN-SUFFIX,openaiapi-site.azureedge.net
 DOMAIN-SUFFIX,openaicom.imgix.net
+DOMAIN-SUFFIX,openaifoundation.org
 DOMAIN-SUFFIX,openaimerge.com
 DOMAIN-SUFFIX,openart.ai
 DOMAIN-SUFFIX,openclaw.ai
@@ -565,6 +566,7 @@ DOMAIN-SUFFIX,supermaven.com
 DOMAIN-SUFFIX,sweep.dev
 DOMAIN-SUFFIX,synthesia.io
 DOMAIN-SUFFIX,syntx.ai
+DOMAIN-SUFFIX,tabbit.ai
 DOMAIN-SUFFIX,tabbyml.com
 DOMAIN-SUFFIX,tabnine.com
 DOMAIN-SUFFIX,talkai.info

@@ -1,7 +1,7 @@
 # name: proxy/proxy
 # layer: bundle
 # sources: dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
-# rules: 27095
+# rules: 27097
 DOMAIN,1l-hit.mail.ru
 DOMAIN,1l-hit.vkplay.ru
 DOMAIN,1password.drift.click
@@ -18391,6 +18391,7 @@ DOMAIN-SUFFIX,opal.google.com
 DOMAIN-SUFFIX,openai.com
 DOMAIN-SUFFIX,openai.com.cdn.cloudflare.net
 DOMAIN-SUFFIX,openai.org
+DOMAIN-SUFFIX,openaifoundation.org
 DOMAIN-SUFFIX,openaimerge.com
 DOMAIN-SUFFIX,openamt.com
 DOMAIN-SUFFIX,openapiplatform.com
@@ -22607,6 +22608,7 @@ DOMAIN-SUFFIX,t.finance
 DOMAIN-SUFFIX,t.me
 DOMAIN-SUFFIX,t2.ru
 DOMAIN-SUFFIX,t66y.com
+DOMAIN-SUFFIX,tabbit.ai
 DOMAIN-SUFFIX,tablesgenerator.com
 DOMAIN-SUFFIX,taboola.com
 DOMAIN-SUFFIX,tabooporn.tv

@@ -1,10 +1,11 @@
 # name: upstream/v2fly/category-ip-geo-detect
 # origin: v2fly:data/category-ip-geo-detect
 # license: MIT
-# rules: 1704
+# rules: 1705
 2ip.kamensky-lab.ru
 2ip.telecom24.link
 am.i.mullvad.net
+api.beacondb.net
 check.torproject.org
 checkip.amazonaws.com
 checkip.dns.he.net

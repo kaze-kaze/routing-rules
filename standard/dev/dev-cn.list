@@ -1,7 +1,7 @@
 # name: dev/dev-cn
 # layer: bundle
 # sources: v2fly (MIT)
-# rules: 154
+# rules: 155
 DOMAIN,p1-juejin.byteimg.com
 DOMAIN,p2-juejin.byteimg.com
 DOMAIN,p3-juejin.byteimg.com
@@ -95,6 +95,7 @@ DOMAIN-SUFFIX,kaihong.com
 DOMAIN-SUFFIX,linglong.space
 DOMAIN-SUFFIX,linyaps.org.cn
 DOMAIN-SUFFIX,mindspore.cn
+DOMAIN-SUFFIX,moark.com
 DOMAIN-SUFFIX,mysxl.cn
 DOMAIN-SUFFIX,newcoder.com
 DOMAIN-SUFFIX,nnthink.com

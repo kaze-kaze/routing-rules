@@ -2,10 +2,11 @@
 # layer: upstream
 # origin: v2fly:data/category-ip-geo-detect
 # license: MIT
-# rules: 1704
+# rules: 1705
 DOMAIN,2ip.kamensky-lab.ru
 DOMAIN,2ip.telecom24.link
 DOMAIN,am.i.mullvad.net
+DOMAIN,api.beacondb.net
 DOMAIN,check.torproject.org
 DOMAIN,checkip.amazonaws.com
 DOMAIN,checkip.dns.he.net

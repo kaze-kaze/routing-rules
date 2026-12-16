@@ -91,6 +91,7 @@ DOMAIN-SUFFIX	kaihong.com	upstream/v2fly/category-dev-cn
 DOMAIN-SUFFIX	linglong.space	upstream/v2fly/category-dev-cn,upstream/v2fly/deepin
 DOMAIN-SUFFIX	linyaps.org.cn	upstream/v2fly/category-dev-cn,upstream/v2fly/deepin
 DOMAIN-SUFFIX	mindspore.cn	upstream/v2fly/category-dev-cn,upstream/v2fly/huawei-dev
+DOMAIN-SUFFIX	moark.com	upstream/v2fly/category-dev-cn,upstream/v2fly/gitee,upstream/v2fly/oschina
 DOMAIN-SUFFIX	mysxl.cn	upstream/v2fly/category-dev-cn,upstream/v2fly/sxl
 DOMAIN-SUFFIX	newcoder.com	upstream/v2fly/nowcoder
 DOMAIN-SUFFIX	nnthink.com	upstream/v2fly/aixcoder,upstream/v2fly/category-dev-cn

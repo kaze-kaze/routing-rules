@@ -1,6 +1,6 @@
 # name: proxy/proxy
 # sources: dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
-# rules: 26868
+# rules: 26870
 1l-hit.mail.ru
 1l-hit.vkplay.ru
 1password.drift.click
@@ -18390,6 +18390,7 @@ zftksc.launches.appsflyersdk.com
 +.openai.com
 +.openai.com.cdn.cloudflare.net
 +.openai.org
++.openaifoundation.org
 +.openaimerge.com
 +.openamt.com
 +.openapiplatform.com
@@ -22606,6 +22607,7 @@ zftksc.launches.appsflyersdk.com
 +.t.me
 +.t2.ru
 +.t66y.com
++.tabbit.ai
 +.tablesgenerator.com
 +.taboola.com
 +.tabooporn.tv

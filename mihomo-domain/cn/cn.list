@@ -1,6 +1,6 @@
 # name: cn/cn
 # sources: chinalist (WTFPL), dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
-# rules: 111176
+# rules: 111112
 account-cn.alibabacloud.com
 acg.tv
 ads3-normal-hl.zijieapi.com
@@ -967,7 +967,6 @@ ykimg.alicdn.com
 +.0bqa9826122.xin
 +.0bw82f20390.xin
 +.0bxed90150.xin
-+.0c3bjz070.xin
 +.0car0.com
 +.0cname.com
 +.0cokid18352.xin
@@ -1038,7 +1037,6 @@ ykimg.alicdn.com
 +.0olgbi04133.xin
 +.0oo70c26213.xin
 +.0p.ink
-+.0p21iz0729.xin
 +.0p4ips24224.xin
 +.0plpxp1898.xin
 +.0poho720169.xin
@@ -2868,7 +2866,6 @@ ykimg.alicdn.com
 +.233.com
 +.2330.com
 +.233000.com
-+.23356.com
 +.233863.com
 +.2339.com
 +.233leyuan.com
@@ -6641,7 +6638,6 @@ ykimg.alicdn.com
 +.6888.tv
 +.688dns.com
 +.688wz.net
-+.68955.com
 +.68apk.com
 +.68bbq.com
 +.68china.net
@@ -9285,7 +9281,6 @@ ykimg.alicdn.com
 +.admile.xyz
 +.admin04.com
 +.admin10000.com
-+.admin345.com
 +.admin5.com
 +.admin5.net
 +.admin6.com
@@ -16013,7 +16008,6 @@ ykimg.alicdn.com
 +.blendercn.org
 +.blessedbin.com
 +.blestech.com
-+.blgxhn.com
 +.blhdazhe.com
 +.bliao.com
 +.blibao.com
@@ -17228,7 +17222,6 @@ ykimg.alicdn.com
 +.bymygf.com
 +.bymz.net
 +.bynesyy.com
-+.bynezyy.com
 +.bynmc.com
 +.bynonco.com
 +.bynrnews.com
@@ -18350,7 +18343,6 @@ ykimg.alicdn.com
 +.cchfound.org
 +.cchlgame.com
 +.cchorse.com
-+.cchorse.net
 +.cchoubo.com
 +.cchpu.com
 +.cchytech.com
@@ -24207,7 +24199,6 @@ ykimg.alicdn.com
 +.cootek.com
 +.cootekos.com
 +.cootekservice.com
-+.coovee.com
 +.coovee.net
 +.cooyun.com
 +.cop.cdnetworks.com
@@ -25694,7 +25685,6 @@ ykimg.alicdn.com
 +.ctiot.info
 +.ctis-cn.com
 +.ctjin.com
-+.ctjituan.com
 +.ctjl.net
 +.ctjsoft.com
 +.ctjy9999.com
@@ -26190,7 +26180,6 @@ ykimg.alicdn.com
 +.cyyself.name
 +.cyyvip.com
 +.cyzl.com
-+.cyzm.net
 +.cyzone.cn
 +.cyzs97.com
 +.cyzwb.com
@@ -26320,7 +26309,6 @@ ykimg.alicdn.com
 +.czxiu.com
 +.czxixi.com
 +.czxixigu.com
-+.czxr.net
 +.czxthmls.com
 +.czxxw.com
 +.czxy.com
@@ -26429,7 +26417,6 @@ ykimg.alicdn.com
 +.daba.com
 +.dabaicai.com
 +.dabaicai.org
-+.dabaidaojia.com
 +.dabaise.com
 +.dabangong.com
 +.dabangsoft.com
@@ -28262,7 +28249,6 @@ ykimg.alicdn.com
 +.diaoyuwang.com
 +.diaoyuweng.com
 +.diary365.net
-+.diaxue.com
 +.dibaifang.com
 +.dibang18.com
 +.dibaotong.com
@@ -28721,7 +28707,6 @@ ykimg.alicdn.com
 +.dkmol.net
 +.dkntgc.com
 +.dksgames.com
-+.dkskcloud.com
 +.dktzjt.com
 +.dku51.com
 +.dky.cc
@@ -28985,7 +28970,6 @@ ykimg.alicdn.com
 +.dnsgtm.com
 +.dnsgulf.net
 +.dnsh6666.com
-+.dnsidentity.com
 +.dnsinside.net
 +.dnsip.com
 +.dnsip.net
@@ -29446,7 +29430,6 @@ ykimg.alicdn.com
 +.douco.com
 +.doudang.com
 +.doudehui.com
-+.doudeke.com
 +.doudier.com
 +.douding.cn
 +.doudou.com
@@ -35073,7 +35056,6 @@ ykimg.alicdn.com
 +.fudanpress.com
 +.fudayiyao.com
 +.fudian-bank.com
-+.fudongdong.com
 +.fudu167.com
 +.fudubao.com
 +.fuduwang.com
@@ -35104,7 +35086,6 @@ ykimg.alicdn.com
 +.fuiou.com
 +.fuioupay.com
 +.fujfu.com
-+.fujiabin.com
 +.fujianbenz.com
 +.fujiangames.com
 +.fujianrc.com
@@ -35682,7 +35663,6 @@ ykimg.alicdn.com
 +.gaiamount.com
 +.gaiaworkforce.com
 +.gaibar.com
-+.gaibieshu.net
 +.gaicas.com
 +.gainchip.com
 +.gainda.net
@@ -35916,6 +35896,7 @@ ykimg.alicdn.com
 +.gaode.com
 +.gaodilicai.com
 +.gaodimed.com
++.gaoding.art
 +.gaoding.com
 +.gaoduan.cc
 +.gaoduguoji.com
@@ -37783,7 +37764,6 @@ ykimg.alicdn.com
 +.gneec4.com
 +.gneec5.com
 +.gneec7.com
-+.gneedu.com
 +.gneens.com
 +.gnehr.com
 +.gnete.com
@@ -39436,7 +39416,6 @@ ykimg.alicdn.com
 +.gxasjn.com
 +.gxawjmy.com
 +.gxaxjy.com
-+.gxaxpc.com
 +.gxb.io
 +.gxbaichen.com
 +.gxbaidu.net
@@ -39581,7 +39560,6 @@ ykimg.alicdn.com
 +.gxdake.com
 +.gxdanbao.com
 +.gxdangan.com
-+.gxdanzo.com
 +.gxdaos.com
 +.gxdaosheng.com
 +.gxdbdl.com
@@ -39669,7 +39647,6 @@ ykimg.alicdn.com
 +.gxfcq.com
 +.gxfcw.com
 +.gxfengjie.com
-+.gxfenglei.com
 +.gxfengxingjq.com
 +.gxffjt.com
 +.gxfhjs.com
@@ -39880,7 +39857,6 @@ ykimg.alicdn.com
 +.gxhhzsjt.com
 +.gxhigreen.com
 +.gxhis.net
-+.gxhjbw.com
 +.gxhjjt.net
 +.gxhjky.com
 +.gxhjwy.com
@@ -40165,7 +40141,6 @@ ykimg.alicdn.com
 +.gxkqjt.com
 +.gxkqty.com
 +.gxkrqz.com
-+.gxkrui.com
 +.gxkrx.com
 +.gxkrzc.com
 +.gxksdl.com
@@ -40371,7 +40346,6 @@ ykimg.alicdn.com
 +.gxnnjqgg.com
 +.gxnnkfzx.com
 +.gxnnlyd.com
-+.gxnnmudz.com
 +.gxnnncp.com
 +.gxnnsdyy.com
 +.gxnnsy.com
@@ -40517,7 +40491,6 @@ ykimg.alicdn.com
 +.gxsbcj.com
 +.gxsbfdc.com
 +.gxsbzz.com
-+.gxsc88.com
 +.gxscbxg.com
 +.gxsccl.com
 +.gxscjx.com
@@ -41132,7 +41105,6 @@ ykimg.alicdn.com
 +.gyzfbz.net
 +.gyzhtc.com
 +.gyzq.com.cn
-+.gz-begreen.com
 +.gz-best.com
 +.gz-chantou.com
 +.gz-chengkao.com
@@ -41541,7 +41513,6 @@ ykimg.alicdn.com
 +.gzshiran.com
 +.gzshisan.com
 +.gzshuangbao.com
-+.gzshuimh.com
 +.gzshujuhui.com
 +.gzshyk.com
 +.gzsiyuan.com
@@ -41578,7 +41549,6 @@ ykimg.alicdn.com
 +.gzsxds.com
 +.gzsyyxh.com
 +.gzszfgjj.com
-+.gzszgas.com
 +.gzszgyjt.com
 +.gzszjl.com
 +.gzszsj.com
@@ -41786,7 +41756,6 @@ ykimg.alicdn.com
 +.h5designer.com
 +.h5ds.com
 +.h5eco.com
-+.h5faner.com
 +.h5gamecdn.club
 +.h5gd.com
 +.h5gdsvip.com
@@ -42336,7 +42305,6 @@ ykimg.alicdn.com
 +.hans-ad.com
 +.hanschen.site
 +.hansenexpo.com
-+.hansetile.com
 +.hanshinkiki-xuzhou.com
 +.hansholdings.com
 +.hanshow.com
@@ -42350,7 +42318,6 @@ ykimg.alicdn.com
 +.hanspub.org
 +.hansrobot.com
 +.hanstong.com
-+.hansuku.com
 +.hansunic.com
 +.hanswine.net
 +.hantang59.com
@@ -43972,7 +43939,6 @@ ykimg.alicdn.com
 +.herocoming.com
 +.heroesports.com
 +.herogame.com
-+.herohr.net
 +.heroic-ltd.com
 +.heroje.com
 +.heroone.com
@@ -44156,7 +44122,6 @@ ykimg.alicdn.com
 +.hfjtjt.com
 +.hfjzzsxh.com
 +.hfkeheng.com
-+.hfkenfan.com
 +.hfkjsd.com
 +.hfkktt.com
 +.hfksmdl.com
@@ -46093,7 +46058,6 @@ ykimg.alicdn.com
 +.hr10000.com
 +.hr135.com
 +.hr2002.com
-+.hr2003.com
 +.hr2trainer.com
 +.hr33.com
 +.hr369.com
@@ -50978,7 +50942,6 @@ ykimg.alicdn.com
 +.ismartgo.com
 +.ismarthealth.com
 +.ismartware.com
-+.ismdeep.com
 +.isme.pub
 +.ismisv.com
 +.isms-o.api.my7v.com
@@ -52325,7 +52288,6 @@ ykimg.alicdn.com
 +.jiabaoyuanlin.com
 +.jiabasha.com
 +.jiaben.com
-+.jiaboojc.com
 +.jiacaitc.com
 +.jiachangshichutieqi.com
 +.jiacheng88.com
@@ -52341,7 +52303,6 @@ ykimg.alicdn.com
 +.jiafenqi.com
 +.jiafu68.com
 +.jiafuda.com
-+.jiagela.com
 +.jiagle.com
 +.jiagoo.com
 +.jiagoo.net
@@ -54566,7 +54527,6 @@ ykimg.alicdn.com
 +.jqwwq.com
 +.jqyljt.com
 +.jqyou.com
-+.jqzhuangshi.com
 +.jqzjop.com
 +.jqzplat.com
 +.jqzw.com
@@ -58995,7 +58955,6 @@ ykimg.alicdn.com
 +.lashou.com
 +.lasji.net
 +.lasmasas.com
-+.last2win.com
 +.lastdream.net
 +.lastline.tech
 +.lategege.com
@@ -61093,7 +61052,6 @@ ykimg.alicdn.com
 +.llrj.net
 +.llrsz.com
 +.lls.moe
-+.lls11100ko.com
 +.llsapp.com
 +.llscdn.com
 +.llskjt.com
@@ -62488,7 +62446,6 @@ ykimg.alicdn.com
 +.lyjksw.com
 +.lyjob.net
 +.lyjunshi.com
-+.lyjwatch.com
 +.lyjy.net
 +.lyjyfw.net
 +.lyjyjt.com
@@ -62752,7 +62709,6 @@ ykimg.alicdn.com
 +.lzxqsmwl.com
 +.lzxqswjt.com
 +.lzxrmtzx.com
-+.lzxrmyy.com
 +.lzxy.com
 +.lzyd.com
 +.lzydby.com
@@ -63973,7 +63929,6 @@ ykimg.alicdn.com
 +.meih5.net
 +.meiheups.com
 +.meihouyun.com
-+.meihu99.com
 +.meihua.info
 +.meihuainfo.com
 +.meihuapacking.com
@@ -65004,7 +64959,6 @@ ykimg.alicdn.com
 +.minieye.cc
 +.minieye.tech
 +.minigame.com
-+.minigameam.com
 +.minigui.com
 +.minigui.org
 +.minihaowan.com
@@ -68797,7 +68751,6 @@ ykimg.alicdn.com
 +.nnhcszc.com
 +.nnhengfu.com
 +.nnhh8.com
-+.nnhhhbgs.com
 +.nnhkdz.com
 +.nnhlgx.com
 +.nnhltz.com
@@ -69315,7 +69268,6 @@ ykimg.alicdn.com
 +.nswzs.com
 +.nsxdns.com
 +.nsxdns.net
-+.nsxww.com
 +.nsydt.com
 +.nsynu.com
 +.nszmz.com
@@ -69641,7 +69593,6 @@ ykimg.alicdn.com
 +.o6s.net
 +.o7h.net
 +.o7mu8.cn
-+.o8u3n4q7fe.com
 +.oa025.com
 +.oa0351.com
 +.oa7day.com
@@ -69883,7 +69834,6 @@ ykimg.alicdn.com
 +.ok165.com
 +.ok168.com
 +.ok183.com
-+.ok202.cc
 +.ok206.com
 +.ok3w.net
 +.ok619.com
@@ -70961,6 +70911,7 @@ ykimg.alicdn.com
 +.panasonic-door.com
 +.panawincn.com
 +.panbrake.com
++.pancares.com
 +.panchinasports.com
 +.panchip.com
 +.panchuang.net
@@ -72478,7 +72429,6 @@ ykimg.alicdn.com
 +.poxiaowy.com
 +.poxiaoxinxi.com
 +.poyang.com
-+.pozou.com
 +.pp.cc
 +.pp.cn
 +.pp100.com
@@ -75828,6 +75778,7 @@ ykimg.alicdn.com
 +.radissoncollection-wuxi.com
 +.radius-america.com
 +.radleybagssaleuk.org
++.radnova.com
 +.rafflesmedicalchina.com
 +.ragdgs.com
 +.rahisystems-cn.com
@@ -77094,7 +77045,6 @@ ykimg.alicdn.com
 +.rtfund.com
 +.rtfzfl.com
 +.rthpc.com
-+.rtjxssj.com
 +.rtmap.com
 +.rtmobi.cc
 +.rtprc.org
@@ -80285,7 +80235,6 @@ ykimg.alicdn.com
 +.shenhuachina.com
 +.shenhudong.com
 +.sheniaoren.com
-+.sheniaorenw.com
 +.shenjianggroup.com
 +.shenjiangyy.com
 +.shenjing.com
@@ -86297,6 +86246,7 @@ ykimg.alicdn.com
 +.taaas.org
 +.taagoo.com
 +.tabalt.net
++.tabbit.com
 +.tabbitbrowser.com
 +.tableauxmly.com
 +.tabuzhe.com
@@ -90901,7 +90851,6 @@ ykimg.alicdn.com
 +.ucloudstack.net
 +.ucloudstor.com
 +.ucloudufile.com
-+.ucmmine.com
 +.ucnaming.cn
 +.ucnaming.com
 +.ucnaming.info
@@ -93012,7 +92961,6 @@ ykimg.alicdn.com
 +.vzhang.net
 +.vzhifu.net
 +.vzhou.net
-+.vzhuanba.com
 +.vzhuji.com
 +.vzhuo.com
 +.vzhushou.com
@@ -93323,7 +93271,6 @@ ykimg.alicdn.com
 +.wangmtd.asia
 +.wangniuwms.com
 +.wangonglue.com
-+.wangpeiaiot.com
 +.wangpiao.com
 +.wangpiao.net
 +.wangqc.com
@@ -95458,7 +95405,6 @@ ykimg.alicdn.com
 +.wiscargo.com
 +.wischina.org
 +.wisder.net
-+.wisdoing.com
 +.wisdom-braun.com
 +.wisdomcmmi.com
 +.wisdomep.com
@@ -96815,7 +96761,6 @@ ykimg.alicdn.com
 +.wxamedia.com
 +.wxamkfyy.com
 +.wxappclub.com
-+.wxappvideo.com
 +.wxatech.com
 +.wxaurl.cn
 +.wxavu.com
@@ -98815,7 +98760,6 @@ ykimg.alicdn.com
 +.xilaijian.com
 +.xilaiping.com
 +.xilanggufen.com
-+.xilddt.com
 +.xilehongniang.com
 +.xilele.com
 +.xilexuan.com
@@ -99009,7 +98953,6 @@ ykimg.alicdn.com
 +.xingliao.work
 +.xingliju.com
 +.xinglin-tech.com
-+.xinglingyingxue.com
 +.xinglinpukang.com
 +.xinglizhou.vip
 +.xingloo.com
@@ -100810,7 +100753,6 @@ ykimg.alicdn.com
 +.xuexinjiaoshi.com
 +.xuexito.com
 +.xuexitong.com
-+.xuexiuwang.com
 +.xuexiwa.com
 +.xuexizhiwang.com
 +.xuexizoo.com
@@ -101515,7 +101457,6 @@ ykimg.alicdn.com
 +.y8l.com
 +.y92ft2vz.com
 +.ya-bo888.com
-+.ya17.com
 +.ya19si8.lol
 +.ya247.com
 +.yab44.com
@@ -102459,7 +102400,6 @@ ykimg.alicdn.com
 +.yezizhu.com
 +.yezizx.com
 +.yf-ec.com
-+.yf-zs.com
 +.yf0008168.com
 +.yf77.com
 +.yfa399.com
@@ -102619,7 +102559,6 @@ ykimg.alicdn.com
 +.yhggroup.com
 +.yhgmjf.com
 +.yhgzjt.com
-+.yhhh8888.com
 +.yhhjcc.com
 +.yhhotel.com
 +.yhidc.com
@@ -102940,7 +102879,6 @@ ykimg.alicdn.com
 +.yikaiye.net
 +.yikang.work
 +.yikang1977.com
-+.yikanxs.com
 +.yikao88.com
 +.yikaoapp.com
 +.yikaochacha.com
@@ -104123,7 +104061,6 @@ ykimg.alicdn.com
 +.yongmei0537.com
 +.yongnangroup.com
 +.yongootech.com
-+.yongqianbao.com
 +.yongridt.com
 +.yongsheng-sl.com
 +.yongshenggroup.com
@@ -106573,7 +106510,6 @@ ykimg.alicdn.com
 +.zatanb1.com
 +.zatest.com
 +.zaticdn.com
-+.zattc.com
 +.zawomkv.com
 +.zaxdcredit.com
 +.zaxline.com

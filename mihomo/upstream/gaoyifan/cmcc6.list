@@ -1,7 +1,7 @@
 # name: upstream/gaoyifan/cmcc6
 # origin: gaoyifan:cmcc6.txt
 # license: MIT
-# rules: 158
+# rules: 159
 IP-CIDR6,2001:dc7:3::/48
 IP-CIDR6,2001:dc7:fffb::/48
 IP-CIDR6,2400:9020:f012::/47
@@ -10,6 +10,7 @@ IP-CIDR6,2400:a860:1::/48
 IP-CIDR6,2400:a860:2::/47
 IP-CIDR6,2400:a860:4::/46
 IP-CIDR6,2400:a860:8::/47
+IP-CIDR6,2400:a860:a::/48
 IP-CIDR6,2400:ae00:1981::/48
 IP-CIDR6,2400:ee00:ffec::/46
 IP-CIDR6,2400:ee00:fff0::/44

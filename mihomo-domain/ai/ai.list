@@ -1,6 +1,6 @@
 # name: ai/ai
 # sources: dler (NONE), sukka (AGPL-3.0), v2fly (MIT), viewer12 (GPL-2.0)
-# rules: 618
+# rules: 620
 account.jetbrains.com
 accounts.spacex.ai
 ai-gateway.vercel.sh
@@ -477,6 +477,7 @@ workos.imgix.net
 +.openai.org
 +.openaiapi-site.azureedge.net
 +.openaicom.imgix.net
++.openaifoundation.org
 +.openaimerge.com
 +.openart.ai
 +.openclaw.ai
@@ -565,6 +566,7 @@ workos.imgix.net
 +.sweep.dev
 +.synthesia.io
 +.syntx.ai
++.tabbit.ai
 +.tabbyml.com
 +.tabnine.com
 +.talkai.info
