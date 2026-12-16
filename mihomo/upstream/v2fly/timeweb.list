@@ -1,9 +1,14 @@
 # name: upstream/v2fly/timeweb
 # origin: v2fly:data/timeweb
 # license: MIT
-# rules: 5
+# rules: 10
 DOMAIN-SUFFIX,timeweb.cloud
 DOMAIN-SUFFIX,timeweb.com
+DOMAIN-SUFFIX,timeweb.org
 DOMAIN-SUFFIX,timeweb.tech
 DOMAIN-SUFFIX,timewebcloud.kz
+DOMAIN-SUFFIX,tw1.ru
+DOMAIN-SUFFIX,tw1.su
+DOMAIN-SUFFIX,twc1.net
 DOMAIN-SUFFIX,twcstorage.ru
+DOMAIN-SUFFIX,webtm.ru

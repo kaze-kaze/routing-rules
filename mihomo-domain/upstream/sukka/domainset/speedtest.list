@@ -1,7 +1,7 @@
 # name: upstream/sukka/domainset/speedtest
 # origin: sukka:List/domainset/speedtest.conf
 # license: AGPL-3.0
-# rules: 3567
+# rules: 3568
 1010.hkspeedtest.com
 172673828273027382738738.de
 2bnetwork.brsserver.com.br
@@ -1624,6 +1624,7 @@ speedtest.dongfong.com.tw
 speedtest.dreamnetgigafiber.com
 speedtest.drei.at
 speedtest.drie-host.nl
+speedtest.dropmail.icu
 speedtest.drw2.launtel.net.au
 speedtest.dscw.fr
 speedtest.dsgroupmedia.com

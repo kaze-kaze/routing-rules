@@ -1,7 +1,7 @@
 # name: upstream/v2fly/category-companies
 # origin: v2fly:data/category-companies
 # license: MIT
-# rules: 8690
+# rules: 8695
 1l-hit.mail.ru
 1l-hit.vkplay.ru
 2mdn-cn.net
@@ -7616,6 +7616,7 @@ yt3.googleusercontent.com
 +.timestamp.apple.com
 +.timeweb.cloud
 +.timeweb.com
++.timeweb.org
 +.timeweb.tech
 +.timewebcloud.kz
 +.tinkerboxapp.com
@@ -7680,6 +7681,9 @@ yt3.googleusercontent.com
 +.tvappstore.net
 +.tvoyodbo.online
 +.tvpromise.com
++.tw1.ru
++.tw1.su
++.twc1.net
 +.twcstorage.ru
 +.tweakadmin.com
 +.tweakfilms.com
@@ -8023,6 +8027,7 @@ yt3.googleusercontent.com
 +.webpass.net
 +.webpkgcache.com
 +.webrtc.org
++.webtm.ru
 +.webtoons.com
 +.webtoonscorp.com
 +.webvisor.com

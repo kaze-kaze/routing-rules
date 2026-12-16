@@ -1,6 +1,6 @@
 # name: proxy/proxy
 # sources: dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
-# rules: 26863
+# rules: 26868
 1l-hit.mail.ru
 1l-hit.vkplay.ru
 1password.drift.click
@@ -23131,6 +23131,7 @@ zftksc.launches.appsflyersdk.com
 +.timestamp.apple.com
 +.timeweb.cloud
 +.timeweb.com
++.timeweb.org
 +.timeweb.tech
 +.timewebcloud.kz
 +.timi1.me
@@ -23570,8 +23571,11 @@ zftksc.launches.appsflyersdk.com
 +.tvoyodbo.online
 +.tvpromise.com
 +.tw
++.tw1.ru
++.tw1.su
 +.tw985.com
 +.twavking.com
++.twc1.net
 +.twca.com.tw
 +.twcomix.com
 +.twcstorage.ru
@@ -25052,6 +25056,7 @@ zftksc.launches.appsflyersdk.com
 +.webrtc.org
 +.website-files.com
 +.websnapr.com
++.webtm.ru
 +.webtoons.com
 +.webtoonscorp.com
 +.webtype.com
