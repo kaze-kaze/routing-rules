@@ -18,6 +18,7 @@ NETWORK_BUNDLES = {"netdisk": "category-netdisk-!cn", "netdisk-cn": "category-ne
 ASSERTIONS = {
     "ai/ai": (("chatgpt.com", "claude.ai", "api.anthropic.com"), ("www.baidu.com",)),
     "cn/cn": (("www.baidu.com",), ("www.google.com", "www.tiktok.com")),
+    "cn/domestic": (("www.baidu.com",), ("www.google.com", "www.tiktok.com")),
     "gfw/gfw": (("www.google.com",), ()),
     "proxy/proxy": (("www.google.com",), ("www.baidu.com",)),
     "geoip/cn": (("114.114.114.114",), ("8.8.8.8", "1.1.1.1")),
@@ -71,12 +72,19 @@ class RealRecipesTest(unittest.TestCase):
         for name in ("overseasai", "overseasai_custom", "overseasai_resolve"):
             self.assertIn(f"upstream/viewer12/{name}", self.bundles["ai/ai"].members)
 
+    def test_the_curated_direct_list_is_cn_without_the_dns_list(self):
+        chinalist = "upstream/chinalist/accelerated-domains.china"
+        self.assertIn(chinalist, self.bundles["cn/cn"].members)
+        self.assertEqual(self.bundles["cn/domestic"].members,
+                         tuple(name for name in self.bundles["cn/cn"].members if name != chinalist))
+
     def test_streaming_leaves_the_games_out(self):
         self.assertEqual(self.bundles["streaming/streaming"].without, (V + "category-games-!cn",))
         self.assertEqual(self.bundles["streaming/streaming-cn"].without, (V + "category-games-cn",))
 
     def test_cn_and_proxy_do_not_sweep_services_in(self):
         self.assertIsNone(self.bundles["cn/cn"].services)
+        self.assertIsNone(self.bundles["cn/domestic"].services)
         self.assertIsNone(self.bundles["proxy/proxy"].services)
 
     def test_personal_and_ad_lists_stay_in_the_raw_layer(self):

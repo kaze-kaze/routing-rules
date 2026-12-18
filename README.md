@@ -13,7 +13,7 @@
 | 大类 | 里面是什么 | 打开文件夹 |
 |---|---|---|
 | `gfw/` 被墙域名 | `gfw` 是 GFW list 的域名近似版，比原始清单命中得多，见[几件要留意的事](#几件要留意的事) | [Surge](https://github.com/kaze-kaze/routing-rules/tree/release/surge/gfw) · [Clash](https://github.com/kaze-kaze/routing-rules/tree/release/mihomo/gfw) |
-| `cn/` 国内域名 | `cn` 是总表，另有 `apple-cn`、`google-cn`、`tld-cn` | [Surge](https://github.com/kaze-kaze/routing-rules/tree/release/surge/cn) · [Clash](https://github.com/kaze-kaze/routing-rules/tree/release/mihomo/cn) |
+| `cn/` 国内域名 | `cn` 是总表；`domestic` 是精选的直连名单，是 `cn` 去掉 felixonmars 那份按 DNS 收录的名单（它是给 DNS 用的，会把一些服务器在境外的网站算进来），名单外的国内网站交给 `geoip/cn` 按地址判断；另有 `apple-cn`、`google-cn`、`tld-cn` | [Surge](https://github.com/kaze-kaze/routing-rules/tree/release/surge/cn) · [Clash](https://github.com/kaze-kaze/routing-rules/tree/release/mihomo/cn) |
 | `proxy/` 国外常用 | `proxy` 是总表，另有 `tld-!cn` | [Surge](https://github.com/kaze-kaze/routing-rules/tree/release/surge/proxy) · [Clash](https://github.com/kaze-kaze/routing-rules/tree/release/mihomo/proxy) |
 | `direct/` 直连与局域网 | `direct` 是要直连的地址，`lan` 是局域网和私有地址 | [Surge](https://github.com/kaze-kaze/routing-rules/tree/release/surge/direct) · [Clash](https://github.com/kaze-kaze/routing-rules/tree/release/mihomo/direct) |
 | `geoip/` IP 网段 | `cn` 是国内 IP，`isp/` 下是国内各运营商 | [Surge](https://github.com/kaze-kaze/routing-rules/tree/release/surge/geoip) · [Clash](https://github.com/kaze-kaze/routing-rules/tree/release/mihomo/geoip) |
