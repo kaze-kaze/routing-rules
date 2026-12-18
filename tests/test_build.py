@@ -97,7 +97,8 @@ class BuildTest(unittest.TestCase):
             "standard/misc/all.list", "standard/misc/mix.list",
             "surge/upstream/t/asn.list", "surge/upstream/t/mix.list", "surge/misc/all.list", "surge/misc/mix.list",
             "mihomo/upstream/t/asn.list", "mihomo/upstream/t/mix.list", "mihomo/misc/all.list", "mihomo/misc/mix.list",
-            *(f"{split}/{name}.list" for split in ("mihomo-domain", "mihomo-ipcidr", "mihomo-classical")
+            *(f"{split}/{name}.list" for split in ("surge-domainset", "surge-ruleset",
+                                                   "mihomo-domain", "mihomo-ipcidr", "mihomo-classical")
               for name in ("upstream/t/asn", "upstream/t/mix", "misc/all", "misc/mix")),
             "sing-box/upstream/t/mix.json", "sing-box/misc/all.json", "sing-box/misc/mix.json",
             "provenance/misc/all.tsv", "provenance/misc/mix.tsv",
@@ -119,6 +120,8 @@ class BuildTest(unittest.TestCase):
         formats = {
             "standard": {"path": "standard/misc/mix.list"},
             "surge": {"path": "surge/misc/mix.list"},
+            "surge-domainset": {"path": "surge-domainset/misc/mix.list", "rules": 1},
+            "surge-ruleset": {"path": "surge-ruleset/misc/mix.list", "rules": 2},
             "mihomo": {"path": "mihomo/misc/mix.list", "omitted": {"USER-AGENT": 1}},
             "mihomo-domain": {"path": "mihomo-domain/misc/mix.list", "rules": 1},
             "mihomo-ipcidr": {"path": "mihomo-ipcidr/misc/mix.list", "rules": 1},
@@ -150,6 +153,8 @@ class BuildTest(unittest.TestCase):
             "formats": {
                 "standard": {"path": "standard/upstream/t/mix.list"},
                 "surge": {"path": "surge/upstream/t/mix.list"},
+                "surge-domainset": {"path": "surge-domainset/upstream/t/mix.list", "rules": 1},
+                "surge-ruleset": {"path": "surge-ruleset/upstream/t/mix.list", "rules": 2},
                 "mihomo": {"path": "mihomo/upstream/t/mix.list", "omitted": {"USER-AGENT": 1}},
                 "mihomo-domain": {"path": "mihomo-domain/upstream/t/mix.list", "rules": 1},
                 "mihomo-ipcidr": {"path": "mihomo-ipcidr/upstream/t/mix.list", "rules": 1},
@@ -172,6 +177,15 @@ class BuildTest(unittest.TestCase):
         self.assertEqual((out / "mihomo-ipcidr/misc/mix.list").read_text(),
                          "# name: misc/mix\n# sources: t (MIT)\n# rules: 1\n203.0.113.0/24\n")
         self.assertEqual(catalog["rulesets"][2]["formats"]["xray"], {"omitted": {"IP-ASN": 1}})
+        self.assertEqual({key: catalog["rulesets"][2]["formats"][key] for key in ("surge-domainset", "surge-ruleset")}, {
+            "surge-domainset": {"path": "surge-domainset/upstream/t/asn.list", "rules": 0},
+            "surge-ruleset": {"path": "surge-ruleset/upstream/t/asn.list", "rules": 1}})
+        self.assertEqual((out / "surge-domainset/misc/mix.list").read_text(),
+                         "# name: misc/mix\n# sources: t (MIT)\n# rules: 1\n.example.com\n")
+        # The rest is written as in the whole Surge file.
+        whole = (out / "surge/misc/mix.list").read_text().splitlines()
+        self.assertEqual((out / "surge-ruleset/misc/mix.list").read_text().splitlines()[3:],
+                         [line for line in whole[3:] if not line.startswith("DOMAIN-SUFFIX,")])
 
     def test_manifest_sources_and_overview(self):
         out = self.repo / "dist"
@@ -191,7 +205,8 @@ class BuildTest(unittest.TestCase):
                      "| sing-box | IP-ASN | 1 |", "| sing-box | USER-AGENT | 3 |",
                      "| surge | — | 0 |", "- upstream/t/empty",
                      "| mihomo-classical | USER-AGENT | 3 |", "| mihomo-domain | — | 0 |",
-                     "Clash 的三个拆分文件例外：每份规则集都有，没有规则的也生成", "| mihomo-ipcidr | 0 |"]:
+                     "Surge 和 Clash 的拆分文件例外：每份规则集都有，没有规则的也生成",
+                     "| surge-domainset | 0 |", "| mihomo-ipcidr | 0 |"]:
             with self.subTest(line=line):
                 self.assertIn(line, overview)
         for line in ["- 规则集：4 份（原料 2、合成 1、全集 1）", "- 规则：10 条", "| t | 2 | 4 |"]:

@@ -126,6 +126,8 @@ def _front(repo: str, rulesets: Sequence[Mapping], folders: Sequence[Mapping],
         "| 软件 | 地址 |",
         "|---|---|",
         f"| Surge | `{_raw(repo, 'release')}/surge/<名字>.list` |",
+        f"| Surge 拆分：域名 | `{_raw(repo, 'release')}/surge-domainset/<名字>.list`（`DOMAIN-SET`） |",
+        f"| Surge 拆分：剩下的 | `{_raw(repo, 'release')}/surge-ruleset/<名字>.list`（`RULE-SET`） |",
         f"| Clash（mihomo） | `{_raw(repo, 'release')}/mihomo/<名字>.list` |",
         *(f"| Clash 拆分：{label} | `{_raw(repo, 'release')}/mihomo-{behavior}/<名字>.list`"
           f"（`behavior: {behavior}`，`format: text`） |"
@@ -134,6 +136,9 @@ def _front(repo: str, rulesets: Sequence[Mapping], folders: Sequence[Mapping],
         "| Xray | `ext:rr-site.dat:<名字>`，网段用 `ext:rr-ip.dat:<名字>`；这两个文件在 "
         f"[`release-bin` 分支的 `xray/`](https://github.com/{repo}/tree/release-bin/xray) 下。"
         "名字里的 `@` 要写成 `_at_` |",
+        "",
+        "Surge 的两个拆分文件每份规则集都有，没有规则的也有；两个都引用上，和整份 `surge/` 文件一样"
+        f"（写法见[仓库首页的“Surge 用拆分文件”](https://github.com/{repo}#surge-用拆分文件)）。",
         "",
         "Clash 的三个拆分文件每份规则集都有，没有规则的也有；三个都引用上，和整份 `mihomo/` 文件基本一样"
         f"（几处差别见[仓库首页的“Clash 用拆分文件”](https://github.com/{repo}#clash-用拆分文件)），Stash 也能用。"

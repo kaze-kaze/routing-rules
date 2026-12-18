@@ -16,6 +16,22 @@ members = [
 match = ["www.baidu.com"]
 no_match = ["www.google.com", "www.tiktok.com"]
 
+# The curated direct list: cn/cn without felixonmars' list (chinalist/accelerated-domains.china).
+# That list takes a domain in when its DNS servers are in China; it is made for DNS, and used
+# for routing it sends some sites whose servers are abroad to the direct connection. Sites this
+# list does not name are left to the Chinese IP ranges (geoip/cn) at the end, which judge them
+# by the address they resolve to. cn/cn itself stays as it is: it still decides which domains
+# are asked of a Chinese DNS server. Decided in proxy-hub, round 204.
+[bundle.domestic]
+members = [
+    "upstream/v2fly/geolocation-cn",
+    "upstream/sukka/non_ip/domestic",
+    "upstream/sukka/ip/domestic",
+    "upstream/dler/domestic",
+]
+match = ["www.baidu.com"]
+no_match = ["www.google.com", "www.tiktok.com"]
+
 # Apple domains served from inside China. sukka/non_ip/apple_cdn is empty today.
 [bundle.apple-cn]
 members = [

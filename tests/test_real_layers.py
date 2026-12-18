@@ -188,6 +188,8 @@ class RealLayersTest(unittest.TestCase):
             ("ai/ai", "link.com", False), ("ai/ai", "www.braintreegateway.com", False),
             ("ai/ai", "challenges.cloudflare.com", False), ("ai/ai", "fonts.gstatic.com", False),
             ("cn/cn", "amazonaws.com.cn", True), ("cn/cn", "ntp.ntsc.ac.cn", True),
+            ("cn/domestic", "www.baidu.com", True), ("cn/domestic", "www.baidu.cn", True),
+            ("cn/domestic", "www.example.cn", False),
             ("direct/direct", "avistaz.to", False),
             ("streaming/streaming-cn", "www.bilibili.tv", False), ("streaming/streaming-cn", "www.iq.com", False),
             ("streaming/streaming-cn", "www.bilibili.com", True), ("streaming/streaming-cn", "www.iqiyi.com", True),
@@ -204,7 +206,8 @@ class RealLayersTest(unittest.TestCase):
                 self.assertEqual(bool(matchers[name].hits(host)), matched)
         gone = [  # (rule set, a line that must not be in it, in either no-resolve spelling)
             ("cn/cn", "DOMAIN-SUFFIX,cn"), ("cn/cn", "DOMAIN-SUFFIX,com.cn"), ("cn/cn", "DOMAIN-SUFFIX,top"),
-            ("cn/cn", "DOMAIN-SUFFIX,wang"), ("ai/ai", "DOMAIN-KEYWORD,paypal"), ("ai/ai", "DOMAIN-KEYWORD,stripe"),
+            ("cn/cn", "DOMAIN-SUFFIX,wang"), ("cn/domestic", "DOMAIN-SUFFIX,cn"), ("cn/domestic", "DOMAIN-SUFFIX,com.cn"),
+            ("cn/domestic", "DOMAIN-SUFFIX,baidu"), ("ai/ai", "DOMAIN-KEYWORD,paypal"), ("ai/ai", "DOMAIN-KEYWORD,stripe"),
             ("ai/ai", "IP-ASN,14061"), ("ai/ai", "IP-ASN,20473"), ("direct/direct", "USER-AGENT,Steam*"),
             ("companies/microsoft", "DOMAIN-KEYWORD,1drv"), ("streaming/streaming", "PROCESS-NAME,music"),
             ("streaming/streaming", "PROCESS-NAME,tv"), ("streaming/streaming", "PROCESS-NAME,com.netflix.mediaclient"),

@@ -272,6 +272,16 @@ class PublishRealBuildTest(unittest.TestCase):
         self.assertEqual(git("show", "release:mihomo-domain/upstream/t/a.list", cwd=self.remote).splitlines()[-1],
                          "+.example.com")
 
+    def test_the_split_surge_files_are_published_with_the_text_files(self):
+        self.build("c1", b"SRS")
+        self.assertTrue(publish(self.dist, str(self.remote), main_commit="c1"))
+        release = set(git("ls-tree", "-r", "--name-only", "release", cwd=self.remote).splitlines())
+        for path in ("surge-domainset/upstream/t/a.list", "surge-ruleset/upstream/t/a.list"):  # the last without rules
+            with self.subTest(path=path):
+                self.assertIn(path, release)
+        self.assertEqual(git("show", "release:surge-domainset/upstream/t/a.list", cwd=self.remote).splitlines()[-1],
+                         ".example.com")
+
     def test_both_branches_arrive_in_one_push(self):
         log = self.remote / "pushes.log"
         hook = self.remote / "hooks" / "pre-receive"

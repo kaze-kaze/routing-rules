@@ -173,6 +173,9 @@ class RenderIndexTest(unittest.TestCase):
     def test_the_front_page_says_how_an_address_is_written(self):
         front = self.pages["README.md"]
         for line in [f"`{RAW}/release/surge/<名字>.list`", f"`{RAW}/release/mihomo/<名字>.list`",
+                     f"`{RAW}/release/surge-domainset/<名字>.list`（`DOMAIN-SET`）",
+                     f"`{RAW}/release/surge-ruleset/<名字>.list`（`RULE-SET`）",
+                     "(https://github.com/o/r#surge-用拆分文件)",
                      f"`{RAW}/release/mihomo-domain/<名字>.list`（`behavior: domain`，`format: text`）",
                      f"`{RAW}/release/mihomo-ipcidr/<名字>.list`（`behavior: ipcidr`，`format: text`）",
                      f"`{RAW}/release/mihomo-classical/<名字>.list`（`behavior: classical`，`format: text`）",
