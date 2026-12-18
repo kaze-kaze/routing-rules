@@ -1,6 +1,7 @@
 # name: social/social
 # sources: dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
-# rules: 23
+# rules: 24
+IP-CIDR,109.239.140.0/24,no-resolve
 IP-CIDR,139.59.210.98/32,no-resolve
 IP-CIDR,149.154.160.0/20,no-resolve
 IP-CIDR,185.76.151.0/24,no-resolve

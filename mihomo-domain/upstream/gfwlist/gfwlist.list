@@ -1,7 +1,7 @@
 # name: upstream/gfwlist/gfwlist
 # origin: gfwlist:gfwlist.txt
 # license: LGPL-2.1
-# rules: 4418
+# rules: 4421
 +.000webhost.com
 +.0rz.tw
 +.1-apple.com.tw
@@ -1073,6 +1073,7 @@
 +.eevpn.com
 +.efksoft.com
 +.efukt.com
++.ehgt.org
 +.eic-av.com
 +.eireinikotaerukai.com
 +.eksisozluk.com
@@ -2085,6 +2086,7 @@
 +.itemfix.com
 +.itiger.com
 +.itigerup.com
++.itsacg.com
 +.itshidden.com
 +.itweet.net
 +.iuhrdf.org
@@ -2653,6 +2655,7 @@
 +.nfscofficial.com
 +.nftstorage.link
 +.nga.mil
++.nhentai.com
 +.nhentai.net
 +.nic.cz.cc
 +.nic.gov

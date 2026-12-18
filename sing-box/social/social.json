@@ -98,6 +98,7 @@
         "comments.app",
         "como-hackearfacebook.com",
         "contest.com",
+        "contest.dev",
         "cool18.com",
         "crowdtangle.com",
         "d3c7rimkq79yfu.cloudfront.net",
@@ -616,6 +617,7 @@
         "log.dzen.ru",
         "login-account.net",
         "m.me",
+        "magic.org",
         "mail.com",
         "maintracker.org",
         "maniakey.homes",
@@ -838,6 +840,7 @@
         "spacebattles.com",
         "sportsfacebook.com",
         "sportstream.com",
+        "stel.com",
         "submarin.online",
         "supportfacebook.com",
         "sushi.ski",
@@ -982,6 +985,7 @@
         "zuckerberg.net"
       ],
       "ip_cidr": [
+        "109.239.140.0/24",
         "139.59.210.98/32",
         "149.154.160.0/20",
         "185.76.151.0/24",

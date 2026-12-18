@@ -1,7 +1,7 @@
 # name: social/social
 # layer: bundle
 # sources: dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
-# rules: 998
+# rules: 1002
 DOMAIN,adblogger.vk.com
 DOMAIN,adblogger.vk.ru
 DOMAIN,ads.vk.com
@@ -95,6 +95,7 @@ DOMAIN-SUFFIX,cohere.com
 DOMAIN-SUFFIX,comments.app
 DOMAIN-SUFFIX,como-hackearfacebook.com
 DOMAIN-SUFFIX,contest.com
+DOMAIN-SUFFIX,contest.dev
 DOMAIN-SUFFIX,cool18.com
 DOMAIN-SUFFIX,crowdtangle.com
 DOMAIN-SUFFIX,d3c7rimkq79yfu.cloudfront.net
@@ -613,6 +614,7 @@ DOMAIN-SUFFIX,lnstagram-help.com
 DOMAIN-SUFFIX,log.dzen.ru
 DOMAIN-SUFFIX,login-account.net
 DOMAIN-SUFFIX,m.me
+DOMAIN-SUFFIX,magic.org
 DOMAIN-SUFFIX,mail.com
 DOMAIN-SUFFIX,maintracker.org
 DOMAIN-SUFFIX,maniakey.homes
@@ -835,6 +837,7 @@ DOMAIN-SUFFIX,soyjak.st
 DOMAIN-SUFFIX,spacebattles.com
 DOMAIN-SUFFIX,sportsfacebook.com
 DOMAIN-SUFFIX,sportstream.com
+DOMAIN-SUFFIX,stel.com
 DOMAIN-SUFFIX,submarin.online
 DOMAIN-SUFFIX,supportfacebook.com
 DOMAIN-SUFFIX,sushi.ski
@@ -977,6 +980,7 @@ DOMAIN-SUFFIX,zoom.com.cn
 DOMAIN-SUFFIX,zoom.us
 DOMAIN-SUFFIX,zuckerberg.com
 DOMAIN-SUFFIX,zuckerberg.net
+IP-CIDR,109.239.140.0/24,no-resolve
 IP-CIDR,139.59.210.98/32,no-resolve
 IP-CIDR,149.154.160.0/20,no-resolve
 IP-CIDR,185.76.151.0/24,no-resolve

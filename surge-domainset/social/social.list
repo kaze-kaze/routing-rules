@@ -1,6 +1,6 @@
 # name: social/social
 # sources: dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
-# rules: 975
+# rules: 978
 adblogger.vk.com
 adblogger.vk.ru
 ads.vk.com
@@ -94,6 +94,7 @@ www.quora.com.cdn.cloudflare.net
 .comments.app
 .como-hackearfacebook.com
 .contest.com
+.contest.dev
 .cool18.com
 .crowdtangle.com
 .d3c7rimkq79yfu.cloudfront.net
@@ -612,6 +613,7 @@ www.quora.com.cdn.cloudflare.net
 .log.dzen.ru
 .login-account.net
 .m.me
+.magic.org
 .mail.com
 .maintracker.org
 .maniakey.homes
@@ -834,6 +836,7 @@ www.quora.com.cdn.cloudflare.net
 .spacebattles.com
 .sportsfacebook.com
 .sportstream.com
+.stel.com
 .submarin.online
 .supportfacebook.com
 .sushi.ski

@@ -4,8 +4,15 @@
     {
       "domain_suffix": [
         "cdn-telegram.org",
+        "comments.app",
+        "contest.com",
+        "contest.dev",
+        "fragment.com",
         "graph.org",
         "legra.ph",
+        "magic.org",
+        "quiz.directory",
+        "stel.com",
         "t.me",
         "tdesktop.com",
         "telega.one",
@@ -17,12 +24,17 @@
         "telegram.space",
         "telesco.pe",
         "tg.dev",
-        "tx.me"
+        "ton.org",
+        "toncenter.com",
+        "tx.me",
+        "usercontent.dev"
       ],
       "ip_cidr": [
+        "109.239.140.0/24",
         "139.59.210.98/32",
         "149.154.160.0/20",
         "185.76.151.0/24",
+        "194.221.250.50/32",
         "196.55.216.167/32",
         "5.28.195.1/32",
         "5.28.195.2/32",

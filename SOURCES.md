@@ -4,14 +4,14 @@
 
 | 代号 | 仓库 | 分支 | 提交 | 提交时间 | 许可证 | 文件数 |
 |---|---|---|---|---|---|---|
-| dler | https://github.com/dler-io/Rules | main | 6f854be3d959c4ea689a95043cb9031befbb8490 | 2026-12-14T09:54:45Z | NONE | 66 |
-| sukka | https://github.com/SukkaLab/ruleset.skk.moe | master | 9ed7a3016a4cc88a39b341110f0d95b6a185ff2c | 2026-12-17T21:12:36Z | AGPL-3.0 | 61 |
+| dler | https://github.com/dler-io/Rules | main | 162708a7919a2c73506a09b0f59919d35d10bbed | 2026-12-18T12:55:57Z | NONE | 66 |
+| sukka | https://github.com/SukkaLab/ruleset.skk.moe | master | db08e99023df6a993a130c5032be7360523d935e | 2026-12-18T11:23:07Z | AGPL-3.0 | 61 |
 | v2fly | https://github.com/v2fly/domain-list-community | master | a66d7331c93a0268eb9517b57ca288d1e05f9722 | 2026-12-17T20:49:36Z | MIT | 1562 |
-| gfwlist | https://github.com/gfwlist/gfwlist | master | 5cf6555d651dc539aaed3edc5e8f390fbec09a4f | 2026-12-17T13:58:23Z | LGPL-2.1 | 2 |
+| gfwlist | https://github.com/gfwlist/gfwlist | master | a6a05373d52d1438605c48f715a0aa76a8701f22 | 2026-12-18T13:58:44Z | LGPL-2.1 | 2 |
 | chinalist | https://github.com/felixonmars/dnsmasq-china-list | master | 194d49c26c543fa77f420a084c9d8020312ab46e | 2026-12-17T17:57:58Z | WTFPL | 4 |
-| gaoyifan | https://github.com/gaoyifan/china-operator-ip | ip-lists | 7d63891590b4c2547c00cdaacc9870c8f2f42599 | 2026-12-17T08:59:37Z | MIT | 28 |
-| chnroutes2 | https://github.com/misakaio/chnroutes2 | master | 9391b25b89816718275dc1fedcd74aa82658d8bd | 2026-12-18T00:00:03Z | CC-BY-SA-4.0 | 2 |
-| viewer12 | https://github.com/viewer12/OverseasAI.list | main | 87aa2700b538af118f1d23d03e178da16b5980ef | 2026-12-17T07:53:00Z | GPL-2.0 | 4 |
+| gaoyifan | https://github.com/gaoyifan/china-operator-ip | ip-lists | cb6031980f38fc022c47711a9a02b4020e1e52e7 | 2026-12-18T08:56:02Z | MIT | 28 |
+| chnroutes2 | https://github.com/misakaio/chnroutes2 | master | bd907b2f7d749db281fb504b19feda7c47a4783a | 2026-12-18T16:00:04Z | CC-BY-SA-4.0 | 2 |
+| viewer12 | https://github.com/viewer12/OverseasAI.list | main | af7a31e1361eda8db6f63b594744e16903e2ba4c | 2026-12-18T07:27:54Z | GPL-2.0 | 4 |
 
 下面这些文件的许可证和所属上游的其余部分不同：
 

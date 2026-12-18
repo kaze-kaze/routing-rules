@@ -6,10 +6,13 @@
         "cdn-telegram.org",
         "comments.app",
         "contest.com",
+        "contest.dev",
         "fragment.com",
         "graph.org",
         "legra.ph",
+        "magic.org",
         "quiz.directory",
+        "stel.com",
         "t.me",
         "tdesktop.com",
         "telega.one",
@@ -27,6 +30,7 @@
         "usercontent.dev"
       ],
       "ip_cidr": [
+        "109.239.140.0/24",
         "139.59.210.98/32",
         "149.154.160.0/20",
         "185.76.151.0/24",

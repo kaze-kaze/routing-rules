@@ -1,13 +1,16 @@
 # name: social/telegram
 # sources: dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
-# rules: 22
+# rules: 25
 +.cdn-telegram.org
 +.comments.app
 +.contest.com
++.contest.dev
 +.fragment.com
 +.graph.org
 +.legra.ph
++.magic.org
 +.quiz.directory
++.stel.com
 +.t.me
 +.tdesktop.com
 +.telega.one

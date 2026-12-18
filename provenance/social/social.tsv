@@ -88,9 +88,10 @@ DOMAIN-SUFFIX	clubhouse.com	upstream/v2fly/category-communication,upstream/v2fly
 DOMAIN-SUFFIX	clubhouseapi.com	upstream/v2fly/category-communication,upstream/v2fly/clubhouse
 DOMAIN-SUFFIX	cms-twdigitalassets.com	upstream/v2fly/category-social-media-!cn,upstream/v2fly/twitter
 DOMAIN-SUFFIX	cohere.com	upstream/v2fly/category-voip,upstream/v2fly/talkatone
-DOMAIN-SUFFIX	comments.app	upstream/v2fly/category-communication,upstream/v2fly/telegram
+DOMAIN-SUFFIX	comments.app	upstream/dler/telegram,upstream/v2fly/category-communication,upstream/v2fly/telegram
 DOMAIN-SUFFIX	como-hackearfacebook.com	upstream/v2fly/category-social-media-!cn,upstream/v2fly/facebook
-DOMAIN-SUFFIX	contest.com	upstream/v2fly/category-communication,upstream/v2fly/telegram
+DOMAIN-SUFFIX	contest.com	upstream/dler/telegram,upstream/v2fly/category-communication,upstream/v2fly/telegram
+DOMAIN-SUFFIX	contest.dev	upstream/dler/telegram
 DOMAIN-SUFFIX	cool18.com	upstream/v2fly/6park,upstream/v2fly/category-forums
 DOMAIN-SUFFIX	crowdtangle.com	upstream/v2fly/category-social-media-!cn,upstream/v2fly/facebook
 DOMAIN-SUFFIX	d3c7rimkq79yfu.cloudfront.net	upstream/dler/media/line-tv
@@ -450,7 +451,7 @@ DOMAIN-SUFFIX	fosebook.com	upstream/v2fly/category-social-media-!cn,upstream/v2f
 DOMAIN-SUFFIX	fpacebook.com	upstream/v2fly/category-social-media-!cn,upstream/v2fly/facebook
 DOMAIN-SUFFIX	fqcebook.com	upstream/v2fly/category-social-media-!cn,upstream/v2fly/facebook
 DOMAIN-SUFFIX	fracebook.com	upstream/v2fly/category-social-media-!cn,upstream/v2fly/facebook
-DOMAIN-SUFFIX	fragment.com	upstream/v2fly/category-communication,upstream/v2fly/telegram
+DOMAIN-SUFFIX	fragment.com	upstream/dler/telegram,upstream/v2fly/category-communication,upstream/v2fly/telegram
 DOMAIN-SUFFIX	freeb.com	upstream/v2fly/category-social-media-!cn,upstream/v2fly/facebook
 DOMAIN-SUFFIX	freebasics.com	upstream/v2fly/category-social-media-!cn,upstream/v2fly/facebook
 DOMAIN-SUFFIX	freebasics.net	upstream/v2fly/category-social-media-!cn,upstream/v2fly/facebook
@@ -609,6 +610,7 @@ DOMAIN-SUFFIX	lnstagram-help.com	upstream/v2fly/category-social-media-!cn,upstre
 DOMAIN-SUFFIX	log.dzen.ru	upstream/v2fly/category-forums,upstream/v2fly/dzen
 DOMAIN-SUFFIX	login-account.net	upstream/v2fly/category-social-media-!cn,upstream/v2fly/facebook
 DOMAIN-SUFFIX	m.me	upstream/v2fly/category-communication,upstream/v2fly/messenger
+DOMAIN-SUFFIX	magic.org	upstream/dler/telegram
 DOMAIN-SUFFIX	mail.com	upstream/v2fly/category-communication,upstream/v2fly/mailcom
 DOMAIN-SUFFIX	maintracker.org	upstream/v2fly/category-forums,upstream/v2fly/rutracker
 DOMAIN-SUFFIX	maniakey.homes	upstream/v2fly/category-social-media-!cn,upstream/v2fly/misskey,upstream/v2fly/misskey-universe
@@ -778,7 +780,7 @@ DOMAIN-SUFFIX	ptt2.cc	upstream/v2fly/category-forums,upstream/v2fly/ptt
 DOMAIN-SUFFIX	ptt3.cc	upstream/v2fly/category-forums,upstream/v2fly/ptt
 DOMAIN-SUFFIX	qr.ae	upstream/v2fly/category-forums,upstream/v2fly/quora
 DOMAIN-SUFFIX	questionablequesting.com	upstream/v2fly/category-forums
-DOMAIN-SUFFIX	quiz.directory	upstream/v2fly/category-communication,upstream/v2fly/telegram
+DOMAIN-SUFFIX	quiz.directory	upstream/dler/telegram,upstream/v2fly/category-communication,upstream/v2fly/telegram
 DOMAIN-SUFFIX	quora.com	upstream/v2fly/category-forums,upstream/v2fly/quora
 DOMAIN-SUFFIX	quoracdn.net	upstream/v2fly/category-forums,upstream/v2fly/quora
 DOMAIN-SUFFIX	reachtheworldonfacebook.com	upstream/v2fly/category-social-media-!cn,upstream/v2fly/facebook
@@ -831,6 +833,7 @@ DOMAIN-SUFFIX	soyjak.st	upstream/v2fly/category-forums,upstream/v2fly/soyjakpart
 DOMAIN-SUFFIX	spacebattles.com	upstream/v2fly/category-forums
 DOMAIN-SUFFIX	sportsfacebook.com	upstream/v2fly/category-social-media-!cn,upstream/v2fly/facebook
 DOMAIN-SUFFIX	sportstream.com	upstream/v2fly/category-social-media-!cn,upstream/v2fly/facebook
+DOMAIN-SUFFIX	stel.com	upstream/dler/telegram
 DOMAIN-SUFFIX	submarin.online	upstream/v2fly/category-social-media-!cn,upstream/v2fly/misskey,upstream/v2fly/misskey-universe
 DOMAIN-SUFFIX	supportfacebook.com	upstream/v2fly/category-social-media-!cn,upstream/v2fly/facebook
 DOMAIN-SUFFIX	sushi.ski	upstream/v2fly/category-social-media-!cn,upstream/v2fly/misskey,upstream/v2fly/misskey-universe
@@ -862,8 +865,8 @@ DOMAIN-SUFFIX	threads.com	upstream/v2fly/category-social-media-!cn,upstream/v2fl
 DOMAIN-SUFFIX	threads.net	upstream/v2fly/category-social-media-!cn,upstream/v2fly/threads
 DOMAIN-SUFFIX	tktn.at	upstream/v2fly/category-voip,upstream/v2fly/talkatone
 DOMAIN-SUFFIX	tktn.be	upstream/v2fly/category-voip,upstream/v2fly/talkatone
-DOMAIN-SUFFIX	ton.org	upstream/v2fly/category-communication,upstream/v2fly/telegram
-DOMAIN-SUFFIX	toncenter.com	upstream/v2fly/category-communication,upstream/v2fly/telegram
+DOMAIN-SUFFIX	ton.org	upstream/dler/telegram,upstream/v2fly/category-communication,upstream/v2fly/telegram
+DOMAIN-SUFFIX	toncenter.com	upstream/dler/telegram,upstream/v2fly/category-communication,upstream/v2fly/telegram
 DOMAIN-SUFFIX	toplayerserver.com	upstream/v2fly/category-social-media-!cn,upstream/v2fly/facebook
 DOMAIN-SUFFIX	trpger.us	upstream/v2fly/category-social-media-!cn,upstream/v2fly/misskey,upstream/v2fly/misskey-universe
 DOMAIN-SUFFIX	truthsocial.com	upstream/v2fly/category-social-media-!cn
@@ -895,7 +898,7 @@ DOMAIN-SUFFIX	uicdn.com	upstream/v2fly/category-communication,upstream/v2fly/mai
 DOMAIN-SUFFIX	uimserv.net	upstream/v2fly/category-communication,upstream/v2fly/mailcom
 DOMAIN-SUFFIX	userapi.com	upstream/v2fly/category-social-media-!cn,upstream/v2fly/vk
 DOMAIN-SUFFIX	userapi.ru	upstream/v2fly/category-social-media-!cn,upstream/v2fly/vk
-DOMAIN-SUFFIX	usercontent.dev	upstream/v2fly/category-communication,upstream/v2fly/telegram
+DOMAIN-SUFFIX	usercontent.dev	upstream/dler/telegram,upstream/v2fly/category-communication,upstream/v2fly/telegram
 DOMAIN-SUFFIX	v2ex.co	upstream/v2fly/category-forums
 DOMAIN-SUFFIX	v2ex.com	upstream/v2fly/category-forums
 DOMAIN-SUFFIX	vbcdn.com	upstream/v2fly/category-communication,upstream/v2fly/viber
@@ -973,10 +976,11 @@ DOMAIN-SUFFIX	zoom.com.cn	upstream/v2fly/zoom
 DOMAIN-SUFFIX	zoom.us	upstream/v2fly/zoom
 DOMAIN-SUFFIX	zuckerberg.com	upstream/v2fly/category-social-media-!cn,upstream/v2fly/facebook
 DOMAIN-SUFFIX	zuckerberg.net	upstream/v2fly/category-social-media-!cn,upstream/v2fly/facebook
+IP-CIDR	109.239.140.0/24,no-resolve	upstream/dler/telegram
 IP-CIDR	139.59.210.98/32,no-resolve	upstream/dler/telegram
 IP-CIDR	149.154.160.0/20,no-resolve	upstream/dler/telegram,upstream/sukka/ip/telegram,upstream/sukka/ip/teleproto
 IP-CIDR	185.76.151.0/24,no-resolve	upstream/dler/telegram,upstream/sukka/ip/telegram,upstream/sukka/ip/teleproto
-IP-CIDR	194.221.250.50/32,no-resolve	upstream/sukka/ip/telegram,upstream/sukka/ip/teleproto
+IP-CIDR	194.221.250.50/32,no-resolve	upstream/dler/telegram,upstream/sukka/ip/telegram,upstream/sukka/ip/teleproto
 IP-CIDR	196.55.216.167/32,no-resolve	upstream/dler/telegram
 IP-CIDR	5.28.195.1/32,no-resolve	upstream/dler/telegram
 IP-CIDR	5.28.195.2/32,no-resolve	upstream/dler/telegram

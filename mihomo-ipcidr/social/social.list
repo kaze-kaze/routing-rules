@@ -1,6 +1,7 @@
 # name: social/social
 # sources: dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
-# rules: 17
+# rules: 18
+109.239.140.0/24
 139.59.210.98/32
 149.154.160.0/20
 185.76.151.0/24
