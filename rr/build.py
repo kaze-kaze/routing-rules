@@ -9,7 +9,7 @@ import shutil
 from collections.abc import Callable, Mapping
 from pathlib import Path
 
-from rr.adapters import mihomo, mihomo_split, singbox, surge, xray
+from rr.adapters import mihomo, mihomo_split, singbox, surge, surge_split, xray
 from rr.catalog import (build_catalog, build_manifest, provenance_path, render_overview, render_sources_md,
                         render_taxonomy)
 from rr.custom import load_custom
@@ -104,6 +104,7 @@ def build(repo_root: Path, out_dir: Path, *, main_commit: str | None = None,
     outputs = {}
     for adapter in ADAPTERS:  # adapters see rule sets only, never upstream/, rules/ or custom/
         outputs[adapter.NAME] = adapter.emit_all(rulesets, licenses)
+    outputs.update(surge_split.emit_all(rulesets, licenses))  # a domain set and a rule set
     outputs.update(mihomo_split.emit_all(rulesets, licenses))  # one output per behavior
     for output in outputs.values():
         for rel, data in output.files.items():
