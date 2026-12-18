@@ -3,9 +3,10 @@
   surge-domainset/<name>.list  for DOMAIN-SET  'example.com' for DOMAIN, '.example.com' for DOMAIN-SUFFIX
   surge-ruleset/<name>.list    for RULE-SET    every other rule, written as in surge/<name>.list
 
-Surge builds a DOMAIN-SET into a structure made for very many domains; a
-RULE-SET is a list of rules tried one by one. A large rule set split this
-way takes far less memory.
+A DOMAIN-SET file is a plain list of host names, simpler to read and to
+reuse. Current Surge indexes the domains of a RULE-SET too, so the split is
+about the format, not speed or memory (manual.nssurge.com/rules/ruleset.html,
+Performance).
 
 Every rule set gets both files, those without rules included: a
 configuration names them by a fixed pattern and cannot know which of them
