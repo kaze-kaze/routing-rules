@@ -77,7 +77,7 @@ rules:
 | `surge-domainset/<名字>.list` | 域名：`DOMAIN` 写成 `example.com`，`DOMAIN-SUFFIX` 写成 `.example.com` | `DOMAIN-SET` |
 | `surge-ruleset/<名字>.list` | 剩下的：关键字、通配符、网段、`IP-ASN`、进程名、`USER-AGENT`、端口、逻辑规则等，写法和 `surge/` 文件一样，网段照旧带着上游写的 `no-resolve` | `RULE-SET` |
 
-`DOMAIN-SET` 是 Surge 专为海量域名做的，整份建成一个集合来查，`RULE-SET` 则是一条一条地比。规则多的规则集（比如 `cn/cn` 有十一万条、`proxy/proxy` 两万多条）用拆分文件，占的内存少得多。两个文件都引用上，和整份 `surge/` 文件效果一样：
+`DOMAIN-SET` 文件只有域名，一行一个，写起来、看起来都简单。现在的 Surge 加载 `RULE-SET` 时也会把里面的域名建成索引（[Surge 手册 Rule Sets 的 Performance 一节](https://manual.nssurge.com/rules/ruleset.html#performance)），两种写法的性能、内存没有差别，所以平时用整份 `surge/` 文件就行；想要纯域名格式的时候再用拆分文件。两个文件都引用上，和整份 `surge/` 文件效果一样：
 
 ```
 [Rule]

@@ -1,0 +1,15 @@
+# 国内的网站，不在精选的几份名单里，又被排在后面的 proxy/proxy 截去走代理，补回直连。
+# proxy-hub 第 206 轮，Astra、Neon 审查 cn/domestic 时用 release 的数据找出来的。
+
+# 上海迪士尼度假区官网（第 66、67 轮专门从 Disney+ 剔掉、让它直连的）
+DOMAIN-SUFFIX,shanghaidisneyresort.com
+# PlayStation 国服的系统更新
+DOMAIN,dcn01.ps4.update.playstation.net
+DOMAIN,dcn01.ps5.update.playstation.net
+# 天翼云、三星健康国行版
+DOMAIN-SUFFIX,ctyun.online
+DOMAIN-SUFFIX,samsunghealthcn.com
+# 阿里的魔搭社区、腾讯的 CodeBuddy、喜马拉雅（被 proxy/proxy 里整个 .ai、.fm 截走）
+DOMAIN-SUFFIX,modelscope.ai
+DOMAIN-SUFFIX,codebuddy.ai
+DOMAIN-SUFFIX,ximalaya.fm
