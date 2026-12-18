@@ -1,5 +1,5 @@
 # name: cn/domestic
-# sources: dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
+# sources: custom (AGPL-3.0), dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
 # rules: 16
 DOMAIN-WILDCARD,qhimgs?.com
 IP-CIDR,1.255.62.0/24,no-resolve

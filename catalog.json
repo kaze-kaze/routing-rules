@@ -8312,12 +8312,17 @@
       "region": null,
       "aliases": [],
       "members": [
+        "custom/add/cn/domestic",
         "upstream/dler/domestic",
         "upstream/sukka/ip/domestic",
         "upstream/sukka/non_ip/domestic",
         "upstream/v2fly/geolocation-cn"
       ],
       "sources": [
+        {
+          "id": "custom",
+          "license": "AGPL-3.0"
+        },
         {
           "id": "dler",
           "license": "NONE"
@@ -8332,10 +8337,10 @@
         }
       ],
       "license": "AGPL-3.0 + MIT + NONE",
-      "total": 8916,
+      "total": 8924,
       "counts": {
-        "DOMAIN": 101,
-        "DOMAIN-SUFFIX": 8796,
+        "DOMAIN": 103,
+        "DOMAIN-SUFFIX": 8802,
         "DOMAIN-WILDCARD": 1,
         "DOMAIN-REGEX": 3,
         "IP-CIDR": 5,
@@ -8365,7 +8370,7 @@
         },
         "surge-domainset": {
           "path": "surge-domainset/cn/domestic.list",
-          "rules": 8897
+          "rules": 8905
         },
         "surge-ruleset": {
           "path": "surge-ruleset/cn/domestic.list",
@@ -8382,7 +8387,7 @@
         },
         "mihomo-domain": {
           "path": "mihomo-domain/cn/domestic.list",
-          "rules": 8897
+          "rules": 8905
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/cn/domestic.list",

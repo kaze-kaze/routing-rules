@@ -1,6 +1,6 @@
 # name: cn/domestic
-# sources: dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
-# rules: 8897
+# sources: custom (AGPL-3.0), dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
+# rules: 8905
 account-cn.alibabacloud.com
 acg.tv
 ads3-normal-hl.zijieapi.com
@@ -26,6 +26,8 @@ comet.jianguoyun.com
 config.ubnt.com
 ctdsb.clouddiffuse.xyz
 cueme-api.quark.cn
+dcn01.ps4.update.playstation.net
+dcn01.ps5.update.playstation.net
 dl.ubnt.com
 dns.pub
 doh.pub
@@ -2295,6 +2297,7 @@ ykimg.alicdn.com
 +.cocodiy.com
 +.cocos.com
 +.code666.com
++.codebuddy.ai
 +.codebuddy.cn
 +.codechina.net
 +.codehub.cn
@@ -2477,6 +2480,7 @@ ykimg.alicdn.com
 +.ctyiptv.cn
 +.ctyun.cn
 +.ctyun.com.cn
++.ctyun.online
 +.ctyuncdn.cn
 +.ctyuncs.cn
 +.ctyuninner.com
@@ -5521,6 +5525,7 @@ ykimg.alicdn.com
 +.modelarts-maas.cn
 +.modelarts-maas.com
 +.modelers.cn
++.modelscope.ai
 +.modernjs.cn
 +.modex.com.cn
 +.moedu.com
@@ -6469,6 +6474,7 @@ ykimg.alicdn.com
 +.saicmobility.com
 +.samasty.com
 +.samsungcloudcn.com
++.samsunghealthcn.com
 +.sandai.net
 +.sangfor.com.cn
 +.sanguosha.cn
@@ -6584,6 +6590,7 @@ ykimg.alicdn.com
 +.shanbay.com
 +.shang360.com
 +.shangc.net
++.shanghaidisneyresort.com
 +.shanghaipass.com.cn
 +.shanghairc.com
 +.shanghongbei.com
@@ -8229,6 +8236,7 @@ ykimg.alicdn.com
 +.xiguavideo.net
 +.xilu.com
 +.ximalaya.com
++.ximalaya.fm
 +.xin.xin
 +.xincai.com
 +.xinchacha.com

@@ -77,7 +77,7 @@
 
 ### cn/domestic
 
-规则 8916 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
+规则 8924 条；来源：custom（AGPL-3.0）、dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
 
 - upstream/dler/domestic
 - upstream/sukka/ip/domestic

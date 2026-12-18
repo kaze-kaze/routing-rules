@@ -1,7 +1,7 @@
 # 规则库概览
 
 - 规则集：3673 份（原料 2189、合成 1437、全集 47）
-- 规则：561958 条
+- 规则：561966 条
 - 空清单：9 份
 - 去掉了标记规则的合成版和全集：5 份（上游作者写在每个文件里的记号，只留在原料层；清单见 `rules/upstream.toml` 的 `[markers]`）
 
@@ -83,7 +83,7 @@
 | upstream/v2fly/geolocation-!cn | 26104 |
 | geoip/cn | 10163 |
 | upstream/gaoyifan/china-rir46 | 9735 |
-| cn/domestic | 8916 |
+| cn/domestic | 8924 |
 | upstream/v2fly/category-companies | 8703 |
 | upstream/v2fly/cn | 8693 |
 | upstream/v2fly/geolocation-cn | 8662 |
