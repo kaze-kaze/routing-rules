@@ -1,0 +1,4 @@
+# name: news/tvb
+# sources: dler (NONE), v2fly (MIT)
+# rules: 1
+USER-AGENT,encoreTVB*

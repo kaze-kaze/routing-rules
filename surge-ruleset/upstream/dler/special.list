@@ -1,0 +1,29 @@
+# name: upstream/dler/special
+# origin: dler:Surge/Surge 3/Provider/Special.list
+# license: NONE
+# rules: 25
+IP-CIDR,100.64.0.0/10,no-resolve
+IP-CIDR,131.143.181.54/32,no-resolve
+IP-CIDR6,2605:52c0:2:46f9:be24:11ff:fef1:d2f9/128,no-resolve
+PROCESS-NAME,Folx
+PROCESS-NAME,NetTransport
+PROCESS-NAME,Thunder
+PROCESS-NAME,Transmission
+PROCESS-NAME,UUBooster
+PROCESS-NAME,WebTorrent
+PROCESS-NAME,WebTorrent Helper
+PROCESS-NAME,aria2c
+PROCESS-NAME,fdm
+PROCESS-NAME,qbittorrent
+PROCESS-NAME,qbittorrent-nox
+PROCESS-NAME,ss-local
+PROCESS-NAME,storedownloadd
+PROCESS-NAME,tailscaled
+PROCESS-NAME,tailscaled.exe
+PROCESS-NAME,uTorrent
+PROCESS-NAME,v2ray
+USER-AGENT,%E8%BF%85%E9%9B%B7
+USER-AGENT,Microsoft%20Remote%20Desktop*
+USER-AGENT,Steam*
+USER-AGENT,com.apple.appstored*
+USER-AGENT,duet*

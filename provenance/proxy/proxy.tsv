@@ -99,6 +99,7 @@ DOMAIN	amc.yandex.ru	upstream/v2fly/geolocation-!cn
 DOMAIN	amp-api-edge-lb-cn.itunes-apple.com.akadns.net	upstream/v2fly/geolocation-!cn
 DOMAIN	amp-api-edge-lb.itunes-apple.com.akadns.net	upstream/v2fly/geolocation-!cn
 DOMAIN	amp-api-edge.apps.apple.com	upstream/v2fly/geolocation-!cn
+DOMAIN	amp-api-edge.media.apple.com	upstream/v2fly/geolocation-!cn
 DOMAIN	amp-api-edge.music.apple.com	upstream/v2fly/geolocation-!cn
 DOMAIN	amp-api-search-edge.apps.apple.com	upstream/v2fly/geolocation-!cn
 DOMAIN	amp-api-updates.apps.apple.com	upstream/v2fly/geolocation-!cn
@@ -990,6 +991,7 @@ DOMAIN	s5.mzstatic.com	upstream/v2fly/geolocation-!cn
 DOMAIN	sa78gs.wpc.edgecastcdn.net	upstream/v2fly/geolocation-!cn
 DOMAIN	safebrowsing-cache.google.com	upstream/v2fly/geolocation-!cn
 DOMAIN	safebrowsing.googleapis.com	upstream/v2fly/geolocation-!cn
+DOMAIN	sandbox.itunes.apple.com	upstream/v2fly/geolocation-!cn
 DOMAIN	scc-hamivideo.cdn.hinet.net	upstream/v2fly/geolocation-!cn
 DOMAIN	scc.ott.hinet.net	upstream/v2fly/geolocation-!cn
 DOMAIN	scholar.google.ae	upstream/v2fly/geolocation-!cn

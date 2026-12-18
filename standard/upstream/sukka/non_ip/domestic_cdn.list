@@ -2,8 +2,7 @@
 # layer: upstream
 # origin: sukka:List/non_ip/domestic_cdn.conf
 # license: AGPL-3.0
-# rules: 47
-DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
+# rules: 46
 DOMAIN,app.jianguoyun.com
 DOMAIN,c.weixin.com
 DOMAIN,comet.jianguoyun.com

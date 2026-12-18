@@ -1,0 +1,7 @@
+# name: upstream/dler/crypto
+# origin: dler:Surge/Surge 3/Provider/Crypto.list
+# license: NONE
+# rules: 3
+PROCESS-NAME,Binance.exe
+PROCESS-NAME,Huobi.exe
+PROCESS-NAME,OKX.exe

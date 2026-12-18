@@ -1,0 +1,6 @@
+# name: upstream/dler/media/joox
+# origin: dler:Surge/Surge 3/Provider/Media/JOOX.list
+# license: NONE
+# rules: 2
+USER-AGENT,JOOX*
+USER-AGENT,WeMusic*

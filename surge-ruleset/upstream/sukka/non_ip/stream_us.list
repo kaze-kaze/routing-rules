@@ -1,0 +1,14 @@
+# name: upstream/sukka/non_ip/stream_us
+# origin: sukka:List/non_ip/stream_us.conf
+# license: AGPL-3.0
+# rules: 10
+PROCESS-NAME,com.hulu.plus
+USER-AGENT,DPlus*
+USER-AGENT,FOX NOW*
+USER-AGENT,FOXPlus*
+USER-AGENT,Hulu*
+USER-AGENT,PPlus*
+USER-AGENT,PeacockMobile*
+USER-AGENT,TVer-Release*
+USER-AGENT,discovery+*
+USER-AGENT,encoreTVB*

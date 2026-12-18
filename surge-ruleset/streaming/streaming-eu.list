@@ -1,0 +1,7 @@
+# name: streaming/streaming-eu
+# sources: sukka (AGPL-3.0)
+# rules: 4
+DOMAIN-KEYWORD,bbcfmt
+DOMAIN-KEYWORD,uk-live
+USER-AGENT,BBCiPlayer*
+USER-AGENT,ITV_Player*

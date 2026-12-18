@@ -1,0 +1,7 @@
+# name: streaming/youtube
+# sources: dler (NONE), v2fly (MIT)
+# rules: 4
+USER-AGENT,*YouTubeMusic*
+USER-AGENT,*com.google.ios.youtubemusic*
+USER-AGENT,*youtube*
+USER-AGENT,YouTube*

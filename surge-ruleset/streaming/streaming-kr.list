@@ -1,0 +1,4 @@
+# name: streaming/streaming-kr
+# sources: sukka (AGPL-3.0)
+# rules: 1
+USER-AGENT,Naver TV*

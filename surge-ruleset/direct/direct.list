@@ -1,0 +1,59 @@
+# name: direct/direct
+# sources: custom (AGPL-3.0), dler (NONE), sukka (AGPL-3.0)
+# rules: 56
+DOMAIN-KEYWORD,cnki.net
+DOMAIN-KEYWORD,deepdyve
+DOMAIN-KEYWORD,els-cdn
+DOMAIN-KEYWORD,elsevier
+DOMAIN-KEYWORD,pkulaw
+DOMAIN-KEYWORD,readcube
+DOMAIN-KEYWORD,sciencedirect
+DOMAIN-KEYWORD,wanfangdata
+DOMAIN-KEYWORD,westlawchina
+IP-CIDR,100.64.0.0/10,no-resolve
+IP-CIDR,131.143.181.54/32,no-resolve
+IP-CIDR6,2605:52c0:2:46f9:be24:11ff:fef1:d2f9/128,no-resolve
+PROCESS-NAME,BaiduNetdisk_mac
+PROCESS-NAME,BitComet
+PROCESS-NAME,ClashX
+PROCESS-NAME,DownloadService
+PROCESS-NAME,Folx
+PROCESS-NAME,LocalSend
+PROCESS-NAME,Logi Options
+PROCESS-NAME,Logi Options Daemon
+PROCESS-NAME,NetTransport
+PROCESS-NAME,SunloginClient_Desktop
+PROCESS-NAME,SunloginClient_Helper
+PROCESS-NAME,Thunder
+PROCESS-NAME,ThunderVIP
+PROCESS-NAME,Transmission
+PROCESS-NAME,UUBooster
+PROCESS-NAME,WebTorrent
+PROCESS-NAME,WebTorrent Helper
+PROCESS-NAME,amuled
+PROCESS-NAME,aria2c
+PROCESS-NAME,clash
+PROCESS-NAME,cloudflared
+PROCESS-NAME,fdm
+PROCESS-NAME,parsecd
+PROCESS-NAME,privoxy
+PROCESS-NAME,qBittorrent
+PROCESS-NAME,qbittorrent
+PROCESS-NAME,qbittorrent*
+PROCESS-NAME,qbittorrent-nox
+PROCESS-NAME,qbittorrent.exe
+PROCESS-NAME,ss-local
+PROCESS-NAME,storedownloadd
+PROCESS-NAME,tailscaled
+PROCESS-NAME,tailscaled.exe
+PROCESS-NAME,transmission-daemon
+PROCESS-NAME,transmission-qt
+PROCESS-NAME,trojan
+PROCESS-NAME,trojan-go
+PROCESS-NAME,uTorrent
+PROCESS-NAME,v2ray
+PROCESS-NAME,xray
+USER-AGENT,%E8%BF%85%E9%9B%B7
+USER-AGENT,Microsoft%20Remote%20Desktop*
+USER-AGENT,com.apple.appstored*
+USER-AGENT,duet*

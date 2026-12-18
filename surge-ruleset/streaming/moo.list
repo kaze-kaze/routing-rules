@@ -1,0 +1,5 @@
+# name: streaming/moo
+# sources: dler (NONE)
+# rules: 2
+USER-AGENT,MOO*
+USER-AGENT,TencentMidasConnect*

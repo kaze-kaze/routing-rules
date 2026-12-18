@@ -1,0 +1,5 @@
+# name: upstream/dler/media/spotify
+# origin: dler:Surge/Surge 3/Provider/Media/Spotify.list
+# license: NONE
+# rules: 1
+USER-AGENT,Spotify*

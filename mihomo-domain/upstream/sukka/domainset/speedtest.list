@@ -1,7 +1,7 @@
 # name: upstream/sukka/domainset/speedtest
 # origin: sukka:List/domainset/speedtest.conf
 # license: AGPL-3.0
-# rules: 3569
+# rules: 3572
 1010.hkspeedtest.com
 172673828273027382738738.de
 2bnetwork.brsserver.com.br
@@ -553,6 +553,7 @@ ookla.pvu.as6453.net
 ookla.pye.as6453.net
 ookla.radishnetworks.net
 ookla.rbn.gr
+ookla.scaleblade.com
 ookla.services.proxad.net
 ookla.sh.com.tr
 ookla.siditelecom-isp.com.br
@@ -1033,6 +1034,7 @@ speedminas.wifiguay.es
 speedmum.n-tel.in
 speednet-atn.brsserver.com.br
 speednet.brsserver.com.br
+speednetbc.brsserver.com.br
 speednld.phoenixnap.com
 speedperf.axione.fr
 speedpilas.liberatel.es
@@ -2232,6 +2234,7 @@ speedtest.sea1.hivelocity.net
 speedtest.sea1.nitelusa.net
 speedtest.seaside.ns.ca
 speedtest.securenetfiber.com
+speedtest.securing365.com
 speedtest.sentco.net
 speedtest.sercomm.com
 speedtest.server.battern.eu

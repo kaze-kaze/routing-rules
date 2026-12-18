@@ -2,7 +2,7 @@
 
 # <a name="top"></a>📚 规则总目录
 
-**3,678** 份规则集 · **552,744** 条规则 · **8** 家上游 · 每天自动同步
+**3,673** 份规则集 · **561,958** 条规则 · **8** 家上游 · 每天自动同步
 
 [怎么引用](#use) · [全集](#bundles) · [按大类找](#folders) · [上游原样](#upstream) · [其他文件](#more)
 
@@ -21,12 +21,16 @@
 | 软件 | 地址 |
 |---|---|
 | Surge | `https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/<名字>.list` |
+| Surge 拆分：域名 | `https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge-domainset/<名字>.list`（`DOMAIN-SET`） |
+| Surge 拆分：剩下的 | `https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge-ruleset/<名字>.list`（`RULE-SET`） |
 | Clash（mihomo） | `https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/<名字>.list` |
 | Clash 拆分：域名 | `https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo-domain/<名字>.list`（`behavior: domain`，`format: text`） |
 | Clash 拆分：网段 | `https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo-ipcidr/<名字>.list`（`behavior: ipcidr`，`format: text`） |
 | Clash 拆分：剩下的 | `https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo-classical/<名字>.list`（`behavior: classical`，`format: text`） |
 | sing-box | `https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/<名字>.srs` |
 | Xray | `ext:rr-site.dat:<名字>`，网段用 `ext:rr-ip.dat:<名字>`；这两个文件在 [`release-bin` 分支的 `xray/`](https://github.com/kaze-kaze/routing-rules/tree/release-bin/xray) 下。名字里的 `@` 要写成 `_at_` |
+
+Surge 的两个拆分文件每份规则集都有，没有规则的也有；两个都引用上，和整份 `surge/` 文件一样（写法见[仓库首页的“Surge 用拆分文件”](https://github.com/kaze-kaze/routing-rules#surge-用拆分文件)）。
 
 Clash 的三个拆分文件每份规则集都有，没有规则的也有；三个都引用上，和整份 `mihomo/` 文件基本一样（几处差别见[仓库首页的“Clash 用拆分文件”](https://github.com/kaze-kaze/routing-rules#clash-用拆分文件)），Stash 也能用。它们都是文本，`format: text` 一定要写：不写的话 mihomo 按 YAML 读，读不进去。
 
@@ -36,23 +40,24 @@ Clash 的三个拆分文件每份规则集都有，没有规则的也有；三�
 
 ## <a name="bundles"></a>⭐ 全集
 
-可以直接写进配置的大规则集，共 46 份。“内容”一栏是它由什么并起来的，细目见 [`taxonomy.md`](taxonomy.md)。
+可以直接写进配置的大规则集，共 47 份。“内容”一栏是它由什么并起来的，细目见 [`taxonomy.md`](taxonomy.md)。
 
 | 规则集 | 内容 | 规则数 | Surge | Clash | sing-box |
 |---|---|--:|:-:|:-:|:-:|
-| 🧱 `gfw/gfw` | 1 份上游清单 | 4,429 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/gfw/gfw.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/gfw/gfw.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/gfw/gfw.srs) |
-| 🐼 `cn/apple-cn` | 5 份上游清单 | 472 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/cn/apple-cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/cn/apple-cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/cn/apple-cn.srs) |
-| 🐼 `cn/cn` | 5 份上游清单 | 111,131 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/cn/cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/cn/cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/cn/cn.srs) |
+| 🧱 `gfw/gfw` | 1 份上游清单 | 4,430 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/gfw/gfw.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/gfw/gfw.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/gfw/gfw.srs) |
+| 🐼 `cn/apple-cn` | 5 份上游清单 | 474 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/cn/apple-cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/cn/apple-cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/cn/apple-cn.srs) |
+| 🐼 `cn/cn` | 5 份上游清单 | 111,247 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/cn/cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/cn/cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/cn/cn.srs) |
+| 🐼 `cn/domestic` | 4 份上游清单 | 8,916 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/cn/domestic.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/cn/domestic.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/cn/domestic.srs) |
 | 🐼 `cn/google-cn` | 2 份上游清单 | 235 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/cn/google-cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/cn/google-cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/cn/google-cn.srs) |
 | 🐼 `cn/tld-cn` | 1 份上游清单 | 48 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/cn/tld-cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/cn/tld-cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/cn/tld-cn.srs) |
-| 🚀 `proxy/proxy` | 4 份上游清单 | 27,097 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/proxy/proxy.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/proxy/proxy.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/proxy/proxy.srs) |
+| 🚀 `proxy/proxy` | 4 份上游清单 | 27,099 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/proxy/proxy.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/proxy/proxy.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/proxy/proxy.srs) |
 | 🚀 `proxy/tld-!cn` | 1 份上游清单 | 817 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/proxy/tld-!cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/proxy/tld-!cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/proxy/tld-!cn.srs) |
 | 🏠 `direct/direct` | 2 份上游清单 + 自己加的规则 | 304 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/direct/direct.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/direct/direct.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/direct/direct.srs) |
 | 🏠 `direct/lan` | 4 份上游清单 | 164 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/direct/lan.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/direct/lan.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/direct/lan.srs) |
-| 🧭 `geoip/cn` | 7 份上游清单 | 10,113 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/geoip/cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/geoip/cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/geoip/cn.srs) |
+| 🧭 `geoip/cn` | 7 份上游清单 | 10,163 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/geoip/cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/geoip/cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/geoip/cn.srs) |
 | 🤖 `ai/ai` | 25 个服务 + 8 份上游清单 | 1,488 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/ai/ai.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/ai/ai.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/ai/ai.srs) |
 | 🤖 `ai/ai-cn` | 5 个服务 + 1 份上游清单 | 133 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/ai/ai-cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/ai/ai-cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/ai/ai-cn.srs) |
-| 🎬 `streaming/streaming` | 109 个服务 + 6 份上游清单 | 1,980 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/streaming/streaming.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/streaming/streaming.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/streaming/streaming.srs) |
+| 🎬 `streaming/streaming` | 109 个服务 + 6 份上游清单 | 1,982 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/streaming/streaming.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/streaming/streaming.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/streaming/streaming.srs) |
 | 🎬 `streaming/streaming-cn` | 44 个服务 + 1 份上游清单 | 730 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/streaming/streaming-cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/streaming/streaming-cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/streaming/streaming-cn.srs) |
 | 🎬 `streaming/streaming-eu` | 2 份上游清单 | 10 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/streaming/streaming-eu.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/streaming/streaming-eu.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/streaming/streaming-eu.srs) |
 | 🎬 `streaming/streaming-hk` | 2 份上游清单 | 36 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/streaming/streaming-hk.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/streaming/streaming-hk.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/streaming/streaming-hk.srs) |
@@ -83,7 +88,7 @@ Clash 的三个拆分文件每份规则集都有，没有规则的也有；三�
 | 🌐 `network/netdisk-cn` | 1 份上游清单 | 90 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/network/netdisk-cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/network/netdisk-cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/network/netdisk-cn.srs) |
 | 🌐 `network/ntp` | 1 份上游清单 | 113 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/network/ntp.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/network/ntp.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/network/ntp.srs) |
 | 🌐 `network/pt` | 1 份上游清单 | 127 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/network/pt.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/network/pt.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/network/pt.srs) |
-| 🌐 `network/speedtest` | 4 份上游清单 | 3,872 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/network/speedtest.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/network/speedtest.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/network/speedtest.srs) |
+| 🌐 `network/speedtest` | 4 份上游清单 | 3,875 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/network/speedtest.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/network/speedtest.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/network/speedtest.srs) |
 | 🌐 `network/vpn` | 1 份上游清单 | 69 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/network/vpn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/network/vpn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/network/vpn.srs) |
 | 🔞 `adult/adult` | 80 个服务 + 1 份上游清单 | 6,673 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/adult/adult.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/adult/adult.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/adult/adult.srs) |
 
@@ -94,7 +99,7 @@ Clash 的三个拆分文件每份规则集都有，没有规则的也有；三�
 | 大类 | 文件夹 | 全集 | 服务 | 目录 |
 |---|---|--:|--:|---|
 | 🧱 **被墙域名** | `gfw/` | 1 | 0 | [全部 1 份 →](index/gfw.md) |
-| 🐼 **国内域名** | `cn/` | 4 | 0 | [全部 4 份 →](index/cn.md) |
+| 🐼 **国内域名** | `cn/` | 5 | 0 | [全部 5 份 →](index/cn.md) |
 | 🚀 **国外常用** | `proxy/` | 2 | 0 | [全部 2 份 →](index/proxy.md) |
 | 🏠 **直连与局域网** | `direct/` | 2 | 0 | [全部 2 份 →](index/direct.md) |
 | 🧭 **IP 网段** | `geoip/` | 1 | 7 | [全部 8 份 →](index/geoip.md) |
@@ -114,17 +119,17 @@ Clash 的三个拆分文件每份规则集都有，没有规则的也有；三�
 
 ## <a name="upstream"></a>📦 上游原样
 
-每家上游的每一份清单原样转成一份规则集，不做合并，名字是 `upstream/<来源>/<名字>`，共 2,195 份。
+每家上游的每一份清单原样转成一份规则集，不做合并，名字是 `upstream/<来源>/<名字>`，共 2,189 份。
 
 | 来源 | 上游仓库 | 许可证 | 规则集 | 规则数 | 目录 |
 |---|---|---|--:|--:|---|
 | `dler` | [dler-io/Rules](https://github.com/dler-io/Rules) | 未声明 | 66 | 8,977 | [全部 66 份 →](index/upstream/dler.md) |
-| `sukka` | [SukkaLab/ruleset.skk.moe](https://github.com/SukkaLab/ruleset.skk.moe) | AGPL-3.0 · CC-BY-SA-2.0 | 58 | 20,071 | [全部 58 份 →](index/upstream/sukka.md) |
-| `v2fly` | [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community) | MIT | 2,037 | 133,226 | [全部 2,037 份 →](index/upstream/v2fly.md) |
-| `gfwlist` | [gfwlist/gfwlist](https://github.com/gfwlist/gfwlist) | LGPL-2.1 | 1 | 4,429 | [全部 1 份 →](index/upstream/gfwlist.md) |
-| `chinalist` | [felixonmars/dnsmasq-china-list](https://github.com/felixonmars/dnsmasq-china-list) | WTFPL | 3 | 108,000 | [全部 3 份 →](index/upstream/chinalist.md) |
-| `gaoyifan` | [gaoyifan/china-operator-ip](https://github.com/gaoyifan/china-operator-ip) | MIT | 26 | 44,204 | [全部 26 份 →](index/upstream/gaoyifan.md) |
-| `chnroutes2` | [misakaio/chnroutes2](https://github.com/misakaio/chnroutes2) | CC-BY-SA-4.0 | 1 | 3,849 | [全部 1 份 →](index/upstream/chnroutes2.md) |
+| `sukka` | [SukkaLab/ruleset.skk.moe](https://github.com/SukkaLab/ruleset.skk.moe) | AGPL-3.0 · CC-BY-SA-2.0 | 52 | 20,017 | [全部 52 份 →](index/upstream/sukka.md) |
+| `v2fly` | [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community) | MIT | 2,037 | 133,246 | [全部 2,037 份 →](index/upstream/v2fly.md) |
+| `gfwlist` | [gfwlist/gfwlist](https://github.com/gfwlist/gfwlist) | LGPL-2.1 | 1 | 4,430 | [全部 1 份 →](index/upstream/gfwlist.md) |
+| `chinalist` | [felixonmars/dnsmasq-china-list](https://github.com/felixonmars/dnsmasq-china-list) | WTFPL | 3 | 108,116 | [全部 3 份 →](index/upstream/chinalist.md) |
+| `gaoyifan` | [gaoyifan/china-operator-ip](https://github.com/gaoyifan/china-operator-ip) | MIT | 26 | 44,262 | [全部 26 份 →](index/upstream/gaoyifan.md) |
+| `chnroutes2` | [misakaio/chnroutes2](https://github.com/misakaio/chnroutes2) | CC-BY-SA-4.0 | 1 | 3,848 | [全部 1 份 →](index/upstream/chnroutes2.md) |
 | `viewer12` | [viewer12/OverseasAI.list](https://github.com/viewer12/OverseasAI.list) | GPL-2.0 | 3 | 1,397 | [全部 3 份 →](index/upstream/viewer12.md) |
 
 ## <a name="more"></a>📎 其他文件

@@ -2,9 +2,6 @@
   "version": 2,
   "rules": [
     {
-      "domain": [
-        "7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe"
-      ],
       "ip_cidr": [
         "139.178.128.0/18",
         "144.178.0.0/19",

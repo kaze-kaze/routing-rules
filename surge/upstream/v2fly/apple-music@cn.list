@@ -1,7 +1,8 @@
 # name: upstream/v2fly/apple-music@cn
 # origin: v2fly:data/apple-music@cn
 # license: MIT
-# rules: 7
+# rules: 8
+DOMAIN,amp-api-edge.media.apple.com
 DOMAIN,amp-api-edge.music.apple.com
 DOMAIN,amp-api.music.apple.com
 DOMAIN,js-cdn.music.apple.com

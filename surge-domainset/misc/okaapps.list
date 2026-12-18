@@ -1,0 +1,5 @@
+# name: misc/okaapps
+# sources: v2fly (MIT)
+# rules: 2
+.okaapps.com
+.zh.okaapps.com

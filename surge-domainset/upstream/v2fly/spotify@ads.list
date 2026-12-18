@@ -1,0 +1,7 @@
+# name: upstream/v2fly/spotify@ads
+# origin: v2fly:data/spotify@ads
+# license: MIT
+# rules: 3
+adeventtracker.spotify.com
+adstudio-assets.scdn.co
+bloodhound.spotify.com

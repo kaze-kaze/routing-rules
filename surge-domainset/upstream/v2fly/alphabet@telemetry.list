@@ -1,0 +1,9 @@
+# name: upstream/v2fly/alphabet@telemetry
+# origin: v2fly:data/alphabet@telemetry
+# license: MIT
+# rules: 5
+crashlyticsreports-pa.googleapis.com
+firebase-settings.crashlytics.com
+firebaselogging-pa.googleapis.com
+firebaselogging.googleapis.com
+update.crashlytics.com

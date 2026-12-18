@@ -1,8 +1,7 @@
 # name: upstream/sukka/ip/ai
 # origin: sukka:List/ip/ai.conf
 # license: AGPL-3.0
-# rules: 855
-DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
+# rules: 854
 IP-CIDR,102.37.57.54/32,no-resolve
 IP-CIDR,104.211.223.134/32,no-resolve
 IP-CIDR,104.211.77.132/32,no-resolve

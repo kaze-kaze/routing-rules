@@ -1,0 +1,7 @@
+# name: news/news
+# sources: dler (NONE), v2fly (MIT)
+# rules: 4
+USER-AGENT,BBCiPlayer*
+USER-AGENT,FOX%20NOW*
+USER-AGENT,FOXPlus*
+USER-AGENT,encoreTVB*

@@ -1,0 +1,4 @@
+# name: upstream/v2fly/scmp
+# origin: v2fly:data/scmp
+# license: MIT
+# rules: 0

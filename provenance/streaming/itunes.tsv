@@ -35,6 +35,7 @@ DOMAIN	play-edge.itunes.apple.com	upstream/v2fly/itunes
 DOMAIN	play.itunes.apple.com	upstream/v2fly/itunes
 DOMAIN	podcasts.itunes.apple.com	upstream/v2fly/itunes
 DOMAIN	radio.itunes.apple.com	upstream/v2fly/itunes
+DOMAIN	sandbox.itunes.apple.com	upstream/v2fly/itunes
 DOMAIN	se-edge.itunes.apple.com	upstream/v2fly/itunes
 DOMAIN	se2.itunes.apple.com	upstream/v2fly/itunes
 DOMAIN	search.itunes.apple.com	upstream/v2fly/itunes

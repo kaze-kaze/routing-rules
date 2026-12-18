@@ -2,8 +2,7 @@
 # layer: upstream
 # origin: sukka:List/ip/telegram_asn.conf
 # license: AGPL-3.0
-# rules: 6
-DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
+# rules: 5
 IP-ASN,211157
 IP-ASN,44907
 IP-ASN,59930

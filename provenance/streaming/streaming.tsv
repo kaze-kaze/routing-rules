@@ -12,6 +12,7 @@ DOMAIN	agb9r0ad.qllfkl.com	upstream/v2fly/category-entertainment,upstream/v2fly/
 DOMAIN	akmcdnoversea-tw.inter.ptqy.gitv.tv	upstream/sukka/non_ip/stream
 DOMAIN	amp-api-edge-lb-cn.itunes-apple.com.akadns.net	upstream/v2fly/category-entertainment,upstream/v2fly/itunes
 DOMAIN	amp-api-edge-lb.itunes-apple.com.akadns.net	upstream/v2fly/category-entertainment,upstream/v2fly/itunes
+DOMAIN	amp-api-edge.media.apple.com	upstream/v2fly/apple-music,upstream/v2fly/category-entertainment
 DOMAIN	amp-api-edge.music.apple.com	upstream/v2fly/apple-music,upstream/v2fly/category-entertainment
 DOMAIN	amp-api.music.apple.com	upstream/v2fly/apple-music,upstream/v2fly/category-entertainment
 DOMAIN	amp-api.podcasts.apple.com	upstream/v2fly/apple-podcasts,upstream/v2fly/category-entertainment
@@ -268,6 +269,7 @@ DOMAIN	roovza.launches.appsflyersdk.com	upstream/v2fly/category-entertainment,up
 DOMAIN	roovza.skadsdk.appsflyersdk.com	upstream/v2fly/category-entertainment,upstream/v2fly/tiktok
 DOMAIN	rthklive2-lh.akamaihd.net	upstream/dler/media/mytv-super
 DOMAIN	ru.odysseyplus.site	upstream/v2fly/category-emby
+DOMAIN	sandbox.itunes.apple.com	upstream/v2fly/category-entertainment,upstream/v2fly/itunes
 DOMAIN	scc-hamivideo.cdn.hinet.net	upstream/v2fly/category-entertainment,upstream/v2fly/hamivideo
 DOMAIN	scc.ott.hinet.net	upstream/v2fly/category-entertainment,upstream/v2fly/hamivideo
 DOMAIN	sdk.iad-01.braze.com	upstream/dler/media/max

@@ -2,8 +2,7 @@
 # layer: upstream
 # origin: sukka:List/non_ip/cdn.conf
 # license: AGPL-3.0
-# rules: 86
-DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
+# rules: 85
 DOMAIN,cdn-msp.18comic.org
 DOMAIN,cdn-msp.18comic.vip
 DOMAIN,cdn-msp.jmcomic-zzz.one

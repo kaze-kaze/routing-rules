@@ -1,6 +1,7 @@
 # name: streaming/apple-music
 # sources: dler (NONE), v2fly (MIT)
-# rules: 25
+# rules: 26
+amp-api-edge.media.apple.com
 amp-api-edge.music.apple.com
 amp-api.music.apple.com
 aod-ssl.itunes.apple.com

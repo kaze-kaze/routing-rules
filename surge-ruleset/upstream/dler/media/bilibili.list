@@ -1,0 +1,6 @@
+# name: upstream/dler/media/bilibili
+# origin: dler:Surge/Surge 3/Provider/Media/Bilibili.list
+# license: NONE
+# rules: 2
+USER-AGENT,bili*
+USER-AGENT,bili-inter*

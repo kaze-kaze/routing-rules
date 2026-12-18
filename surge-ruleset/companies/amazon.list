@@ -1,0 +1,5 @@
+# name: companies/amazon
+# sources: dler (NONE), v2fly (MIT)
+# rules: 2
+USER-AGENT,InstantVideo.US*
+USER-AGENT,Prime%20Video*

@@ -1,10 +1,9 @@
 # name: upstream/sukka/non_ip/stream_tw
 # origin: sukka:List/non_ip/stream_tw.conf
 # license: AGPL-3.0
-# rules: 39
+# rules: 38
 DOMAIN,44wilhpljf.execute-api.ap-southeast-1.amazonaws.com
 DOMAIN,4gtvfreepcvod-cds.cdn.hinet.net
-DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
 DOMAIN,ana.video.friday.tw
 DOMAIN,cdi.ofiii.com
 DOMAIN,d3c7rimkq79yfu.cloudfront.net

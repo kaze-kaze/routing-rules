@@ -1,0 +1,8 @@
+# name: upstream/sukka/non_ip/my_tw
+# origin: sukka:List/non_ip/my_tw.conf
+# license: AGPL-3.0
+# rules: 4
+DOMAIN-WILDCARD,*.ffzy-online?.com
+DOMAIN-WILDCARD,*.ffzy-play?.com
+DOMAIN-WILDCARD,*.lz-cdn?.com
+DOMAIN-WILDCARD,*.lz-cdn??.com

@@ -1,7 +1,7 @@
 # name: streaming/streaming
 # layer: bundle
 # sources: dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
-# rules: 1980
+# rules: 1982
 DOMAIN,44wilhpljf.execute-api.ap-southeast-1.amazonaws.com
 DOMAIN,4gtvfreepcvod-cds.cdn.hinet.net
 DOMAIN,abematv.akamaized.net
@@ -16,6 +16,7 @@ DOMAIN,agb9r0ad.qllfkl.com
 DOMAIN,akmcdnoversea-tw.inter.ptqy.gitv.tv
 DOMAIN,amp-api-edge-lb-cn.itunes-apple.com.akadns.net
 DOMAIN,amp-api-edge-lb.itunes-apple.com.akadns.net
+DOMAIN,amp-api-edge.media.apple.com
 DOMAIN,amp-api-edge.music.apple.com
 DOMAIN,amp-api.music.apple.com
 DOMAIN,amp-api.podcasts.apple.com
@@ -272,6 +273,7 @@ DOMAIN,roovza.launches.appsflyersdk.com
 DOMAIN,roovza.skadsdk.appsflyersdk.com
 DOMAIN,rthklive2-lh.akamaihd.net
 DOMAIN,ru.odysseyplus.site
+DOMAIN,sandbox.itunes.apple.com
 DOMAIN,scc-hamivideo.cdn.hinet.net
 DOMAIN,scc.ott.hinet.net
 DOMAIN,sdk.iad-01.braze.com

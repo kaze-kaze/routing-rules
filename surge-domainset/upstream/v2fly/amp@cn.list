@@ -1,0 +1,5 @@
+# name: upstream/v2fly/amp@cn
+# origin: v2fly:data/amp@cn
+# license: MIT
+# rules: 1
+cdn.ampproject.org

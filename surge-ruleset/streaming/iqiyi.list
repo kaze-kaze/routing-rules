@@ -1,0 +1,5 @@
+# name: streaming/iqiyi
+# sources: dler (NONE), v2fly (MIT)
+# rules: 2
+USER-AGENT,*QIYI*
+USER-AGENT,iQiYi*

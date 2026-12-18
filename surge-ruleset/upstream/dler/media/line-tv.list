@@ -1,0 +1,5 @@
+# name: upstream/dler/media/line-tv
+# origin: dler:Surge/Surge 3/Provider/Media/Line TV.list
+# license: NONE
+# rules: 1
+USER-AGENT,LINE*

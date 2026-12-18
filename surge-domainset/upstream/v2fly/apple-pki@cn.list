@@ -1,0 +1,12 @@
+# name: upstream/v2fly/apple-pki@cn
+# origin: v2fly:data/apple-pki@cn
+# license: MIT
+# rules: 8
+certs-lb.apple.com.akadns.net
+certs.apple.com
+crl-lb.apple.com.akadns.net
+crl.apple.com
+ocsp.apple.com
+ocsp2.apple.com
+valid.apple.com
+valid.origin-apple.com.akadns.net

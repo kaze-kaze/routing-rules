@@ -1,0 +1,6 @@
+# name: upstream/dler/media/iqiyi
+# origin: dler:Surge/Surge 3/Provider/Media/IQIYI.list
+# license: NONE
+# rules: 2
+USER-AGENT,*QIYI*
+USER-AGENT,iQiYi*

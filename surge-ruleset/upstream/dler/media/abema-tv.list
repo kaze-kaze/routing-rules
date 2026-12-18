@@ -1,0 +1,5 @@
+# name: upstream/dler/media/abema-tv
+# origin: dler:Surge/Surge 3/Provider/Media/Abema TV.list
+# license: NONE
+# rules: 1
+USER-AGENT,AbemaTV*

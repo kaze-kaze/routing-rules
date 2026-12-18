@@ -1,0 +1,12 @@
+# name: upstream/v2fly/apple-music@cn
+# origin: v2fly:data/apple-music@cn
+# license: MIT
+# rules: 8
+amp-api-edge.media.apple.com
+amp-api-edge.music.apple.com
+amp-api.music.apple.com
+js-cdn.music.apple.com
+music.apple.com
+musicstatus.music.apple.com
+play.music.apple.com
+speedysub.music.apple.com

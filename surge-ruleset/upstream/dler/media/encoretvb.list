@@ -1,0 +1,5 @@
+# name: upstream/dler/media/encoretvb
+# origin: dler:Surge/Surge 3/Provider/Media/encoreTVB.list
+# license: NONE
+# rules: 1
+USER-AGENT,encoreTVB*

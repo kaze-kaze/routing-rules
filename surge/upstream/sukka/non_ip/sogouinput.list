@@ -1,8 +1,7 @@
 # name: upstream/sukka/non_ip/sogouinput
 # origin: sukka:List/non_ip/sogouinput.conf
 # license: AGPL-3.0
-# rules: 15
-DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
+# rules: 14
 DOMAIN,oth.str.mdt.qq.com
 DOMAIN-SUFFIX,account.sogou.com
 DOMAIN-SUFFIX,beacon.qq.com

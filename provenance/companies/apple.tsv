@@ -8,6 +8,7 @@ DOMAIN	adcdownload.apple.com.akadns.net	upstream/v2fly/apple
 DOMAIN	amp-api-edge-lb-cn.itunes-apple.com.akadns.net	upstream/v2fly/apple
 DOMAIN	amp-api-edge-lb.itunes-apple.com.akadns.net	upstream/v2fly/apple
 DOMAIN	amp-api-edge.apps.apple.com	upstream/v2fly/apple
+DOMAIN	amp-api-edge.media.apple.com	upstream/v2fly/apple
 DOMAIN	amp-api-edge.music.apple.com	upstream/v2fly/apple
 DOMAIN	amp-api-search-edge.apps.apple.com	upstream/v2fly/apple
 DOMAIN	amp-api-updates.apps.apple.com	upstream/v2fly/apple
@@ -189,6 +190,7 @@ DOMAIN	s2.mzstatic.com	upstream/v2fly/apple
 DOMAIN	s3.mzstatic.com	upstream/v2fly/apple
 DOMAIN	s4.mzstatic.com	upstream/v2fly/apple
 DOMAIN	s5.mzstatic.com	upstream/v2fly/apple
+DOMAIN	sandbox.itunes.apple.com	upstream/v2fly/apple
 DOMAIN	se-edge.itunes.apple.com	upstream/v2fly/apple
 DOMAIN	se2.itunes.apple.com	upstream/v2fly/apple
 DOMAIN	search.itunes.apple.com	upstream/v2fly/apple

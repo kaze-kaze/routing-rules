@@ -1,0 +1,6 @@
+# name: upstream/sukka/non_ip/stream_jp
+# origin: sukka:List/non_ip/stream_jp.conf
+# license: AGPL-3.0
+# rules: 2
+USER-AGENT,AbemaTV*
+USER-AGENT,Niconico*

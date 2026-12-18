@@ -1,0 +1,5 @@
+# name: upstream/sukka/non_ip/gitlab
+# origin: sukka:List/non_ip/gitlab.conf
+# license: AGPL-3.0
+# rules: 1
+.gitlab.com

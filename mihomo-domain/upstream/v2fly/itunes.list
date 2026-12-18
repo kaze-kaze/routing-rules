@@ -1,7 +1,7 @@
 # name: upstream/v2fly/itunes
 # origin: v2fly:data/itunes
 # license: MIT
-# rules: 101
+# rules: 102
 amp-api-edge-lb-cn.itunes-apple.com.akadns.net
 amp-api-edge-lb.itunes-apple.com.akadns.net
 aod-ssl.itunes.apple.com
@@ -39,6 +39,7 @@ play-edge.itunes.apple.com
 play.itunes.apple.com
 podcasts.itunes.apple.com
 radio.itunes.apple.com
+sandbox.itunes.apple.com
 se-edge.itunes.apple.com
 se2.itunes.apple.com
 search.itunes.apple.com

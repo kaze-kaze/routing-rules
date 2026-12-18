@@ -1,0 +1,5 @@
+# name: upstream/dler/media/viutv
+# origin: dler:Surge/Surge 3/Provider/Media/ViuTV.list
+# license: NONE
+# rules: 1
+USER-AGENT,ViuTV*

@@ -1,0 +1,11 @@
+# name: upstream/v2fly/google-trust-services@cn
+# origin: v2fly:data/google-trust-services@cn
+# license: MIT
+# rules: 7
+c.pki.goog
+crl.pki.goog
+crls.pki.goog
+i.pki.goog
+o.pki.goog
+ocsp.pki.goog
+pki-goog.l.google.com

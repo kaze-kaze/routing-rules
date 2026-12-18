@@ -1,7 +1,8 @@
 # name: streaming/apple-music
 # layer: merged
 # sources: dler (NONE), v2fly (MIT)
-# rules: 26
+# rules: 27
+DOMAIN,amp-api-edge.media.apple.com
 DOMAIN,amp-api-edge.music.apple.com
 DOMAIN,amp-api.music.apple.com
 DOMAIN,aod-ssl.itunes.apple.com

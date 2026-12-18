@@ -1,0 +1,9 @@
+# name: upstream/sukka/ip/telegram_asn
+# origin: sukka:List/ip/telegram_asn.conf
+# license: AGPL-3.0
+# rules: 5
+IP-ASN,211157
+IP-ASN,44907
+IP-ASN,59930
+IP-ASN,62014
+IP-ASN,62041

@@ -1,3 +1,4 @@
+DOMAIN	amp-api-edge.media.apple.com	upstream/v2fly/apple-music
 DOMAIN	amp-api-edge.music.apple.com	upstream/v2fly/apple-music
 DOMAIN	amp-api.music.apple.com	upstream/v2fly/apple-music
 DOMAIN	aod-ssl.itunes.apple.com	upstream/dler/media/apple-music

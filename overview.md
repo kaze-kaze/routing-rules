@@ -1,9 +1,9 @@
 # 规则库概览
 
-- 规则集：3678 份（原料 2195、合成 1437、全集 46）
-- 规则：552744 条
-- 空清单：3 份
-- 去掉了标记规则的合成版和全集：32 份（上游作者写在每个文件里的记号，只留在原料层；清单见 `rules/upstream.toml` 的 `[markers]`）
+- 规则集：3673 份（原料 2189、合成 1437、全集 47）
+- 规则：561958 条
+- 空清单：9 份
+- 去掉了标记规则的合成版和全集：5 份（上游作者写在每个文件里的记号，只留在原料层；清单见 `rules/upstream.toml` 的 `[markers]`）
 
 ## 各来源
 
@@ -12,56 +12,60 @@
 | 来源 | 规则集 | 规则 |
 |---|---|---|
 | dler | 66 | 8977 |
-| sukka | 58 | 20071 |
-| v2fly | 2037 | 133226 |
-| gfwlist | 1 | 4429 |
-| chinalist | 3 | 108000 |
-| gaoyifan | 26 | 44204 |
-| chnroutes2 | 1 | 3849 |
+| sukka | 52 | 20017 |
+| v2fly | 2037 | 133246 |
+| gfwlist | 1 | 4430 |
+| chinalist | 3 | 108116 |
+| gaoyifan | 26 | 44262 |
+| chnroutes2 | 1 | 3848 |
 | viewer12 | 3 | 1397 |
 
 ## 各软件少了的规则
 
 某个软件表达不了的规则类型，不会写进它的文件。下面是所有规则集加起来少了多少条。
 
-`mihomo-domain`、`mihomo-ipcidr`、`mihomo-classical` 是 Clash 的拆分文件，三个合起来是一份规则集；三个文件都放不下的规则记在 `mihomo-classical` 下；上游把同一个网段带和不带 `no-resolve` 各写了一行的，纯网段文件里只有一行，少掉的那行记在 `mihomo-ipcidr` 下。
+`surge-domainset`、`surge-ruleset` 是 Surge 的拆分文件，两个合起来是一份规则集；Surge 表达不了的规则记在 `surge-ruleset` 下。`mihomo-domain`、`mihomo-ipcidr`、`mihomo-classical` 是 Clash 的拆分文件，三个合起来是一份规则集；三个文件都放不下的规则记在 `mihomo-classical` 下；上游把同一个网段带和不带 `no-resolve` 各写了一行的，纯网段文件里只有一行，少掉的那行记在 `mihomo-ipcidr` 下。
 
 | 软件 | 类型 | 条数 |
 |---|---|---|
-| surge | DOMAIN-REGEX | 771 |
-| mihomo | USER-AGENT | 271 |
+| surge | DOMAIN-REGEX | 774 |
+| surge-domainset | — | 0 |
+| surge-ruleset | DOMAIN-REGEX | 774 |
+| mihomo | USER-AGENT | 277 |
 | mihomo | URL-REGEX | 8 |
 | mihomo | AND | 53 |
 | mihomo-domain | — | 0 |
 | mihomo-ipcidr | — | 0 |
 | mihomo-classical | PROCESS-NAME | 2 |
-| mihomo-classical | USER-AGENT | 271 |
+| mihomo-classical | USER-AGENT | 277 |
 | mihomo-classical | URL-REGEX | 8 |
 | mihomo-classical | AND | 53 |
 | sing-box | IP-ASN | 21 |
 | sing-box | PROCESS-NAME | 2 |
-| sing-box | USER-AGENT | 271 |
+| sing-box | USER-AGENT | 277 |
 | sing-box | URL-REGEX | 8 |
 | sing-box | AND | 53 |
 | xray | IP-ASN | 21 |
 | xray | PROCESS-NAME | 167 |
-| xray | USER-AGENT | 271 |
+| xray | USER-AGENT | 277 |
 | xray | URL-REGEX | 8 |
 | xray | AND | 53 |
 
 ## 各软件没有对应文件的规则集数
 
-一条规则都表达不了的规则集，不给这个软件生成文件。Clash 的三个拆分文件例外：每份规则集都有，没有规则的也生成，文件里只有开头的注释，比如只有 `USER-AGENT` 规则的规则集，三个拆分文件都是 0 条。
+一条规则都表达不了的规则集，不给这个软件生成文件。Surge 和 Clash 的拆分文件例外：每份规则集都有，没有规则的也生成，文件里只有开头的注释，比如只有 `USER-AGENT` 规则的规则集，Clash 的三个拆分文件都是 0 条。
 
 | 软件 | 规则集数 |
 |---|---|
 | surge | 8 |
-| mihomo | 4 |
+| surge-domainset | 0 |
+| surge-ruleset | 0 |
+| mihomo | 5 |
 | mihomo-domain | 0 |
 | mihomo-ipcidr | 0 |
 | mihomo-classical | 0 |
-| sing-box | 4 |
-| xray | 4 |
+| sing-box | 6 |
+| xray | 6 |
 
 ## 解析时没并入的行
 
@@ -73,22 +77,28 @@
 
 | 规则集 | 规则 |
 |---|---|
-| cn/cn | 111131 |
-| upstream/chinalist/accelerated-domains.china | 107723 |
-| proxy/proxy | 27097 |
-| upstream/v2fly/geolocation-!cn | 26102 |
-| geoip/cn | 10113 |
-| upstream/gaoyifan/china-rir46 | 9680 |
-| upstream/v2fly/category-companies | 8701 |
+| cn/cn | 111247 |
+| upstream/chinalist/accelerated-domains.china | 107839 |
+| proxy/proxy | 27099 |
+| upstream/v2fly/geolocation-!cn | 26104 |
+| geoip/cn | 10163 |
+| upstream/gaoyifan/china-rir46 | 9735 |
+| cn/domestic | 8916 |
+| upstream/v2fly/category-companies | 8703 |
 | upstream/v2fly/cn | 8693 |
 | upstream/v2fly/geolocation-cn | 8662 |
-| adult/adult | 6673 |
 
 ## 空清单
 
 上游文件里没有任何规则，所以没有生成规则集。
 
 - upstream/gaoyifan/drpeng6
+- upstream/sukka/ip/stream_eu
+- upstream/sukka/ip/stream_hk
+- upstream/sukka/ip/stream_jp
+- upstream/sukka/ip/stream_kr
+- upstream/sukka/ip/stream_tw
+- upstream/sukka/ip/stream_us
 - upstream/sukka/non_ip/apple_cdn
 - upstream/sukka/non_ip/global_plus
 

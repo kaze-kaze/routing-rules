@@ -1,0 +1,5 @@
+# name: upstream/dler/media/bahamut
+# origin: dler:Surge/Surge 3/Provider/Media/Bahamut.list
+# license: NONE
+# rules: 1
+USER-AGENT,Anime*

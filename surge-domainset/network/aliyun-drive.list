@@ -1,0 +1,8 @@
+# name: network/aliyun-drive
+# sources: v2fly (MIT)
+# rules: 5
+.alipan.com
+.aliyundrive.cloud
+.aliyundrive.com
+.aliyundrive.net
+.yunpan.aliyun.com

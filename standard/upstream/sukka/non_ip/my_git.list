@@ -2,8 +2,7 @@
 # layer: upstream
 # origin: sukka:List/non_ip/my_git.conf
 # license: AGPL-3.0
-# rules: 8
-DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
+# rules: 7
 DOMAIN,alive.github.com
 DOMAIN,android.googlesource.com
 DOMAIN,api.github.com

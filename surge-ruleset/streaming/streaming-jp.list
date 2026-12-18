@@ -1,0 +1,5 @@
+# name: streaming/streaming-jp
+# sources: sukka (AGPL-3.0)
+# rules: 2
+USER-AGENT,AbemaTV*
+USER-AGENT,Niconico*

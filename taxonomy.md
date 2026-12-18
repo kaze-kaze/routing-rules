@@ -5,7 +5,7 @@
 | 大类 | 含义 | 服务 | 国内 | 国外 | 未定 | 全集 |
 |---|---|---|---|---|---|---|
 | gfw | 被墙域名 | 0 | 0 | 0 | 0 | gfw/gfw |
-| cn | 国内域名 | 0 | 0 | 0 | 0 | cn/apple-cn、cn/cn、cn/google-cn、cn/tld-cn |
+| cn | 国内域名 | 0 | 0 | 0 | 0 | cn/apple-cn、cn/cn、cn/domestic、cn/google-cn、cn/tld-cn |
 | proxy | 国外常用 | 0 | 0 | 0 | 0 | proxy/proxy、proxy/tld-!cn |
 | direct | 直连与局域网 | 0 | 0 | 0 | 0 | direct/direct、direct/lan |
 | geoip | IP 网段 | 7 | 7 | 0 | 0 | geoip/cn |
@@ -57,7 +57,7 @@
 
 ### cn/apple-cn
 
-规则 472 条；来源：chinalist（WTFPL）、sukka（AGPL-3.0）、v2fly（MIT）
+规则 474 条；来源：chinalist（WTFPL）、sukka（AGPL-3.0）、v2fly（MIT）
 
 - upstream/chinalist/apple.china
 - upstream/sukka/domainset/apple_cdn
@@ -67,9 +67,18 @@
 
 ### cn/cn
 
-规则 111131 条；来源：chinalist（WTFPL）、dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
+规则 111247 条；来源：chinalist（WTFPL）、dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
 
 - upstream/chinalist/accelerated-domains.china
+- upstream/dler/domestic
+- upstream/sukka/ip/domestic
+- upstream/sukka/non_ip/domestic
+- upstream/v2fly/geolocation-cn
+
+### cn/domestic
+
+规则 8916 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
+
 - upstream/dler/domestic
 - upstream/sukka/ip/domestic
 - upstream/sukka/non_ip/domestic
@@ -168,7 +177,7 @@
 
 ### geoip/cn
 
-规则 10113 条；来源：chnroutes2（CC-BY-SA-4.0）、dler（NONE）、gaoyifan（MIT）、sukka（CC-BY-SA-2.0）
+规则 10163 条；来源：chnroutes2（CC-BY-SA-4.0）、dler（NONE）、gaoyifan（MIT）、sukka（CC-BY-SA-2.0）
 
 - upstream/chnroutes2/chnroutes
 - upstream/dler/domestic-ips
@@ -180,7 +189,7 @@
 
 ### gfw/gfw
 
-规则 4429 条；来源：gfwlist（LGPL-2.1）
+规则 4430 条；来源：gfwlist（LGPL-2.1）
 
 - upstream/gfwlist/gfwlist
 
@@ -246,7 +255,7 @@
 
 ### network/speedtest
 
-规则 3872 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
+规则 3875 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
 
 - upstream/dler/speedtest
 - upstream/sukka/domainset/speedtest
@@ -279,7 +288,7 @@
 
 ### proxy/proxy
 
-规则 27097 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
+规则 27099 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
 
 - upstream/dler/proxy
 - upstream/sukka/non_ip/global
@@ -331,7 +340,7 @@
 
 ### streaming/streaming
 
-规则 1980 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
+规则 1982 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
 
 - news/bbc
 - news/fox
@@ -412,6 +421,7 @@
 | upstream/dler/crypto | finance/crypto | 全集 |
 | upstream/dler/discord | social/discord | 同名 |
 | upstream/dler/domestic | cn/cn | 全集 |
+| upstream/dler/domestic | cn/domestic | 全集 |
 | upstream/dler/domestic-ips | geoip/cn | 全集 |
 | upstream/dler/douyin | streaming/douyin | 同名 |
 | upstream/dler/google-fcm | companies/googlefcm | 同名 |
@@ -511,6 +521,7 @@
 | upstream/sukka/ip/china_ip | geoip/cn | 全集 |
 | upstream/sukka/ip/china_ip_ipv6 | geoip/cn | 全集 |
 | upstream/sukka/ip/domestic | cn/cn | 全集 |
+| upstream/sukka/ip/domestic | cn/domestic | 全集 |
 | upstream/sukka/ip/download | network/download | 全集 |
 | upstream/sukka/ip/lan | direct/lan | 全集 |
 | upstream/sukka/ip/neteasemusic | streaming/netease-music | 同名 |
@@ -534,6 +545,7 @@
 | upstream/sukka/non_ip/cloudmounter | — | 只留在原料层：logical rules for one setup, not the list of a service |
 | upstream/sukka/non_ip/direct | direct/direct | 全集 |
 | upstream/sukka/non_ip/domestic | cn/cn | 全集 |
+| upstream/sukka/non_ip/domestic | cn/domestic | 全集 |
 | upstream/sukka/non_ip/domestic_cdn | network/cdn-cn | 全集 |
 | upstream/sukka/non_ip/download | network/download | 全集 |
 | upstream/sukka/non_ip/gitlab | dev/gitlab | 同名 |

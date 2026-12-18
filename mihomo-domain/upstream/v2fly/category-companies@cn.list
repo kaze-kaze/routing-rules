@@ -1,7 +1,7 @@
 # name: upstream/v2fly/category-companies@cn
 # origin: v2fly:data/category-companies@cn
 # license: MIT
-# rules: 843
+# rules: 845
 2mdn-cn.net
 2mdn.net
 a1.mzstatic.com
@@ -20,6 +20,7 @@ adservice.google.com
 amp-api-edge-lb-cn.itunes-apple.com.akadns.net
 amp-api-edge-lb.itunes-apple.com.akadns.net
 amp-api-edge.apps.apple.com
+amp-api-edge.media.apple.com
 amp-api-edge.music.apple.com
 amp-api-search-edge.apps.apple.com
 amp-api-updates.apps.apple.com
@@ -420,6 +421,7 @@ s4.mzstatic.com
 s5.mzstatic.com
 safebrowsing-cache.google.com
 safebrowsing.googleapis.com
+sandbox.itunes.apple.com
 sdx.microsoft.com
 se-edge.itunes.apple.com
 se2.itunes.apple.com

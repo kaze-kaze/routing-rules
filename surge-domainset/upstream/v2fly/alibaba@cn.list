@@ -1,0 +1,8 @@
+# name: upstream/v2fly/alibaba@cn
+# origin: v2fly:data/alibaba@cn
+# license: MIT
+# rules: 4
+account-cn.alibabacloud.com
+api.alibabacloud.com
+cn.alibabacloud.com
+status.alibabacloud.com

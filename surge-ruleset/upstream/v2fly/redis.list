@@ -1,0 +1,4 @@
+# name: upstream/v2fly/redis
+# origin: v2fly:data/redis
+# license: MIT
+# rules: 0

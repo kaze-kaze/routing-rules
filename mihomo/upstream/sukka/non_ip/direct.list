@@ -1,9 +1,8 @@
 # name: upstream/sukka/non_ip/direct
 # origin: sukka:List/non_ip/direct.conf
 # license: AGPL-3.0
-# rules: 219
+# rules: 218
 DOMAIN,127.skk.moe
-DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
 DOMAIN,aterm.me
 DOMAIN,captive.apple.com
 DOMAIN,console.gl-inet.com

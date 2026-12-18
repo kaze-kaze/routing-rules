@@ -1,6 +1,6 @@
 # name: streaming/streaming
 # sources: dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
-# rules: 1849
+# rules: 1851
 44wilhpljf.execute-api.ap-southeast-1.amazonaws.com
 4gtvfreepcvod-cds.cdn.hinet.net
 abematv.akamaized.net
@@ -15,6 +15,7 @@ agb9r0ad.qllfkl.com
 akmcdnoversea-tw.inter.ptqy.gitv.tv
 amp-api-edge-lb-cn.itunes-apple.com.akadns.net
 amp-api-edge-lb.itunes-apple.com.akadns.net
+amp-api-edge.media.apple.com
 amp-api-edge.music.apple.com
 amp-api.music.apple.com
 amp-api.podcasts.apple.com
@@ -271,6 +272,7 @@ roovza.launches.appsflyersdk.com
 roovza.skadsdk.appsflyersdk.com
 rthklive2-lh.akamaihd.net
 ru.odysseyplus.site
+sandbox.itunes.apple.com
 scc-hamivideo.cdn.hinet.net
 scc.ott.hinet.net
 sdk.iad-01.braze.com

@@ -2,8 +2,7 @@
 # layer: upstream
 # origin: sukka:List/non_ip/my_proxy.conf
 # license: AGPL-3.0
-# rules: 17
-DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
+# rules: 16
 DOMAIN,fonts.googleapis.cn
 DOMAIN,fonts.gstatic.cn
 DOMAIN,ip.cn
