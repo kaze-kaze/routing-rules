@@ -791,3 +791,7 @@ sources = ["upstream/v2fly/zte"]
 [service.x]
 region = "global"
 sources = ["upstream/v2fly/x"]
+
+[service.mrbeast]
+region = "global"
+sources = ["upstream/v2fly/mrbeast"]
