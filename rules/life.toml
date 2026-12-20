@@ -412,3 +412,7 @@ sources = ["upstream/v2fly/ziroom"]
 [service.zto-express]
 region = "cn"
 sources = ["upstream/v2fly/zto-express"]
+
+[service.goqsystem]
+region = "global"
+sources = ["upstream/v2fly/goqsystem"]
