@@ -1,6 +1,6 @@
 # name: cn/domestic
 # sources: custom (AGPL-3.0), dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
-# rules: 8921
+# rules: 8923
 DOMAIN,account-cn.alibabacloud.com
 DOMAIN,acg.tv
 DOMAIN,ads3-normal-hl.zijieapi.com
@@ -3227,6 +3227,8 @@ DOMAIN-SUFFIX,fir.im
 DOMAIN-SUFFIX,fixdown.com
 DOMAIN-SUFFIX,fjctyiptv.cn
 DOMAIN-SUFFIX,fjsen.com
+DOMAIN-SUFFIX,flashcat.cloud
+DOMAIN-SUFFIX,flashduty.com
 DOMAIN-SUFFIX,flgff.cn
 DOMAIN-SUFFIX,fliggy.com
 DOMAIN-SUFFIX,flowus.cn

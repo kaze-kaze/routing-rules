@@ -1,7 +1,7 @@
 # name: upstream/v2fly/category-ecommerce
 # origin: v2fly:data/category-ecommerce
 # license: MIT
-# rules: 1331
+# rules: 1333
 ad.ozone.ru
 ads-gate.wildberries.ru
 ads-media.wildberries.ru
@@ -623,6 +623,8 @@ xapi.ozonru.me
 +.gmossp-sp.jp
 +.goldnikeclub.com
 +.gonike.com
++.goq.co.jp
++.goqsystem.com
 +.gscanada.info
 +.gsccdn.com
 +.gslink.us

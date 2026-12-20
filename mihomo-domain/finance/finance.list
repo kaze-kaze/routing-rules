@@ -1,6 +1,6 @@
 # name: finance/finance
 # sources: dler (NONE), v2fly (MIT)
-# rules: 1541
+# rules: 1562
 bybit-exchange.github.io
 bybit.ada.support
 d3r7nsslvs6aaf.cloudfront.net
@@ -60,6 +60,7 @@ zftksc.launches.appsflyersdk.com
 +.ansarbank.com
 +.aozorabank.co.jp
 +.apkbank.ru
++.app-pay.jp
 +.aresbank.ru
 +.areyoucreditwise.com
 +.ashikagabank.co.jp
@@ -1100,6 +1101,8 @@ zftksc.launches.appsflyersdk.com
 +.saitama-resona.co.jp
 +.saninbank.co.jp
 +.satoshilabs.com
++.sb-mobile.jp
++.sb-telecom.net
 +.sb24.com
 +.sbank.ir
 +.sber-bank.by
@@ -1163,6 +1166,24 @@ zftksc.launches.appsflyersdk.com
 +.sngb.ru
 +.soccerfinancier.ca
 +.socium-bank.ru
++.softbank
++.softbank-ipo.com
++.softbank-jp.com
++.softbank-robotics.com
++.softbank-telecom.com
++.softbank-telecom.net
++.softbank.jp
++.softbank.tv
++.softbankbb.com
++.softbankbb.net
++.softbankci.com
++.softbankhawksstore.jp
++.softbankmobile.net
++.softbankrobotics.com
++.softbanktelecom.com
++.softbankusa.net
++.softbankventuresasia.com
++.softbankworld.com
 +.solid.ru
 +.solidbank.ru
 +.solidifi.app

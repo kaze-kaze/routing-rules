@@ -2,7 +2,7 @@
 
 # <a name="top"></a>🛒 购物与生活
 
-文件夹 `life/`，共 91 份规则集：[全集 1](#bundles) · [国外 47](#global) · [国内 43](#cn)。
+文件夹 `life/`，共 92 份规则集：[全集 1](#bundles) · [国外 48](#global) · [国内 43](#cn)。
 
 ## <a name="bundles"></a>⭐ 全集（1）
 
@@ -10,9 +10,9 @@
 
 | 规则集 | 内容 | 规则数 | Surge | Clash | sing-box |
 |---|---|--:|:-:|:-:|:-:|
-| `life/shopping` | 1 份上游清单 | 1,331 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/life/shopping.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/life/shopping.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/life/shopping.srs) |
+| `life/shopping` | 1 份上游清单 | 1,333 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/life/shopping.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/life/shopping.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/life/shopping.srs) |
 
-## <a name="global"></a>🌍 国外（47）
+## <a name="global"></a>🌍 国外（48）
 
 | 规则集 | 规则数 | Surge | Clash | sing-box | 来源 |
 |---|--:|:-:|:-:|:-:|---|
@@ -38,6 +38,7 @@
 | `life/flowwow` | 2 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/life/flowwow.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/life/flowwow.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/life/flowwow.srs) | v2fly |
 | `life/funpay` | 3 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/life/funpay.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/life/funpay.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/life/funpay.srs) | v2fly |
 | `life/ggsel` | 2 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/life/ggsel.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/life/ggsel.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/life/ggsel.srs) | v2fly |
+| `life/goqsystem` | 2 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/life/goqsystem.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/life/goqsystem.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/life/goqsystem.srs) | v2fly |
 | `life/gucci` | 7 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/life/gucci.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/life/gucci.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/life/gucci.srs) | v2fly |
 | `life/hm` | 2 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/life/hm.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/life/hm.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/life/hm.srs) | v2fly |
 | `life/homedepot` | 2 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/life/homedepot.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/life/homedepot.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/life/homedepot.srs) | v2fly |

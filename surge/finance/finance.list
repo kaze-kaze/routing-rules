@@ -1,6 +1,6 @@
 # name: finance/finance
 # sources: dler (NONE), v2fly (MIT)
-# rules: 1542
+# rules: 1563
 DOMAIN,bybit-exchange.github.io
 DOMAIN,bybit.ada.support
 DOMAIN,d3r7nsslvs6aaf.cloudfront.net
@@ -60,6 +60,7 @@ DOMAIN-SUFFIX,ankb.ru
 DOMAIN-SUFFIX,ansarbank.com
 DOMAIN-SUFFIX,aozorabank.co.jp
 DOMAIN-SUFFIX,apkbank.ru
+DOMAIN-SUFFIX,app-pay.jp
 DOMAIN-SUFFIX,aresbank.ru
 DOMAIN-SUFFIX,areyoucreditwise.com
 DOMAIN-SUFFIX,ashikagabank.co.jp
@@ -1100,6 +1101,8 @@ DOMAIN-SUFFIX,sage-observability.tech
 DOMAIN-SUFFIX,saitama-resona.co.jp
 DOMAIN-SUFFIX,saninbank.co.jp
 DOMAIN-SUFFIX,satoshilabs.com
+DOMAIN-SUFFIX,sb-mobile.jp
+DOMAIN-SUFFIX,sb-telecom.net
 DOMAIN-SUFFIX,sb24.com
 DOMAIN-SUFFIX,sbank.ir
 DOMAIN-SUFFIX,sber-bank.by
@@ -1163,6 +1166,24 @@ DOMAIN-SUFFIX,snbank.ru
 DOMAIN-SUFFIX,sngb.ru
 DOMAIN-SUFFIX,soccerfinancier.ca
 DOMAIN-SUFFIX,socium-bank.ru
+DOMAIN-SUFFIX,softbank
+DOMAIN-SUFFIX,softbank-ipo.com
+DOMAIN-SUFFIX,softbank-jp.com
+DOMAIN-SUFFIX,softbank-robotics.com
+DOMAIN-SUFFIX,softbank-telecom.com
+DOMAIN-SUFFIX,softbank-telecom.net
+DOMAIN-SUFFIX,softbank.jp
+DOMAIN-SUFFIX,softbank.tv
+DOMAIN-SUFFIX,softbankbb.com
+DOMAIN-SUFFIX,softbankbb.net
+DOMAIN-SUFFIX,softbankci.com
+DOMAIN-SUFFIX,softbankhawksstore.jp
+DOMAIN-SUFFIX,softbankmobile.net
+DOMAIN-SUFFIX,softbankrobotics.com
+DOMAIN-SUFFIX,softbanktelecom.com
+DOMAIN-SUFFIX,softbankusa.net
+DOMAIN-SUFFIX,softbankventuresasia.com
+DOMAIN-SUFFIX,softbankworld.com
 DOMAIN-SUFFIX,solid.ru
 DOMAIN-SUFFIX,solidbank.ru
 DOMAIN-SUFFIX,solidifi.app

@@ -1,6 +1,6 @@
 # name: cn/domestic
 # sources: custom (AGPL-3.0), dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
-# rules: 8905
+# rules: 8907
 account-cn.alibabacloud.com
 acg.tv
 ads3-normal-hl.zijieapi.com
@@ -3227,6 +3227,8 @@ ykimg.alicdn.com
 +.fixdown.com
 +.fjctyiptv.cn
 +.fjsen.com
++.flashcat.cloud
++.flashduty.com
 +.flgff.cn
 +.fliggy.com
 +.flowus.cn

@@ -3224,6 +3224,8 @@ DOMAIN-SUFFIX	fir.im	upstream/dler/domestic
 DOMAIN-SUFFIX	fixdown.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	fjctyiptv.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	fjsen.com	upstream/v2fly/geolocation-cn
+DOMAIN-SUFFIX	flashcat.cloud	upstream/v2fly/geolocation-cn
+DOMAIN-SUFFIX	flashduty.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	flgff.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	fliggy.com	upstream/sukka/non_ip/domestic,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	flowus.cn	upstream/v2fly/geolocation-cn

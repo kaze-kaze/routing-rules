@@ -117,6 +117,7 @@ IP-CIDR	103.192.215.0/24	upstream/gaoyifan/unicom,upstream/gaoyifan/unicom46
 IP-CIDR	103.193.188.0/22	upstream/gaoyifan/unicom,upstream/gaoyifan/unicom46
 IP-CIDR	103.193.192.0/22	upstream/gaoyifan/unicom,upstream/gaoyifan/unicom46
 IP-CIDR	103.196.88.0/21	upstream/gaoyifan/unicom,upstream/gaoyifan/unicom46
+IP-CIDR	103.198.60.0/23	upstream/gaoyifan/unicom,upstream/gaoyifan/unicom46
 IP-CIDR	103.2.108.0/24	upstream/gaoyifan/unicom,upstream/gaoyifan/unicom46
 IP-CIDR	103.20.248.0/23	upstream/gaoyifan/unicom,upstream/gaoyifan/unicom46
 IP-CIDR	103.20.32.0/24	upstream/gaoyifan/unicom,upstream/gaoyifan/unicom46
@@ -1830,7 +1831,7 @@ IP-CIDR6	2001:dc7:ffec::/48	upstream/gaoyifan/unicom46,upstream/gaoyifan/unicom6
 IP-CIDR6	2400:5280:f803::/48	upstream/gaoyifan/unicom46,upstream/gaoyifan/unicom6
 IP-CIDR6	2400:6600::/48	upstream/gaoyifan/unicom46,upstream/gaoyifan/unicom6
 IP-CIDR6	2400:73e0::/32	upstream/gaoyifan/unicom46,upstream/gaoyifan/unicom6
-IP-CIDR6	2400:79c0:1604::/48	upstream/gaoyifan/unicom46,upstream/gaoyifan/unicom6
+IP-CIDR6	2400:79c0:1604::/47	upstream/gaoyifan/unicom46,upstream/gaoyifan/unicom6
 IP-CIDR6	2400:89c0:1013::/48	upstream/gaoyifan/unicom46,upstream/gaoyifan/unicom6
 IP-CIDR6	2400:a860:2::/48	upstream/gaoyifan/unicom46,upstream/gaoyifan/unicom6
 IP-CIDR6	2400:b700::/48	upstream/gaoyifan/unicom46,upstream/gaoyifan/unicom6

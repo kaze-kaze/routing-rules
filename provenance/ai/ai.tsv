@@ -204,7 +204,7 @@ DOMAIN-SUFFIX	beautiful.ai	upstream/viewer12/overseasai,upstream/viewer12/overse
 DOMAIN-SUFFIX	bfl.ai	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	bing-shopping.microsoft-falcon.io	upstream/viewer12/overseasai,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	blackforestlabs.ai	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
-DOMAIN-SUFFIX	bolt.new	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
+DOMAIN-SUFFIX	bolt.new	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	braintrust.dev	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	brightdata.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	browserbase.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
@@ -416,7 +416,9 @@ DOMAIN-SUFFIX	llama.com	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-a
 DOMAIN-SUFFIX	llamaindex.ai	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	lmnt.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	lmstudio.ai	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
-DOMAIN-SUFFIX	lovable.dev	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
+DOMAIN-SUFFIX	lovable.app	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn
+DOMAIN-SUFFIX	lovable.dev	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
+DOMAIN-SUFFIX	lovableproject.com	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn
 DOMAIN-SUFFIX	lovart.ai	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	lpsnmedia.net	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/v2fly/liveperson
 DOMAIN-SUFFIX	luma.ai	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
@@ -557,8 +559,8 @@ DOMAIN-SUFFIX	stability.ai	upstream/viewer12/overseasai,upstream/viewer12/overse
 DOMAIN-SUFFIX	stitch.withgoogle.com	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/v2fly/google-deepmind,upstream/v2fly/google-gemini,upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	stytch.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	sudowrite.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
-DOMAIN-SUFFIX	suno.ai	upstream/viewer12/overseasai,upstream/viewer12/overseasai_resolve
-DOMAIN-SUFFIX	suno.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
+DOMAIN-SUFFIX	suno.ai	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/viewer12/overseasai,upstream/viewer12/overseasai_resolve
+DOMAIN-SUFFIX	suno.com	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	supermaven.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	sweep.dev	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	synthesia.io	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
@@ -587,8 +589,8 @@ DOMAIN-SUFFIX	udio.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai
 DOMAIN-SUFFIX	undetectable.ai	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn
 DOMAIN-SUFFIX	us-discoveryengine.googleapis.com	upstream/dler/ai-suite
 DOMAIN-SUFFIX	us-discoveryengine.mtls.googleapis.com	upstream/dler/ai-suite
-DOMAIN-SUFFIX	v0.app	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
-DOMAIN-SUFFIX	v0.dev	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
+DOMAIN-SUFFIX	v0.app	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
+DOMAIN-SUFFIX	v0.dev	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	vast.ai	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	vellum.ai	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	vibes.ai	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/v2fly/meta-ai

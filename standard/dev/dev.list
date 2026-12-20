@@ -1,7 +1,7 @@
 # name: dev/dev
 # layer: bundle
 # sources: sukka (AGPL-3.0), v2fly (MIT)
-# rules: 764
+# rules: 770
 DOMAIN,acd89244c803f7181.awsglobalaccelerator.com
 DOMAIN,afa7f374f51cc8991.awsglobalaccelerator.com
 DOMAIN,amp.akamaized.net
@@ -608,6 +608,7 @@ DOMAIN-SUFFIX,sentry.io
 DOMAIN-SUFFIX,serverfault.com
 DOMAIN-SUFFIX,servicetalk.io
 DOMAIN-SUFFIX,sf.net
+DOMAIN-SUFFIX,shadcn.com
 DOMAIN-SUFFIX,shellcheck.net
 DOMAIN-SUFFIX,shields.io
 DOMAIN-SUFFIX,skills.sh
@@ -672,6 +673,7 @@ DOMAIN-SUFFIX,title.sh
 DOMAIN-SUFFIX,tmimgcdn.com
 DOMAIN-SUFFIX,topcoder.com
 DOMAIN-SUFFIX,tortoisegit.org
+DOMAIN-SUFFIX,turborepo.dev
 DOMAIN-SUFFIX,turborepo.org
 DOMAIN-SUFFIX,ubuntu-touch.io
 DOMAIN-SUFFIX,ubuntu.com
@@ -683,13 +685,17 @@ DOMAIN-SUFFIX,unityads.unity3d.com
 DOMAIN-SUFFIX,universalscalablefirmware.org
 DOMAIN-SUFFIX,unpkg.com
 DOMAIN-SUFFIX,uwpcommunitytoolkit.com
+DOMAIN-SUFFIX,v0.app
+DOMAIN-SUFFIX,v0.com
 DOMAIN-SUFFIX,v8.dev
 DOMAIN-SUFFIX,v8project.org
 DOMAIN-SUFFIX,vagrantcloud.com
 DOMAIN-SUFFIX,vagrantup.com
 DOMAIN-SUFFIX,vaultproject.io
 DOMAIN-SUFFIX,vercel-dns.com
+DOMAIN-SUFFIX,vercel-insights.com
 DOMAIN-SUFFIX,vercel-status.com
+DOMAIN-SUFFIX,vercel-storage.com
 DOMAIN-SUFFIX,vercel.app
 DOMAIN-SUFFIX,vercel.blog
 DOMAIN-SUFFIX,vercel.com

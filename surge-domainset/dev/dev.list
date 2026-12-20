@@ -1,6 +1,6 @@
 # name: dev/dev
 # sources: sukka (AGPL-3.0), v2fly (MIT)
-# rules: 763
+# rules: 769
 acd89244c803f7181.awsglobalaccelerator.com
 afa7f374f51cc8991.awsglobalaccelerator.com
 amp.akamaized.net
@@ -607,6 +607,7 @@ vsmarketplacebadge.apphb.com
 .serverfault.com
 .servicetalk.io
 .sf.net
+.shadcn.com
 .shellcheck.net
 .shields.io
 .skills.sh
@@ -671,6 +672,7 @@ vsmarketplacebadge.apphb.com
 .tmimgcdn.com
 .topcoder.com
 .tortoisegit.org
+.turborepo.dev
 .turborepo.org
 .ubuntu-touch.io
 .ubuntu.com
@@ -682,13 +684,17 @@ vsmarketplacebadge.apphb.com
 .universalscalablefirmware.org
 .unpkg.com
 .uwpcommunitytoolkit.com
+.v0.app
+.v0.com
 .v8.dev
 .v8project.org
 .vagrantcloud.com
 .vagrantup.com
 .vaultproject.io
 .vercel-dns.com
+.vercel-insights.com
 .vercel-status.com
+.vercel-storage.com
 .vercel.app
 .vercel.blog
 .vercel.com

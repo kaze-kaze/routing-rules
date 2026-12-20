@@ -1,5 +1,6 @@
 # name: upstream/v2fly/category-finance@telemetry
 # origin: v2fly:data/category-finance@telemetry
 # license: MIT
-# rules: 1
+# rules: 2
 DOMAIN-SUFFIX,clickstream.sberbank.ru
+DOMAIN-SUFFIX,paypalbeacon.com

@@ -1,7 +1,7 @@
 # name: upstream/gaoyifan/chinanet
 # origin: gaoyifan:chinanet.txt
 # license: MIT
-# rules: 2573
+# rules: 2574
 IP-CIDR,1.119.128.0/18
 IP-CIDR,1.119.192.0/21
 IP-CIDR,1.119.200.0/22
@@ -1800,6 +1800,7 @@ IP-CIDR,203.88.219.0/24
 IP-CIDR,203.88.220.0/22
 IP-CIDR,203.95.1.0/24
 IP-CIDR,203.95.129.0/24
+IP-CIDR,207.223.104.0/24
 IP-CIDR,210.14.122.0/24
 IP-CIDR,210.14.126.0/24
 IP-CIDR,210.14.65.0/24

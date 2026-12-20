@@ -16,7 +16,7 @@
 | dev | 开发与技术 | 109 | 24 | 85 | 0 | dev/dev、dev/dev-cn |
 | companies | 大厂全家桶 | 183 | 43 | 140 | 0 | — |
 | finance | 金融与支付 | 56 | 11 | 45 | 0 | finance/bank-cn、finance/crypto、finance/finance |
-| life | 购物与生活 | 90 | 43 | 47 | 0 | life/shopping |
+| life | 购物与生活 | 91 | 43 | 48 | 0 | life/shopping |
 | news | 新闻与资讯 | 115 | 14 | 101 | 0 | news/news、news/news-cn |
 | scholar | 学术与教育 | 57 | 15 | 42 | 0 | scholar/scholar、scholar/scholar-cn |
 | network | 网络基础设施 | 138 | 19 | 118 | 1 | network/cdn、network/cdn-cn、network/doh、network/download、network/netdisk、network/netdisk-cn、network/ntp、network/pt、network/speedtest、network/vpn |
@@ -36,7 +36,7 @@
 
 ### ai/ai
 
-规则 1488 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）、viewer12（GPL-2.0）
+规则 1490 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）、viewer12（GPL-2.0）
 
 - upstream/dler/ai-suite
 - upstream/sukka/ip/ai
@@ -67,7 +67,7 @@
 
 ### cn/cn
 
-规则 111247 条；来源：chinalist（WTFPL）、dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
+规则 111220 条；来源：chinalist（WTFPL）、dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
 
 - upstream/chinalist/accelerated-domains.china
 - upstream/dler/domestic
@@ -77,7 +77,7 @@
 
 ### cn/domestic
 
-规则 8924 条；来源：custom（AGPL-3.0）、dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
+规则 8926 条；来源：custom（AGPL-3.0）、dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
 
 - upstream/dler/domestic
 - upstream/sukka/ip/domestic
@@ -99,7 +99,7 @@
 
 ### dev/dev
 
-规则 764 条；来源：sukka（AGPL-3.0）、v2fly（MIT）
+规则 770 条；来源：sukka（AGPL-3.0）、v2fly（MIT）
 
 - upstream/v2fly/category-container
 - upstream/v2fly/category-dev
@@ -143,7 +143,7 @@
 
 ### finance/finance
 
-规则 1542 条；来源：dler（NONE）、v2fly（MIT）
+规则 1563 条；来源：dler（NONE）、v2fly（MIT）
 
 - upstream/v2fly/category-bank-jp
 - upstream/v2fly/category-bank-mm
@@ -177,7 +177,7 @@
 
 ### geoip/cn
 
-规则 10136 条；来源：chnroutes2（CC-BY-SA-4.0）、dler（NONE）、gaoyifan（MIT）、sukka（CC-BY-SA-2.0）
+规则 10133 条；来源：chnroutes2（CC-BY-SA-4.0）、dler（NONE）、gaoyifan（MIT）、sukka（CC-BY-SA-2.0）
 
 - upstream/chnroutes2/chnroutes
 - upstream/dler/domestic-ips
@@ -195,7 +195,7 @@
 
 ### life/shopping
 
-规则 1331 条；来源：v2fly（MIT）
+规则 1333 条；来源：v2fly（MIT）
 
 - upstream/v2fly/category-ecommerce
 
@@ -255,7 +255,7 @@
 
 ### network/speedtest
 
-规则 3875 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
+规则 3878 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
 
 - upstream/dler/speedtest
 - upstream/sukka/domainset/speedtest
@@ -288,7 +288,7 @@
 
 ### proxy/proxy
 
-规则 27099 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
+规则 27114 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
 
 - upstream/dler/proxy
 - upstream/sukka/non_ip/global

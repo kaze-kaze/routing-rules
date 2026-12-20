@@ -1,7 +1,7 @@
 # 规则库概览
 
-- 规则集：3673 份（原料 2189、合成 1437、全集 47）
-- 规则：562143 条
+- 规则集：3675 份（原料 2190、合成 1438、全集 47）
+- 规则：562776 条
 - 空清单：9 份
 - 去掉了标记规则的合成版和全集：5 份（上游作者写在每个文件里的记号，只留在原料层；清单见 `rules/upstream.toml` 的 `[markers]`）
 
@@ -12,11 +12,11 @@
 | 来源 | 规则集 | 规则 |
 |---|---|---|
 | dler | 66 | 8989 |
-| sukka | 52 | 20072 |
-| v2fly | 2037 | 133246 |
+| sukka | 52 | 20059 |
+| v2fly | 2038 | 133961 |
 | gfwlist | 1 | 4433 |
-| chinalist | 3 | 108116 |
-| gaoyifan | 26 | 44320 |
+| chinalist | 3 | 108088 |
+| gaoyifan | 26 | 44264 |
 | chnroutes2 | 1 | 3850 |
 | viewer12 | 3 | 1397 |
 
@@ -77,16 +77,16 @@
 
 | 规则集 | 规则 |
 |---|---|
-| cn/cn | 111247 |
-| upstream/chinalist/accelerated-domains.china | 107839 |
-| proxy/proxy | 27099 |
-| upstream/v2fly/geolocation-!cn | 26104 |
-| geoip/cn | 10136 |
-| upstream/gaoyifan/china-rir46 | 9672 |
-| cn/domestic | 8924 |
+| cn/cn | 111220 |
+| upstream/chinalist/accelerated-domains.china | 107811 |
+| proxy/proxy | 27114 |
+| upstream/v2fly/geolocation-!cn | 26119 |
+| geoip/cn | 10133 |
+| upstream/gaoyifan/china-rir46 | 9671 |
+| cn/domestic | 8926 |
 | upstream/v2fly/category-companies | 8703 |
-| upstream/v2fly/cn | 8693 |
-| upstream/v2fly/geolocation-cn | 8662 |
+| upstream/v2fly/cn | 8695 |
+| upstream/v2fly/geolocation-cn | 8664 |
 
 ## 空清单
 

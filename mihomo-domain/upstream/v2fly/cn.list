@@ -1,7 +1,7 @@
 # name: upstream/v2fly/cn
 # origin: v2fly:data/cn
 # license: MIT
-# rules: 8690
+# rules: 8692
 account-cn.alibabacloud.com
 ads3-normal-hl.zijieapi.com
 ads3-normal.zijieapi.com
@@ -3111,6 +3111,8 @@ ykimg.alicdn.com
 +.fixdown.com
 +.fjctyiptv.cn
 +.fjsen.com
++.flashcat.cloud
++.flashduty.com
 +.flgff.cn
 +.fliggy.com
 +.flowus.cn

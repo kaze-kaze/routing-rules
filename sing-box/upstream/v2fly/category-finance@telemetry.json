@@ -3,7 +3,8 @@
   "rules": [
     {
       "domain_suffix": [
-        "clickstream.sberbank.ru"
+        "clickstream.sberbank.ru",
+        "paypalbeacon.com"
       ]
     }
   ]

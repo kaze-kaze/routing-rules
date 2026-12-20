@@ -1,0 +1,5 @@
+# name: life/goqsystem
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,goq.co.jp
+DOMAIN-SUFFIX,goqsystem.com

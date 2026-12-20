@@ -1,6 +1,6 @@
 # name: ai/ai
 # sources: dler (NONE), sukka (AGPL-3.0), v2fly (MIT), viewer12 (GPL-2.0)
-# rules: 620
+# rules: 622
 account.jetbrains.com
 accounts.spacex.ai
 ai-gateway.vercel.sh
@@ -419,7 +419,9 @@ workos.imgix.net
 +.llamaindex.ai
 +.lmnt.com
 +.lmstudio.ai
++.lovable.app
 +.lovable.dev
++.lovableproject.com
 +.lovart.ai
 +.lpsnmedia.net
 +.luma.ai

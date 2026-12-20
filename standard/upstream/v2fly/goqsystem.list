@@ -1,0 +1,7 @@
+# name: upstream/v2fly/goqsystem
+# layer: upstream
+# origin: v2fly:data/goqsystem
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,goq.co.jp
+DOMAIN-SUFFIX,goqsystem.com

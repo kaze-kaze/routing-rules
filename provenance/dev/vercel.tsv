@@ -6,9 +6,14 @@ DOMAIN-SUFFIX	now.sh	upstream/v2fly/vercel
 DOMAIN-SUFFIX	skills.sh	upstream/v2fly/vercel
 DOMAIN-SUFFIX	static.fun	upstream/v2fly/vercel
 DOMAIN-SUFFIX	title.sh	upstream/v2fly/vercel
+DOMAIN-SUFFIX	turborepo.dev	upstream/v2fly/vercel
 DOMAIN-SUFFIX	turborepo.org	upstream/v2fly/vercel
+DOMAIN-SUFFIX	v0.app	upstream/v2fly/vercel
+DOMAIN-SUFFIX	v0.com	upstream/v2fly/vercel
 DOMAIN-SUFFIX	vercel-dns.com	upstream/v2fly/vercel
+DOMAIN-SUFFIX	vercel-insights.com	upstream/v2fly/vercel
 DOMAIN-SUFFIX	vercel-status.com	upstream/v2fly/vercel
+DOMAIN-SUFFIX	vercel-storage.com	upstream/v2fly/vercel
 DOMAIN-SUFFIX	vercel.app	upstream/v2fly/vercel
 DOMAIN-SUFFIX	vercel.blog	upstream/v2fly/vercel
 DOMAIN-SUFFIX	vercel.com	upstream/v2fly/vercel
