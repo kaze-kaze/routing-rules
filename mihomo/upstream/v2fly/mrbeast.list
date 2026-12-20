@@ -1,0 +1,12 @@
+# name: upstream/v2fly/mrbeast
+# origin: v2fly:data/mrbeast
+# license: MIT
+# rules: 8
+DOMAIN-SUFFIX,beastgames.com
+DOMAIN-SUFFIX,beastphilanthropy.org
+DOMAIN-SUFFIX,feastables.com
+DOMAIN-SUFFIX,lunchly.com
+DOMAIN-SUFFIX,mrbeast.store
+DOMAIN-SUFFIX,mrbeastburger.com
+DOMAIN-SUFFIX,mrbeastjobs.com
+DOMAIN-SUFFIX,themostdangerousgames.com

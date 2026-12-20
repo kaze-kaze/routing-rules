@@ -10,8 +10,8 @@
 
 | 规则集 | 内容 | 规则数 | Surge | Clash | sing-box |
 |---|---|--:|:-:|:-:|:-:|
-| `ai/ai` | 25 个服务 + 8 份上游清单 | 1,490 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/ai/ai.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/ai/ai.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/ai/ai.srs) |
-| `ai/ai-cn` | 5 个服务 + 1 份上游清单 | 133 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/ai/ai-cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/ai/ai-cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/ai/ai-cn.srs) |
+| `ai/ai` | 25 个服务 + 8 份上游清单 | 1,491 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/ai/ai.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/ai/ai.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/ai/ai.srs) |
+| `ai/ai-cn` | 5 个服务 + 1 份上游清单 | 140 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/ai/ai-cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/ai/ai-cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/ai/ai-cn.srs) |
 
 ## <a name="global"></a>🌍 国外（25）
 
@@ -51,7 +51,7 @@
 | `ai/deepseek` | 2 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/ai/deepseek.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/ai/deepseek.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/ai/deepseek.srs) | v2fly |
 | `ai/doubao` | 33 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/ai/doubao.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/ai/doubao.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/ai/doubao.srs) | v2fly |
 | `ai/trae` | 12 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/ai/trae.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/ai/trae.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/ai/trae.srs) | v2fly |
-| `ai/xiaomi-ai` | 3 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/ai/xiaomi-ai.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/ai/xiaomi-ai.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/ai/xiaomi-ai.srs) | v2fly |
+| `ai/xiaomi-ai` | 5 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/ai/xiaomi-ai.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/ai/xiaomi-ai.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/ai/xiaomi-ai.srs) | v2fly |
 
 ---
 

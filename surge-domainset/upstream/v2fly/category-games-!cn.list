@@ -1,7 +1,7 @@
 # name: upstream/v2fly/category-games-!cn
 # origin: v2fly:data/category-games-!cn
 # license: MIT
-# rules: 887
+# rules: 909
 a.ppy.sh
 a4e8s8k3.map2.ssl.hwcdn.net
 alibaba.cdn.steampipe.steamcontent.com
@@ -46,6 +46,7 @@ osu.ppy.sh
 prd-priconne-redive.akamaized.net
 prodforza.blob.core.windows.net
 pubg1.battleye.com
+riotgamespatcher-a.akamaihd.net
 roblox-load-generator-configuration.s3.us-east-2.amazonaws.com
 roblox-poc.global.ssl.fastly.net
 robloxcorp.s.llnwi.net
@@ -120,6 +121,7 @@ xz.pphimalayanrt.com
 .anthemthegame.com
 .apexlegends.com
 .api-priconne-redive.cygames.jp
+.arcane.com
 .arcraiders.com
 .arma3.com
 .armaplatform.com
@@ -128,6 +130,7 @@ xz.pphimalayanrt.com
 .artstorm.com
 .awayoutgame.com
 .ayudanintendo.com
+.bandletale.com
 .battle.net
 .battlebreakers.com
 .battlefield.com
@@ -191,6 +194,7 @@ xz.pphimalayanrt.com
 .client-update.queniuqe.com
 .cncrivals.com
 .commandandconquer.com
+.competetft.com
 .conquerwithcharacter.com
 .convrgencegame.com
 .crashbandicoot.com
@@ -274,6 +278,7 @@ xz.pphimalayanrt.com
 .electronicarts.fr
 .embark-studios.com
 .embark.games
+.emea-competitiveops.com
 .enlisted.net
 .epicgames.com
 .epicgames.dev
@@ -342,6 +347,7 @@ xz.pphimalayanrt.com
 .haydaygame.com
 .heroesofdragonage.com
 .heroesofthestorm.com
+.hextechmayhem.com
 .highmoonstudios.com
 .historyofdota.com
 .historyofdota.net
@@ -559,6 +565,8 @@ xz.pphimalayanrt.com
 .playnintendo.com
 .playoverwatch.com
 .playparagon.com
+.playriftbound.com
+.playruneterra.com
 .playstation
 .playstation.com
 .playstation.net
@@ -617,25 +625,33 @@ xz.pphimalayanrt.com
 .rbxinfra.net
 .rbxlabs.com
 .rbxtrk.com
+.rdatasrv.net
 .reachthefinals.com
 .realityscan.com
 .renovacionxboxlive.com
 .resella.jp
 .resellablue.com
+.rgmerch.io
 .rgpub.io
 .riot-games.com
+.riot-store.co.kr
 .riot.com
 .riot.net
+.riotcdn.com
 .riotcdn.net
+.riotesports.com
+.riotesportsdata.com
 .riotforgegames.com
 .riotgames.co.kr
 .riotgames.com
 .riotgames.info
+.riotgames.io
 .riotgames.jp
 .riotgames.net
 .riotgames.tv
 .riotpin.com
 .riotpoints.com
+.riotsports.com
 .ro-blox.com
 .roadblocks.com
 .roblocks.com
@@ -697,6 +713,7 @@ xz.pphimalayanrt.com
 .snkesports.com
 .snkplaymore.info
 .solidstate.com
+.songofnunu.com
 .sonyentertainmentnetwork.com
 .spearhead.kr
 .speedhunters.com
@@ -774,10 +791,13 @@ xz.pphimalayanrt.com
 .swtor.net
 .take2games.com
 .tarkov.com
+.teamfighttactics.com
 .teamneedforspeed.com
 .tellmewhygame.com
+.tellstones.com
 .thedreadwolfrises.com
 .thelegendarystarfy.com
+.themageseeker.com
 .thesims.com
 .thesims3.com
 .thesims4.com
@@ -809,6 +829,7 @@ xz.pphimalayanrt.com
 .uo.com
 .uoherald.com
 .uplay.com
+.valorantesports.com
 .valve.net
 .valvesoftware.com
 .vigorgame.com
@@ -835,6 +856,7 @@ xz.pphimalayanrt.com
 .wiisportsresort.com
 .wiiugamepad.com
 .wiivc.net
+.wildriftesports.com
 .wmsjsteam.com
 .worldflipper.akamaized.net
 .worldflipper.jp

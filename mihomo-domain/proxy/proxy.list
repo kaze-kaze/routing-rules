@@ -1,6 +1,6 @@
 # name: proxy/proxy
 # sources: dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
-# rules: 26887
+# rules: 26918
 1l-hit.mail.ru
 1l-hit.vkplay.ru
 1password.drift.click
@@ -938,6 +938,7 @@ refresh-bkg.activation-v2.kaspersky.com
 reklama.mail.ru
 report.ap.yandex-net.ru
 rink.hockeyapp.net
+riotgamespatcher-a.akamaihd.net
 roblox-load-generator-configuration.s3.us-east-2.amazonaws.com
 roblox-poc.global.ssl.fastly.net
 robloxcorp.s.llnwi.net
@@ -3735,6 +3736,7 @@ zftksc.launches.appsflyersdk.com
 +.aranzadi.es
 +.arc.net
 +.arcadewank.com
++.arcane.com
 +.arcgis.com
 +.arcgisonline.com
 +.architectural-cadcam.com
@@ -4450,6 +4452,7 @@ zftksc.launches.appsflyersdk.com
 +.bandag.com
 +.bandcamp.com
 +.bandisoft.com
++.bandletale.com
 +.bandpage.com
 +.bandwagonhost.com
 +.bang-dream.com
@@ -4587,7 +4590,9 @@ zftksc.launches.appsflyersdk.com
 +.be
 +.beacondb.net
 +.beascoremodel.com
++.beastgames.com
 +.beastiegals.com
++.beastphilanthropy.org
 +.beastysexlinks.com
 +.beastythumbs.com
 +.beatbd.com
@@ -7191,6 +7196,7 @@ zftksc.launches.appsflyersdk.com
 +.compass-system.com
 +.compass-systems.com
 +.compass.is
++.competetft.com
 +.componentkit.org
 +.compose-spec.io
 +.compresspdf.new
@@ -9128,6 +9134,7 @@ zftksc.launches.appsflyersdk.com
 +.embs.org
 +.emc.com
 +.emcs.org
++.emea-competitiveops.com
 +.emerald.com
 +.emergingsolutions.com
 +.emojipedia.org
@@ -9995,6 +10002,7 @@ zftksc.launches.appsflyersdk.com
 +.feacbooke.com
 +.feacebook.com
 +.feanonlinear.com
++.feastables.com
 +.featurecam.com
 +.fecbbok.com
 +.fecbooc.com
@@ -12288,6 +12296,7 @@ zftksc.launches.appsflyersdk.com
 +.hex.pm
 +.hexatronik.com
 +.hexdocs.pm
++.hextechmayhem.com
 +.hey.boo
 +.heydoga.com
 +.heydouga.com
@@ -14733,6 +14742,7 @@ zftksc.launches.appsflyersdk.com
 +.kktv.com.tw
 +.kktv.me
 +.klik.me
++.kling.ai
 +.klip.me
 +.kmdhyy.com
 +.kmeleonbrowser.org
@@ -15304,6 +15314,7 @@ zftksc.launches.appsflyersdk.com
 +.luckysrv.de
 +.lululu.one
 +.lumendatabase.org
++.lunchly.com
 +.lunchwithpype.com
 +.luoli.info
 +.luotihg-tv.buzz
@@ -16824,6 +16835,9 @@ zftksc.launches.appsflyersdk.com
 +.mradx.net
 +.mray.club
 +.mrbdsm.com
++.mrbeast.store
++.mrbeastburger.com
++.mrbeastjobs.com
 +.mrchewsasianbeaver.com
 +.mrcong.com
 +.mrdeepfakes.com
@@ -19242,6 +19256,8 @@ zftksc.launches.appsflyersdk.com
 +.playporngame.com
 +.playporngames.com
 +.playpornogames.com
++.playriftbound.com
++.playruneterra.com
 +.playsexgames.xxx
 +.playsexygame.com
 +.playshow.io
@@ -20246,6 +20262,7 @@ zftksc.launches.appsflyersdk.com
 +.rbxtrk.com
 +.rcl07.xyz
 +.rclon.com
++.rdatasrv.net
 +.rdb.ru
 +.rdrom.ru
 +.rds-yes.buzz
@@ -20483,6 +20500,7 @@ zftksc.launches.appsflyersdk.com
 +.rfc-editor.org
 +.rferl.org
 +.rfi.fr
++.rgmerch.io
 +.rgpub.io
 +.rhodeislandbmw.com
 +.rhyw.me
@@ -20496,19 +20514,25 @@ zftksc.launches.appsflyersdk.com
 +.rimg.com.tw
 +.rinvdh7.xyz
 +.riot-games.com
++.riot-store.co.kr
 +.riot.com
 +.riot.im
 +.riot.net
++.riotcdn.com
 +.riotcdn.net
++.riotesports.com
++.riotesportsdata.com
 +.riotforgegames.com
 +.riotgames.co.kr
 +.riotgames.com
 +.riotgames.info
++.riotgames.io
 +.riotgames.jp
 +.riotgames.net
 +.riotgames.tv
 +.riotpin.com
 +.riotpoints.com
++.riotsports.com
 +.rip
 +.ripe.net
 +.ripple.com
@@ -21812,6 +21836,7 @@ zftksc.launches.appsflyersdk.com
 +.solveforx.com
 +.sonematic.net
 +.sonemic.com
++.songofnunu.com
 +.sonorousporn.com
 +.sony
 +.sony-africa.com
@@ -22714,6 +22739,7 @@ zftksc.launches.appsflyersdk.com
 +.tdev.by
 +.teacherfucksteens.com
 +.teachmyass.com
++.teamfighttactics.com
 +.teamneedforspeed.com
 +.teamskeet.com
 +.teamspeak-services.com
@@ -22805,6 +22831,7 @@ zftksc.launches.appsflyersdk.com
 +.tellapart.com
 +.tellme.pw
 +.tellmewhygame.com
++.tellstones.com
 +.temetube.xyz
 +.temp-mail.org
 +.templatemonster.com
@@ -22950,6 +22977,7 @@ zftksc.launches.appsflyersdk.com
 +.theleakbay.com
 +.thelegendarystarfy.com
 +.thelittleslush.com
++.themageseeker.com
 +.theman.in
 +.themarvelexperiencetour.com
 +.themathsfactor.com
@@ -22957,6 +22985,7 @@ zftksc.launches.appsflyersdk.com
 +.themercury.com.au
 +.themessengeradelaide.com.au
 +.themilfmovies.com
++.themostdangerousgames.com
 +.themoviedb.org
 +.thenationalpulse.com
 +.thenewgirlspooping.com
@@ -23951,6 +23980,7 @@ zftksc.launches.appsflyersdk.com
 +.vagrantcloud.com
 +.vagrantup.com
 +.valor.com.br
++.valorantesports.com
 +.valoreconomico.com.br
 +.valorinveste.com
 +.valorinveste.com.br
@@ -25275,6 +25305,7 @@ zftksc.launches.appsflyersdk.com
 +.wildeberris.ru
 +.wildfanny.com
 +.wildfreevideos.com
++.wildriftesports.com
 +.wildxxxhardcore.com
 +.wiley.com
 +.wiliberes.ru

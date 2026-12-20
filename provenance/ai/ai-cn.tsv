@@ -55,6 +55,7 @@ DOMAIN-SUFFIX	hailuoai.com	upstream/v2fly/category-ai-cn
 DOMAIN-SUFFIX	happyhorse.cn	upstream/v2fly/category-ai-cn
 DOMAIN-SUFFIX	happyshrimp.cn	upstream/v2fly/category-ai-cn
 DOMAIN-SUFFIX	hi-butterfly.cn	upstream/v2fly/category-ai-cn,upstream/v2fly/doubao
+DOMAIN-SUFFIX	hivoice.cn	upstream/v2fly/category-ai-cn
 DOMAIN-SUFFIX	hunyuan.tencent.com	upstream/v2fly/category-ai-cn
 DOMAIN-SUFFIX	instreet.com	upstream/v2fly/category-ai-cn,upstream/v2fly/doubao
 DOMAIN-SUFFIX	kakaxing.com	upstream/v2fly/category-ai-cn
@@ -69,6 +70,7 @@ DOMAIN-SUFFIX	linka2a.net	upstream/v2fly/category-ai-cn
 DOMAIN-SUFFIX	maoxiangai.com	upstream/v2fly/category-ai-cn,upstream/v2fly/doubao
 DOMAIN-SUFFIX	marscode.cn	upstream/v2fly/category-ai-cn,upstream/v2fly/trae
 DOMAIN-SUFFIX	marscode.com.cn	upstream/v2fly/category-ai-cn,upstream/v2fly/trae
+DOMAIN-SUFFIX	marvis.qq.com	upstream/v2fly/category-ai-cn
 DOMAIN-SUFFIX	mcbaas.work	upstream/v2fly/category-ai-cn,upstream/v2fly/trae
 DOMAIN-SUFFIX	mcdemo.show	upstream/v2fly/category-ai-cn,upstream/v2fly/trae
 DOMAIN-SUFFIX	mchost.guru	upstream/v2fly/category-ai-cn,upstream/v2fly/trae
@@ -79,6 +81,8 @@ DOMAIN-SUFFIX	metaso.cn	upstream/v2fly/category-ai-cn
 DOMAIN-SUFFIX	miaibox.com	upstream/v2fly/category-ai-cn,upstream/v2fly/xiaomi-ai
 DOMAIN-SUFFIX	miaoda.cn	upstream/v2fly/category-ai-cn
 DOMAIN-SUFFIX	miaoyanai.com	upstream/v2fly/category-ai-cn
+DOMAIN-SUFFIX	mimo.mi.com	upstream/v2fly/category-ai-cn,upstream/v2fly/xiaomi-ai
+DOMAIN-SUFFIX	mimo.xiaomi.com	upstream/v2fly/category-ai-cn,upstream/v2fly/xiaomi-ai
 DOMAIN-SUFFIX	minimaxi.com	upstream/v2fly/category-ai-cn
 DOMAIN-SUFFIX	moonshot.cn	upstream/v2fly/category-ai-cn
 DOMAIN-SUFFIX	myparallelstory.com	upstream/v2fly/category-ai-cn,upstream/v2fly/doubao
@@ -105,6 +109,7 @@ DOMAIN-SUFFIX	sensetime.com	upstream/v2fly/category-ai-cn
 DOMAIN-SUFFIX	shunjing.xin	upstream/v2fly/category-ai-cn
 DOMAIN-SUFFIX	skillhub.cn	upstream/v2fly/category-ai-cn
 DOMAIN-SUFFIX	sleeplesshorizon.cn	upstream/v2fly/category-ai-cn
+DOMAIN-SUFFIX	stepfun.com	upstream/v2fly/category-ai-cn
 DOMAIN-SUFFIX	tabbit.com	upstream/v2fly/category-ai-cn
 DOMAIN-SUFFIX	tapnow.top	upstream/v2fly/category-ai-cn
 DOMAIN-SUFFIX	tcwqqdy.guru	upstream/v2fly/category-ai-cn,upstream/v2fly/trae
@@ -114,6 +119,8 @@ DOMAIN-SUFFIX	tongyi.com	upstream/v2fly/category-ai-cn
 DOMAIN-SUFFIX	trae.cn	upstream/v2fly/category-ai-cn,upstream/v2fly/trae
 DOMAIN-SUFFIX	trae.com.cn	upstream/v2fly/category-ai-cn,upstream/v2fly/trae
 DOMAIN-SUFFIX	trae.guru	upstream/v2fly/category-ai-cn,upstream/v2fly/trae
+DOMAIN-SUFFIX	unisound.com	upstream/v2fly/category-ai-cn
+DOMAIN-SUFFIX	wenxin.baidu.com	upstream/v2fly/category-ai-cn
 DOMAIN-SUFFIX	workbuddy.cn	upstream/v2fly/category-ai-cn
 DOMAIN-SUFFIX	workbuddy.host	upstream/v2fly/category-ai-cn
 DOMAIN-SUFFIX	xiaoaiassist.com	upstream/v2fly/category-ai-cn,upstream/v2fly/xiaomi-ai
@@ -122,10 +129,10 @@ DOMAIN-SUFFIX	xiaomimimo.com	upstream/v2fly/category-ai-cn,upstream/v2fly/xiaomi
 DOMAIN-SUFFIX	xiezuocat.com	upstream/v2fly/category-ai-cn
 DOMAIN-SUFFIX	xinghuo.xfyun.cn	upstream/v2fly/category-ai-cn
 DOMAIN-SUFFIX	xingyeai.com	upstream/v2fly/category-ai-cn
-DOMAIN-SUFFIX	yiyan.baidu.com	upstream/v2fly/category-ai-cn
 DOMAIN-SUFFIX	yoma.cn	upstream/v2fly/category-ai-cn,upstream/v2fly/trae
 DOMAIN-SUFFIX	yuanbao.tencent.com	upstream/v2fly/category-ai-cn
 DOMAIN-SUFFIX	yuanqi.tencent.com	upstream/v2fly/category-ai-cn
+DOMAIN-SUFFIX	yunzhisheng.cn	upstream/v2fly/category-ai-cn
 DOMAIN-SUFFIX	yzsgo.com	upstream/v2fly/category-ai-cn
 DOMAIN-SUFFIX	z.ai	upstream/v2fly/category-ai-cn
 DOMAIN-SUFFIX	zhiexa.com	upstream/v2fly/category-ai-cn

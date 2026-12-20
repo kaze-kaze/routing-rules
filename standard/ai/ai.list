@@ -1,7 +1,7 @@
 # name: ai/ai
 # layer: bundle
 # sources: dler (NONE), sukka (AGPL-3.0), v2fly (MIT), viewer12 (GPL-2.0)
-# rules: 1490
+# rules: 1491
 DOMAIN,account.jetbrains.com
 DOMAIN,accounts.spacex.ai
 DOMAIN,ai-gateway.vercel.sh
@@ -401,6 +401,7 @@ DOMAIN-SUFFIX,kilo.ai
 DOMAIN-SUFFIX,kilocode.ai
 DOMAIN-SUFFIX,kimi.ai
 DOMAIN-SUFFIX,kiro.dev
+DOMAIN-SUFFIX,kling.ai
 DOMAIN-SUFFIX,krea.ai
 DOMAIN-SUFFIX,labs.google
 DOMAIN-SUFFIX,labs.google.com

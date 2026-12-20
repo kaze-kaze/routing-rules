@@ -44,6 +44,7 @@ DOMAIN	osu.ppy.sh	upstream/v2fly/category-games-!cn,upstream/v2fly/osu
 DOMAIN	prd-priconne-redive.akamaized.net	upstream/v2fly/category-games-!cn,upstream/v2fly/purikonejp
 DOMAIN	prodforza.blob.core.windows.net	upstream/v2fly/category-games-!cn,upstream/v2fly/forza,upstream/v2fly/xbox
 DOMAIN	pubg1.battleye.com	upstream/v2fly/category-games-!cn,upstream/v2fly/pubg
+DOMAIN	riotgamespatcher-a.akamaihd.net	upstream/v2fly/category-games-!cn,upstream/v2fly/riot
 DOMAIN	roblox-load-generator-configuration.s3.us-east-2.amazonaws.com	upstream/v2fly/category-games-!cn,upstream/v2fly/roblox
 DOMAIN	roblox-poc.global.ssl.fastly.net	upstream/v2fly/category-games-!cn,upstream/v2fly/roblox
 DOMAIN	robloxcorp.s.llnwi.net	upstream/v2fly/category-games-!cn,upstream/v2fly/roblox
@@ -121,6 +122,7 @@ DOMAIN-SUFFIX	anthemthegame.com	upstream/v2fly/category-games-!cn,upstream/v2fly
 DOMAIN-SUFFIX	apexlegends.com	upstream/v2fly/category-games-!cn,upstream/v2fly/ea
 DOMAIN-SUFFIX	api-priconne-redive.cygames.jp	upstream/v2fly/category-games-!cn,upstream/v2fly/purikonejp
 DOMAIN-SUFFIX	apocfly.com	upstream/v2fly/category-flight-simulator
+DOMAIN-SUFFIX	arcane.com	upstream/v2fly/category-games-!cn,upstream/v2fly/riot
 DOMAIN-SUFFIX	arcraiders.com	upstream/v2fly/category-games-!cn,upstream/v2fly/embark
 DOMAIN-SUFFIX	arma3.com	upstream/v2fly/bohemia,upstream/v2fly/category-games-!cn
 DOMAIN-SUFFIX	armaplatform.com	upstream/v2fly/bohemia,upstream/v2fly/category-games-!cn
@@ -130,6 +132,7 @@ DOMAIN-SUFFIX	artstorm.com	upstream/v2fly/category-games-!cn,upstream/v2fly/gaij
 DOMAIN-SUFFIX	asobostudio.com	upstream/v2fly/asobo,upstream/v2fly/category-flight-simulator
 DOMAIN-SUFFIX	awayoutgame.com	upstream/v2fly/category-games-!cn,upstream/v2fly/ea
 DOMAIN-SUFFIX	ayudanintendo.com	upstream/v2fly/category-games-!cn,upstream/v2fly/nintendo
+DOMAIN-SUFFIX	bandletale.com	upstream/v2fly/category-games-!cn,upstream/v2fly/riot
 DOMAIN-SUFFIX	battle.net	upstream/v2fly/activision-blizzard,upstream/v2fly/blizzard,upstream/v2fly/category-games-!cn
 DOMAIN-SUFFIX	battlebreakers.com	upstream/v2fly/category-games-!cn,upstream/v2fly/epicgames
 DOMAIN-SUFFIX	battlefield.com	upstream/v2fly/category-games-!cn,upstream/v2fly/ea
@@ -198,6 +201,7 @@ DOMAIN-SUFFIX	clashroyaleapp.com	upstream/v2fly/category-games-!cn,upstream/v2fl
 DOMAIN-SUFFIX	client-update.queniuqe.com	upstream/v2fly/category-games-!cn,upstream/v2fly/steam
 DOMAIN-SUFFIX	cncrivals.com	upstream/v2fly/category-games-!cn,upstream/v2fly/ea
 DOMAIN-SUFFIX	commandandconquer.com	upstream/v2fly/category-games-!cn,upstream/v2fly/ea
+DOMAIN-SUFFIX	competetft.com	upstream/v2fly/category-games-!cn,upstream/v2fly/riot
 DOMAIN-SUFFIX	conquerwithcharacter.com	upstream/v2fly/category-games-!cn,upstream/v2fly/ea
 DOMAIN-SUFFIX	convrgencegame.com	upstream/v2fly/category-games-!cn,upstream/v2fly/riot
 DOMAIN-SUFFIX	crashbandicoot.com	upstream/v2fly/activision,upstream/v2fly/activision-blizzard,upstream/v2fly/category-games-!cn
@@ -283,6 +287,7 @@ DOMAIN-SUFFIX	electronicarts.com	upstream/v2fly/category-games-!cn,upstream/v2fl
 DOMAIN-SUFFIX	electronicarts.fr	upstream/v2fly/category-games-!cn,upstream/v2fly/ea
 DOMAIN-SUFFIX	embark-studios.com	upstream/v2fly/category-games-!cn,upstream/v2fly/embark
 DOMAIN-SUFFIX	embark.games	upstream/v2fly/category-games-!cn,upstream/v2fly/embark
+DOMAIN-SUFFIX	emea-competitiveops.com	upstream/v2fly/category-games-!cn,upstream/v2fly/riot
 DOMAIN-SUFFIX	enlisted.net	upstream/v2fly/category-games-!cn,upstream/v2fly/gaijin
 DOMAIN-SUFFIX	epicgames.com	upstream/v2fly/category-games-!cn,upstream/v2fly/epicgames
 DOMAIN-SUFFIX	epicgames.dev	upstream/v2fly/category-games-!cn,upstream/v2fly/epicgames
@@ -364,6 +369,7 @@ DOMAIN-SUFFIX	haydaygame.com	upstream/v2fly/category-games-!cn,upstream/v2fly/su
 DOMAIN-SUFFIX	heavenlywind.cc	upstream/v2fly/category-enhance-gaming
 DOMAIN-SUFFIX	heroesofdragonage.com	upstream/v2fly/category-games-!cn,upstream/v2fly/ea
 DOMAIN-SUFFIX	heroesofthestorm.com	upstream/v2fly/activision-blizzard,upstream/v2fly/blizzard,upstream/v2fly/category-games-!cn
+DOMAIN-SUFFIX	hextechmayhem.com	upstream/v2fly/category-games-!cn,upstream/v2fly/riot
 DOMAIN-SUFFIX	hifisimtech.com	upstream/v2fly/category-flight-simulator
 DOMAIN-SUFFIX	hifisimtech.zendesk.com	upstream/v2fly/category-flight-simulator
 DOMAIN-SUFFIX	highmoonstudios.com	upstream/v2fly/activision,upstream/v2fly/activision-blizzard,upstream/v2fly/category-games-!cn
@@ -599,6 +605,8 @@ DOMAIN-SUFFIX	playhearthstone.com	upstream/v2fly/activision-blizzard,upstream/v2
 DOMAIN-SUFFIX	playnintendo.com	upstream/v2fly/category-games-!cn,upstream/v2fly/nintendo
 DOMAIN-SUFFIX	playoverwatch.com	upstream/v2fly/activision-blizzard,upstream/v2fly/blizzard,upstream/v2fly/category-games-!cn
 DOMAIN-SUFFIX	playparagon.com	upstream/v2fly/category-games-!cn,upstream/v2fly/epicgames
+DOMAIN-SUFFIX	playriftbound.com	upstream/v2fly/category-games-!cn,upstream/v2fly/riot
+DOMAIN-SUFFIX	playruneterra.com	upstream/v2fly/category-games-!cn,upstream/v2fly/riot
 DOMAIN-SUFFIX	playstation	upstream/v2fly/category-games-!cn,upstream/v2fly/playstation
 DOMAIN-SUFFIX	playstation.com	upstream/v2fly/category-games-!cn,upstream/v2fly/playstation
 DOMAIN-SUFFIX	playstation.net	upstream/v2fly/category-games-!cn,upstream/v2fly/playstation
@@ -663,6 +671,7 @@ DOMAIN-SUFFIX	rbxcdn.com	upstream/v2fly/category-games-!cn,upstream/v2fly/roblox
 DOMAIN-SUFFIX	rbxinfra.net	upstream/v2fly/category-games-!cn,upstream/v2fly/roblox
 DOMAIN-SUFFIX	rbxlabs.com	upstream/v2fly/category-games-!cn,upstream/v2fly/roblox
 DOMAIN-SUFFIX	rbxtrk.com	upstream/v2fly/category-games-!cn,upstream/v2fly/roblox
+DOMAIN-SUFFIX	rdatasrv.net	upstream/v2fly/category-games-!cn,upstream/v2fly/riot
 DOMAIN-SUFFIX	reachthefinals.com	upstream/v2fly/category-games-!cn,upstream/v2fly/embark
 DOMAIN-SUFFIX	realityscan.com	upstream/v2fly/category-games-!cn,upstream/v2fly/epicgames
 DOMAIN-SUFFIX	renovacionxboxlive.com	upstream/v2fly/category-games-!cn,upstream/v2fly/xbox
@@ -670,20 +679,27 @@ DOMAIN-SUFFIX	resella.jp	upstream/v2fly/category-games-!cn,upstream/v2fly/konami
 DOMAIN-SUFFIX	resellablue.com	upstream/v2fly/category-games-!cn,upstream/v2fly/konami
 DOMAIN-SUFFIX	rexgamestudios.com	upstream/v2fly/category-flight-simulator
 DOMAIN-SUFFIX	rexsimulations.com	upstream/v2fly/category-flight-simulator
+DOMAIN-SUFFIX	rgmerch.io	upstream/v2fly/category-games-!cn,upstream/v2fly/riot
 DOMAIN-SUFFIX	rgpub.io	upstream/v2fly/category-games-!cn,upstream/v2fly/riot
 DOMAIN-SUFFIX	riot-games.com	upstream/v2fly/category-games-!cn,upstream/v2fly/riot
+DOMAIN-SUFFIX	riot-store.co.kr	upstream/v2fly/category-games-!cn,upstream/v2fly/riot
 DOMAIN-SUFFIX	riot.com	upstream/v2fly/category-games-!cn,upstream/v2fly/riot
 DOMAIN-SUFFIX	riot.net	upstream/v2fly/category-games-!cn,upstream/v2fly/riot
+DOMAIN-SUFFIX	riotcdn.com	upstream/v2fly/category-games-!cn,upstream/v2fly/riot
 DOMAIN-SUFFIX	riotcdn.net	upstream/v2fly/category-games-!cn,upstream/v2fly/riot
+DOMAIN-SUFFIX	riotesports.com	upstream/v2fly/category-games-!cn,upstream/v2fly/riot
+DOMAIN-SUFFIX	riotesportsdata.com	upstream/v2fly/category-games-!cn,upstream/v2fly/riot
 DOMAIN-SUFFIX	riotforgegames.com	upstream/v2fly/category-games-!cn,upstream/v2fly/riot
 DOMAIN-SUFFIX	riotgames.co.kr	upstream/v2fly/category-games-!cn,upstream/v2fly/riot
 DOMAIN-SUFFIX	riotgames.com	upstream/v2fly/category-games-!cn,upstream/v2fly/riot
 DOMAIN-SUFFIX	riotgames.info	upstream/v2fly/category-games-!cn,upstream/v2fly/riot
+DOMAIN-SUFFIX	riotgames.io	upstream/v2fly/category-games-!cn,upstream/v2fly/riot
 DOMAIN-SUFFIX	riotgames.jp	upstream/v2fly/category-games-!cn,upstream/v2fly/riot
 DOMAIN-SUFFIX	riotgames.net	upstream/v2fly/category-games-!cn,upstream/v2fly/riot
 DOMAIN-SUFFIX	riotgames.tv	upstream/v2fly/category-games-!cn,upstream/v2fly/riot
 DOMAIN-SUFFIX	riotpin.com	upstream/v2fly/category-games-!cn,upstream/v2fly/riot
 DOMAIN-SUFFIX	riotpoints.com	upstream/v2fly/category-games-!cn,upstream/v2fly/riot
+DOMAIN-SUFFIX	riotsports.com	upstream/v2fly/category-games-!cn,upstream/v2fly/riot
 DOMAIN-SUFFIX	ro-blox.com	upstream/v2fly/category-games-!cn,upstream/v2fly/roblox
 DOMAIN-SUFFIX	roadblocks.com	upstream/v2fly/category-games-!cn,upstream/v2fly/roblox
 DOMAIN-SUFFIX	roblocks.com	upstream/v2fly/category-games-!cn,upstream/v2fly/roblox
@@ -752,6 +768,7 @@ DOMAIN-SUFFIX	snk-corp.info	upstream/v2fly/category-games-!cn,upstream/v2fly/snk
 DOMAIN-SUFFIX	snkesports.com	upstream/v2fly/category-games-!cn,upstream/v2fly/snk
 DOMAIN-SUFFIX	snkplaymore.info	upstream/v2fly/category-games-!cn,upstream/v2fly/snk
 DOMAIN-SUFFIX	solidstate.com	upstream/v2fly/activision,upstream/v2fly/activision-blizzard,upstream/v2fly/category-games-!cn
+DOMAIN-SUFFIX	songofnunu.com	upstream/v2fly/category-games-!cn,upstream/v2fly/riot
 DOMAIN-SUFFIX	sonyentertainmentnetwork.com	upstream/v2fly/category-games-!cn,upstream/v2fly/playstation
 DOMAIN-SUFFIX	spearhead.kr	upstream/v2fly/category-games-!cn,upstream/v2fly/ea
 DOMAIN-SUFFIX	speedhunters.com	upstream/v2fly/category-games-!cn,upstream/v2fly/ea
@@ -831,11 +848,14 @@ DOMAIN-SUFFIX	swtor.net	upstream/v2fly/category-games-!cn,upstream/v2fly/ea
 DOMAIN-SUFFIX	synapticsim.com	upstream/v2fly/category-flight-simulator
 DOMAIN-SUFFIX	take2games.com	upstream/v2fly/category-games-!cn,upstream/v2fly/take-two
 DOMAIN-SUFFIX	tarkov.com	upstream/v2fly/category-games-!cn,upstream/v2fly/escapefromtarkov
+DOMAIN-SUFFIX	teamfighttactics.com	upstream/v2fly/category-games-!cn,upstream/v2fly/riot
 DOMAIN-SUFFIX	teamneedforspeed.com	upstream/v2fly/category-games-!cn,upstream/v2fly/ea
 DOMAIN-SUFFIX	tellmewhygame.com	upstream/v2fly/category-games-!cn,upstream/v2fly/xbox
+DOMAIN-SUFFIX	tellstones.com	upstream/v2fly/category-games-!cn,upstream/v2fly/riot
 DOMAIN-SUFFIX	tfdidesign.com	upstream/v2fly/category-flight-simulator
 DOMAIN-SUFFIX	thedreadwolfrises.com	upstream/v2fly/category-games-!cn,upstream/v2fly/ea
 DOMAIN-SUFFIX	thelegendarystarfy.com	upstream/v2fly/category-games-!cn,upstream/v2fly/nintendo
+DOMAIN-SUFFIX	themageseeker.com	upstream/v2fly/category-games-!cn,upstream/v2fly/riot
 DOMAIN-SUFFIX	thesims.com	upstream/v2fly/category-games-!cn,upstream/v2fly/ea
 DOMAIN-SUFFIX	thesims3.com	upstream/v2fly/category-games-!cn,upstream/v2fly/ea
 DOMAIN-SUFFIX	thesims4.com	upstream/v2fly/category-games-!cn,upstream/v2fly/ea
@@ -871,6 +891,7 @@ DOMAIN-SUFFIX	unrealtournament.com	upstream/v2fly/category-games-!cn,upstream/v2
 DOMAIN-SUFFIX	uo.com	upstream/v2fly/category-games-!cn,upstream/v2fly/ea
 DOMAIN-SUFFIX	uoherald.com	upstream/v2fly/category-games-!cn,upstream/v2fly/ea
 DOMAIN-SUFFIX	uplay.com	upstream/v2fly/category-games-!cn,upstream/v2fly/ubisoft
+DOMAIN-SUFFIX	valorantesports.com	upstream/v2fly/category-games-!cn,upstream/v2fly/riot
 DOMAIN-SUFFIX	valve.net	upstream/dler/steam,upstream/v2fly/category-games-!cn,upstream/v2fly/steam
 DOMAIN-SUFFIX	valvesoftware.com	upstream/dler/steam,upstream/v2fly/category-games-!cn,upstream/v2fly/steam
 DOMAIN-SUFFIX	vat-apac.com	upstream/v2fly/category-flight-simulator,upstream/v2fly/vatsim
@@ -924,6 +945,7 @@ DOMAIN-SUFFIX	wiisports.com	upstream/v2fly/category-games-!cn,upstream/v2fly/nin
 DOMAIN-SUFFIX	wiisportsresort.com	upstream/v2fly/category-games-!cn,upstream/v2fly/nintendo
 DOMAIN-SUFFIX	wiiugamepad.com	upstream/v2fly/category-games-!cn,upstream/v2fly/nintendo
 DOMAIN-SUFFIX	wiivc.net	upstream/v2fly/category-games-!cn,upstream/v2fly/nintendo
+DOMAIN-SUFFIX	wildriftesports.com	upstream/v2fly/category-games-!cn,upstream/v2fly/riot
 DOMAIN-SUFFIX	wmsjsteam.com	upstream/v2fly/category-games-!cn,upstream/v2fly/steam
 DOMAIN-SUFFIX	worldflipper.akamaized.net	upstream/v2fly/category-games-!cn,upstream/v2fly/cygames
 DOMAIN-SUFFIX	worldflipper.jp	upstream/v2fly/category-games-!cn,upstream/v2fly/cygames

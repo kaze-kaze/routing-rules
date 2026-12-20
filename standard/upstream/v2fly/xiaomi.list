@@ -2,7 +2,7 @@
 # layer: upstream
 # origin: v2fly:data/xiaomi
 # license: MIT
-# rules: 75
+# rules: 77
 DOMAIN-SUFFIX,a.market.xiaomi.com
 DOMAIN-SUFFIX,account.xiaomi.com
 DOMAIN-SUFFIX,ad.intl.xiaomi.com
@@ -35,6 +35,8 @@ DOMAIN-SUFFIX,mieco.net
 DOMAIN-SUFFIX,mifile.cn
 DOMAIN-SUFFIX,migames.com
 DOMAIN-SUFFIX,mijia.tech
+DOMAIN-SUFFIX,mimo.mi.com
+DOMAIN-SUFFIX,mimo.xiaomi.com
 DOMAIN-SUFFIX,mioffice.cn
 DOMAIN-SUFFIX,miot-spec.org
 DOMAIN-SUFFIX,mipay.com

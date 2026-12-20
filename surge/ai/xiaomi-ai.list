@@ -1,6 +1,8 @@
 # name: ai/xiaomi-ai
 # sources: v2fly (MIT)
-# rules: 3
+# rules: 5
 DOMAIN-SUFFIX,miaibox.com
+DOMAIN-SUFFIX,mimo.mi.com
+DOMAIN-SUFFIX,mimo.xiaomi.com
 DOMAIN-SUFFIX,xiaoaiassist.com
 DOMAIN-SUFFIX,xiaomimimo.com

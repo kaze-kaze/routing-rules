@@ -1,6 +1,8 @@
 # name: ai/xiaomi-ai
 # sources: v2fly (MIT)
-# rules: 3
+# rules: 5
 +.miaibox.com
++.mimo.mi.com
++.mimo.xiaomi.com
 +.xiaoaiassist.com
 +.xiaomimimo.com

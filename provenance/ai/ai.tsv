@@ -397,6 +397,7 @@ DOMAIN-SUFFIX	kilo.ai	upstream/viewer12/overseasai,upstream/viewer12/overseasai_
 DOMAIN-SUFFIX	kilocode.ai	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	kimi.ai	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn
 DOMAIN-SUFFIX	kiro.dev	upstream/dler/ai-suite,upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
+DOMAIN-SUFFIX	kling.ai	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn
 DOMAIN-SUFFIX	krea.ai	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	labs.google	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/v2fly/google-deepmind,upstream/v2fly/google-gemini,upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN-SUFFIX	labs.google.com	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/v2fly/google-deepmind,upstream/v2fly/google-gemini,upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve

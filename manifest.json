@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "main_commit": "95270403f7e365413708688d43005b7003fec824",
+  "main_commit": "08974613885334353d5c3fe4e94705f354a6afa2",
   "sources": {
     "dler": {
       "repo": "dler-io/Rules",
@@ -12,15 +12,15 @@
     "sukka": {
       "repo": "SukkaLab/ruleset.skk.moe",
       "branch": "master",
-      "commit": "28e5e59b289fc7aede5f9bac21412455d84ade29",
-      "committed_at": "2026-12-19T10:48:59Z",
+      "commit": "285c4b2d5225c7a7fe28cc8064f6ed04f5b31995",
+      "committed_at": "2026-12-20T10:52:44Z",
       "license": "AGPL-3.0"
     },
     "v2fly": {
       "repo": "v2fly/domain-list-community",
       "branch": "master",
-      "commit": "eed93f0164d3309ec4e987dbac484223820e1b14",
-      "committed_at": "2026-12-19T05:39:03Z",
+      "commit": "091604b5a3d20aa5793bbb8fc92033f9c9f59208",
+      "committed_at": "2026-12-20T10:48:23Z",
       "license": "MIT"
     },
     "gfwlist": {
@@ -33,29 +33,29 @@
     "chinalist": {
       "repo": "felixonmars/dnsmasq-china-list",
       "branch": "master",
-      "commit": "2aec127fbbdd827ef30c363ff1fec4d1c818c650",
-      "committed_at": "2026-12-18T20:46:15Z",
+      "commit": "96305152fb56383b94faff21fe5c38002d0864d6",
+      "committed_at": "2026-12-20T06:11:41Z",
       "license": "WTFPL"
     },
     "gaoyifan": {
       "repo": "gaoyifan/china-operator-ip",
       "branch": "ip-lists",
-      "commit": "4bdb76ea7e05d7c76de7c80db148ba349c545169",
-      "committed_at": "2026-12-19T08:43:07Z",
+      "commit": "b966332d373116c55ce96ae809074a0032f69540",
+      "committed_at": "2026-12-20T08:51:19Z",
       "license": "MIT"
     },
     "chnroutes2": {
       "repo": "misakaio/chnroutes2",
       "branch": "master",
-      "commit": "e0e8c29959172d012752894514bc6230745b9eaa",
-      "committed_at": "2026-12-19T16:00:04Z",
+      "commit": "0b3d8cc3633b0f6bf4694e7c58476cc97eb11cd7",
+      "committed_at": "2026-12-20T16:00:04Z",
       "license": "CC-BY-SA-4.0"
     },
     "viewer12": {
       "repo": "viewer12/OverseasAI.list",
       "branch": "main",
-      "commit": "9646bc575f0e4522ef7e45743b43c12c897d8857",
-      "committed_at": "2026-12-19T07:09:33Z",
+      "commit": "fe333fb202eb313c56154cab5a31f7fb72b984ab",
+      "committed_at": "2026-12-20T07:18:20Z",
       "license": "GPL-2.0"
     }
   },
@@ -64,12 +64,12 @@
     "xray": "26.11.9"
   },
   "totals": {
-    "rulesets": 3675,
-    "rules": 562776,
+    "rulesets": 3677,
+    "rules": 562801,
     "empty": 9,
     "layers": {
-      "upstream": 2190,
-      "merged": 1438,
+      "upstream": 2191,
+      "merged": 1439,
       "bundle": 47
     }
   }

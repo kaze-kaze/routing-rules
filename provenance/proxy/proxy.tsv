@@ -935,6 +935,7 @@ DOMAIN	refresh-bkg.activation-v2.kaspersky.com	upstream/v2fly/geolocation-!cn
 DOMAIN	reklama.mail.ru	upstream/v2fly/geolocation-!cn
 DOMAIN	report.ap.yandex-net.ru	upstream/v2fly/geolocation-!cn
 DOMAIN	rink.hockeyapp.net	upstream/v2fly/geolocation-!cn
+DOMAIN	riotgamespatcher-a.akamaihd.net	upstream/v2fly/geolocation-!cn
 DOMAIN	roblox-load-generator-configuration.s3.us-east-2.amazonaws.com	upstream/v2fly/geolocation-!cn
 DOMAIN	roblox-poc.global.ssl.fastly.net	upstream/v2fly/geolocation-!cn
 DOMAIN	robloxcorp.s.llnwi.net	upstream/v2fly/geolocation-!cn
@@ -3732,6 +3733,7 @@ DOMAIN-SUFFIX	arabysexy.mobi	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	aranzadi.es	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	arc.net	upstream/sukka/non_ip/global
 DOMAIN-SUFFIX	arcadewank.com	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	arcane.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	arcgis.com	upstream/dler/proxy,upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	arcgisonline.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	architectural-cadcam.com	upstream/v2fly/geolocation-!cn
@@ -4447,6 +4449,7 @@ DOMAIN-SUFFIX	bandag.cc	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	bandag.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	bandcamp.com	upstream/sukka/non_ip/global,upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	bandisoft.com	upstream/dler/proxy
+DOMAIN-SUFFIX	bandletale.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	bandpage.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	bandwagonhost.com	upstream/dler/proxy,upstream/sukka/non_ip/global,upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	bang-dream.com	upstream/v2fly/geolocation-!cn
@@ -4584,7 +4587,9 @@ DOMAIN-SUFFIX	bdsmtv.cc	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	be	upstream/sukka/non_ip/global
 DOMAIN-SUFFIX	beacondb.net	upstream/sukka/non_ip/global
 DOMAIN-SUFFIX	beascoremodel.com	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	beastgames.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	beastiegals.com	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	beastphilanthropy.org	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	beastysexlinks.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	beastythumbs.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	beatbd.com	upstream/v2fly/geolocation-!cn
@@ -7188,6 +7193,7 @@ DOMAIN-SUFFIX	compaq.org	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	compass-system.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	compass-systems.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	compass.is	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	competetft.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	componentkit.org	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	compose-spec.io	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	compresspdf.new	upstream/v2fly/geolocation-!cn
@@ -9125,6 +9131,7 @@ DOMAIN-SUFFIX	emblstatic.net	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	embs.org	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	emc.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	emcs.org	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	emea-competitiveops.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	emerald.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	emergingsolutions.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	emojipedia.org	upstream/v2fly/geolocation-!cn
@@ -9992,6 +9999,7 @@ DOMAIN-SUFFIX	feacbook.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	feacbooke.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	feacebook.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	feanonlinear.com	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	feastables.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	featurecam.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	fecbbok.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	fecbooc.com	upstream/v2fly/geolocation-!cn
@@ -12285,6 +12293,7 @@ DOMAIN-SUFFIX	hewlettpackard.enterprises	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	hex.pm	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	hexatronik.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	hexdocs.pm	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	hextechmayhem.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	hey.boo	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	heydoga.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	heydouga.com	upstream/v2fly/geolocation-!cn
@@ -14730,6 +14739,7 @@ DOMAIN-SUFFIX	kktix.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	kktv.com.tw	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	kktv.me	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	klik.me	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	kling.ai	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	klip.me	upstream/dler/proxy
 DOMAIN-SUFFIX	kmdhyy.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	kmeleonbrowser.org	upstream/v2fly/geolocation-!cn
@@ -15301,6 +15311,7 @@ DOMAIN-SUFFIX	lucasfilm.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	luckysrv.de	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	lululu.one	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	lumendatabase.org	upstream/sukka/non_ip/global
+DOMAIN-SUFFIX	lunchly.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	lunchwithpype.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	luoli.info	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	luotihg-tv.buzz	upstream/v2fly/geolocation-!cn
@@ -16821,6 +16832,9 @@ DOMAIN-SUFFIX	mr-tireman.jp	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	mradx.net	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	mray.club	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	mrbdsm.com	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	mrbeast.store	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	mrbeastburger.com	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	mrbeastjobs.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	mrchewsasianbeaver.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	mrcong.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	mrdeepfakes.com	upstream/v2fly/geolocation-!cn
@@ -19239,6 +19253,8 @@ DOMAIN-SUFFIX	playpcesor.com	upstream/dler/proxy
 DOMAIN-SUFFIX	playporngame.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	playporngames.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	playpornogames.com	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	playriftbound.com	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	playruneterra.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	playsexgames.xxx	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	playsexygame.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	playshow.io	upstream/v2fly/geolocation-!cn
@@ -20243,6 +20259,7 @@ DOMAIN-SUFFIX	rbxlabs.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	rbxtrk.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	rcl07.xyz	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	rclon.com	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	rdatasrv.net	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	rdb.ru	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	rdrom.ru	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	rds-yes.buzz	upstream/v2fly/geolocation-!cn
@@ -20480,6 +20497,7 @@ DOMAIN-SUFFIX	rfa.org	upstream/sukka/non_ip/global,upstream/v2fly/geolocation-!c
 DOMAIN-SUFFIX	rfc-editor.org	upstream/sukka/non_ip/global
 DOMAIN-SUFFIX	rferl.org	upstream/sukka/non_ip/global,upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	rfi.fr	upstream/dler/proxy,upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	rgmerch.io	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	rgpub.io	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	rhodeislandbmw.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	rhyw.me	upstream/v2fly/geolocation-!cn
@@ -20493,19 +20511,25 @@ DOMAIN-SUFFIX	rime.im	upstream/dler/proxy
 DOMAIN-SUFFIX	rimg.com.tw	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	rinvdh7.xyz	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	riot-games.com	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	riot-store.co.kr	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	riot.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	riot.im	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	riot.net	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	riotcdn.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	riotcdn.net	upstream/dler/proxy,upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	riotesports.com	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	riotesportsdata.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	riotforgegames.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	riotgames.co.kr	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	riotgames.com	upstream/dler/proxy,upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	riotgames.info	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	riotgames.io	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	riotgames.jp	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	riotgames.net	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	riotgames.tv	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	riotpin.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	riotpoints.com	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	riotsports.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	rip	upstream/sukka/non_ip/global
 DOMAIN-SUFFIX	ripe.net	upstream/sukka/non_ip/global
 DOMAIN-SUFFIX	ripple.com	upstream/v2fly/geolocation-!cn
@@ -21809,6 +21833,7 @@ DOMAIN-SUFFIX	solutionstation.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	solveforx.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	sonematic.net	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	sonemic.com	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	songofnunu.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	sonorousporn.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	sony	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	sony-africa.com	upstream/v2fly/geolocation-!cn
@@ -22711,6 +22736,7 @@ DOMAIN-SUFFIX	tdesktop.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	tdev.by	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	teacherfucksteens.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	teachmyass.com	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	teamfighttactics.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	teamneedforspeed.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	teamskeet.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	teamspeak-services.com	upstream/v2fly/geolocation-!cn
@@ -22802,6 +22828,7 @@ DOMAIN-SUFFIX	telex.cc	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	tellapart.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	tellme.pw	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	tellmewhygame.com	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	tellstones.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	temetube.xyz	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	temp-mail.org	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	templatemonster.com	upstream/v2fly/geolocation-!cn
@@ -22947,6 +22974,7 @@ DOMAIN-SUFFIX	thelancet.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	theleakbay.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	thelegendarystarfy.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	thelittleslush.com	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	themageseeker.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	theman.in	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	themarvelexperiencetour.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	themathsfactor.com	upstream/v2fly/geolocation-!cn
@@ -22954,6 +22982,7 @@ DOMAIN-SUFFIX	themeforest.net	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	themercury.com.au	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	themessengeradelaide.com.au	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	themilfmovies.com	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	themostdangerousgames.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	themoviedb.org	upstream/sukka/non_ip/global,upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	thenationalpulse.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	thenewgirlspooping.com	upstream/v2fly/geolocation-!cn
@@ -23948,6 +23977,7 @@ DOMAIN-SUFFIX	vaginapics.pro	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	vagrantcloud.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	vagrantup.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	valor.com.br	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	valorantesports.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	valoreconomico.com.br	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	valorinveste.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	valorinveste.com.br	upstream/v2fly/geolocation-!cn
@@ -25272,6 +25302,7 @@ DOMAIN-SUFFIX	wildeberies.ru	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	wildeberris.ru	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	wildfanny.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	wildfreevideos.com	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	wildriftesports.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	wildxxxhardcore.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	wiley.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	wiliberes.ru	upstream/v2fly/geolocation-!cn

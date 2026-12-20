@@ -2,9 +2,9 @@
 
 # <a name="top"></a>🏢 大厂全家桶
 
-文件夹 `companies/`，共 183 份规则集：[国外 140](#global) · [国内 43](#cn)。
+文件夹 `companies/`，共 184 份规则集：[国外 141](#global) · [国内 43](#cn)。
 
-## <a name="global"></a>🌍 国外（140）
+## <a name="global"></a>🌍 国外（141）
 
 | 规则集 | 规则数 | Surge | Clash | sing-box | 来源 |
 |---|--:|:-:|:-:|:-:|---|
@@ -89,6 +89,7 @@
 | `companies/mindgeek` | 47 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/companies/mindgeek.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/companies/mindgeek.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/companies/mindgeek.srs) | v2fly |
 | `companies/motorola` | 25 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/companies/motorola.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/companies/motorola.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/companies/motorola.srs) | v2fly |
 | `companies/mozilla` | 77 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/companies/mozilla.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/companies/mozilla.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/companies/mozilla.srs) | v2fly |
+| `companies/mrbeast` | 8 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/companies/mrbeast.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/companies/mrbeast.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/companies/mrbeast.srs) | v2fly |
 | `companies/msi` | 2 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/companies/msi.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/companies/msi.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/companies/msi.srs) | v2fly |
 | `companies/msn` | 21 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/companies/msn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/companies/msn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/companies/msn.srs) | v2fly |
 | `companies/mts-ru` | 15 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/companies/mts-ru.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/companies/mts-ru.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/companies/mts-ru.srs) | v2fly |
@@ -193,7 +194,7 @@
 | `companies/ucloud` | 54 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/companies/ucloud.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/companies/ucloud.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/companies/ucloud.srs) | v2fly |
 | `companies/vivo` | 8 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/companies/vivo.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/companies/vivo.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/companies/vivo.srs) | v2fly |
 | `companies/volcengine` | 279 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/companies/volcengine.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/companies/volcengine.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/companies/volcengine.srs) | v2fly |
-| `companies/xiaomi` | 75 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/companies/xiaomi.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/companies/xiaomi.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/companies/xiaomi.srs) | v2fly |
+| `companies/xiaomi` | 77 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/companies/xiaomi.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/companies/xiaomi.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/companies/xiaomi.srs) | v2fly |
 | `companies/xiaomi-iot` | 4 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/companies/xiaomi-iot.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/companies/xiaomi-iot.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/companies/xiaomi-iot.srs) | v2fly |
 | `companies/zte` | 7 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/companies/zte.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/companies/zte.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/companies/zte.srs) | v2fly |
 

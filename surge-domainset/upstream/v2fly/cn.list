@@ -1,7 +1,7 @@
 # name: upstream/v2fly/cn
 # origin: v2fly:data/cn
 # license: MIT
-# rules: 8692
+# rules: 8699
 account-cn.alibabacloud.com
 ads3-normal-hl.zijieapi.com
 ads3-normal.zijieapi.com
@@ -3698,6 +3698,7 @@ ykimg.alicdn.com
 .hitevision-solutions.com
 .hitv.com
 .hiu58.cn
+.hivoice.cn
 .hiyd.com
 .hjapi.com
 .hjfile.cn
@@ -5161,6 +5162,7 @@ ykimg.alicdn.com
 .markji.com
 .marscode.cn
 .marscode.com.cn
+.marvis.qq.com
 .mashangfangxin.com
 .mashort.cn
 .matpool.com
@@ -5302,6 +5304,8 @@ ykimg.alicdn.com
 .mijisou.com
 .mikecrm.com
 .mil.cn
+.mimo.mi.com
+.mimo.xiaomi.com
 .minapp.com
 .mincdn.com
 .mindspore.cn
@@ -6656,6 +6660,7 @@ ykimg.alicdn.com
 .stdaily.com
 .steam302.xyz
 .steampp.net
+.stepfun.com
 .stkfanli.com
 .sto-express.cn
 .sto-express.com
@@ -7340,6 +7345,7 @@ ykimg.alicdn.com
 .unisdigital.com
 .unisemicon.com
 .unisoc.com
+.unisound.com
 .unispc.com
 .uniswdc.com
 .unity.cn
@@ -7732,6 +7738,7 @@ ykimg.alicdn.com
 .wenxiaozhan.com
 .wenxiaozhan.net
 .wenxin-ge.com
+.wenxin.baidu.com
 .werepository.com.cn
 .west.cn
 .west95582.com
@@ -8240,7 +8247,6 @@ ykimg.alicdn.com
 .yiwanzhushou.com
 .yixc.com
 .yixi.tv
-.yiyan.baidu.com
 .yiyaojd.com
 .yiyouliao.com
 .yizhibo.com
@@ -8405,6 +8411,7 @@ ykimg.alicdn.com
 .yunxinfw.com
 .yunxiu.com
 .yunzhijia.com
+.yunzhisheng.cn
 .yunzhuxue.com
 .yupao.com
 .yupaowang.com

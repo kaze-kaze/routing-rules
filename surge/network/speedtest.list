@@ -1,6 +1,6 @@
 # name: network/speedtest
 # sources: dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
-# rules: 3877
+# rules: 3879
 DOMAIN,1010.hkspeedtest.com
 DOMAIN,172673828273027382738738.de
 DOMAIN,2bnetwork.brsserver.com.br
@@ -1809,6 +1809,7 @@ DOMAIN,speedtest.igennetworks.in
 DOMAIN,speedtest.ihrtelecom.com
 DOMAIN,speedtest.il.mycci.net
 DOMAIN,speedtest.ilitha.com
+DOMAIN,speedtest.ilpt.com
 DOMAIN,speedtest.image1tech.net
 DOMAIN,speedtest.imais.com.br
 DOMAIN,speedtest.imcloud.tw
@@ -2090,6 +2091,7 @@ DOMAIN,speedtest.northernaccess.de
 DOMAIN,speedtest.norwoodlight.com
 DOMAIN,speedtest.novateldigital.com
 DOMAIN,speedtest.novatelekom.com.tr
+DOMAIN,speedtest.novatio.es
 DOMAIN,speedtest.nrbn.ca
 DOMAIN,speedtest.nrflvaaa.metronetinc.com
 DOMAIN,speedtest.nsxt.eu

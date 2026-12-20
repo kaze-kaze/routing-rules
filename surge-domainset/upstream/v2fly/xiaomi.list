@@ -1,7 +1,7 @@
 # name: upstream/v2fly/xiaomi
 # origin: v2fly:data/xiaomi
 # license: MIT
-# rules: 75
+# rules: 77
 .a.market.xiaomi.com
 .account.xiaomi.com
 .ad.intl.xiaomi.com
@@ -34,6 +34,8 @@
 .mifile.cn
 .migames.com
 .mijia.tech
+.mimo.mi.com
+.mimo.xiaomi.com
 .mioffice.cn
 .miot-spec.org
 .mipay.com

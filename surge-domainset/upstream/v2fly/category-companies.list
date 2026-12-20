@@ -1,7 +1,7 @@
 # name: upstream/v2fly/category-companies
 # origin: v2fly:data/category-companies
 # license: MIT
-# rules: 8697
+# rules: 8705
 1l-hit.mail.ru
 1l-hit.vkplay.ru
 2mdn-cn.net
@@ -2248,6 +2248,8 @@ yt3.googleusercontent.com
 .baterias-hp.com
 .bazel.build
 .bdn.dev
+.beastgames.com
+.beastphilanthropy.org
 .beatbd.com
 .beatbydre2013.com
 .beatbydreheadphonesonsale.com
@@ -4037,6 +4039,7 @@ yt3.googleusercontent.com
 .feacbooke.com
 .feacebook.com
 .feanonlinear.com
+.feastables.com
 .featurecam.com
 .fecbbok.com
 .fecbooc.com
@@ -5824,6 +5827,7 @@ yt3.googleusercontent.com
 .lrfdsoftware.com
 .ls-apple.com.akadns.net
 .luckysrv.de
+.lunchly.com
 .lunchwithpype.com
 .lvcampaign.com
 .lync.cn
@@ -6325,6 +6329,9 @@ yt3.googleusercontent.com
 .mpnevolution.com
 .mr-apple.com.tw
 .mradx.net
+.mrbeast.store
+.mrbeastburger.com
+.mrbeastjobs.com
 .mrgcdn.ru
 .ms-studiosmedia.com
 .ms.dzen.ru
@@ -7597,6 +7604,7 @@ yt3.googleusercontent.com
 .theintelstore.com
 .theinventionworks.com
 .theinventionworks.net
+.themostdangerousgames.com
 .thequestion.ru
 .thinkboxsoftware.com
 .thinkdifferent.us
