@@ -177,7 +177,7 @@
 
 ### geoip/cn
 
-规则 10180 条；来源：chnroutes2（CC-BY-SA-4.0）、dler（NONE）、gaoyifan（MIT）、sukka（CC-BY-SA-2.0）
+规则 10136 条；来源：chnroutes2（CC-BY-SA-4.0）、dler（NONE）、gaoyifan（MIT）、sukka（CC-BY-SA-2.0）
 
 - upstream/chnroutes2/chnroutes
 - upstream/dler/domestic-ips
@@ -288,7 +288,7 @@
 
 ### proxy/proxy
 
-规则 27145 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
+规则 27146 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
 
 - upstream/dler/proxy
 - upstream/sukka/non_ip/global
@@ -340,7 +340,7 @@
 
 ### streaming/streaming
 
-规则 1982 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
+规则 1983 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
 
 - news/bbc
 - news/fox

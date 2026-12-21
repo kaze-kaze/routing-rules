@@ -1626,6 +1626,7 @@ DOMAIN-SUFFIX	vod-abematv.akamaized.net	upstream/dler/media/abema-tv
 DOMAIN-SUFFIX	vod-playout-abematv.akamaized.net	upstream/dler/media/abema-tv
 DOMAIN-SUFFIX	vod360.net	upstream/v2fly/category-entertainment,upstream/v2fly/mudvod
 DOMAIN-SUFFIX	vol.moe	upstream/v2fly/category-entertainment,upstream/v2fly/volmoe
+DOMAIN-SUFFIX	volna.top	upstream/v2fly/category-entertainment
 DOMAIN-SUFFIX	vrv.co	upstream/v2fly/anime,upstream/v2fly/category-entertainment
 DOMAIN-SUFFIX	wallhaven.cc	upstream/v2fly/category-entertainment,upstream/v2fly/wallhaven
 DOMAIN-SUFFIX	waltdisneystudios.com	upstream/v2fly/category-entertainment,upstream/v2fly/disney

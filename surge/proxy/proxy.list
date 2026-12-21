@@ -1,6 +1,6 @@
 # name: proxy/proxy
 # sources: dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
-# rules: 26988
+# rules: 26989
 DOMAIN,1l-hit.mail.ru
 DOMAIN,1l-hit.vkplay.ru
 DOMAIN,1password.drift.click
@@ -24662,6 +24662,7 @@ DOMAIN-SUFFIX,vodafone.nl
 DOMAIN-SUFFIX,vodafoneziggo.nl
 DOMAIN-SUFFIX,vokevr.com
 DOMAIN-SUFFIX,vol.moe
+DOMAIN-SUFFIX,volna.top
 DOMAIN-SUFFIX,volvo
 DOMAIN-SUFFIX,volvo-truck.nl
 DOMAIN-SUFFIX,volvo.ca

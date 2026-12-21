@@ -1,7 +1,7 @@
 # name: upstream/v2fly/geolocation-!cn
 # origin: v2fly:data/geolocation-!cn
 # license: MIT
-# rules: 25993
+# rules: 25994
 DOMAIN,1l-hit.mail.ru
 DOMAIN,1l-hit.vkplay.ru
 DOMAIN,1password.drift.click
@@ -23812,6 +23812,7 @@ DOMAIN-SUFFIX,vodafone.nl
 DOMAIN-SUFFIX,vodafoneziggo.nl
 DOMAIN-SUFFIX,vokevr.com
 DOMAIN-SUFFIX,vol.moe
+DOMAIN-SUFFIX,volna.top
 DOMAIN-SUFFIX,volvo
 DOMAIN-SUFFIX,volvo-truck.nl
 DOMAIN-SUFFIX,volvo.ca

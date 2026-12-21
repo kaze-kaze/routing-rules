@@ -1,7 +1,7 @@
 # name: streaming/streaming
 # layer: bundle
 # sources: dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
-# rules: 1982
+# rules: 1983
 DOMAIN,44wilhpljf.execute-api.ap-southeast-1.amazonaws.com
 DOMAIN,4gtvfreepcvod-cds.cdn.hinet.net
 DOMAIN,abematv.akamaized.net
@@ -1630,6 +1630,7 @@ DOMAIN-SUFFIX,vod-abematv.akamaized.net
 DOMAIN-SUFFIX,vod-playout-abematv.akamaized.net
 DOMAIN-SUFFIX,vod360.net
 DOMAIN-SUFFIX,vol.moe
+DOMAIN-SUFFIX,volna.top
 DOMAIN-SUFFIX,vrv.co
 DOMAIN-SUFFIX,wallhaven.cc
 DOMAIN-SUFFIX,waltdisneystudios.com

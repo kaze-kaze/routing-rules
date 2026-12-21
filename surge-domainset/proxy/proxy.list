@@ -1,6 +1,6 @@
 # name: proxy/proxy
 # sources: dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
-# rules: 26918
+# rules: 26919
 1l-hit.mail.ru
 1l-hit.vkplay.ru
 1password.drift.click
@@ -24662,6 +24662,7 @@ zftksc.launches.appsflyersdk.com
 .vodafoneziggo.nl
 .vokevr.com
 .vol.moe
+.volna.top
 .volvo
 .volvo-truck.nl
 .volvo.ca

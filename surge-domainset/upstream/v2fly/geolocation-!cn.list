@@ -1,7 +1,7 @@
 # name: upstream/v2fly/geolocation-!cn
 # origin: v2fly:data/geolocation-!cn
 # license: MIT
-# rules: 25993
+# rules: 25994
 1l-hit.mail.ru
 1l-hit.vkplay.ru
 1password.drift.click
@@ -23812,6 +23812,7 @@ zftksc.launches.appsflyersdk.com
 .vodafoneziggo.nl
 .vokevr.com
 .vol.moe
+.volna.top
 .volvo
 .volvo-truck.nl
 .volvo.ca

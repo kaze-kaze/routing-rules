@@ -2,7 +2,7 @@
 # layer: upstream
 # origin: v2fly:data/category-ru
 # license: MIT
-# rules: 2473
+# rules: 2474
 DOMAIN,1l-hit.mail.ru
 DOMAIN,1l-hit.vkplay.ru
 DOMAIN,activate.activation-v2.kaspersky.com
@@ -2147,6 +2147,7 @@ DOMAIN-SUFFIX,volgadmin.ru
 DOMAIN-SUFFIX,volganet.net
 DOMAIN-SUFFIX,volgoduma.ru
 DOMAIN-SUFFIX,volgograd.ru
+DOMAIN-SUFFIX,volna.top
 DOMAIN-SUFFIX,vologda-oblast.ru
 DOMAIN-SUFFIX,vologda.ru
 DOMAIN-SUFFIX,vologdazso.ru
