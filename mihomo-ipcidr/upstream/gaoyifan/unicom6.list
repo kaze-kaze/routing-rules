@@ -1,11 +1,12 @@
 # name: upstream/gaoyifan/unicom6
 # origin: gaoyifan:unicom6.txt
 # license: MIT
-# rules: 719
+# rules: 720
 2001:4510:1480::/41
 2001:4511:1480::/41
 2001:dc7:5d00::/40
 2001:dc7:a::/47
+2001:dc7:dd91::/48
 2001:dc7:ffeb::/48
 2001:dc7:ffec::/48
 2400:5280:f803::/48

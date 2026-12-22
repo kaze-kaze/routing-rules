@@ -1339,7 +1339,7 @@ IP-CIDR	103.239.180.0/22	upstream/dler/domestic-ips,upstream/gaoyifan/china-rir,
 IP-CIDR	103.239.184.0/22	upstream/chnroutes2/chnroutes,upstream/dler/domestic-ips,upstream/gaoyifan/china-rir,upstream/gaoyifan/china-rir46,upstream/sukka/ip/china_ip
 IP-CIDR	103.239.192.0/21	upstream/chnroutes2/chnroutes,upstream/dler/domestic-ips,upstream/gaoyifan/china-rir,upstream/gaoyifan/china-rir46,upstream/sukka/ip/china_ip
 IP-CIDR	103.239.204.0/22,no-resolve	upstream/dler/domestic-ips
-IP-CIDR	103.239.204.0/23	upstream/chnroutes2/chnroutes
+IP-CIDR	103.239.204.0/23	upstream/chnroutes2/chnroutes,upstream/gaoyifan/china-rir,upstream/gaoyifan/china-rir46,upstream/sukka/ip/china_ip
 IP-CIDR	103.239.208.0/22	upstream/dler/domestic-ips,upstream/gaoyifan/china-rir,upstream/gaoyifan/china-rir46
 IP-CIDR	103.239.224.0/22	upstream/dler/domestic-ips,upstream/gaoyifan/china-rir,upstream/gaoyifan/china-rir46
 IP-CIDR	103.239.244.0/22	upstream/chnroutes2/chnroutes,upstream/dler/domestic-ips,upstream/gaoyifan/china-rir,upstream/gaoyifan/china-rir46,upstream/sukka/ip/china_ip
@@ -3291,6 +3291,12 @@ IP-CIDR	134.175.0.0/16	upstream/chnroutes2/chnroutes,upstream/dler/domestic-ips,
 IP-CIDR	134.49.240.0/22	upstream/gaoyifan/china-rir,upstream/gaoyifan/china-rir46
 IP-CIDR	137.59.59.0/24	upstream/dler/domestic-ips,upstream/gaoyifan/china-rir,upstream/gaoyifan/china-rir46
 IP-CIDR	137.59.88.0/22	upstream/dler/domestic-ips,upstream/gaoyifan/china-rir,upstream/gaoyifan/china-rir46
+IP-CIDR	138.113.127.0/24	upstream/chnroutes2/chnroutes,upstream/sukka/ip/china_ip
+IP-CIDR	138.113.30.0/24	upstream/chnroutes2/chnroutes,upstream/sukka/ip/china_ip
+IP-CIDR	138.113.40.0/24	upstream/chnroutes2/chnroutes,upstream/sukka/ip/china_ip
+IP-CIDR	138.113.59.0/24	upstream/chnroutes2/chnroutes,upstream/sukka/ip/china_ip
+IP-CIDR	138.113.94.0/24	upstream/chnroutes2/chnroutes,upstream/sukka/ip/china_ip
+IP-CIDR	138.113.96.0/22	upstream/chnroutes2/chnroutes,upstream/sukka/ip/china_ip
 IP-CIDR	138.252.118.0/23	upstream/gaoyifan/china-rir,upstream/gaoyifan/china-rir46
 IP-CIDR	138.252.162.0/23	upstream/gaoyifan/china-rir,upstream/gaoyifan/china-rir46
 IP-CIDR	138.252.72.0/23	upstream/chnroutes2/chnroutes,upstream/gaoyifan/china-rir,upstream/gaoyifan/china-rir46,upstream/sukka/ip/china_ip
@@ -3548,6 +3554,7 @@ IP-CIDR	157.15.74.0/23	upstream/gaoyifan/china-rir,upstream/gaoyifan/china-rir46
 IP-CIDR	157.15.94.0/23	upstream/gaoyifan/china-rir,upstream/gaoyifan/china-rir46
 IP-CIDR	157.156.0.0/16	upstream/chnroutes2/chnroutes,upstream/dler/domestic-ips,upstream/gaoyifan/china-rir,upstream/gaoyifan/china-rir46,upstream/sukka/ip/china_ip
 IP-CIDR	157.18.0.0/16	upstream/chnroutes2/chnroutes,upstream/dler/domestic-ips,upstream/gaoyifan/china-rir,upstream/gaoyifan/china-rir46,upstream/sukka/ip/china_ip
+IP-CIDR	157.185.138.0/24	upstream/chnroutes2/chnroutes,upstream/sukka/ip/china_ip
 IP-CIDR	157.20.136.0/23	upstream/gaoyifan/china-rir,upstream/gaoyifan/china-rir46
 IP-CIDR	157.20.194.0/23	upstream/gaoyifan/china-rir,upstream/gaoyifan/china-rir46
 IP-CIDR	157.20.246.0/23	upstream/gaoyifan/china-rir,upstream/gaoyifan/china-rir46
@@ -3657,7 +3664,7 @@ IP-CIDR	163.223.28.0/23	upstream/gaoyifan/china-rir,upstream/gaoyifan/china-rir4
 IP-CIDR	163.223.32.0/23	upstream/gaoyifan/china-rir,upstream/gaoyifan/china-rir46
 IP-CIDR	163.223.72.0/23	upstream/gaoyifan/china-rir,upstream/gaoyifan/china-rir46
 IP-CIDR	163.227.34.0/23	upstream/gaoyifan/china-rir,upstream/gaoyifan/china-rir46
-IP-CIDR	163.227.40.0/23	upstream/chnroutes2/chnroutes,upstream/gaoyifan/china-rir,upstream/gaoyifan/china-rir46,upstream/sukka/ip/china_ip
+IP-CIDR	163.227.40.0/23	upstream/chnroutes2/chnroutes,upstream/gaoyifan/china-rir,upstream/gaoyifan/china-rir46
 IP-CIDR	163.227.74.0/23	upstream/gaoyifan/china-rir,upstream/gaoyifan/china-rir46
 IP-CIDR	163.227.76.0/22	upstream/gaoyifan/china-rir,upstream/gaoyifan/china-rir46
 IP-CIDR	163.227.80.0/23	upstream/gaoyifan/china-rir,upstream/gaoyifan/china-rir46
@@ -6213,8 +6220,8 @@ IP-CIDR	43.255.200.0/21	upstream/chnroutes2/chnroutes,upstream/dler/domestic-ips
 IP-CIDR	43.255.208.0/21	upstream/dler/domestic-ips,upstream/gaoyifan/china-rir,upstream/gaoyifan/china-rir46
 IP-CIDR	43.255.224.0/21,no-resolve	upstream/dler/domestic-ips
 IP-CIDR	43.255.224.0/22	upstream/chnroutes2/chnroutes,upstream/gaoyifan/china-rir,upstream/gaoyifan/china-rir46,upstream/sukka/ip/china_ip
-IP-CIDR	43.255.229.0/24	upstream/chnroutes2/chnroutes
-IP-CIDR	43.255.230.0/23	upstream/chnroutes2/chnroutes
+IP-CIDR	43.255.229.0/24	upstream/chnroutes2/chnroutes,upstream/gaoyifan/china-rir,upstream/gaoyifan/china-rir46,upstream/sukka/ip/china_ip
+IP-CIDR	43.255.230.0/23	upstream/chnroutes2/chnroutes,upstream/gaoyifan/china-rir,upstream/gaoyifan/china-rir46,upstream/sukka/ip/china_ip
 IP-CIDR	43.255.232.0/22	upstream/dler/domestic-ips,upstream/gaoyifan/china-rir,upstream/gaoyifan/china-rir46
 IP-CIDR	43.255.244.0/22	upstream/dler/domestic-ips,upstream/gaoyifan/china-rir,upstream/gaoyifan/china-rir46
 IP-CIDR	43.255.48.0/22	upstream/dler/domestic-ips,upstream/gaoyifan/china-rir,upstream/gaoyifan/china-rir46
@@ -6487,7 +6494,7 @@ IP-CIDR	45.255.64.0/19	upstream/gaoyifan/china-rir,upstream/gaoyifan/china-rir46
 IP-CIDR	45.255.96.0/20	upstream/gaoyifan/china-rir,upstream/gaoyifan/china-rir46
 IP-CIDR	45.40.192.0/18	upstream/chnroutes2/chnroutes,upstream/dler/domestic-ips,upstream/gaoyifan/china-rir,upstream/gaoyifan/china-rir46,upstream/sukka/ip/china_ip
 IP-CIDR	45.61.200.0/23	upstream/chnroutes2/chnroutes,upstream/sukka/ip/china_ip
-IP-CIDR	45.61.226.0/24	upstream/chnroutes2/chnroutes
+IP-CIDR	45.61.226.0/24	upstream/chnroutes2/chnroutes,upstream/sukka/ip/china_ip
 IP-CIDR	45.65.16.0/20	upstream/chnroutes2/chnroutes,upstream/dler/domestic-ips,upstream/gaoyifan/china-rir,upstream/gaoyifan/china-rir46,upstream/sukka/ip/china_ip
 IP-CIDR	45.67.223.0/24	upstream/chnroutes2/chnroutes,upstream/sukka/ip/china_ip
 IP-CIDR	45.81.34.0/24	upstream/chnroutes2/chnroutes,upstream/sukka/ip/china_ip
@@ -8264,6 +8271,7 @@ IP-CIDR6	2404:dd80::/32	upstream/gaoyifan/china-rir46,upstream/gaoyifan/china-ri
 IP-CIDR6	2404:df00::/32	upstream/gaoyifan/china-rir46,upstream/gaoyifan/china-rir6
 IP-CIDR6	2404:e280::/32	upstream/gaoyifan/china-rir46,upstream/gaoyifan/china-rir6,upstream/sukka/ip/china_ip_ipv6
 IP-CIDR6	2404:e540::/32	upstream/gaoyifan/china-rir46,upstream/gaoyifan/china-rir6
+IP-CIDR6	2404:e5c0::/32	upstream/gaoyifan/china-rir46,upstream/gaoyifan/china-rir6
 IP-CIDR6	2404:e780::/32	upstream/gaoyifan/china-rir46,upstream/gaoyifan/china-rir6
 IP-CIDR6	2404:e880::/32	upstream/gaoyifan/china-rir46,upstream/gaoyifan/china-rir6
 IP-CIDR6	2404:e8c0::/32	upstream/gaoyifan/china-rir46,upstream/gaoyifan/china-rir6,upstream/sukka/ip/china_ip_ipv6
@@ -8946,12 +8954,7 @@ IP-CIDR6	2406:840:684::/46	upstream/gaoyifan/china-rir46,upstream/gaoyifan/china
 IP-CIDR6	2406:840:688::/45	upstream/gaoyifan/china-rir46,upstream/gaoyifan/china-rir6
 IP-CIDR6	2406:840:690::/44	upstream/gaoyifan/china-rir46,upstream/gaoyifan/china-rir6
 IP-CIDR6	2406:840:6a0::/43	upstream/gaoyifan/china-rir46,upstream/gaoyifan/china-rir6
-IP-CIDR6	2406:840:6c0::/48	upstream/gaoyifan/china-rir46,upstream/gaoyifan/china-rir6
-IP-CIDR6	2406:840:6c2::/47	upstream/gaoyifan/china-rir46,upstream/gaoyifan/china-rir6
-IP-CIDR6	2406:840:6c4::/46	upstream/gaoyifan/china-rir46,upstream/gaoyifan/china-rir6
-IP-CIDR6	2406:840:6c8::/45	upstream/gaoyifan/china-rir46,upstream/gaoyifan/china-rir6
-IP-CIDR6	2406:840:6d0::/44	upstream/gaoyifan/china-rir46,upstream/gaoyifan/china-rir6
-IP-CIDR6	2406:840:6e0::/43	upstream/gaoyifan/china-rir46,upstream/gaoyifan/china-rir6
+IP-CIDR6	2406:840:6c0::/42	upstream/gaoyifan/china-rir46,upstream/gaoyifan/china-rir6
 IP-CIDR6	2406:840:700::/44	upstream/gaoyifan/china-rir46,upstream/gaoyifan/china-rir6
 IP-CIDR6	2406:840:70::/45	upstream/gaoyifan/china-rir46,upstream/gaoyifan/china-rir6
 IP-CIDR6	2406:840:711::/48	upstream/gaoyifan/china-rir46,upstream/gaoyifan/china-rir6
@@ -8964,6 +8967,7 @@ IP-CIDR6	2406:840:780::/41	upstream/gaoyifan/china-rir46,upstream/gaoyifan/china
 IP-CIDR6	2406:840:7a::/47	upstream/gaoyifan/china-rir46,upstream/gaoyifan/china-rir6
 IP-CIDR6	2406:840:7c::/46	upstream/gaoyifan/china-rir46,upstream/gaoyifan/china-rir6
 IP-CIDR6	2406:840:8000::/36	upstream/gaoyifan/china-rir46,upstream/gaoyifan/china-rir6
+IP-CIDR6	2406:840:801::/48	upstream/gaoyifan/china-rir46,upstream/gaoyifan/china-rir6
 IP-CIDR6	2406:840:804::/47	upstream/gaoyifan/china-rir46,upstream/gaoyifan/china-rir6
 IP-CIDR6	2406:840:807::/48	upstream/gaoyifan/china-rir46,upstream/gaoyifan/china-rir6
 IP-CIDR6	2406:840:808::/45	upstream/gaoyifan/china-rir46,upstream/gaoyifan/china-rir6
@@ -9331,6 +9335,7 @@ IP-CIDR6	2406:840:fa90::/44	upstream/gaoyifan/china-rir46,upstream/gaoyifan/chin
 IP-CIDR6	2406:840:faa0::/43	upstream/gaoyifan/china-rir46,upstream/gaoyifan/china-rir6
 IP-CIDR6	2406:840:fac0::/42	upstream/gaoyifan/china-rir46,upstream/gaoyifan/china-rir6
 IP-CIDR6	2406:840:fb00::/40	upstream/gaoyifan/china-rir46,upstream/gaoyifan/china-rir6
+IP-CIDR6	2406:840:fc00::/44	upstream/gaoyifan/china-rir46,upstream/gaoyifan/china-rir6
 IP-CIDR6	2406:840:fc14::/46	upstream/gaoyifan/china-rir46,upstream/gaoyifan/china-rir6
 IP-CIDR6	2406:840:fc18::/45	upstream/gaoyifan/china-rir46,upstream/gaoyifan/china-rir6
 IP-CIDR6	2406:840:fc24::/46	upstream/gaoyifan/china-rir46,upstream/gaoyifan/china-rir6

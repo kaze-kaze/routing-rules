@@ -2434,6 +2434,7 @@ IP-CIDR	49.7.0.0/16	upstream/gaoyifan/chinanet,upstream/gaoyifan/chinanet46
 IP-CIDR	5.10.138.0/23	upstream/gaoyifan/chinanet,upstream/gaoyifan/chinanet46
 IP-CIDR	5.10.140.0/24	upstream/gaoyifan/chinanet,upstream/gaoyifan/chinanet46
 IP-CIDR	5.10.143.0/24	upstream/gaoyifan/chinanet,upstream/gaoyifan/chinanet46
+IP-CIDR	52.130.93.0/24	upstream/gaoyifan/chinanet,upstream/gaoyifan/chinanet46
 IP-CIDR	52.82.164.0/22	upstream/gaoyifan/chinanet,upstream/gaoyifan/chinanet46
 IP-CIDR	52.82.184.0/23	upstream/gaoyifan/chinanet,upstream/gaoyifan/chinanet46
 IP-CIDR	52.82.188.0/23	upstream/gaoyifan/chinanet,upstream/gaoyifan/chinanet46

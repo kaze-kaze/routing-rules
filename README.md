@@ -2,7 +2,7 @@
 
 # <a name="top"></a>📚 规则总目录
 
-**3,677** 份规则集 · **562,757** 条规则 · **8** 家上游 · 每天自动同步
+**3,677** 份规则集 · **562,705** 条规则 · **8** 家上游 · 每天自动同步
 
 [怎么引用](#use) · [全集](#bundles) · [按大类找](#folders) · [上游原样](#upstream) · [其他文件](#more)
 
@@ -46,7 +46,7 @@ Clash 的三个拆分文件每份规则集都有，没有规则的也有；三�
 |---|---|--:|:-:|:-:|:-:|
 | 🧱 `gfw/gfw` | 1 份上游清单 | 4,433 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/gfw/gfw.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/gfw/gfw.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/gfw/gfw.srs) |
 | 🐼 `cn/apple-cn` | 5 份上游清单 | 474 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/cn/apple-cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/cn/apple-cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/cn/apple-cn.srs) |
-| 🐼 `cn/cn` | 5 份上游清单 | 111,132 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/cn/cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/cn/cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/cn/cn.srs) |
+| 🐼 `cn/cn` | 5 份上游清单 | 111,085 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/cn/cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/cn/cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/cn/cn.srs) |
 | 🐼 `cn/domestic` | 4 份上游清单 + 自己加的规则 | 8,933 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/cn/domestic.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/cn/domestic.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/cn/domestic.srs) |
 | 🐼 `cn/google-cn` | 2 份上游清单 | 235 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/cn/google-cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/cn/google-cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/cn/google-cn.srs) |
 | 🐼 `cn/tld-cn` | 1 份上游清单 | 48 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/cn/tld-cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/cn/tld-cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/cn/tld-cn.srs) |
@@ -54,7 +54,7 @@ Clash 的三个拆分文件每份规则集都有，没有规则的也有；三�
 | 🚀 `proxy/tld-!cn` | 1 份上游清单 | 817 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/proxy/tld-!cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/proxy/tld-!cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/proxy/tld-!cn.srs) |
 | 🏠 `direct/direct` | 2 份上游清单 + 自己加的规则 | 304 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/direct/direct.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/direct/direct.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/direct/direct.srs) |
 | 🏠 `direct/lan` | 4 份上游清单 | 164 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/direct/lan.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/direct/lan.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/direct/lan.srs) |
-| 🧭 `geoip/cn` | 7 份上游清单 | 10,136 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/geoip/cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/geoip/cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/geoip/cn.srs) |
+| 🧭 `geoip/cn` | 7 份上游清单 | 10,141 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/geoip/cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/geoip/cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/geoip/cn.srs) |
 | 🤖 `ai/ai` | 25 个服务 + 8 份上游清单 | 1,491 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/ai/ai.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/ai/ai.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/ai/ai.srs) |
 | 🤖 `ai/ai-cn` | 5 个服务 + 1 份上游清单 | 140 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/ai/ai-cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/ai/ai-cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/ai/ai-cn.srs) |
 | 🎬 `streaming/streaming` | 109 个服务 + 6 份上游清单 | 1,983 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/streaming/streaming.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/streaming/streaming.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/streaming/streaming.srs) |
@@ -124,12 +124,12 @@ Clash 的三个拆分文件每份规则集都有，没有规则的也有；三�
 | 来源 | 上游仓库 | 许可证 | 规则集 | 规则数 | 目录 |
 |---|---|---|--:|--:|---|
 | `dler` | [dler-io/Rules](https://github.com/dler-io/Rules) | 未声明 | 66 | 8,989 | [全部 66 份 →](index/upstream/dler.md) |
-| `sukka` | [SukkaLab/ruleset.skk.moe](https://github.com/SukkaLab/ruleset.skk.moe) | AGPL-3.0 · CC-BY-SA-2.0 | 52 | 20,041 | [全部 52 份 →](index/upstream/sukka.md) |
+| `sukka` | [SukkaLab/ruleset.skk.moe](https://github.com/SukkaLab/ruleset.skk.moe) | AGPL-3.0 · CC-BY-SA-2.0 | 52 | 20,051 | [全部 52 份 →](index/upstream/sukka.md) |
 | `v2fly` | [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community) | MIT | 2,039 | 134,127 | [全部 2,039 份 →](index/upstream/v2fly.md) |
 | `gfwlist` | [gfwlist/gfwlist](https://github.com/gfwlist/gfwlist) | LGPL-2.1 | 1 | 4,433 | [全部 1 份 →](index/upstream/gfwlist.md) |
-| `chinalist` | [felixonmars/dnsmasq-china-list](https://github.com/felixonmars/dnsmasq-china-list) | WTFPL | 3 | 107,998 | [全部 3 份 →](index/upstream/chinalist.md) |
-| `gaoyifan` | [gaoyifan/china-operator-ip](https://github.com/gaoyifan/china-operator-ip) | MIT | 26 | 44,184 | [全部 26 份 →](index/upstream/gaoyifan.md) |
-| `chnroutes2` | [misakaio/chnroutes2](https://github.com/misakaio/chnroutes2) | CC-BY-SA-4.0 | 1 | 3,853 | [全部 1 份 →](index/upstream/chnroutes2.md) |
+| `chinalist` | [felixonmars/dnsmasq-china-list](https://github.com/felixonmars/dnsmasq-china-list) | WTFPL | 3 | 107,950 | [全部 3 份 →](index/upstream/chinalist.md) |
+| `gaoyifan` | [gaoyifan/china-operator-ip](https://github.com/gaoyifan/china-operator-ip) | MIT | 26 | 44,200 | [全部 26 份 →](index/upstream/gaoyifan.md) |
+| `chnroutes2` | [misakaio/chnroutes2](https://github.com/misakaio/chnroutes2) | CC-BY-SA-4.0 | 1 | 3,860 | [全部 1 份 →](index/upstream/chnroutes2.md) |
 | `viewer12` | [viewer12/OverseasAI.list](https://github.com/viewer12/OverseasAI.list) | GPL-2.0 | 3 | 1,397 | [全部 3 份 →](index/upstream/viewer12.md) |
 
 ## <a name="more"></a>📎 其他文件
