@@ -504,7 +504,8 @@ DOMAIN-SUFFIX	71.am.com	upstream/sukka/non_ip/domestic
 DOMAIN-SUFFIX	714.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	71acg.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	71acg.net	upstream/v2fly/geolocation-cn
-DOMAIN-SUFFIX	71edge.com	upstream/v2fly/geolocation-cn
+DOMAIN-SUFFIX	71edge.com	upstream/sukka/non_ip/domestic,upstream/v2fly/geolocation-cn
+DOMAIN-SUFFIX	71edge.net	upstream/sukka/non_ip/domestic
 DOMAIN-SUFFIX	71shi.net	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	7230.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	72byte.com	upstream/v2fly/geolocation-cn
@@ -8107,7 +8108,7 @@ DOMAIN-SUFFIX	wxaurl.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	wxcloudrun.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	wxdw.top	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	wxgateway.com	upstream/v2fly/geolocation-cn
-DOMAIN-SUFFIX	wxlivecdn.com	upstream/v2fly/geolocation-cn
+DOMAIN-SUFFIX	wxlivecdn.com	upstream/sukka/non_ip/domestic,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	wxmpurl.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	wxsbank.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	wxzq.com	upstream/v2fly/geolocation-cn

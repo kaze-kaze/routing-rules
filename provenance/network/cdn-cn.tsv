@@ -11,7 +11,6 @@ DOMAIN	ntp4.aliyun.com	upstream/sukka/non_ip/domestic_cdn
 DOMAIN	ntp5.aliyun.com	upstream/sukka/non_ip/domestic_cdn
 DOMAIN	ntp6.aliyun.com	upstream/sukka/non_ip/domestic_cdn
 DOMAIN	ntp7.aliyun.com	upstream/sukka/non_ip/domestic_cdn
-DOMAIN	registry.npmmirror.com	upstream/sukka/non_ip/domestic_cdn
 DOMAIN	shortcloud.weixin.com	upstream/sukka/non_ip/domestic_cdn
 DOMAIN	szilinklong.weixin.com	upstream/sukka/non_ip/domestic_cdn
 DOMAIN	szilinkshort.weixin.com	upstream/sukka/non_ip/domestic_cdn
@@ -89,6 +88,7 @@ DOMAIN-SUFFIX	mcadn.cn	upstream/v2fly/category-cdn-cn
 DOMAIN-SUFFIX	music.126.net	upstream/sukka/non_ip/domestic_cdn
 DOMAIN-SUFFIX	mwcdns.com	upstream/v2fly/category-cdn-cn
 DOMAIN-SUFFIX	mwcloudcdn.com	upstream/v2fly/category-cdn-cn
+DOMAIN-SUFFIX	npmmirror.com	upstream/sukka/non_ip/domestic_cdn
 DOMAIN-SUFFIX	npsv6.com	upstream/v2fly/category-cdn-cn
 DOMAIN-SUFFIX	oncdp.com	upstream/v2fly/category-cdn-cn
 DOMAIN-SUFFIX	ourdvsss.com	upstream/v2fly/category-cdn-cn

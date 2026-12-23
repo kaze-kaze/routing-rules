@@ -77,7 +77,7 @@
 
 ### cn/domestic
 
-规则 8933 条；来源：custom（AGPL-3.0）、dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
+规则 8934 条；来源：custom（AGPL-3.0）、dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
 
 - upstream/dler/domestic
 - upstream/sukka/ip/domestic
@@ -177,7 +177,7 @@
 
 ### geoip/cn
 
-规则 10141 条；来源：chnroutes2（CC-BY-SA-4.0）、dler（NONE）、gaoyifan（MIT）、sukka（CC-BY-SA-2.0）
+规则 10137 条；来源：chnroutes2（CC-BY-SA-4.0）、dler（NONE）、gaoyifan（MIT）、sukka（CC-BY-SA-2.0）
 
 - upstream/chnroutes2/chnroutes
 - upstream/dler/domestic-ips
@@ -255,7 +255,7 @@
 
 ### network/speedtest
 
-规则 3880 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
+规则 3882 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
 
 - upstream/dler/speedtest
 - upstream/sukka/domainset/speedtest

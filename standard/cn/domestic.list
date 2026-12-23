@@ -1,7 +1,7 @@
 # name: cn/domestic
 # layer: bundle
 # sources: custom (AGPL-3.0), dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
-# rules: 8933
+# rules: 8934
 DOMAIN,account-cn.alibabacloud.com
 DOMAIN,acg.tv
 DOMAIN,ads3-normal-hl.zijieapi.com
@@ -509,6 +509,7 @@ DOMAIN-SUFFIX,714.com
 DOMAIN-SUFFIX,71acg.com
 DOMAIN-SUFFIX,71acg.net
 DOMAIN-SUFFIX,71edge.com
+DOMAIN-SUFFIX,71edge.net
 DOMAIN-SUFFIX,71shi.net
 DOMAIN-SUFFIX,7230.com
 DOMAIN-SUFFIX,72byte.com

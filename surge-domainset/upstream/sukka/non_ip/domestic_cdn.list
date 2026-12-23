@@ -15,7 +15,6 @@ ntp4.aliyun.com
 ntp5.aliyun.com
 ntp6.aliyun.com
 ntp7.aliyun.com
-registry.npmmirror.com
 shortcloud.weixin.com
 szilinklong.weixin.com
 szilinkshort.weixin.com
@@ -33,6 +32,7 @@ www.weixin.com
 .gtimg.com
 .hdslb.com
 .music.126.net
+.npmmirror.com
 .qhimg.com
 .qhimgs.com
 .qhres.com

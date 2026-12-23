@@ -6839,8 +6839,8 @@ DOMAIN-SUFFIX	71baomu.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	71baomu.net	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	71big.net	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	71e.com	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	71edge.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
-DOMAIN-SUFFIX	71edge.net	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	71edge.com	upstream/chinalist/accelerated-domains.china,upstream/sukka/non_ip/domestic,upstream/v2fly/geolocation-cn
+DOMAIN-SUFFIX	71edge.net	upstream/chinalist/accelerated-domains.china,upstream/sukka/non_ip/domestic
 DOMAIN-SUFFIX	71edge.work	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	71elink.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	71go.com	upstream/chinalist/accelerated-domains.china
@@ -96826,7 +96826,7 @@ DOMAIN-SUFFIX	wxkou.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	wxkpharma.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	wxlagame.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	wxlight.com	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	wxlivecdn.com	upstream/chinalist/accelerated-domains.china,upstream/v2fly/geolocation-cn
+DOMAIN-SUFFIX	wxlivecdn.com	upstream/chinalist/accelerated-domains.china,upstream/sukka/non_ip/domestic,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	wxlongda.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	wxlongre.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	wxlpool.com	upstream/chinalist/accelerated-domains.china

@@ -1,6 +1,6 @@
 # name: cn/domestic
 # sources: custom (AGPL-3.0), dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
-# rules: 8914
+# rules: 8915
 account-cn.alibabacloud.com
 acg.tv
 ads3-normal-hl.zijieapi.com
@@ -508,6 +508,7 @@ ykimg.alicdn.com
 +.71acg.com
 +.71acg.net
 +.71edge.com
++.71edge.net
 +.71shi.net
 +.7230.com
 +.72byte.com

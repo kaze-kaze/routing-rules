@@ -1,7 +1,7 @@
 # name: upstream/v2fly/category-public-tracker
 # origin: v2fly:data/category-public-tracker
 # license: MIT
-# rules: 262
+# rules: 269
 0d.kebhana.mx
 1337.abcvg.info
 60-fps.org
@@ -24,6 +24,10 @@ bttracker.debian.org
 chihaya.toss.li
 data-bg.net
 dht.bt251.com
+dht.ftorrent.com
+dht.libtorrent.org
+dht.transmissionbt.com
+dht.wifi.pps.univ-paris-diderot.fr
 evan.im
 exodus.desync.com
 glotorrents.pw
@@ -62,6 +66,9 @@ retracker.spark-rostov.ru
 retracker.telecom.by
 retracker.x2k.ru
 retracker01-msk-virt.corbina.net
+router.bittorrent.com
+router.bt.ouinet.work
+router.utorrent.com
 seedpeer.net
 share.hkg-fansub.info
 su-data.com

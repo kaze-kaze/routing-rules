@@ -78,7 +78,7 @@ DOMAIN	gateway.bingviz.microsoftapp.net	upstream/viewer12/overseasai,upstream/vi
 DOMAIN	geller-pa.googleapis.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN	gemini.gstatic.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN	geminiweb-pa.clients.google.com	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/v2fly/google-deepmind,upstream/v2fly/google-gemini,upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
-DOMAIN	geminiweb-pa.clients6.google.com	upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/v2fly/google-deepmind,upstream/v2fly/google-gemini,upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
+DOMAIN	geminiweb-pa.clients6.google.com	upstream/sukka/non_ip/ai,upstream/v2fly/category-ai-!cn,upstream/v2fly/category-ai-chat-!cn,upstream/v2fly/google-deepmind,upstream/v2fly/google-gemini,upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve
 DOMAIN	generativelanguage.googleapis.com	upstream/viewer12/overseasai,upstream/viewer12/overseasai_resolve
 DOMAIN	generativelanguage.mtls.googleapis.com	upstream/dler/ai-suite
 DOMAIN	grazie.aws.intellij.net	upstream/viewer12/overseasai,upstream/viewer12/overseasai_custom,upstream/viewer12/overseasai_resolve

@@ -1,7 +1,7 @@
 # name: upstream/sukka/non_ip/domestic
 # origin: sukka:List/non_ip/domestic.conf
 # license: AGPL-3.0
-# rules: 874
+# rules: 877
 acg.tv
 app.jianguoyun.com
 app.viayoo.com
@@ -94,6 +94,8 @@ www.viayoo.com
 .6600.org
 .66law.cn
 .71.am.com
+.71edge.com
+.71edge.net
 .7766.org
 .8686c.com
 .88.com
@@ -811,6 +813,7 @@ www.viayoo.com
 .wpscdn.com
 .wscn.net
 .wukong.com
+.wxlivecdn.com
 .x3322.net
 .xhscdn.com
 .xiachufang.com

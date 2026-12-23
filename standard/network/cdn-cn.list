@@ -15,7 +15,6 @@ DOMAIN,ntp4.aliyun.com
 DOMAIN,ntp5.aliyun.com
 DOMAIN,ntp6.aliyun.com
 DOMAIN,ntp7.aliyun.com
-DOMAIN,registry.npmmirror.com
 DOMAIN,shortcloud.weixin.com
 DOMAIN,szilinklong.weixin.com
 DOMAIN,szilinkshort.weixin.com
@@ -93,6 +92,7 @@ DOMAIN-SUFFIX,mcadn.cn
 DOMAIN-SUFFIX,music.126.net
 DOMAIN-SUFFIX,mwcdns.com
 DOMAIN-SUFFIX,mwcloudcdn.com
+DOMAIN-SUFFIX,npmmirror.com
 DOMAIN-SUFFIX,npsv6.com
 DOMAIN-SUFFIX,oncdp.com
 DOMAIN-SUFFIX,ourdvsss.com

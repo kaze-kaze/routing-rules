@@ -1,7 +1,7 @@
 # 规则库概览
 
 - 规则集：3677 份（原料 2191、合成 1439、全集 47）
-- 规则：562705 条
+- 规则：562780 条
 - 空清单：9 份
 - 去掉了标记规则的合成版和全集：5 份（上游作者写在每个文件里的记号，只留在原料层；清单见 `rules/upstream.toml` 的 `[markers]`）
 
@@ -12,11 +12,11 @@
 | 来源 | 规则集 | 规则 |
 |---|---|---|
 | dler | 66 | 8989 |
-| sukka | 52 | 20051 |
-| v2fly | 2039 | 134127 |
+| sukka | 52 | 20041 |
+| v2fly | 2039 | 134134 |
 | gfwlist | 1 | 4433 |
 | chinalist | 3 | 107950 |
-| gaoyifan | 26 | 44200 |
+| gaoyifan | 26 | 44240 |
 | chnroutes2 | 1 | 3860 |
 | viewer12 | 3 | 1397 |
 
@@ -81,9 +81,9 @@
 | upstream/chinalist/accelerated-domains.china | 107673 |
 | proxy/proxy | 27146 |
 | upstream/v2fly/geolocation-!cn | 26151 |
-| geoip/cn | 10141 |
-| upstream/gaoyifan/china-rir46 | 9672 |
-| cn/domestic | 8933 |
+| geoip/cn | 10137 |
+| upstream/gaoyifan/china-rir46 | 9670 |
+| cn/domestic | 8934 |
 | upstream/v2fly/category-companies | 8711 |
 | upstream/v2fly/cn | 8702 |
 | upstream/v2fly/geolocation-cn | 8671 |
