@@ -9,24 +9,24 @@
   },
   "chnroutes2": {
     "branch": "master",
-    "commit": "c5f7873c40dd84a7c19a092863bf87022b4359cf",
-    "committed_at": "2026-12-23T18:00:04Z",
+    "commit": "08767a924e346c20ec100541c664287df50d8750",
+    "committed_at": "2026-12-24T17:00:04Z",
     "files": 2,
     "repo": "misakaio/chnroutes2",
     "spec": "c1970ac5c315d22a17cb7cc6e2829df06735ec531081d9a25bdeb0db08ae79ba"
   },
   "dler": {
     "branch": "main",
-    "commit": "162708a7919a2c73506a09b0f59919d35d10bbed",
-    "committed_at": "2026-12-18T12:55:57Z",
+    "commit": "43ba14bc6bb697b30fd36afb137777dab0d3d9d4",
+    "committed_at": "2026-12-24T15:21:31Z",
     "files": 66,
     "repo": "dler-io/Rules",
     "spec": "14395e383f32b9e002abdff284c96cfb358ed2004c2e6e45df6053e37c80dfb3"
   },
   "gaoyifan": {
     "branch": "ip-lists",
-    "commit": "02f4613595b79d5e6e4954d8d6b19bb90f1120e0",
-    "committed_at": "2026-12-23T09:13:09Z",
+    "commit": "2814c7da0f6f0a4a9e0c391c50e901dc4dbae6a4",
+    "committed_at": "2026-12-24T09:29:22Z",
     "files": 28,
     "repo": "gaoyifan/china-operator-ip",
     "spec": "01dc6c5f2a381ef24c737fc7de80d2d0b5cff4a9c76aaf654c928da1fa435bbd"
@@ -41,24 +41,24 @@
   },
   "sukka": {
     "branch": "master",
-    "commit": "23a42b7510903e521f98915daa05d44f1ce2b9fa",
-    "committed_at": "2026-12-23T12:22:00Z",
+    "commit": "f67a0054d058a963bb8bbf79a51b238befcd66ac",
+    "committed_at": "2026-12-24T14:26:29Z",
     "files": 61,
     "repo": "SukkaLab/ruleset.skk.moe",
     "spec": "aeae3f545139dfe2bf7d7a190c2146a6ef0a84e2247ab4534570c37030790cf4"
   },
   "v2fly": {
     "branch": "master",
-    "commit": "2bf8665122405d576138a21d3c7d98858850b3ef",
-    "committed_at": "2026-12-23T12:54:55Z",
+    "commit": "b5a7d40b2d852bd5021a053bd6149c6c6a0db18c",
+    "committed_at": "2026-12-24T14:45:57Z",
     "files": 1564,
     "repo": "v2fly/domain-list-community",
     "spec": "9de8d3425d2f310fb1f9942124af393ad22aeedcd72e7841fc7b2a0bed97af11"
   },
   "viewer12": {
     "branch": "main",
-    "commit": "46f6bf6183c419a65bf7bebd70b2b16638185bcd",
-    "committed_at": "2026-12-23T07:59:15Z",
+    "commit": "c85ca4fc09c75caf9ab17bc5dffbac56ef13eb9a",
+    "committed_at": "2026-12-24T07:59:33Z",
     "files": 4,
     "repo": "viewer12/OverseasAI.list",
     "spec": "383d5a1e6ebafb9112b24c66c2164ae3531f4823e489603cbffa0582480242a5"
