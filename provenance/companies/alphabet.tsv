@@ -2,13 +2,17 @@ DOMAIN	2mdn-cn.net	upstream/v2fly/alphabet
 DOMAIN	2mdn.net	upstream/v2fly/alphabet
 DOMAIN	admob-cn.com	upstream/v2fly/alphabet
 DOMAIN	adservice.google.com	upstream/v2fly/alphabet
-DOMAIN	ai.google.dev	upstream/v2fly/alphabet
 DOMAIN	aicode.clients.google.com	upstream/v2fly/alphabet
 DOMAIN	aicode.clients6.google.com	upstream/v2fly/alphabet
+DOMAIN	aicode.googleapis.com	upstream/v2fly/alphabet
+DOMAIN	aida.googleapis.com	upstream/v2fly/alphabet
+DOMAIN	aisandbox-pa.googleapis.com	upstream/v2fly/alphabet
 DOMAIN	alkalicore-pa.clients.google.com	upstream/v2fly/alphabet
 DOMAIN	alkalicore-pa.clients6.google.com	upstream/v2fly/alphabet
 DOMAIN	alkalimakersuite-pa.clients.google.com	upstream/v2fly/alphabet
 DOMAIN	alkalimakersuite-pa.clients6.google.com	upstream/v2fly/alphabet
+DOMAIN	alkalimakersuiteapplets.pa.clients.google.com	upstream/v2fly/alphabet
+DOMAIN	alkalimakersuiteapplets.pa.clients6.google.com	upstream/v2fly/alphabet
 DOMAIN	alt1-mtalk.google.com	upstream/v2fly/alphabet
 DOMAIN	alt2-mtalk.google.com	upstream/v2fly/alphabet
 DOMAIN	alt3-mtalk.google.com	upstream/v2fly/alphabet
@@ -83,8 +87,10 @@ DOMAIN	g0.gstatic.com	upstream/v2fly/alphabet
 DOMAIN	g1.gstatic.com	upstream/v2fly/alphabet
 DOMAIN	g2.gstatic.com	upstream/v2fly/alphabet
 DOMAIN	g3.gstatic.com	upstream/v2fly/alphabet
+DOMAIN	geller-pa.googleapis.com	upstream/v2fly/alphabet
 DOMAIN	geminiweb-pa.clients.google.com	upstream/v2fly/alphabet
 DOMAIN	geminiweb-pa.clients6.google.com	upstream/v2fly/alphabet
+DOMAIN	generativelanguage.googleapis.com	upstream/v2fly/alphabet
 DOMAIN	gonglchuangl.net	upstream/v2fly/alphabet
 DOMAIN	gongyichuangyi.net	upstream/v2fly/alphabet
 DOMAIN	google-analytics-cn.com	upstream/v2fly/alphabet
@@ -112,6 +118,7 @@ DOMAIN	gstaticadssl.l.google.com	upstream/v2fly/alphabet
 DOMAIN	gtm.oasisfeng.com	upstream/v2fly/alphabet
 DOMAIN	i.pki.goog	upstream/v2fly/alphabet
 DOMAIN	imasdk.googleapis.com	upstream/v2fly/alphabet
+DOMAIN	labstailwind.pa.googleapis.com	upstream/v2fly/alphabet
 DOMAIN	mtalk-dev.google.com	upstream/v2fly/alphabet
 DOMAIN	mtalk-staging.google.com	upstream/v2fly/alphabet
 DOMAIN	mtalk.google.com	upstream/v2fly/alphabet
@@ -125,6 +132,7 @@ DOMAIN	performanceparameters.googleapis.com	upstream/v2fly/alphabet
 DOMAIN	pki-goog.l.google.com	upstream/v2fly/alphabet
 DOMAIN	pki.google.com	upstream/v2fly/alphabet
 DOMAIN	preprod-publicca.googleapis.com	upstream/v2fly/alphabet
+DOMAIN	proactivebackend-pa.googleapis.com	upstream/v2fly/alphabet
 DOMAIN	prod-controlbe.floonet.goog	upstream/v2fly/alphabet
 DOMAIN	prod-databe.floonet.goog	upstream/v2fly/alphabet
 DOMAIN	prod.databe.floonet.goog	upstream/v2fly/alphabet
@@ -144,6 +152,7 @@ DOMAIN	redirector.gvt1.com	upstream/v2fly/alphabet
 DOMAIN	redirector.offline-maps.gvt1.com	upstream/v2fly/alphabet
 DOMAIN	redirector.snap.gvt1.com	upstream/v2fly/alphabet
 DOMAIN	redirector.xn--ngstr-lra8j.com	upstream/v2fly/alphabet
+DOMAIN	robinfrontend-pa.googleapis.com	upstream/v2fly/alphabet
 DOMAIN	safebrowsing-cache.google.com	upstream/v2fly/alphabet
 DOMAIN	safebrowsing.googleapis.com	upstream/v2fly/alphabet
 DOMAIN	scholar.google.ae	upstream/v2fly/alphabet
@@ -267,10 +276,9 @@ DOMAIN-SUFFIX	advertiserscommunity.com	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	adwords-community.com	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	adwords.com	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	adwordsexpress.com	upstream/v2fly/alphabet
+DOMAIN-SUFFIX	ai.dev	upstream/v2fly/alphabet
+DOMAIN-SUFFIX	ai.google.dev	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	ai.studio	upstream/v2fly/alphabet
-DOMAIN-SUFFIX	aicode.googleapis.com	upstream/v2fly/alphabet
-DOMAIN-SUFFIX	aida.googleapis.com	upstream/v2fly/alphabet
-DOMAIN-SUFFIX	aisandbox-pa.googleapis.com	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	aistudio.google.com	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	analytics-alv.google.com	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	android	upstream/v2fly/alphabet
@@ -468,13 +476,11 @@ DOMAIN-SUFFIX	g.page	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	gateway.dev	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	gbiz	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	gcr.io	upstream/v2fly/alphabet
-DOMAIN-SUFFIX	geller-pa.googleapis.com	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	gemini.google	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	gemini.google.com	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	gemini.gstatic.com	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	gemma.ai	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	generativeai.google	upstream/v2fly/alphabet
-DOMAIN-SUFFIX	generativelanguage.googleapis.com	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	gerritcodereview.com	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	get.app	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	get.dev	upstream/v2fly/alphabet
@@ -814,7 +820,6 @@ DOMAIN-SUFFIX	keytransparency.foo	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	keytransparency.org	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	labs.google	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	labs.google.com	upstream/v2fly/alphabet
-DOMAIN-SUFFIX	labstailwind.pa.googleapis.com	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	lanternal.com	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	like.com	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	madewithcode.com	upstream/v2fly/alphabet
@@ -876,7 +881,6 @@ DOMAIN-SUFFIX	polymer-project.org	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	polymerproject.org	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	postini.com	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	privacysandbox.com	upstream/v2fly/alphabet
-DOMAIN-SUFFIX	proactivebackend-pa.googleapis.com	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	projectara.com	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	projectbaseline.com	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	pub.dev	upstream/v2fly/alphabet
@@ -887,7 +891,6 @@ DOMAIN-SUFFIX	quiksee.com	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	registry.google	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	revolv.com	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	ridepenguin.com	upstream/v2fly/alphabet
-DOMAIN-SUFFIX	robinfrontend-pa.googleapis.com	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	run.app	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	savethedate.foo	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	saynow.com	upstream/v2fly/alphabet

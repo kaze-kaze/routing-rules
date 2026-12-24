@@ -1,7 +1,7 @@
 # name: upstream/v2fly/category-dev
 # origin: v2fly:data/category-dev
 # license: MIT
-# rules: 741
+# rules: 743
 amp.akamaized.net
 android.googlesource.com
 appleworldwidedeveloper.hb-api.omtrdc.net
@@ -665,6 +665,7 @@ vsmarketplacebadge.apphb.com
 +.vagrantcloud.com
 +.vagrantup.com
 +.vaultproject.io
++.vercel-analytics.com
 +.vercel-dns.com
 +.vercel-insights.com
 +.vercel-status.com
@@ -674,6 +675,7 @@ vsmarketplacebadge.apphb.com
 +.vercel.com
 +.vercel.dev
 +.vercel.events
++.vercel.link
 +.vercel.live
 +.vercel.pub
 +.vercel.sh

@@ -1,7 +1,7 @@
 # name: upstream/v2fly/reddit
 # origin: v2fly:data/reddit
 # license: MIT
-# rules: 12
+# rules: 13
 +.redd.it
 +.reddit.app.link
 +.reddit.com
@@ -14,3 +14,4 @@
 +.redditspace.com
 +.redditstatic.com
 +.redditstatus.com
++.reddituploads.com

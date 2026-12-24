@@ -66,6 +66,7 @@ DOMAIN	buft-speedtest-02.brightspeed.com	upstream/sukka/domainset/speedtest
 DOMAIN	bur1speedtest.turktelekom.com.tr	upstream/sukka/domainset/speedtest
 DOMAIN	bursaspeedtest.pendns.net	upstream/sukka/domainset/speedtest
 DOMAIN	bytp-speedtest-1.123.net	upstream/sukka/domainset/speedtest
+DOMAIN	ca-speedtest.sitehub.com.ng	upstream/sukka/domainset/speedtest
 DOMAIN	ca00svp-speed11.svc.tds.net	upstream/sukka/domainset/speedtest
 DOMAIN	cbpuspeed.aspensmart.net	upstream/sukka/domainset/speedtest
 DOMAIN	cellular-st.pttnz.com	upstream/sukka/domainset/speedtest
@@ -155,6 +156,7 @@ DOMAIN	falcon.its.utoronto.ca	upstream/sukka/domainset/speedtest
 DOMAIN	fast.blackbearfiber.com	upstream/sukka/domainset/speedtest
 DOMAIN	fast.kabi.tk	upstream/sukka/domainset/speedtest
 DOMAIN	fastme.ir	upstream/sukka/domainset/speedtest
+DOMAIN	fat1-speedtest01.unwiredbb.net	upstream/sukka/domainset/speedtest
 DOMAIN	fetcy1.seed.net.tw	upstream/sukka/domainset/speedtest
 DOMAIN	fetdl2.seed.net.tw	upstream/sukka/domainset/speedtest
 DOMAIN	fetkt1.seed.net.tw	upstream/sukka/domainset/speedtest
@@ -368,6 +370,7 @@ DOMAIN	msk.speedtest.reynard.cloud	upstream/sukka/domainset/speedtest
 DOMAIN	msk3.companion.t2.ru	upstream/sukka/domainset/speedtest
 DOMAIN	mspeedtest.linkceara.com.br	upstream/sukka/domainset/speedtest
 DOMAIN	mtcspeedtest.catskill.net	upstream/sukka/domainset/speedtest
+DOMAIN	mtpkca-speedtest-ookla-01.st.charter.com	upstream/sukka/domainset/speedtest
 DOMAIN	mu.st.spacecore.pro	upstream/sukka/domainset/speedtest
 DOMAIN	mum-speedtest.digianaspeednet.com	upstream/sukka/domainset/speedtest
 DOMAIN	mum-speedtest.sanghviinfo.com	upstream/sukka/domainset/speedtest
@@ -482,6 +485,7 @@ DOMAIN	ookla.apuacom.it	upstream/sukka/domainset/speedtest
 DOMAIN	ookla.araujotelecom.com.br	upstream/sukka/domainset/speedtest
 DOMAIN	ookla.argsment.com	upstream/sukka/domainset/speedtest
 DOMAIN	ookla.as400442.net	upstream/sukka/domainset/speedtest
+DOMAIN	ookla.ayera.com	upstream/sukka/domainset/speedtest
 DOMAIN	ookla.b2.neptune.net.au	upstream/sukka/domainset/speedtest
 DOMAIN	ookla.ber-01.testpub.telefonica.de	upstream/sukka/domainset/speedtest
 DOMAIN	ookla.besttelekom.com.tr	upstream/sukka/domainset/speedtest
@@ -558,10 +562,12 @@ DOMAIN	ookla.speedking.in	upstream/sukka/domainset/speedtest
 DOMAIN	ookla.speedtest.cnix.cn	upstream/sukka/domainset/speedtest
 DOMAIN	ookla.speedtest.freethought-internet.co.uk	upstream/sukka/domainset/speedtest
 DOMAIN	ookla.surnet.com.tr	upstream/sukka/domainset/speedtest
+DOMAIN	ookla.sv1.as6453.net	upstream/sukka/domainset/speedtest
 DOMAIN	ookla.svw.as6453.net	upstream/sukka/domainset/speedtest
 DOMAIN	ookla.sy1.neptune.net.au	upstream/sukka/domainset/speedtest
 DOMAIN	ookla.tv2.as6453.net	upstream/sukka/domainset/speedtest
 DOMAIN	ookla.ukcell.net	upstream/sukka/domainset/speedtest
+DOMAIN	ookla.unwiredltd.com	upstream/sukka/domainset/speedtest
 DOMAIN	ookla.xponnet.com.br	upstream/sukka/domainset/speedtest
 DOMAIN	ookla01.citynet.net	upstream/sukka/domainset/speedtest
 DOMAIN	ookla1.1und1-mobilfunk.de	upstream/sukka/domainset/speedtest
@@ -574,6 +580,7 @@ DOMAIN	ookla2.1und1-mobilfunk.de	upstream/sukka/domainset/speedtest
 DOMAIN	ookla2.eaglecable.net	upstream/sukka/domainset/speedtest
 DOMAIN	ookla2.mbspeed.net	upstream/sukka/domainset/speedtest
 DOMAIN	ookla3.1und1-mobilfunk.de	upstream/sukka/domainset/speedtest
+DOMAIN	ookla6.eaglecable.net	upstream/sukka/domainset/speedtest
 DOMAIN	ooklaserver.aryk.fr	upstream/sukka/domainset/speedtest
 DOMAIN	ooklaserver.asbn.va.ogital.net	upstream/sukka/domainset/speedtest
 DOMAIN	ooklaserver.atln.ga.ogital.net	upstream/sukka/domainset/speedtest
@@ -592,6 +599,8 @@ DOMAIN	ooklay2.skynet360.com	upstream/sukka/domainset/speedtest
 DOMAIN	open.cachefly.net	upstream/sukka/domainset/speedtest
 DOMAIN	ord-cos1-ookla-1.99.network	upstream/sukka/domainset/speedtest
 DOMAIN	orl-vm-pro-app-ookl-01.smartcitytelecom.com	upstream/sukka/domainset/speedtest
+DOMAIN	ospeed1.cruzio.com	upstream/sukka/domainset/speedtest
+DOMAIN	ost-c1-h1.fmt.prodinfra.com	upstream/sukka/domainset/speedtest
 DOMAIN	owst.gilat.net	upstream/sukka/domainset/speedtest
 DOMAIN	oxfrma-speedtest-ookla-01.st.charter.com	upstream/sukka/domainset/speedtest
 DOMAIN	par1speedtest01.skylogic.com	upstream/sukka/domainset/speedtest
@@ -621,6 +630,7 @@ DOMAIN	qoeookla-albq-01.sys.comcast.net	upstream/sukka/domainset/speedtest
 DOMAIN	qoeookla-mimi-01.sys.comcast.net	upstream/sukka/domainset/speedtest
 DOMAIN	qoeookla-ncst-01.sys.comcast.net	upstream/sukka/domainset/speedtest
 DOMAIN	qoeookla-rmnd-01.sys.comcast.net	upstream/sukka/domainset/speedtest
+DOMAIN	qoeookla-scla-01.sys.comcast.net	upstream/sukka/domainset/speedtest
 DOMAIN	qoeookla-seat-01.sys.comcast.net	upstream/sukka/domainset/speedtest
 DOMAIN	qspt.technofiber.net	upstream/sukka/domainset/speedtest
 DOMAIN	radnc-speedtest-ookla-01.st.charter.com	upstream/sukka/domainset/speedtest
@@ -661,6 +671,8 @@ DOMAIN	serv.qwistel.in	upstream/sukka/domainset/speedtest
 DOMAIN	serv8.a2jnetwork.in	upstream/sukka/domainset/speedtest
 DOMAIN	servidor.speedplay.com.br	upstream/sukka/domainset/speedtest
 DOMAIN	seveninternet.brsserver.com.br	upstream/sukka/domainset/speedtest
+DOMAIN	sfosf0003paxiospeedtestserver01.wiline.com	upstream/sukka/domainset/speedtest
+DOMAIN	sfosfookla.wiline.com	upstream/sukka/domainset/speedtest
 DOMAIN	sfosj0096speedtestserver01.wiline.com	upstream/sukka/domainset/speedtest
 DOMAIN	sfosj0096speedtestserver02.wiline.com	upstream/sukka/domainset/speedtest
 DOMAIN	sg-bgp-speedtest.nearoute.io	upstream/sukka/domainset/speedtest
@@ -690,6 +702,7 @@ DOMAIN	slgrooklaspeed1.jioconnect.com	upstream/sukka/domainset/speedtest
 DOMAIN	sllgooklaspeed1.jioconnect.com	upstream/sukka/domainset/speedtest
 DOMAIN	slrmpqfh-speedtest-01.telus.com	upstream/sukka/domainset/speedtest
 DOMAIN	smtest.supermedia.pl	upstream/sukka/domainset/speedtest
+DOMAIN	snloca-speedtest-ookla-01.st.charter.com	upstream/sukka/domainset/speedtest
 DOMAIN	sosimhk.datapath.three.com.hk	upstream/sukka/domainset/speedtest
 DOMAIN	sp-chi-01.ezeefiber.net	upstream/sukka/domainset/speedtest
 DOMAIN	sp-sea-01.ezeefiber.net	upstream/sukka/domainset/speedtest
@@ -1099,6 +1112,7 @@ DOMAIN	speedtest-central.eastlink.ca	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest-chi.dish-wireless.com	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest-chicago.ripplefiber.com	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest-coda.noc.gatech.edu	upstream/sukka/domainset/speedtest
+DOMAIN	speedtest-conc.waveip.org	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest-cv-1.zoominternet.net	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest-dallas.swyftfiber.com	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest-darwin-nt.optusnet.com.au	upstream/sukka/domainset/speedtest
@@ -1114,6 +1128,7 @@ DOMAIN	speedtest-dsm.cowboyhosting.com	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest-east.eastlink.ca	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest-eastburwood.optusnet.com.au	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest-ebw.optusnet.com.au	upstream/sukka/domainset/speedtest
+DOMAIN	speedtest-ebw.telta.de	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest-engine.primus.ca	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest-ens-nl.as215248.net	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest-eqx-sg1.ixtelecom.net	upstream/sukka/domainset/speedtest
@@ -1404,6 +1419,7 @@ DOMAIN	speedtest.alwyzon.net	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.ama-networx.net	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.amazonasfiber.com.br	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.amazontelecom.com.br	upstream/sukka/domainset/speedtest
+DOMAIN	speedtest.americancloud.com	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.americatelecom.net.br	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.amesiaaa.metronetinc.com	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.amgtelecomunicaciones.es	upstream/sukka/domainset/speedtest
@@ -1423,6 +1439,7 @@ DOMAIN	speedtest.anksoft.net	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.antisatelecom.es	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.aoter.net	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.apexbroadband.in	upstream/sukka/domainset/speedtest
+DOMAIN	speedtest.apfutura.net	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.apnet-rr.com.br	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.apnetbv.com.br	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.apnic.net	upstream/sukka/domainset/speedtest
@@ -1447,6 +1464,7 @@ DOMAIN	speedtest.asbn.va.wtsky.net	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.ash.rolltide.network	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.asimonetworks.com	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.asmfibra.es	upstream/sukka/domainset/speedtest
+DOMAIN	speedtest.aspirebroadband.net	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.asvt.ru	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.asymptote.cc	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.atccomm.net	upstream/sukka/domainset/speedtest
@@ -1507,6 +1525,7 @@ DOMAIN	speedtest.ca-tr.kamatera.com	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.ca1.colobix.com	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.cablevision.at	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.cadence.net.uk	upstream/sukka/domainset/speedtest
+DOMAIN	speedtest.caltel.com	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.capti.com.au	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.cascadecomm.com	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.cdlan.net	upstream/sukka/domainset/speedtest
@@ -1548,6 +1567,7 @@ DOMAIN	speedtest.cns-internet.com	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.co-fi.net	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.cod4-server.com	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.cogeco.ca	upstream/sukka/domainset/speedtest
+DOMAIN	speedtest.colera.jctecnics.net	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.coliseunet.com.br	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.comunica.com	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.comvive.es	upstream/sukka/domainset/speedtest
@@ -1561,6 +1581,7 @@ DOMAIN	speedtest.connectjasper.com	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.connectsp.com	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.connectzone.in	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.connexio.ca	upstream/sukka/domainset/speedtest
+DOMAIN	speedtest.consamtelecom.com	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.coopesantos.com	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.cooptel.ca	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.coreix.net	upstream/sukka/domainset/speedtest
@@ -1666,6 +1687,7 @@ DOMAIN	speedtest.execulink.ca	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.extremanetwork.com.br	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.eyeit.com.br	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.eyg01.nl	upstream/sukka/domainset/speedtest
+DOMAIN	speedtest.ezwave.com	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.falconet.in	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.fastel.net.in	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.fastwebnetworks.in	upstream/sukka/domainset/speedtest
@@ -1830,6 +1852,7 @@ DOMAIN	speedtest.inovewifi.com.br	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.instantsupport.co.in	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.interligpro.com.br	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.internet.one	upstream/sukka/domainset/speedtest
+DOMAIN	speedtest.internet314.com	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.internetarribes.es	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.internetbolaget.nu	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.internetsubway.com	upstream/sukka/domainset/speedtest
@@ -2100,6 +2123,7 @@ DOMAIN	speedtest.nxt-telecom.com	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.ny.sptrnd.id	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.nyc.elcro.digital	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.oa.net	upstream/sukka/domainset/speedtest
+DOMAIN	speedtest.oacys.com	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.oc.edu	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.oceansls.com	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.octaplus.uk	upstream/sukka/domainset/speedtest
@@ -2165,6 +2189,7 @@ DOMAIN	speedtest.plutex.de	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.pnb.vodafoneidea.com	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.pnpt.com	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.polycomm.net	upstream/sukka/domainset/speedtest
+DOMAIN	speedtest.poohslab.xyz	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.por-aire.es	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.power-speed.at	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.powernet.com.ru	upstream/sukka/domainset/speedtest
@@ -2206,8 +2231,10 @@ DOMAIN	speedtest.rfchost.net	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.rfnow.net	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.rit.edu	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.rlimn.com	upstream/sukka/domainset/speedtest
+DOMAIN	speedtest.robinsonhss.com	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.rochestercolo.com	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.rochmnaa.metronetinc.com	upstream/sukka/domainset/speedtest
+DOMAIN	speedtest.rocketbroadband.net	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.ropa.de	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.roraimanet.com.br	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.routinger.com.br	upstream/sukka/domainset/speedtest
@@ -2220,6 +2247,7 @@ DOMAIN	speedtest.sahinotomotiv.com	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.saidnettelecom.com.br	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.samparkinfo.com	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.sandiego.intrepidfiber.com	upstream/sukka/domainset/speedtest
+DOMAIN	speedtest.santlloren.jctecnics.net	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.sarnettelekom.net.tr	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.satellitenetcom.in	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.sc1.loopinternet.com	upstream/sukka/domainset/speedtest
@@ -2274,6 +2302,8 @@ DOMAIN	speedtest.slbcloud.fr	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.slic.com	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.snghosting.com	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.snnet.com.br	upstream/sukka/domainset/speedtest
+DOMAIN	speedtest.sntc.ca.sailx.co	upstream/sukka/domainset/speedtest
+DOMAIN	speedtest.softcom.net	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.softechinfosol.com	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.softether.co.jp	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.softwareeni.com	upstream/sukka/domainset/speedtest
@@ -2341,6 +2371,7 @@ DOMAIN	speedtest.techminds.ca	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.technobulut.com	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.technofiber.co	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.tefenet.com.br	upstream/sukka/domainset/speedtest
+DOMAIN	speedtest.tekify.com	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.teknosos.com.tr	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.telbo.net	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.telecablecr.com	upstream/sukka/domainset/speedtest
@@ -2412,6 +2443,7 @@ DOMAIN	speedtest.us-ch.kamatera.com	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.us-la.kamatera.com	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.us-mi2.kamatera.com	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.us-ny2.kamatera.com	upstream/sukka/domainset/speedtest
+DOMAIN	speedtest.us-sc.kamatera.com	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.us-se.kamatera.com	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.us-tx.kamatera.com	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.us.grupogtd.com	upstream/sukka/domainset/speedtest
@@ -2427,6 +2459,7 @@ DOMAIN	speedtest.vacastelecom.net	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.valleycom.com	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.vanberkelgroep.nl	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.vanciscloud.nl	upstream/sukka/domainset/speedtest
+DOMAIN	speedtest.vastnetworks.com	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.vc.shawcable.net	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.vdns.it	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.vee.com.tw	upstream/sukka/domainset/speedtest
@@ -2524,6 +2557,7 @@ DOMAIN	speedtest.zeer.com.br	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.zenex5ive.com	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.zentrointernet.com	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.zerospace.cloud	upstream/sukka/domainset/speedtest
+DOMAIN	speedtest.zetabroadband.com	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.zetrikcloud.com	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.zivlinaa.metronetinc.com	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest.zl.osso.network	upstream/sukka/domainset/speedtest
@@ -2684,6 +2718,7 @@ DOMAIN	speedtest2.acentek.net	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest2.aureon.com	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest2.avatel.es	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest2.bitsandbyte.co.in	upstream/sukka/domainset/speedtest
+DOMAIN	speedtest2.bluefur.net	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest2.cfoc.tech	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest2.co-fi.es	upstream/sukka/domainset/speedtest
 DOMAIN	speedtest2.comvergence.com.au	upstream/sukka/domainset/speedtest
@@ -3173,6 +3208,7 @@ DOMAIN	stosat-ndhm-01.sys.comcast.net	upstream/sukka/domainset/speedtest
 DOMAIN	stosat-pima-01.sys.comcast.net	upstream/sukka/domainset/speedtest
 DOMAIN	stosat-plfi-08p.sys.comcast.net	upstream/sukka/domainset/speedtest
 DOMAIN	stosat-rvlt-01.sys.comcast.net	upstream/sukka/domainset/speedtest
+DOMAIN	stosat-scla-01.sys.comcast.net	upstream/sukka/domainset/speedtest
 DOMAIN	stosat-smil-01.sys.comcast.net	upstream/sukka/domainset/speedtest
 DOMAIN	stosat-tall-01.sys.comcast.net	upstream/sukka/domainset/speedtest
 DOMAIN	stoshawa.netcrawler.ca	upstream/sukka/domainset/speedtest
@@ -3231,6 +3267,7 @@ DOMAIN	sul-r450-speedtest.metrocomm.com	upstream/sukka/domainset/speedtest
 DOMAIN	sulfur.burlingtontelecom.net	upstream/sukka/domainset/speedtest
 DOMAIN	sunmobile.hkspeedtest.com	upstream/sukka/domainset/speedtest
 DOMAIN	suntechspeedtest.com	upstream/sukka/domainset/speedtest
+DOMAIN	surfnetspeedtest.com	upstream/sukka/domainset/speedtest
 DOMAIN	sv-ookla.geolinks.com	upstream/sukka/domainset/speedtest
 DOMAIN	syd.speedtest.pttnz.net	upstream/sukka/domainset/speedtest
 DOMAIN	sydgs2speed4.wireline.com.au	upstream/sukka/domainset/speedtest
@@ -3257,6 +3294,7 @@ DOMAIN	test.internetliontelecom.com.br	upstream/sukka/domainset/speedtest
 DOMAIN	test.intred.it	upstream/sukka/domainset/speedtest
 DOMAIN	test.logae.net.br	upstream/sukka/domainset/speedtest
 DOMAIN	test.mycloudvps.net	upstream/sukka/domainset/speedtest
+DOMAIN	test.nextlevel.net	upstream/sukka/domainset/speedtest
 DOMAIN	test.rconnects.com	upstream/sukka/domainset/speedtest
 DOMAIN	test.rnfibra.com.br	upstream/sukka/domainset/speedtest
 DOMAIN	test.royalgirl.de	upstream/sukka/domainset/speedtest
@@ -3382,6 +3420,7 @@ DOMAIN	velocidade.conectato.com.br	upstream/sukka/domainset/speedtest
 DOMAIN	velocidade.csrnetwork.com.br	upstream/sukka/domainset/speedtest
 DOMAIN	velocidade.danieltechpro.com	upstream/sukka/domainset/speedtest
 DOMAIN	velocidade.exytelecom.com.br	upstream/sukka/domainset/speedtest
+DOMAIN	velocidade.futuredigital.net.br	upstream/sukka/domainset/speedtest
 DOMAIN	velocidade.gcnetprovedor.com.br	upstream/sukka/domainset/speedtest
 DOMAIN	velocidade.giga7telecom.com.br	upstream/sukka/domainset/speedtest
 DOMAIN	velocidade.gtmtelecom.com.br	upstream/sukka/domainset/speedtest

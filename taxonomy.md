@@ -36,7 +36,7 @@
 
 ### ai/ai
 
-规则 1491 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）、viewer12（GPL-2.0）
+规则 1493 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）、viewer12（GPL-2.0）
 
 - upstream/dler/ai-suite
 - upstream/sukka/ip/ai
@@ -99,7 +99,7 @@
 
 ### dev/dev
 
-规则 770 条；来源：sukka（AGPL-3.0）、v2fly（MIT）
+规则 772 条；来源：sukka（AGPL-3.0）、v2fly（MIT）
 
 - upstream/v2fly/category-container
 - upstream/v2fly/category-dev
@@ -136,14 +136,14 @@
 
 ### finance/crypto
 
-规则 417 条；来源：dler（NONE）、v2fly（MIT）
+规则 418 条；来源：dler（NONE）、v2fly（MIT）
 
 - upstream/dler/crypto
 - upstream/v2fly/category-cryptocurrency
 
 ### finance/finance
 
-规则 1563 条；来源：dler（NONE）、v2fly（MIT）
+规则 1564 条；来源：dler（NONE）、v2fly（MIT）
 
 - upstream/v2fly/category-bank-jp
 - upstream/v2fly/category-bank-mm
@@ -177,7 +177,7 @@
 
 ### geoip/cn
 
-规则 10137 条；来源：chnroutes2（CC-BY-SA-4.0）、dler（NONE）、gaoyifan（MIT）、sukka（CC-BY-SA-2.0）
+规则 10136 条；来源：chnroutes2（CC-BY-SA-4.0）、dler（NONE）、gaoyifan（MIT）、sukka（CC-BY-SA-2.0）
 
 - upstream/chnroutes2/chnroutes
 - upstream/dler/domestic-ips
@@ -201,7 +201,7 @@
 
 ### network/cdn
 
-规则 4974 条；来源：sukka（AGPL-3.0）、v2fly（MIT）
+规则 4975 条；来源：sukka（AGPL-3.0）、v2fly（MIT）
 
 - upstream/sukka/domainset/cdn
 - upstream/sukka/ip/cdn
@@ -255,7 +255,7 @@
 
 ### network/speedtest
 
-规则 3882 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
+规则 3921 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
 
 - upstream/dler/speedtest
 - upstream/sukka/domainset/speedtest
@@ -288,7 +288,7 @@
 
 ### proxy/proxy
 
-规则 27146 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
+规则 27154 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
 
 - upstream/dler/proxy
 - upstream/sukka/non_ip/global
@@ -323,7 +323,7 @@
 
 ### social/social
 
-规则 1002 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
+规则 1003 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
 
 - upstream/v2fly/category-communication
 - upstream/v2fly/category-forums
@@ -340,7 +340,7 @@
 
 ### streaming/streaming
 
-规则 1983 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
+规则 1984 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
 
 - news/bbc
 - news/fox

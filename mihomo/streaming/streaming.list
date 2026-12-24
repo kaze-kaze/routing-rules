@@ -1,6 +1,6 @@
 # name: streaming/streaming
 # sources: dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
-# rules: 1923
+# rules: 1924
 DOMAIN,44wilhpljf.execute-api.ap-southeast-1.amazonaws.com
 DOMAIN,4gtvfreepcvod-cds.cdn.hinet.net
 DOMAIN,abematv.akamaized.net
@@ -561,6 +561,7 @@ DOMAIN-SUFFIX,dca-ll-livedazn-dznlivejp.s.llnwi.net
 DOMAIN-SUFFIX,dcalivedazn.akamaized.net
 DOMAIN-SUFFIX,dcblivedazn.akamaized.net
 DOMAIN-SUFFIX,deezer.com
+DOMAIN-SUFFIX,delta-dubbing.online
 DOMAIN-SUFFIX,denfaminicogamer.jp
 DOMAIN-SUFFIX,dengekionline.com
 DOMAIN-SUFFIX,detpress.com

@@ -1,6 +1,6 @@
 # name: ai/ai
 # sources: dler (NONE), sukka (AGPL-3.0), v2fly (MIT), viewer12 (GPL-2.0)
-# rules: 623
+# rules: 625
 account.jetbrains.com
 accounts.spacex.ai
 ai-gateway.vercel.sh
@@ -14,6 +14,8 @@ alkalicore-pa.clients.google.com
 alkalicore-pa.clients6.google.com
 alkalimakersuite-pa.clients.google.com
 alkalimakersuite-pa.clients6.google.com
+alkalimakersuiteapplets.pa.clients.google.com
+alkalimakersuiteapplets.pa.clients6.google.com
 antigravity-pa.googleapis.com
 antigravity-unleash.goog
 antigravity.google
@@ -127,6 +129,7 @@ origin-tracker.githubusercontent.com
 pay.google.com
 ppl-ai-file-upload.s3.amazonaws.com
 pplx-res.cloudinary.com
+proactivebackend-pa.googleapis.com
 production-copilot-host-westus.webpubsub.azure.com
 production-openaicom-storage.azureedge.net
 q.eu-central-1.amazonaws.com
@@ -156,12 +159,12 @@ workos.imgix.net
 .agentclientprotocol.com
 .ai.azure.com
 .ai.com
+.ai.dev
+.ai.google.dev
 .ai.meta.com
 .ai.studio
 .ai21.com
 .ai21labs.com
-.aicode.googleapis.com
-.aida.googleapis.com
 .aidemos.meta.com
 .aiplatform.eu.rep.googleapis.com
 .aiplatform.googleapis.com
@@ -404,7 +407,6 @@ workos.imgix.net
 .krea.ai
 .labs.google
 .labs.google.com
-.labstailwind.pa.googleapis.com
 .lambda.ai
 .langchain.com
 .langfuse.com

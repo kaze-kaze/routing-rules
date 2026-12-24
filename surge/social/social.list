@@ -1,6 +1,6 @@
 # name: social/social
 # sources: dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
-# rules: 1002
+# rules: 1003
 DOMAIN,adblogger.vk.com
 DOMAIN,adblogger.vk.ru
 DOMAIN,ads.vk.com
@@ -799,6 +799,7 @@ DOMAIN-SUFFIX,redditmedia.com
 DOMAIN-SUFFIX,redditspace.com
 DOMAIN-SUFFIX,redditstatic.com
 DOMAIN-SUFFIX,redditstatus.com
+DOMAIN-SUFFIX,reddituploads.com
 DOMAIN-SUFFIX,redkix.com
 DOMAIN-SUFFIX,riot.im
 DOMAIN-SUFFIX,rutracker.cc

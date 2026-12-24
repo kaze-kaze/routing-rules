@@ -13,6 +13,7 @@ DOMAIN-SUFFIX	binance.us	upstream/v2fly/binance
 DOMAIN-SUFFIX	binance.vision	upstream/v2fly/binance
 DOMAIN-SUFFIX	binanceapi.com	upstream/v2fly/binance
 DOMAIN-SUFFIX	binancecnt.com	upstream/v2fly/binance
+DOMAIN-SUFFIX	binancefuture.com	upstream/v2fly/binance
 DOMAIN-SUFFIX	binanceru.net	upstream/v2fly/binance
 DOMAIN-SUFFIX	binancezh.be	upstream/v2fly/binance
 DOMAIN-SUFFIX	binancezh.biz	upstream/v2fly/binance

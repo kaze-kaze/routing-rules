@@ -1,7 +1,7 @@
 # name: upstream/v2fly/category-companies
 # origin: v2fly:data/category-companies
 # license: MIT
-# rules: 8705
+# rules: 8708
 1l-hit.mail.ru
 1l-hit.vkplay.ru
 2mdn-cn.net
@@ -59,13 +59,17 @@ adservice.google.com
 adv.rustore.ru
 adv.vk.ru
 advk.vk.ru
-ai.google.dev
 aicode.clients.google.com
 aicode.clients6.google.com
+aicode.googleapis.com
+aida.googleapis.com
+aisandbox-pa.googleapis.com
 alkalicore-pa.clients.google.com
 alkalicore-pa.clients6.google.com
 alkalimakersuite-pa.clients.google.com
 alkalimakersuite-pa.clients6.google.com
+alkalimakersuiteapplets.pa.clients.google.com
+alkalimakersuiteapplets.pa.clients6.google.com
 alt-r.my.com
 alt1-mtalk.google.com
 alt2-mtalk.google.com
@@ -338,8 +342,10 @@ g0.gstatic.com
 g1.gstatic.com
 g2.gstatic.com
 g3.gstatic.com
+geller-pa.googleapis.com
 geminiweb-pa.clients.google.com
 geminiweb-pa.clients6.google.com
+generativelanguage.googleapis.com
 gigabyte2.azureedge.net
 github-api.arkoselabs.com
 github-cloud.s3.amazonaws.com
@@ -480,6 +486,7 @@ ksn-url-geo.kaspersky-labs.com
 ksn-url.geoksn.kaspersky.com
 ksn-verdict-geo.kaspersky-labs.com
 ksn-verdict.geoksn.kaspersky.com
+labstailwind.pa.googleapis.com
 lex.download.prss.microsoft.com
 lexuat.download.prss.microsoft.com
 lgelectronics.122.2o7.net
@@ -589,6 +596,7 @@ podcasts.itunes.apple.com
 poshtestgallery.cloudapp.net
 practivate.adobe.com
 preprod-publicca.googleapis.com
+proactivebackend-pa.googleapis.com
 probe.siri.apple.com
 prod-controlbe.floonet.goog
 prod-databe.floonet.goog
@@ -644,6 +652,7 @@ refresh-bkg.activation-v2.kaspersky.com
 reklama.mail.ru
 report.ap.yandex-net.ru
 rink.hockeyapp.net
+robinfrontend-pa.googleapis.com
 rs.mail.ru
 rsm.download.prss.microsoft.com
 rt.services.visualstudio.com
@@ -1234,10 +1243,10 @@ yt3.googleusercontent.com
 +.aggresmart.com
 +.ai-robotics.gmo
 +.ai-web3.gmo
++.ai.dev
++.ai.google.dev
 +.ai.meta.com
 +.ai.studio
-+.aicode.googleapis.com
-+.aida.googleapis.com
 +.aidemos.meta.com
 +.air-watch.com
 +.airgonetworks.com
@@ -1251,7 +1260,6 @@ yt3.googleusercontent.com
 +.airtunes.net
 +.airwatchexpress.com
 +.airwatchqa.com
-+.aisandbox-pa.googleapis.com
 +.aistudio.google.com
 +.aiv-cdn.net
 +.aka.ms
@@ -4219,7 +4227,6 @@ yt3.googleusercontent.com
 +.geforce.co.uk
 +.geforce.com
 +.geforce.com.tw
-+.geller-pa.googleapis.com
 +.gemfire.net
 +.gemini.google
 +.gemini.google.com
@@ -4227,7 +4234,6 @@ yt3.googleusercontent.com
 +.gemini.yahoo.com
 +.gemma.ai
 +.generativeai.google
-+.generativelanguage.googleapis.com
 +.genetic-technologies.am
 +.geneticconstructor.com
 +.genotek.am
@@ -5741,7 +5747,6 @@ yt3.googleusercontent.com
 +.l-msedge.net
 +.labs.google
 +.labs.google.com
-+.labstailwind.pa.googleapis.com
 +.lanternal.com
 +.lasersawapp.com
 +.latampartneruniversity.com
@@ -6908,7 +6913,6 @@ yt3.googleusercontent.com
 +.printspots.net
 +.prismlive.com
 +.privacysandbox.com
-+.proactivebackend-pa.googleapis.com
 +.prod-my.games
 +.prod.service.minerva.devices.a2z.com
 +.product.gmo
@@ -7071,7 +7075,6 @@ yt3.googleusercontent.com
 +.revolv.com
 +.ridepenguin.com
 +.rk.com
-+.robinfrontend-pa.googleapis.com
 +.robobat.com
 +.robotoffice.com
 +.rocksdb.com

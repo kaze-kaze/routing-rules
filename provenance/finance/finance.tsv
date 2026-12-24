@@ -123,6 +123,7 @@ DOMAIN-SUFFIX	binance.us	upstream/v2fly/binance,upstream/v2fly/category-cryptocu
 DOMAIN-SUFFIX	binance.vision	upstream/v2fly/binance,upstream/v2fly/category-cryptocurrency
 DOMAIN-SUFFIX	binanceapi.com	upstream/v2fly/binance,upstream/v2fly/category-cryptocurrency
 DOMAIN-SUFFIX	binancecnt.com	upstream/v2fly/binance,upstream/v2fly/category-cryptocurrency
+DOMAIN-SUFFIX	binancefuture.com	upstream/v2fly/binance,upstream/v2fly/category-cryptocurrency
 DOMAIN-SUFFIX	binanceru.net	upstream/v2fly/binance,upstream/v2fly/category-cryptocurrency
 DOMAIN-SUFFIX	binancezh.be	upstream/v2fly/binance,upstream/v2fly/category-cryptocurrency
 DOMAIN-SUFFIX	binancezh.biz	upstream/v2fly/binance,upstream/v2fly/category-cryptocurrency

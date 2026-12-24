@@ -558,6 +558,7 @@ DOMAIN-SUFFIX	dca-ll-livedazn-dznlivejp.s.llnwi.net	upstream/sukka/non_ip/stream
 DOMAIN-SUFFIX	dcalivedazn.akamaized.net	upstream/dler/media/dazn,upstream/sukka/non_ip/stream
 DOMAIN-SUFFIX	dcblivedazn.akamaized.net	upstream/dler/media/dazn,upstream/sukka/non_ip/stream
 DOMAIN-SUFFIX	deezer.com	upstream/sukka/non_ip/stream,upstream/v2fly/category-entertainment,upstream/v2fly/deezer
+DOMAIN-SUFFIX	delta-dubbing.online	upstream/v2fly/category-entertainment
 DOMAIN-SUFFIX	denfaminicogamer.jp	upstream/v2fly/category-entertainment
 DOMAIN-SUFFIX	dengekionline.com	upstream/v2fly/category-entertainment
 DOMAIN-SUFFIX	detpress.com	upstream/v2fly/category-entertainment,upstream/v2fly/disney

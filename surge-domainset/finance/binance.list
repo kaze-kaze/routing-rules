@@ -1,6 +1,6 @@
 # name: finance/binance
 # sources: v2fly (MIT)
-# rules: 45
+# rules: 46
 zftksc.cdn-settings.appsflyersdk.com
 zftksc.launches.appsflyersdk.com
 .binance.cc
@@ -16,6 +16,7 @@ zftksc.launches.appsflyersdk.com
 .binance.vision
 .binanceapi.com
 .binancecnt.com
+.binancefuture.com
 .binanceru.net
 .binancezh.be
 .binancezh.biz

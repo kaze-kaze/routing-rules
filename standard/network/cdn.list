@@ -1,7 +1,7 @@
 # name: network/cdn
 # layer: bundle
 # sources: sukka (AGPL-3.0), v2fly (MIT)
-# rules: 4974
+# rules: 4975
 DOMAIN,0x0.st
 DOMAIN,3dna.nationbuilder.com
 DOMAIN,4gtvimg2.4gtv.tv
@@ -635,6 +635,7 @@ DOMAIN,cdn.cloudcraft.co
 DOMAIN,cdn.cmcmarkets.com
 DOMAIN,cdn.cms-twdigitalassets.com
 DOMAIN,cdn.cnn.com
+DOMAIN,cdn.cnstrc.com
 DOMAIN,cdn.cnx-software.com
 DOMAIN,cdn.codeblackbelt.com
 DOMAIN,cdn.comparitech.com

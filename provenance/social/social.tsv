@@ -796,6 +796,7 @@ DOMAIN-SUFFIX	redditmedia.com	upstream/v2fly/category-forums,upstream/v2fly/redd
 DOMAIN-SUFFIX	redditspace.com	upstream/v2fly/category-forums,upstream/v2fly/reddit
 DOMAIN-SUFFIX	redditstatic.com	upstream/v2fly/category-forums,upstream/v2fly/reddit
 DOMAIN-SUFFIX	redditstatus.com	upstream/v2fly/category-forums,upstream/v2fly/reddit
+DOMAIN-SUFFIX	reddituploads.com	upstream/v2fly/category-forums,upstream/v2fly/reddit
 DOMAIN-SUFFIX	redkix.com	upstream/v2fly/category-social-media-!cn,upstream/v2fly/facebook
 DOMAIN-SUFFIX	riot.im	upstream/v2fly/category-communication,upstream/v2fly/matrix
 DOMAIN-SUFFIX	rutracker.cc	upstream/v2fly/category-forums,upstream/v2fly/rutracker

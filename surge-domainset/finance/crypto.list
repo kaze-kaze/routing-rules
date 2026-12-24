@@ -1,6 +1,6 @@
 # name: finance/crypto
 # sources: dler (NONE), v2fly (MIT)
-# rules: 414
+# rules: 415
 bybit-exchange.github.io
 bybit.ada.support
 d3r7nsslvs6aaf.cloudfront.net
@@ -41,6 +41,7 @@ zftksc.launches.appsflyersdk.com
 .binance.vision
 .binanceapi.com
 .binancecnt.com
+.binancefuture.com
 .binanceru.net
 .binancezh.be
 .binancezh.biz

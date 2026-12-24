@@ -1,7 +1,7 @@
 # name: upstream/v2fly/category-entertainment
 # origin: v2fly:data/category-entertainment
 # license: MIT
-# rules: 2199
+# rules: 2200
 a.ppy.sh
 a4e8s8k3.map2.ssl.hwcdn.net
 abematv.akamaized.net
@@ -580,6 +580,7 @@ yt3.googleusercontent.com
 +.daznservices.com
 +.deadspacegame.com
 +.deezer.com
++.delta-dubbing.online
 +.demonware.net
 +.denfaminicogamer.jp
 +.dengekionline.com

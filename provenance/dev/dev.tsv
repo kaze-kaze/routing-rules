@@ -688,6 +688,7 @@ DOMAIN-SUFFIX	v8project.org	upstream/v2fly/category-dev,upstream/v2fly/v8
 DOMAIN-SUFFIX	vagrantcloud.com	upstream/v2fly/category-dev,upstream/v2fly/hashicorp
 DOMAIN-SUFFIX	vagrantup.com	upstream/v2fly/category-dev,upstream/v2fly/hashicorp
 DOMAIN-SUFFIX	vaultproject.io	upstream/v2fly/category-dev,upstream/v2fly/hashicorp
+DOMAIN-SUFFIX	vercel-analytics.com	upstream/v2fly/category-dev,upstream/v2fly/vercel
 DOMAIN-SUFFIX	vercel-dns.com	upstream/v2fly/category-dev,upstream/v2fly/vercel
 DOMAIN-SUFFIX	vercel-insights.com	upstream/v2fly/category-dev,upstream/v2fly/vercel
 DOMAIN-SUFFIX	vercel-status.com	upstream/v2fly/category-dev,upstream/v2fly/vercel
@@ -697,6 +698,7 @@ DOMAIN-SUFFIX	vercel.blog	upstream/v2fly/category-dev,upstream/v2fly/vercel
 DOMAIN-SUFFIX	vercel.com	upstream/v2fly/category-dev,upstream/v2fly/vercel
 DOMAIN-SUFFIX	vercel.dev	upstream/v2fly/category-dev,upstream/v2fly/vercel
 DOMAIN-SUFFIX	vercel.events	upstream/v2fly/category-dev,upstream/v2fly/vercel
+DOMAIN-SUFFIX	vercel.link	upstream/v2fly/category-dev,upstream/v2fly/vercel
 DOMAIN-SUFFIX	vercel.live	upstream/v2fly/category-dev,upstream/v2fly/vercel
 DOMAIN-SUFFIX	vercel.pub	upstream/v2fly/category-dev,upstream/v2fly/vercel
 DOMAIN-SUFFIX	vercel.sh	upstream/v2fly/category-dev,upstream/v2fly/vercel

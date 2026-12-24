@@ -10,6 +10,7 @@ DOMAIN-SUFFIX	turborepo.dev	upstream/v2fly/vercel
 DOMAIN-SUFFIX	turborepo.org	upstream/v2fly/vercel
 DOMAIN-SUFFIX	v0.app	upstream/v2fly/vercel
 DOMAIN-SUFFIX	v0.com	upstream/v2fly/vercel
+DOMAIN-SUFFIX	vercel-analytics.com	upstream/v2fly/vercel
 DOMAIN-SUFFIX	vercel-dns.com	upstream/v2fly/vercel
 DOMAIN-SUFFIX	vercel-insights.com	upstream/v2fly/vercel
 DOMAIN-SUFFIX	vercel-status.com	upstream/v2fly/vercel
@@ -19,6 +20,7 @@ DOMAIN-SUFFIX	vercel.blog	upstream/v2fly/vercel
 DOMAIN-SUFFIX	vercel.com	upstream/v2fly/vercel
 DOMAIN-SUFFIX	vercel.dev	upstream/v2fly/vercel
 DOMAIN-SUFFIX	vercel.events	upstream/v2fly/vercel
+DOMAIN-SUFFIX	vercel.link	upstream/v2fly/vercel
 DOMAIN-SUFFIX	vercel.live	upstream/v2fly/vercel
 DOMAIN-SUFFIX	vercel.pub	upstream/v2fly/vercel
 DOMAIN-SUFFIX	vercel.sh	upstream/v2fly/vercel

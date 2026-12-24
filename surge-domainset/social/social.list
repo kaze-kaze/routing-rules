@@ -1,6 +1,6 @@
 # name: social/social
 # sources: dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
-# rules: 978
+# rules: 979
 adblogger.vk.com
 adblogger.vk.ru
 ads.vk.com
@@ -799,6 +799,7 @@ www.quora.com.cdn.cloudflare.net
 .redditspace.com
 .redditstatic.com
 .redditstatus.com
+.reddituploads.com
 .redkix.com
 .riot.im
 .rutracker.cc

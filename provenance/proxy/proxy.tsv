@@ -78,14 +78,18 @@ DOMAIN	advk.vk.ru	upstream/v2fly/geolocation-!cn
 DOMAIN	afa7f374f51cc8991.awsglobalaccelerator.com	upstream/v2fly/geolocation-!cn
 DOMAIN	agb9r0ad.qllfkl.com	upstream/v2fly/geolocation-!cn
 DOMAIN	agency-adv.ozon.ru	upstream/v2fly/geolocation-!cn
-DOMAIN	ai.google.dev	upstream/v2fly/geolocation-!cn
 DOMAIN	aicode.clients.google.com	upstream/v2fly/geolocation-!cn
 DOMAIN	aicode.clients6.google.com	upstream/v2fly/geolocation-!cn
+DOMAIN	aicode.googleapis.com	upstream/v2fly/geolocation-!cn
+DOMAIN	aida.googleapis.com	upstream/v2fly/geolocation-!cn
+DOMAIN	aisandbox-pa.googleapis.com	upstream/v2fly/geolocation-!cn
 DOMAIN	alibaba.cdn.steampipe.steamcontent.com	upstream/v2fly/geolocation-!cn
 DOMAIN	alkalicore-pa.clients.google.com	upstream/v2fly/geolocation-!cn
 DOMAIN	alkalicore-pa.clients6.google.com	upstream/v2fly/geolocation-!cn
 DOMAIN	alkalimakersuite-pa.clients.google.com	upstream/v2fly/geolocation-!cn
 DOMAIN	alkalimakersuite-pa.clients6.google.com	upstream/v2fly/geolocation-!cn
+DOMAIN	alkalimakersuiteapplets.pa.clients.google.com	upstream/v2fly/geolocation-!cn
+DOMAIN	alkalimakersuiteapplets.pa.clients6.google.com	upstream/v2fly/geolocation-!cn
 DOMAIN	alt-r.my.com	upstream/v2fly/geolocation-!cn
 DOMAIN	alt1-mtalk.google.com	upstream/v2fly/geolocation-!cn
 DOMAIN	alt2-mtalk.google.com	upstream/v2fly/geolocation-!cn
@@ -506,8 +510,10 @@ DOMAIN	g3.gstatic.com	upstream/v2fly/geolocation-!cn
 DOMAIN	gamedownloads-rockstargames-com.akamaized.net	upstream/v2fly/geolocation-!cn
 DOMAIN	gamer-cds.cdn.hinet.net	upstream/v2fly/geolocation-!cn
 DOMAIN	gamer2-cds.cdn.hinet.net	upstream/v2fly/geolocation-!cn
+DOMAIN	geller-pa.googleapis.com	upstream/v2fly/geolocation-!cn
 DOMAIN	geminiweb-pa.clients.google.com	upstream/v2fly/geolocation-!cn
 DOMAIN	geminiweb-pa.clients6.google.com	upstream/v2fly/geolocation-!cn
+DOMAIN	generativelanguage.googleapis.com	upstream/v2fly/geolocation-!cn
 DOMAIN	gigabyte2.azureedge.net	upstream/v2fly/geolocation-!cn
 DOMAIN	github-api.arkoselabs.com	upstream/dler/proxy,upstream/v2fly/geolocation-!cn
 DOMAIN	github-cloud.s3.amazonaws.com	upstream/v2fly/geolocation-!cn
@@ -670,6 +676,7 @@ DOMAIN	ksn-url-geo.kaspersky-labs.com	upstream/v2fly/geolocation-!cn
 DOMAIN	ksn-url.geoksn.kaspersky.com	upstream/v2fly/geolocation-!cn
 DOMAIN	ksn-verdict-geo.kaspersky-labs.com	upstream/v2fly/geolocation-!cn
 DOMAIN	ksn-verdict.geoksn.kaspersky.com	upstream/v2fly/geolocation-!cn
+DOMAIN	labstailwind.pa.googleapis.com	upstream/v2fly/geolocation-!cn
 DOMAIN	lastfm-img.freetls.fastly.net	upstream/v2fly/geolocation-!cn
 DOMAIN	lastfm.freetls.fastly.net	upstream/v2fly/geolocation-!cn
 DOMAIN	lazer.ppy.sh	upstream/v2fly/geolocation-!cn
@@ -872,6 +879,7 @@ DOMAIN	pplx-res.cloudinary.com	upstream/v2fly/geolocation-!cn
 DOMAIN	practivate.adobe.com	upstream/v2fly/geolocation-!cn
 DOMAIN	prd-priconne-redive.akamaized.net	upstream/v2fly/geolocation-!cn
 DOMAIN	preprod-publicca.googleapis.com	upstream/v2fly/geolocation-!cn
+DOMAIN	proactivebackend-pa.googleapis.com	upstream/v2fly/geolocation-!cn
 DOMAIN	probe.siri.apple.com	upstream/v2fly/geolocation-!cn
 DOMAIN	prod-controlbe.floonet.goog	upstream/v2fly/geolocation-!cn
 DOMAIN	prod-databe.floonet.goog	upstream/v2fly/geolocation-!cn
@@ -936,6 +944,7 @@ DOMAIN	reklama.mail.ru	upstream/v2fly/geolocation-!cn
 DOMAIN	report.ap.yandex-net.ru	upstream/v2fly/geolocation-!cn
 DOMAIN	rink.hockeyapp.net	upstream/v2fly/geolocation-!cn
 DOMAIN	riotgamespatcher-a.akamaihd.net	upstream/v2fly/geolocation-!cn
+DOMAIN	robinfrontend-pa.googleapis.com	upstream/v2fly/geolocation-!cn
 DOMAIN	roblox-load-generator-configuration.s3.us-east-2.amazonaws.com	upstream/v2fly/geolocation-!cn
 DOMAIN	roblox-poc.global.ssl.fastly.net	upstream/v2fly/geolocation-!cn
 DOMAIN	robloxcorp.s.llnwi.net	upstream/v2fly/geolocation-!cn
@@ -2501,15 +2510,15 @@ DOMAIN-SUFFIX	ai-bank.ru	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	ai-robotics.gmo	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	ai-sdk.dev	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	ai-web3.gmo	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	ai.dev	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	ai.google.dev	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	ai.meta.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	ai.studio	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	ai7995.site	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	ai91porn.cc	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	aiaa.org	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	aiasahi.jp	upstream/v2fly/geolocation-!cn
-DOMAIN-SUFFIX	aicode.googleapis.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	aicoin.com	upstream/sukka/non_ip/global
-DOMAIN-SUFFIX	aida.googleapis.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	aidemos.meta.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	aimei133.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	aimoon.com	upstream/sukka/non_ip/global
@@ -2658,7 +2667,6 @@ DOMAIN-SUFFIX	airwick.sk	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	airwick.tv	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	airwick.us	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	airwickarabia.com	upstream/v2fly/geolocation-!cn
-DOMAIN-SUFFIX	aisandbox-pa.googleapis.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	aisejushi.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	aishegw.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	aistudio.google.com	upstream/v2fly/geolocation-!cn
@@ -5122,6 +5130,7 @@ DOMAIN-SUFFIX	binance.us	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	binance.vision	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	binanceapi.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	binancecnt.com	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	binancefuture.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	binanceru.net	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	binancezh.be	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	binancezh.biz	upstream/v2fly/geolocation-!cn
@@ -7883,6 +7892,7 @@ DOMAIN-SUFFIX	delltechnologies.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	delltechnologies.com.cn	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	delltechnologiescapital.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	delltechnologiesworld.com	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	delta-dubbing.online	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	deltacredit.ru	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	deluxe.com.hk	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	delvenetworks.com	upstream/v2fly/geolocation-!cn
@@ -10999,7 +11009,6 @@ DOMAIN-SUFFIX	gekkan-bushi.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	gelbooru.com	upstream/sukka/non_ip/global,upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	gelbooru.me	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	gelbooru.wjcodes.com	upstream/v2fly/geolocation-!cn
-DOMAIN-SUFFIX	geller-pa.googleapis.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	gemfire.net	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	gemfury.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	gemini.com	upstream/v2fly/geolocation-!cn
@@ -11013,7 +11022,6 @@ DOMAIN-SUFFIX	genbank.ru	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	gendai.net	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	generated.photos	upstream/sukka/non_ip/global
 DOMAIN-SUFFIX	generativeai.google	upstream/v2fly/geolocation-!cn
-DOMAIN-SUFFIX	generativelanguage.googleapis.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	genetic-technologies.am	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	geneticconstructor.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	geng8cn.xyz	upstream/v2fly/geolocation-!cn
@@ -14854,7 +14862,6 @@ DOMAIN-SUFFIX	la-mama.ru	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	labo.wovs.tk	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	labs.google	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	labs.google.com	upstream/v2fly/geolocation-!cn
-DOMAIN-SUFFIX	labstailwind.pa.googleapis.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	laby.net	upstream/sukka/non_ip/global
 DOMAIN-SUFFIX	lacomics.org	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	ladies.com	upstream/v2fly/geolocation-!cn
@@ -19843,7 +19850,6 @@ DOMAIN-SUFFIX	privatevoyeurvideos.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	privilege.hk	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	privilege.tw	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	prizrak.app	upstream/v2fly/geolocation-!cn
-DOMAIN-SUFFIX	proactivebackend-pa.googleapis.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	probit.com	upstream/sukka/non_ip/global
 DOMAIN-SUFFIX	proctoscopeexam.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	prod-my.games	upstream/v2fly/geolocation-!cn
@@ -20375,6 +20381,7 @@ DOMAIN-SUFFIX	redditmedia.com	upstream/dler/proxy,upstream/sukka/non_ip/global,u
 DOMAIN-SUFFIX	redditspace.com	upstream/sukka/non_ip/global,upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	redditstatic.com	upstream/dler/proxy,upstream/sukka/non_ip/global,upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	redditstatus.com	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	reddituploads.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	redfaptube.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	redgifs.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	redhat.com	upstream/v2fly/geolocation-!cn
@@ -20548,7 +20555,6 @@ DOMAIN-SUFFIX	ro-blox.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	ro89.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	road-crew.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	roadblocks.com	upstream/v2fly/geolocation-!cn
-DOMAIN-SUFFIX	robinfrontend-pa.googleapis.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	roblocks.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	roblox-api.arkoselabs.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	roblox.ca	upstream/v2fly/geolocation-!cn
@@ -24129,6 +24135,7 @@ DOMAIN-SUFFIX	veoh.com	upstream/dler/proxy
 DOMAIN-SUFFIX	veporn.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	vepornhd.club	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	veporno.net	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	vercel-analytics.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	vercel-dns.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	vercel-insights.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	vercel-status.com	upstream/v2fly/geolocation-!cn
@@ -24138,6 +24145,7 @@ DOMAIN-SUFFIX	vercel.blog	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	vercel.com	upstream/sukka/non_ip/global,upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	vercel.dev	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	vercel.events	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	vercel.link	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	vercel.live	upstream/sukka/non_ip/global,upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	vercel.pub	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	vercel.sh	upstream/v2fly/geolocation-!cn

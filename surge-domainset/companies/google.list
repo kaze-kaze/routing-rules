@@ -1,17 +1,21 @@
 # name: companies/google
 # sources: v2fly (MIT)
-# rules: 1134
+# rules: 1137
 2mdn-cn.net
 2mdn.net
 admob-cn.com
 adservice.google.com
-ai.google.dev
 aicode.clients.google.com
 aicode.clients6.google.com
+aicode.googleapis.com
+aida.googleapis.com
+aisandbox-pa.googleapis.com
 alkalicore-pa.clients.google.com
 alkalicore-pa.clients6.google.com
 alkalimakersuite-pa.clients.google.com
 alkalimakersuite-pa.clients6.google.com
+alkalimakersuiteapplets.pa.clients.google.com
+alkalimakersuiteapplets.pa.clients6.google.com
 alt1-mtalk.google.com
 alt2-mtalk.google.com
 alt3-mtalk.google.com
@@ -86,8 +90,10 @@ g0.gstatic.com
 g1.gstatic.com
 g2.gstatic.com
 g3.gstatic.com
+geller-pa.googleapis.com
 geminiweb-pa.clients.google.com
 geminiweb-pa.clients6.google.com
+generativelanguage.googleapis.com
 gonglchuangl.net
 gongyichuangyi.net
 google-analytics-cn.com
@@ -115,6 +121,7 @@ gstaticadssl.l.google.com
 gtm.oasisfeng.com
 i.pki.goog
 imasdk.googleapis.com
+labstailwind.pa.googleapis.com
 mtalk-dev.google.com
 mtalk-staging.google.com
 mtalk.google.com
@@ -128,6 +135,7 @@ performanceparameters.googleapis.com
 pki-goog.l.google.com
 pki.google.com
 preprod-publicca.googleapis.com
+proactivebackend-pa.googleapis.com
 prod-controlbe.floonet.goog
 prod-databe.floonet.goog
 prod.databe.floonet.goog
@@ -147,6 +155,7 @@ redirector.gvt1.com
 redirector.offline-maps.gvt1.com
 redirector.snap.gvt1.com
 redirector.xn--ngstr-lra8j.com
+robinfrontend-pa.googleapis.com
 safebrowsing-cache.google.com
 safebrowsing.googleapis.com
 scholar.google.ae
@@ -269,10 +278,9 @@ yt3.googleusercontent.com
 .adwords-community.com
 .adwords.com
 .adwordsexpress.com
+.ai.dev
+.ai.google.dev
 .ai.studio
-.aicode.googleapis.com
-.aida.googleapis.com
-.aisandbox-pa.googleapis.com
 .aistudio.google.com
 .analytics-alv.google.com
 .android
@@ -468,13 +476,11 @@ yt3.googleusercontent.com
 .gateway.dev
 .gbiz
 .gcr.io
-.geller-pa.googleapis.com
 .gemini.google
 .gemini.google.com
 .gemini.gstatic.com
 .gemma.ai
 .generativeai.google
-.generativelanguage.googleapis.com
 .gerritcodereview.com
 .get.app
 .get.dev
@@ -811,7 +817,6 @@ yt3.googleusercontent.com
 .keytransparency.org
 .labs.google
 .labs.google.com
-.labstailwind.pa.googleapis.com
 .lanternal.com
 .like.com
 .madewithcode.com
@@ -873,7 +878,6 @@ yt3.googleusercontent.com
 .polymerproject.org
 .postini.com
 .privacysandbox.com
-.proactivebackend-pa.googleapis.com
 .projectara.com
 .projectbaseline.com
 .pub.dev
@@ -884,7 +888,6 @@ yt3.googleusercontent.com
 .registry.google
 .revolv.com
 .ridepenguin.com
-.robinfrontend-pa.googleapis.com
 .run.app
 .savethedate.foo
 .saynow.com

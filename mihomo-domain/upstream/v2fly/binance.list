@@ -1,7 +1,7 @@
 # name: upstream/v2fly/binance
 # origin: v2fly:data/binance
 # license: MIT
-# rules: 45
+# rules: 46
 zftksc.cdn-settings.appsflyersdk.com
 zftksc.launches.appsflyersdk.com
 +.binance.cc
@@ -17,6 +17,7 @@ zftksc.launches.appsflyersdk.com
 +.binance.vision
 +.binanceapi.com
 +.binancecnt.com
++.binancefuture.com
 +.binanceru.net
 +.binancezh.be
 +.binancezh.biz

@@ -1,6 +1,6 @@
 # name: streaming/streaming
 # sources: dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
-# rules: 1852
+# rules: 1853
 44wilhpljf.execute-api.ap-southeast-1.amazonaws.com
 4gtvfreepcvod-cds.cdn.hinet.net
 abematv.akamaized.net
@@ -561,6 +561,7 @@ yt3.googleusercontent.com
 .dcalivedazn.akamaized.net
 .dcblivedazn.akamaized.net
 .deezer.com
+.delta-dubbing.online
 .denfaminicogamer.jp
 .dengekionline.com
 .detpress.com

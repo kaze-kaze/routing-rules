@@ -1,6 +1,6 @@
 # name: network/cdn
 # sources: sukka (AGPL-3.0), v2fly (MIT)
-# rules: 4890
+# rules: 4891
 0x0.st
 3dna.nationbuilder.com
 4gtvimg2.4gtv.tv
@@ -634,6 +634,7 @@ cdn.cloudcraft.co
 cdn.cmcmarkets.com
 cdn.cms-twdigitalassets.com
 cdn.cnn.com
+cdn.cnstrc.com
 cdn.cnx-software.com
 cdn.codeblackbelt.com
 cdn.comparitech.com

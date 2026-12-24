@@ -2,7 +2,7 @@
 # layer: upstream
 # origin: v2fly:data/category-entertainment-ru
 # license: MIT
-# rules: 36
+# rules: 37
 DOMAIN,kp-config-smart-tv.akamaized.net
 DOMAIN,kp-configs-smart-tv.s3.eu-central-1.amazonaws.com
 DOMAIN-SUFFIX,24h.tv
@@ -10,6 +10,7 @@ DOMAIN-SUFFIX,amediateka.ru
 DOMAIN-SUFFIX,beeline.tv
 DOMAIN-SUFFIX,cdnvideo.ru
 DOMAIN-SUFFIX,cdnvideohub.com
+DOMAIN-SUFFIX,delta-dubbing.online
 DOMAIN-SUFFIX,ivi.ru
 DOMAIN-SUFFIX,ivi.tv
 DOMAIN-SUFFIX,ivicdn.tv

@@ -1,7 +1,7 @@
 # name: upstream/v2fly/category-entertainment-ru
 # origin: v2fly:data/category-entertainment-ru
 # license: MIT
-# rules: 36
+# rules: 37
 kp-config-smart-tv.akamaized.net
 kp-configs-smart-tv.s3.eu-central-1.amazonaws.com
 .24h.tv
@@ -9,6 +9,7 @@ kp-configs-smart-tv.s3.eu-central-1.amazonaws.com
 .beeline.tv
 .cdnvideo.ru
 .cdnvideohub.com
+.delta-dubbing.online
 .ivi.ru
 .ivi.tv
 .ivicdn.tv
