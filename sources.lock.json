@@ -1,16 +1,16 @@
 {
   "chinalist": {
     "branch": "master",
-    "commit": "c931d4bc2e986e48a9dba125cbd14ebb8cd77473",
-    "committed_at": "2026-12-22T16:37:55Z",
+    "commit": "cec9ce1eb38bc8feced1282cf494a82e4e8b1e5f",
+    "committed_at": "2026-12-24T20:07:23Z",
     "files": 4,
     "repo": "felixonmars/dnsmasq-china-list",
     "spec": "2b5aa37dfe509219db1cbc0c78ae1d5f23ca2b3cd49bb7ca4c22cb2e4e127f8e"
   },
   "chnroutes2": {
     "branch": "master",
-    "commit": "08767a924e346c20ec100541c664287df50d8750",
-    "committed_at": "2026-12-24T17:00:04Z",
+    "commit": "9de583c5f3f3efb21e893005753edb75dd7c6351",
+    "committed_at": "2026-12-25T17:00:03Z",
     "files": 2,
     "repo": "misakaio/chnroutes2",
     "spec": "c1970ac5c315d22a17cb7cc6e2829df06735ec531081d9a25bdeb0db08ae79ba"
@@ -25,40 +25,40 @@
   },
   "gaoyifan": {
     "branch": "ip-lists",
-    "commit": "2814c7da0f6f0a4a9e0c391c50e901dc4dbae6a4",
-    "committed_at": "2026-12-24T09:29:22Z",
+    "commit": "47dc9c6d76780205b0d7d15523dbe87527b78cc1",
+    "committed_at": "2026-12-25T09:35:07Z",
     "files": 28,
     "repo": "gaoyifan/china-operator-ip",
     "spec": "01dc6c5f2a381ef24c737fc7de80d2d0b5cff4a9c76aaf654c928da1fa435bbd"
   },
   "gfwlist": {
     "branch": "master",
-    "commit": "a6a05373d52d1438605c48f715a0aa76a8701f22",
-    "committed_at": "2026-12-18T13:58:44Z",
+    "commit": "0896299085113bb734522e63a497b3fdbc11ffcb",
+    "committed_at": "2026-12-25T15:06:57Z",
     "files": 2,
     "repo": "gfwlist/gfwlist",
     "spec": "f04bf1737104b0418ac92e45a0d2da86aba551e886e8b4ed499f671de9797a12"
   },
   "sukka": {
     "branch": "master",
-    "commit": "f67a0054d058a963bb8bbf79a51b238befcd66ac",
-    "committed_at": "2026-12-24T14:26:29Z",
+    "commit": "3c2cd4975ea56f9fa4d8733361f7c93bc1199be9",
+    "committed_at": "2026-12-25T12:17:07Z",
     "files": 61,
     "repo": "SukkaLab/ruleset.skk.moe",
     "spec": "aeae3f545139dfe2bf7d7a190c2146a6ef0a84e2247ab4534570c37030790cf4"
   },
   "v2fly": {
     "branch": "master",
-    "commit": "b5a7d40b2d852bd5021a053bd6149c6c6a0db18c",
-    "committed_at": "2026-12-24T14:45:57Z",
-    "files": 1564,
+    "commit": "2c22408bf551d648cad456c14499ca7a508e8952",
+    "committed_at": "2026-12-25T10:43:04Z",
+    "files": 1565,
     "repo": "v2fly/domain-list-community",
     "spec": "9de8d3425d2f310fb1f9942124af393ad22aeedcd72e7841fc7b2a0bed97af11"
   },
   "viewer12": {
     "branch": "main",
-    "commit": "c85ca4fc09c75caf9ab17bc5dffbac56ef13eb9a",
-    "committed_at": "2026-12-24T07:59:33Z",
+    "commit": "1167a551ddccce5172e5cd8a7902feb9c26c7af2",
+    "committed_at": "2026-12-25T08:17:00Z",
     "files": 4,
     "repo": "viewer12/OverseasAI.list",
     "spec": "383d5a1e6ebafb9112b24c66c2164ae3531f4823e489603cbffa0582480242a5"

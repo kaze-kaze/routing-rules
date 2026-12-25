@@ -204,3 +204,7 @@ why = "the same rules as category-web-archive, which is in news/news"
 [[pending]]
 list = "upstream/v2fly/category-cn-expat"
 why = "v2fly group list; add it to a bundle or to [[keep]]"
+
+[[pending]]
+list = "upstream/v2fly/category-captcha"
+why = "v2fly group list; add it to a bundle or to [[keep]]"
