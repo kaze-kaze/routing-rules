@@ -67,7 +67,7 @@
 
 ### cn/cn
 
-规则 111085 条；来源：chinalist（WTFPL）、dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
+规则 111023 条；来源：chinalist（WTFPL）、dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
 
 - upstream/chinalist/accelerated-domains.china
 - upstream/dler/domestic
@@ -77,7 +77,7 @@
 
 ### cn/domestic
 
-规则 8934 条；来源：custom（AGPL-3.0）、dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
+规则 8936 条；来源：custom（AGPL-3.0）、dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
 
 - upstream/dler/domestic
 - upstream/sukka/ip/domestic
@@ -177,7 +177,7 @@
 
 ### geoip/cn
 
-规则 10136 条；来源：chnroutes2（CC-BY-SA-4.0）、dler（NONE）、gaoyifan（MIT）、sukka（CC-BY-SA-2.0）
+规则 10140 条；来源：chnroutes2（CC-BY-SA-4.0）、dler（NONE）、gaoyifan（MIT）、sukka（CC-BY-SA-2.0）
 
 - upstream/chnroutes2/chnroutes
 - upstream/dler/domestic-ips
@@ -189,7 +189,7 @@
 
 ### gfw/gfw
 
-规则 4433 条；来源：gfwlist（LGPL-2.1）
+规则 4434 条；来源：gfwlist（LGPL-2.1）
 
 - upstream/gfwlist/gfwlist
 
@@ -255,7 +255,7 @@
 
 ### network/speedtest
 
-规则 3921 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
+规则 3922 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
 
 - upstream/dler/speedtest
 - upstream/sukka/domainset/speedtest
@@ -579,7 +579,7 @@
 
 | 原因 | 原料份数 |
 |---|---|
-| attribute variants of v2fly lists | 476 |
+| attribute variants of v2fly lists | 477 |
 | the author's personal lists | 6 |
 | ads and telemetry: out of scope | 14 |
 | logical rules for one setup, not the list of a service | 2 |
@@ -590,6 +590,7 @@
 ## 待归位的
 
 - upstream/v2fly/category-cn-expat：v2fly group list; add it to a bundle or to [[keep]]
+- upstream/v2fly/category-captcha：v2fly group list; add it to a bundle or to [[keep]]
 
 ## 还在 misc 里的
 

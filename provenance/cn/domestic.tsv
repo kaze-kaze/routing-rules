@@ -3444,6 +3444,7 @@ DOMAIN-SUFFIX	geekpark.net	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	geektool.top	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	geely.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	geetest.com	upstream/dler/domestic,upstream/sukka/non_ip/domestic,upstream/v2fly/geolocation-cn
+DOMAIN-SUFFIX	geevisit.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	gefund.com.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	gei6.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	geilicdn.com	upstream/sukka/non_ip/domestic,upstream/v2fly/geolocation-cn
@@ -3582,6 +3583,7 @@ DOMAIN-SUFFIX	grzq.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	gsadds.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	gsctyiptv.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	gseen.com	upstream/v2fly/geolocation-cn
+DOMAIN-SUFFIX	gsensebot.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	gsgh.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	gsjtyiptv.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	gslbdns.com	upstream/v2fly/geolocation-cn

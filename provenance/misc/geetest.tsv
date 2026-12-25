@@ -1,2 +1,4 @@
 DOMAIN	geetest.datasink.sensorsdata.cn	upstream/v2fly/geetest
 DOMAIN-SUFFIX	geetest.com	upstream/v2fly/geetest
+DOMAIN-SUFFIX	geevisit.com	upstream/v2fly/geetest
+DOMAIN-SUFFIX	gsensebot.com	upstream/v2fly/geetest

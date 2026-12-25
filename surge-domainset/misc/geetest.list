@@ -1,5 +1,7 @@
 # name: misc/geetest
 # sources: v2fly (MIT)
-# rules: 2
+# rules: 4
 geetest.datasink.sensorsdata.cn
 .geetest.com
+.geevisit.com
+.gsensebot.com

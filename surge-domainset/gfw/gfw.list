@@ -1,6 +1,6 @@
 # name: gfw/gfw
 # sources: gfwlist (LGPL-2.1)
-# rules: 4421
+# rules: 4422
 .000webhost.com
 .0rz.tw
 .1-apple.com.tw
@@ -4081,6 +4081,7 @@
 .weijingsheng.org
 .weiming.info
 .weisuo.ws
+.welib.gl
 .welt.de
 .wemigrate.org
 .wengewang.org
