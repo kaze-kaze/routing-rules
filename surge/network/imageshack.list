@@ -1,0 +1,5 @@
+# name: network/imageshack
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,imageshack.com
+DOMAIN-SUFFIX,imageshack.us

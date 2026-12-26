@@ -10,18 +10,19 @@
 | direct | 直连与局域网 | 0 | 0 | 0 | 0 | direct/direct、direct/lan |
 | geoip | IP 网段 | 7 | 7 | 0 | 0 | geoip/cn |
 | ai | AI 服务 | 30 | 5 | 25 | 0 | ai/ai、ai/ai-cn |
-| streaming | 流媒体与影音 | 150 | 44 | 106 | 0 | streaming/streaming、streaming/streaming-cn、streaming/streaming-eu、streaming/streaming-hk、streaming/streaming-jp、streaming/streaming-kr、streaming/streaming-tw、streaming/streaming-us |
-| social | 社交与通讯 | 73 | 16 | 57 | 0 | social/social、social/social-cn |
-| games | 游戏 | 84 | 19 | 64 | 1 | games/game-download、games/games、games/games-cn |
-| dev | 开发与技术 | 109 | 24 | 85 | 0 | dev/dev、dev/dev-cn |
-| companies | 大厂全家桶 | 184 | 43 | 141 | 0 | — |
-| finance | 金融与支付 | 56 | 11 | 45 | 0 | finance/bank-cn、finance/crypto、finance/finance |
-| life | 购物与生活 | 91 | 43 | 48 | 0 | life/shopping |
-| news | 新闻与资讯 | 115 | 14 | 101 | 0 | news/news、news/news-cn |
-| scholar | 学术与教育 | 57 | 15 | 42 | 0 | scholar/scholar、scholar/scholar-cn |
-| network | 网络基础设施 | 138 | 19 | 118 | 1 | network/cdn、network/cdn-cn、network/doh、network/download、network/netdisk、network/netdisk-cn、network/ntp、network/pt、network/speedtest、network/vpn |
-| adult | 成人内容 | 80 | 0 | 80 | 0 | adult/adult |
-| misc | 还没归类 | 265 | 71 | 154 | 40 | — |
+| streaming | 流媒体与影音 | 159 | 44 | 109 | 6 | streaming/streaming、streaming/streaming-cn、streaming/streaming-eu、streaming/streaming-hk、streaming/streaming-jp、streaming/streaming-kr、streaming/streaming-tw、streaming/streaming-us |
+| social | 社交与通讯 | 84 | 18 | 66 | 0 | social/social、social/social-cn |
+| games | 游戏 | 89 | 20 | 64 | 5 | games/game-download、games/games、games/games-cn |
+| dev | 开发与技术 | 121 | 27 | 93 | 1 | dev/dev、dev/dev-cn |
+| tools | 工具与效率 | 79 | 18 | 57 | 4 | — |
+| companies | 大厂全家桶 | 199 | 55 | 143 | 1 | companies/cn-expat |
+| finance | 金融与支付 | 65 | 14 | 51 | 0 | finance/bank-cn、finance/crypto、finance/finance |
+| life | 购物与生活 | 138 | 56 | 71 | 11 | life/shopping |
+| news | 新闻与资讯 | 127 | 16 | 106 | 5 | news/news、news/news-cn |
+| scholar | 学术与教育 | 68 | 18 | 48 | 2 | scholar/scholar、scholar/scholar-cn |
+| network | 网络基础设施 | 193 | 33 | 153 | 7 | network/captcha、network/cdn、network/cdn-cn、network/doh、network/download、network/netdisk、network/netdisk-cn、network/ntp、network/pt、network/speedtest、network/vpn |
+| adult | 成人内容 | 82 | 0 | 82 | 0 | adult/adult |
+| misc | 还没归类 | 0 | 0 | 0 | 0 | — |
 
 ## 每个全集由什么组成
 
@@ -32,11 +33,12 @@
 规则 6673 条；来源：dler（NONE）、v2fly（MIT）
 
 - upstream/v2fly/category-porn
-- 本大类全部国外服务，共 80 个
+- 按地区收录本大类的国外服务，共 80 个
+- 未按地区自动收录：awempire、illusion
 
 ### ai/ai
 
-规则 1493 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）、viewer12（GPL-2.0）
+规则 1493 条；来源：custom（AGPL-3.0）、dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）、viewer12（GPL-2.0）
 
 - upstream/dler/ai-suite
 - upstream/sukka/ip/ai
@@ -97,20 +99,28 @@
 
 - upstream/v2fly/tld-cn
 
+### companies/cn-expat
+
+规则 387 条；来源：v2fly（MIT）
+
+- upstream/v2fly/category-cn-expat
+
 ### dev/dev
 
 规则 772 条；来源：sukka（AGPL-3.0）、v2fly（MIT）
 
 - upstream/v2fly/category-container
 - upstream/v2fly/category-dev
-- 本大类全部国外服务，共 85 个
+- 按地区收录本大类的国外服务，共 85 个
+- 未按地区自动收录：contentful、localizejs、pastebin、sitepoint、tex、tidelift、translatewiki、twilio
 
 ### dev/dev-cn
 
 规则 155 条；来源：v2fly（MIT）
 
 - upstream/v2fly/category-dev-cn
-- 本大类全部国内服务，共 24 个
+- 按地区收录本大类的国内服务，共 24 个
+- 未按地区自动收录：agora、chinaz、discuz
 
 ### direct/direct
 
@@ -149,7 +159,8 @@
 - upstream/v2fly/category-bank-mm
 - upstream/v2fly/category-cryptocurrency
 - upstream/v2fly/category-finance
-- 本大类全部国外服务，共 45 个
+- 按地区收录本大类的国外服务，共 45 个
+- 未按地区自动收录：buymeacoffee、gofundme、liberapay、opencollective、patreon、sber
 
 ### games/game-download
 
@@ -173,7 +184,8 @@
 
 - upstream/v2fly/category-game-accelerator-cn
 - upstream/v2fly/category-games-cn
-- 本大类全部国内服务，共 19 个
+- 按地区收录本大类的国内服务，共 19 个
+- 未按地区自动收录：starworld
 
 ### geoip/cn
 
@@ -198,6 +210,12 @@
 规则 1333 条；来源：v2fly（MIT）
 
 - upstream/v2fly/category-ecommerce
+
+### network/captcha
+
+规则 55 条；来源：v2fly（MIT）
+
+- upstream/v2fly/category-captcha
 
 ### network/cdn
 
@@ -275,7 +293,8 @@
 - upstream/v2fly/category-media
 - upstream/v2fly/category-tech-media
 - upstream/v2fly/category-web-archive
-- 本大类全部国外服务，共 101 个
+- 按地区收录本大类的国外服务，共 101 个
+- 未按地区自动收录：chinapower、pugpig、tsquare、xdty、xingrz
 
 ### news/news-cn
 
@@ -284,7 +303,8 @@
 - upstream/v2fly/category-blog-cn
 - upstream/v2fly/category-media-cn
 - upstream/v2fly/category-wiki-cn
-- 本大类全部国内服务，共 14 个
+- 按地区收录本大类的国内服务，共 14 个
+- 未按地区自动收录：bjyouth、jianshu
 
 ### proxy/proxy
 
@@ -303,23 +323,25 @@
 
 ### scholar/scholar
 
-规则 683 条；来源：dler（NONE）、v2fly（MIT）
+规则 682 条；来源：dler（NONE）、v2fly（MIT）
 
 - upstream/dler/scholar
 - upstream/v2fly/category-olympiad-in-informatics
 - upstream/v2fly/category-scholar-!cn
 - upstream/v2fly/category-scholar-hk
 - upstream/v2fly/category-scholar-uk
-- 本大类全部国外服务，共 42 个
+- 按地区收录本大类的国外服务，共 42 个
+- 未按地区自动收录：betterexplained、code、codeforces、egghead、mzed、oreilly
 
 ### scholar/scholar-cn
 
-规则 329 条；来源：custom（AGPL-3.0）、v2fly（MIT）
+规则 330 条；来源：custom（AGPL-3.0）、v2fly（MIT）
 
 - upstream/v2fly/category-education-cn
 - upstream/v2fly/category-mooc-cn
 - upstream/v2fly/category-scholar-cn
-- 本大类全部国内服务，共 15 个
+- 按地区收录本大类的国内服务，共 15 个
+- 未按地区自动收录：aisiku、ihuman、jibencaozuo
 
 ### social/social
 
@@ -329,18 +351,20 @@
 - upstream/v2fly/category-forums
 - upstream/v2fly/category-social-media-!cn
 - upstream/v2fly/category-voip
-- 本大类全部国外服务，共 57 个
+- 按地区收录本大类的国外服务，共 57 个
+- 未按地区自动收录：chatango、disqus、dribbble、fandom、lavteam、miraheze、scp、steemit、wikidot
 
 ### social/social-cn
 
 规则 234 条；来源：v2fly（MIT）
 
 - upstream/v2fly/category-social-media-cn
-- 本大类全部国内服务，共 16 个
+- 按地区收录本大类的国内服务，共 16 个
+- 未按地区自动收录：b3log、kechuang
 
 ### streaming/streaming
 
-规则 1984 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
+规则 1988 条；来源：custom（AGPL-3.0）、dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
 
 - news/bbc
 - news/fox
@@ -351,12 +375,14 @@
 - upstream/v2fly/category-emby
 - upstream/v2fly/category-entertainment
 - upstream/v2fly/category-novel
-- 本大类全部国外服务，共 106 个
+- upstream/v2fly/youku@!cn
+- 按地区收录本大类的国外服务，共 108 个
+- 未按地区自动收录：ted
 - 去掉和这些清单相同的规则：upstream/v2fly/category-games-!cn
 
 ### streaming/streaming-cn
 
-规则 730 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
+规则 727 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
 
 - upstream/v2fly/category-entertainment-cn
 - 本大类全部国内服务，共 44 个
@@ -392,8 +418,10 @@
 
 ### streaming/streaming-tw
 
-规则 38 条；来源：sukka（AGPL-3.0）
+规则 40 条；来源：custom（AGPL-3.0）、sukka（AGPL-3.0）
 
+- streaming/myvideo
+- streaming/ptsplus
 - upstream/sukka/ip/stream_tw
 - upstream/sukka/non_ip/stream_tw
 
@@ -589,22 +617,299 @@
 
 ## 待归位的
 
-- upstream/v2fly/category-cn-expat：v2fly group list; add it to a bundle or to [[keep]]
-- upstream/v2fly/category-captcha：v2fly group list; add it to a bundle or to [[keep]]
+（无）
 
 ## 还在 misc 里的
 
-共 265 个：国内 71、国外 154、未定 40
+共 0 个：国内 0、国外 0、未定 0
 
-0x0 1337x 4pda 51job 8btc accuweather adblock adblockplus addtoany adguard aerogard afdian agora airwick aisiku akiko amap amplitude aparat aptoide arphic auxgroup avaxhome aviasales awempire b3log beisen betboom betterexplained bitrix bjyouth blender bmw bridgestone brightcove btdig buymeacoffee calgoncarbon capitalonline casimages cdek chatango cheetahmobile chinapower chinaso chinaz clearasil cloudconvert cloudinary code codeforces colorfulclouds comssone contentful ctexcel decryptipastore demonoid dettol dingdatech discuz disqus divar dongjiao dribbble dsn-host duckduckgo durex dyna easylist egghead enfa entermediadb esri evernote fandom faststone feedly figma filimo finish flibusta flowus focuschina fonbet fontexplorer fonts fontshop fontsinuse geetest gettyimages getui gfycat gismeteo glyphs gofundme google-registry-tld gravatar hanyi hcaptcha hdrezka hupun ihuman iina illusion imagebam imagecurl imageshack imagetwist imgbb imgur infrapedia inoreader intsig ishumei ixbt jianshu jibencaozuo jiguang jinshuju jiyukobo jushuitan jutongbao jwplayer kechuang keep kindle4rss kinopub kodik kontur lagou lavteam liberapay liepin ligastavok linakesi linguee linotype localizejs lumion lysol madshi magnit mailru maocloud mapbox meadjohnson meduza meitu miaomiaozhe mini miraheze moji monotype moonvy morisawa mortein mosmetro movefree mucinex mvideo myfonts myoffice-ru mzed narwal netcraze notion nurofen nyaa okaapps opencollective oreilly organicmaps oskelly overclockers-ru pastebin patreon petrochina pingpe pingsx piratebay pixhost polocloud polyv positive-technologies postimages pstorage pugpig qianxin quip qweather rarbg rb reabble realtype rsshub rsshub-3rd sb sber scaleflex scenesource scp servicepipe setapp sharethis sinopec sitepoint skyeng skyworth slideshare smena snapp snodehome sokolov spiceworks startpage starworld steemit strepsils suishouji sumkoo svp teambition ted tendcloud test tex tidelift tongfang translatewiki transtelecom tsquare twilio typenetwork typography uc umeng vanish vaptcha veet vokino volvo weathercn webtype whoosh wikidot wikihow windy winline wistia wiwide wjx wolai woolite wps x5 xdty xingrz youquan youzan yuanbei zendesk zeplin zhangtao zhubajie zoho
+（无）
+
+## 旧地址
+
+原来的订阅地址和 Xray 分类名可以继续用。修改配方或增减规则时请用新地址。
+
+| 旧地址 | 新地址 |
+|---|---|
+| `misc/0x0` | `network/0x0` |
+| `misc/1337x` | `network/1337x` |
+| `misc/4pda` | `news/4pda` |
+| `misc/51job` | `life/51job` |
+| `misc/8btc` | `finance/8btc` |
+| `misc/accuweather` | `tools/accuweather` |
+| `misc/adblock` | `tools/adblock` |
+| `misc/adblockplus` | `tools/adblockplus` |
+| `misc/addtoany` | `network/addtoany` |
+| `misc/adguard` | `tools/adguard` |
+| `misc/aerogard` | `life/aerogard` |
+| `misc/afdian` | `finance/afdian` |
+| `misc/agora` | `dev/agora` |
+| `misc/airwick` | `life/airwick` |
+| `misc/aisiku` | `scholar/aisiku` |
+| `misc/akiko` | `companies/akiko` |
+| `misc/amap` | `tools/amap` |
+| `misc/amplitude` | `network/amplitude` |
+| `misc/aparat` | `streaming/aparat` |
+| `misc/aptoide` | `tools/aptoide` |
+| `misc/arphic` | `tools/arphic` |
+| `misc/auxgroup` | `companies/auxgroup` |
+| `misc/avaxhome` | `network/avaxhome` |
+| `misc/aviasales` | `life/aviasales` |
+| `misc/awempire` | `adult/awempire` |
+| `misc/b3log` | `social/b3log` |
+| `misc/beisen` | `life/beisen` |
+| `misc/betboom` | `games/betboom` |
+| `misc/betterexplained` | `scholar/betterexplained` |
+| `misc/bitrix` | `tools/bitrix` |
+| `misc/bjyouth` | `news/bjyouth` |
+| `misc/blender` | `tools/blender` |
+| `misc/bmw` | `life/bmw` |
+| `misc/bridgestone` | `life/bridgestone` |
+| `misc/brightcove` | `network/brightcove` |
+| `misc/btdig` | `network/btdig` |
+| `misc/buymeacoffee` | `finance/buymeacoffee` |
+| `misc/calgoncarbon` | `life/calgoncarbon` |
+| `misc/capitalonline` | `network/capitalonline` |
+| `misc/casimages` | `network/casimages` |
+| `misc/cdek` | `life/cdek` |
+| `misc/chatango` | `social/chatango` |
+| `misc/cheetahmobile` | `companies/cheetahmobile` |
+| `misc/chinapower` | `news/chinapower` |
+| `misc/chinaso` | `tools/chinaso` |
+| `misc/chinaz` | `dev/chinaz` |
+| `misc/clearasil` | `life/clearasil` |
+| `misc/cloudconvert` | `tools/cloudconvert` |
+| `misc/cloudinary` | `network/cloudinary` |
+| `misc/code` | `scholar/code` |
+| `misc/codeforces` | `scholar/codeforces` |
+| `misc/colorfulclouds` | `tools/colorfulclouds` |
+| `misc/comssone` | `news/comssone` |
+| `misc/contentful` | `dev/contentful` |
+| `misc/ctexcel` | `companies/ctexcel` |
+| `misc/decryptipastore` | `tools/decryptipastore` |
+| `misc/demonoid` | `network/demonoid` |
+| `misc/dettol` | `life/dettol` |
+| `misc/dingdatech` | `life/dingdatech` |
+| `misc/discuz` | `dev/discuz` |
+| `misc/disqus` | `social/disqus` |
+| `misc/divar` | `life/divar` |
+| `misc/dongjiao` | `life/dongjiao` |
+| `misc/dribbble` | `social/dribbble` |
+| `misc/dsn-host` | `network/dsn-host` |
+| `misc/duckduckgo` | `tools/duckduckgo` |
+| `misc/durex` | `life/durex` |
+| `misc/dyna` | `tools/dyna` |
+| `misc/easylist` | `tools/easylist` |
+| `misc/egghead` | `scholar/egghead` |
+| `misc/enfa` | `life/enfa` |
+| `misc/entermediadb` | `tools/entermediadb` |
+| `misc/esri` | `tools/esri` |
+| `misc/evernote` | `tools/evernote` |
+| `misc/fandom` | `social/fandom` |
+| `misc/faststone` | `tools/faststone` |
+| `misc/feedly` | `tools/feedly` |
+| `misc/figma` | `tools/figma` |
+| `misc/filimo` | `streaming/filimo` |
+| `misc/finish` | `life/finish` |
+| `misc/flibusta` | `scholar/flibusta` |
+| `misc/flowus` | `tools/flowus` |
+| `misc/focuschina` | `companies/focuschina` |
+| `misc/fonbet` | `games/fonbet` |
+| `misc/fontexplorer` | `tools/fontexplorer` |
+| `misc/fonts` | `tools/fonts` |
+| `misc/fontshop` | `tools/fontshop` |
+| `misc/fontsinuse` | `tools/fontsinuse` |
+| `misc/geetest` | `network/geetest` |
+| `misc/gettyimages` | `tools/gettyimages` |
+| `misc/getui` | `network/getui` |
+| `misc/gfycat` | `network/gfycat` |
+| `misc/gismeteo` | `tools/gismeteo` |
+| `misc/glyphs` | `tools/glyphs` |
+| `misc/gofundme` | `finance/gofundme` |
+| `misc/google-registry-tld` | `network/google-registry-tld` |
+| `misc/gravatar` | `network/gravatar` |
+| `misc/hanyi` | `tools/hanyi` |
+| `misc/hcaptcha` | `network/hcaptcha` |
+| `misc/hdrezka` | `streaming/hdrezka` |
+| `misc/hupun` | `life/hupun` |
+| `misc/ihuman` | `scholar/ihuman` |
+| `misc/iina` | `tools/iina` |
+| `misc/illusion` | `adult/illusion` |
+| `misc/imagebam` | `network/imagebam` |
+| `misc/imagecurl` | `network/imagecurl` |
+| `misc/imageshack` | `network/imageshack` |
+| `misc/imagetwist` | `network/imagetwist` |
+| `misc/imgbb` | `network/imgbb` |
+| `misc/imgur` | `network/imgur` |
+| `misc/infrapedia` | `network/infrapedia` |
+| `misc/inoreader` | `tools/inoreader` |
+| `misc/intsig` | `tools/intsig` |
+| `misc/ishumei` | `network/ishumei` |
+| `misc/ixbt` | `news/ixbt` |
+| `misc/jianshu` | `news/jianshu` |
+| `misc/jibencaozuo` | `scholar/jibencaozuo` |
+| `misc/jiguang` | `network/jiguang` |
+| `misc/jinshuju` | `tools/jinshuju` |
+| `misc/jiyukobo` | `tools/jiyukobo` |
+| `misc/jushuitan` | `life/jushuitan` |
+| `misc/jutongbao` | `companies/jutongbao` |
+| `misc/jwplayer` | `network/jwplayer` |
+| `misc/kechuang` | `social/kechuang` |
+| `misc/keep` | `life/keep` |
+| `misc/kindle4rss` | `tools/kindle4rss` |
+| `misc/kinopub` | `streaming/kinopub` |
+| `misc/kodik` | `streaming/kodik` |
+| `misc/kontur` | `tools/kontur` |
+| `misc/lagou` | `life/lagou` |
+| `misc/lavteam` | `social/lavteam` |
+| `misc/liberapay` | `finance/liberapay` |
+| `misc/liepin` | `life/liepin` |
+| `misc/ligastavok` | `games/ligastavok` |
+| `misc/linakesi` | `tools/linakesi` |
+| `misc/linguee` | `tools/linguee` |
+| `misc/linotype` | `tools/linotype` |
+| `misc/localizejs` | `dev/localizejs` |
+| `misc/lumion` | `tools/lumion` |
+| `misc/lysol` | `life/lysol` |
+| `misc/madshi` | `tools/madshi` |
+| `misc/magnit` | `life/magnit` |
+| `misc/mailru` | `companies/mailru` |
+| `misc/maocloud` | `network/maocloud` |
+| `misc/mapbox` | `tools/mapbox` |
+| `misc/meadjohnson` | `life/meadjohnson` |
+| `misc/meduza` | `news/meduza` |
+| `misc/meitu` | `tools/meitu` |
+| `misc/miaomiaozhe` | `life/miaomiaozhe` |
+| `misc/mini` | `life/mini` |
+| `misc/miraheze` | `social/miraheze` |
+| `misc/moji` | `tools/moji` |
+| `misc/monotype` | `tools/monotype` |
+| `misc/moonvy` | `tools/moonvy` |
+| `misc/morisawa` | `tools/morisawa` |
+| `misc/mortein` | `life/mortein` |
+| `misc/mosmetro` | `life/mosmetro` |
+| `misc/movefree` | `life/movefree` |
+| `misc/mucinex` | `life/mucinex` |
+| `misc/mvideo` | `life/mvideo` |
+| `misc/myfonts` | `tools/myfonts` |
+| `misc/myoffice-ru` | `tools/myoffice-ru` |
+| `misc/mzed` | `scholar/mzed` |
+| `misc/narwal` | `companies/narwal` |
+| `misc/netcraze` | `network/netcraze` |
+| `misc/notion` | `tools/notion` |
+| `misc/nurofen` | `life/nurofen` |
+| `misc/nyaa` | `network/nyaa` |
+| `misc/okaapps` | `tools/okaapps` |
+| `misc/opencollective` | `finance/opencollective` |
+| `misc/oreilly` | `scholar/oreilly` |
+| `misc/organicmaps` | `tools/organicmaps` |
+| `misc/oskelly` | `life/oskelly` |
+| `misc/overclockers-ru` | `news/overclockers-ru` |
+| `misc/pastebin` | `dev/pastebin` |
+| `misc/patreon` | `finance/patreon` |
+| `misc/petrochina` | `companies/petrochina` |
+| `misc/pingpe` | `network/pingpe` |
+| `misc/pingsx` | `network/pingsx` |
+| `misc/piratebay` | `network/piratebay` |
+| `misc/pixhost` | `network/pixhost` |
+| `misc/polocloud` | `network/polocloud` |
+| `misc/polyv` | `network/polyv` |
+| `misc/positive-technologies` | `network/positive-technologies` |
+| `misc/postimages` | `network/postimages` |
+| `misc/pstorage` | `network/pstorage` |
+| `misc/pugpig` | `news/pugpig` |
+| `misc/qianxin` | `network/qianxin` |
+| `misc/quip` | `tools/quip` |
+| `misc/qweather` | `tools/qweather` |
+| `misc/rarbg` | `network/rarbg` |
+| `misc/rb` | `companies/rb` |
+| `misc/reabble` | `tools/reabble` |
+| `misc/realtype` | `tools/realtype` |
+| `misc/rsshub` | `tools/rsshub` |
+| `misc/rsshub-3rd` | `tools/rsshub-3rd` |
+| `misc/sb` | `network/sb` |
+| `misc/sber` | `finance/sber` |
+| `misc/scaleflex` | `network/scaleflex` |
+| `misc/scenesource` | `network/scenesource` |
+| `misc/scp` | `social/scp` |
+| `misc/servicepipe` | `network/servicepipe` |
+| `misc/setapp` | `tools/setapp` |
+| `misc/sharethis` | `network/sharethis` |
+| `misc/sinopec` | `companies/sinopec` |
+| `misc/sitepoint` | `dev/sitepoint` |
+| `misc/skyeng` | `scholar/skyeng` |
+| `misc/skyworth` | `companies/skyworth` |
+| `misc/slideshare` | `tools/slideshare` |
+| `misc/smena` | `life/smena` |
+| `misc/snapp` | `life/snapp` |
+| `misc/snodehome` | `network/snodehome` |
+| `misc/sokolov` | `life/sokolov` |
+| `misc/spiceworks` | `tools/spiceworks` |
+| `misc/startpage` | `tools/startpage` |
+| `misc/starworld` | `games/starworld` |
+| `misc/steemit` | `social/steemit` |
+| `misc/strepsils` | `life/strepsils` |
+| `misc/suishouji` | `finance/suishouji` |
+| `misc/sumkoo` | `companies/sumkoo` |
+| `misc/svp` | `tools/svp` |
+| `misc/teambition` | `tools/teambition` |
+| `misc/ted` | `streaming/ted` |
+| `misc/tendcloud` | `network/tendcloud` |
+| `misc/test` | `dev/test` |
+| `misc/tex` | `dev/tex` |
+| `misc/tidelift` | `dev/tidelift` |
+| `misc/tongfang` | `companies/tongfang` |
+| `misc/translatewiki` | `dev/translatewiki` |
+| `misc/transtelecom` | `network/transtelecom` |
+| `misc/tsquare` | `news/tsquare` |
+| `misc/twilio` | `dev/twilio` |
+| `misc/typenetwork` | `tools/typenetwork` |
+| `misc/typography` | `tools/typography` |
+| `misc/uc` | `tools/uc` |
+| `misc/umeng` | `network/umeng` |
+| `misc/vanish` | `life/vanish` |
+| `misc/vaptcha` | `network/vaptcha` |
+| `misc/veet` | `life/veet` |
+| `misc/vokino` | `streaming/vokino` |
+| `misc/volvo` | `life/volvo` |
+| `misc/weathercn` | `tools/weathercn` |
+| `misc/webtype` | `tools/webtype` |
+| `misc/whoosh` | `life/whoosh` |
+| `misc/wikidot` | `social/wikidot` |
+| `misc/wikihow` | `tools/wikihow` |
+| `misc/windy` | `tools/windy` |
+| `misc/winline` | `games/winline` |
+| `misc/wistia` | `network/wistia` |
+| `misc/wiwide` | `network/wiwide` |
+| `misc/wjx` | `tools/wjx` |
+| `misc/wolai` | `tools/wolai` |
+| `misc/woolite` | `life/woolite` |
+| `misc/wps` | `tools/wps` |
+| `misc/x5` | `life/x5` |
+| `misc/xdty` | `news/xdty` |
+| `misc/xingrz` | `news/xingrz` |
+| `misc/youquan` | `companies/youquan` |
+| `misc/youzan` | `life/youzan` |
+| `misc/yuanbei` | `life/yuanbei` |
+| `misc/zendesk` | `tools/zendesk` |
+| `misc/zeplin` | `tools/zeplin` |
+| `misc/zhangtao` | `network/zhangtao` |
+| `misc/zhubajie` | `life/zhubajie` |
+| `misc/zoho` | `tools/zoho` |
 
 ## 标记还没定的服务
 
 这些服务照常生成，但不进本大类的国内、国外两个全集。
 
-- games（1 个）：mihoyo
-- network（1 个）：httpdns
-- misc（40 个）：4pda aparat aviasales betboom bitrix cdek comssone ctexcel divar dsn-host filimo flibusta fonbet gismeteo hdrezka ixbt kinopub kodik kontur ligastavok magnit meduza mosmetro mvideo myoffice-ru netcraze oskelly overclockers-ru polocloud positive-technologies servicepipe skyeng smena snapp sokolov test transtelecom vokino whoosh winline
+- streaming（6 个）：aparat filimo hdrezka kinopub kodik vokino
+- games（5 个）：betboom fonbet ligastavok mihoyo winline
+- dev（1 个）：test
+- tools（4 个）：bitrix gismeteo kontur myoffice-ru
+- companies（1 个）：ctexcel
+- life（11 个）：aviasales cdek divar magnit mosmetro mvideo oskelly smena snapp sokolov whoosh
+- news（5 个）：4pda comssone ixbt meduza overclockers-ru
+- scholar（2 个）：flibusta skyeng
+- network（7 个）：dsn-host httpdns netcraze polocloud positive-technologies servicepipe transtelecom
 
 ## 没起作用的排除
 
@@ -623,9 +928,9 @@
 
 | 规则集 | 原因 | 排除行 | 这类规则还剩 |
 |---|---|---|---|
-| ai/ai | 排除了域名后缀，但规则集里还有关键字规则，名字里带着关键字的子域名仍会命中（`DOMAIN-KEYWORD`） | 29 | 10 |
-| ai/ai | 排除了域名，但规则集里还有正则规则（`DOMAIN-REGEX`） | 29 | 1 |
-| ai/ai | 排除了域名，但规则集里还有按网址匹配的正则规则（`URL-REGEX`） | 29 | 1 |
+| ai/ai | 排除了域名后缀，但规则集里还有关键字规则，名字里带着关键字的子域名仍会命中（`DOMAIN-KEYWORD`） | 34 | 10 |
+| ai/ai | 排除了域名，但规则集里还有正则规则（`DOMAIN-REGEX`） | 37 | 1 |
+| ai/ai | 排除了域名，但规则集里还有按网址匹配的正则规则（`URL-REGEX`） | 37 | 1 |
 | direct/direct | 排除了域名后缀，但规则集里还有关键字规则，名字里带着关键字的子域名仍会命中（`DOMAIN-KEYWORD`） | 1 | 9 |
 | streaming/disney | 排除了域名，但规则集里还有正则规则（`DOMAIN-REGEX`） | 1 | 1 |
 | streaming/streaming | 排除了域名后缀，但规则集里还有关键字规则，名字里带着关键字的子域名仍会命中（`DOMAIN-KEYWORD`） | 1 | 14 |

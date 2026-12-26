@@ -1,6 +1,10 @@
 # name: ai/cursor
-# sources: v2fly (MIT)
-# rules: 5
+# sources: custom (AGPL-3.0), v2fly (MIT)
+# rules: 9
+DOMAIN,accounts.spacexsi.com
+DOMAIN,agent-stores.s3.amazonaws.com
+DOMAIN,agent-stores.s3.us-east-1.amazonaws.com
+DOMAIN,cursor.blob.core.windows.net
 DOMAIN-SUFFIX,cursor-cdn.com
 DOMAIN-SUFFIX,cursor.com
 DOMAIN-SUFFIX,cursor.sh

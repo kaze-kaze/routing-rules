@@ -1,9 +1,11 @@
 # name: ai/ai
 # layer: bundle
-# sources: dler (NONE), sukka (AGPL-3.0), v2fly (MIT), viewer12 (GPL-2.0)
+# sources: custom (AGPL-3.0), dler (NONE), sukka (AGPL-3.0), v2fly (MIT), viewer12 (GPL-2.0)
 # rules: 1493
-DOMAIN,account.jetbrains.com
 DOMAIN,accounts.spacex.ai
+DOMAIN,accounts.spacexsi.com
+DOMAIN,agent-stores.s3.amazonaws.com
+DOMAIN,agent-stores.s3.us-east-1.amazonaws.com
 DOMAIN,ai-gateway.vercel.sh
 DOMAIN,ai.google.dev
 DOMAIN,aicode.clients.google.com
@@ -24,7 +26,6 @@ DOMAIN,antigravity.googleapis.com
 DOMAIN,antigravity.static.usercontent.goog
 DOMAIN,anysphere-binaries.s3.us-east-1.amazonaws.com
 DOMAIN,api.app.prod.grazie.aws.intellij.net
-DOMAIN,api.cloudflare.com
 DOMAIN,api.githubcopilot.com
 DOMAIN,api.jetbrains.ai
 DOMAIN,api.jetbrains.cloud
@@ -72,6 +73,7 @@ DOMAIN,copilot.microsoft.com
 DOMAIN,copilotprodattachments.blob.core.windows.net
 DOMAIN,cp4.cloudflare.com
 DOMAIN,csp.withgoogle.com
+DOMAIN,cursor.blob.core.windows.net
 DOMAIN,daily-cloudcode-pa.googleapis.com
 DOMAIN,daily-cloudcode-pa.sandbox.googleapis.com
 DOMAIN,default.exp-tas.com
@@ -114,7 +116,6 @@ DOMAIN,o207216.ingest.sentry.io
 DOMAIN,o207216.ingest.us.sentry.io
 DOMAIN,o33249.ingest.sentry.io
 DOMAIN,o33249.ingest.us.sentry.io
-DOMAIN,oauth.account.jetbrains.com
 DOMAIN,odc.officeapps.live.com
 DOMAIN,ogs.google.com
 DOMAIN,openai-api.arkoselabs.com
@@ -127,11 +128,16 @@ DOMAIN,openaicomproductionae4b.blob.core.windows.net
 DOMAIN,openrouter.ai
 DOMAIN,optimizationguide-pa.googleapis.com
 DOMAIN,origin-tracker.githubusercontent.com
-DOMAIN,pay.google.com
 DOMAIN,ppl-ai-file-upload.s3.amazonaws.com
 DOMAIN,pplx-res.cloudinary.com
 DOMAIN,proactivebackend-pa.googleapis.com
+DOMAIN,production-copilot-host-austriaeast.webpubsub.azure.com
+DOMAIN,production-copilot-host-centralus-02.webpubsub.azure.com
+DOMAIN,production-copilot-host-centralus.webpubsub.azure.com
+DOMAIN,production-copilot-host-eastasia.webpubsub.azure.com
 DOMAIN,production-copilot-host-westus.webpubsub.azure.com
+DOMAIN,production-copilot-host-westus3.webpubsub.azure.com
+DOMAIN,production-copilot-host.webpubsub.azure.com
 DOMAIN,production-openaicom-storage.azureedge.net
 DOMAIN,q.eu-central-1.amazonaws.com
 DOMAIN,q.us-east-1.amazonaws.com
@@ -145,7 +151,6 @@ DOMAIN,server.self-serve.windsurf.com
 DOMAIN,services.bingapis.com
 DOMAIN,setup.workos.com
 DOMAIN,specs.q.us-east-1.amazonaws.com
-DOMAIN,static.cloudflareinsights.com
 DOMAIN,streetviewpixels-pa.googleapis.com
 DOMAIN,sydney.bing.com
 DOMAIN,telemetry.aws-language-servers.us-east-1.amazonaws.com
@@ -200,7 +205,6 @@ DOMAIN-SUFFIX,assemblyai.com
 DOMAIN-SUFFIX,augment.com
 DOMAIN-SUFFIX,augment.dev
 DOMAIN-SUFFIX,augmentcode.com
-DOMAIN-SUFFIX,awswaf.com
 DOMAIN-SUFFIX,azuredatabricks.net
 DOMAIN-SUFFIX,bard.google.com
 DOMAIN-SUFFIX,bardeen.ai
@@ -372,7 +376,6 @@ DOMAIN-SUFFIX,groktpcontent.com
 DOMAIN-SUFFIX,grokusercontent.com
 DOMAIN-SUFFIX,groq.com
 DOMAIN-SUFFIX,h2o.ai
-DOMAIN-SUFFIX,hcaptcha.com
 DOMAIN-SUFFIX,hebbia.ai
 DOMAIN-SUFFIX,hebbia.com
 DOMAIN-SUFFIX,hedra.com
@@ -496,7 +499,6 @@ DOMAIN-SUFFIX,opncd.ai
 DOMAIN-SUFFIX,otter.ai
 DOMAIN-SUFFIX,oystermercury.top
 DOMAIN-SUFFIX,paddle.com
-DOMAIN-SUFFIX,payments.google.com
 DOMAIN-SUFFIX,perplexity.ai
 DOMAIN-SUFFIX,perplexity.com
 DOMAIN-SUFFIX,phind.com
@@ -517,7 +519,6 @@ DOMAIN-SUFFIX,portkey.ai
 DOMAIN-SUFFIX,pplx.ai
 DOMAIN-SUFFIX,prelude.dev
 DOMAIN-SUFFIX,proactivebackend-pa.googleapis.com
-DOMAIN-SUFFIX,px-cloud.net
 DOMAIN-SUFFIX,qdrant.tech
 DOMAIN-SUFFIX,qoder.com
 DOMAIN-SUFFIX,qodo.ai
@@ -547,7 +548,6 @@ DOMAIN-SUFFIX,sambanova.ai
 DOMAIN-SUFFIX,scrapingbee.com
 DOMAIN-SUFFIX,searchgpt.com
 DOMAIN-SUFFIX,segment.io
-DOMAIN-SUFFIX,sentry.io
 DOMAIN-SUFFIX,serpapi.com
 DOMAIN-SUFFIX,serper.dev
 DOMAIN-SUFFIX,sheerid.com

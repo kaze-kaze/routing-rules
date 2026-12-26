@@ -2,7 +2,7 @@
 
 # <a name="top"></a>🔞 成人内容
 
-文件夹 `adult/`，共 81 份规则集：[全集 1](#bundles) · [国外 80](#global)。
+文件夹 `adult/`，共 83 份规则集：[全集 1](#bundles) · [国外 82](#global)。
 
 ## <a name="bundles"></a>⭐ 全集（1）
 
@@ -12,7 +12,7 @@
 |---|---|--:|:-:|:-:|:-:|
 | `adult/adult` | 80 个服务 + 1 份上游清单 | 6,673 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/adult/adult.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/adult/adult.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/adult/adult.srs) |
 
-## <a name="global"></a>🌍 国外（80）
+## <a name="global"></a>🌍 国外（82）
 
 | 规则集 | 规则数 | Surge | Clash | sing-box | 来源 |
 |---|--:|:-:|:-:|:-:|---|
@@ -20,6 +20,7 @@
 | `adult/54647` | 4 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/adult/54647.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/adult/54647.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/adult/54647.srs) | v2fly |
 | `adult/anon-v` | 2 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/adult/anon-v.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/adult/anon-v.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/adult/anon-v.srs) | v2fly |
 | `adult/avmoo` | 3 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/adult/avmoo.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/adult/avmoo.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/adult/avmoo.srs) | v2fly |
+| `adult/awempire` | 5 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/adult/awempire.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/adult/awempire.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/adult/awempire.srs) | v2fly（未按地区收入全集） |
 | `adult/bdsmhub` | 2 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/adult/bdsmhub.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/adult/bdsmhub.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/adult/bdsmhub.srs) | v2fly |
 | `adult/bilibili2` | 4 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/adult/bilibili2.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/adult/bilibili2.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/adult/bilibili2.srs) | v2fly |
 | `adult/boboporn` | 4 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/adult/boboporn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/adult/boboporn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/adult/boboporn.srs) | v2fly |
@@ -44,6 +45,7 @@
 | `adult/heyzo` | 2 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/adult/heyzo.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/adult/heyzo.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/adult/heyzo.srs) | v2fly |
 | `adult/hooligapps` | 8 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/adult/hooligapps.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/adult/hooligapps.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/adult/hooligapps.srs) | v2fly |
 | `adult/illgames` | 2 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/adult/illgames.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/adult/illgames.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/adult/illgames.srs) | v2fly |
+| `adult/illusion` | 2 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/adult/illusion.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/adult/illusion.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/adult/illusion.srs) | v2fly（未按地区收入全集） |
 | `adult/illusion-nonofficial` | 29 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/adult/illusion-nonofficial.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/adult/illusion-nonofficial.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/adult/illusion-nonofficial.srs) | v2fly |
 | `adult/jable` | 3 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/adult/jable.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/adult/jable.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/adult/jable.srs) | v2fly |
 | `adult/japonx` | 12 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/adult/japonx.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/adult/japonx.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/adult/japonx.srs) | dler · v2fly |

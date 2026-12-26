@@ -1,0 +1,4 @@
+# name: news/4pda
+# sources: v2fly (MIT)
+# rules: 1
+DOMAIN-SUFFIX,4pda.to

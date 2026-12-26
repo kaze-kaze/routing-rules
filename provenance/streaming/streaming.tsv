@@ -324,6 +324,7 @@ DOMAIN	vudu.com	upstream/sukka/non_ip/stream
 DOMAIN	weblive-hamivideo.cdn.hinet.net	upstream/v2fly/category-entertainment,upstream/v2fly/hamivideo
 DOMAIN	weblivea-hamivideo.cdn.hinet.net	upstream/v2fly/category-entertainment,upstream/v2fly/hamivideo
 DOMAIN	webvodad-hamivideo.cdn.hinet.net	upstream/v2fly/category-entertainment,upstream/v2fly/hamivideo
+DOMAIN	wetv.qq.com	custom/add/streaming/wetv
 DOMAIN	ws.audioscrobbler.com	upstream/v2fly/category-entertainment,upstream/v2fly/lastfm
 DOMAIN	www.tubi.tv	upstream/sukka/non_ip/stream
 DOMAIN	www.tubitv.com	upstream/sukka/non_ip/stream
@@ -430,7 +431,6 @@ DOMAIN-SUFFIX	archiveofourown.com	upstream/v2fly/archiveofourown,upstream/v2fly/
 DOMAIN-SUFFIX	archiveofourown.net	upstream/v2fly/archiveofourown,upstream/v2fly/category-entertainment
 DOMAIN-SUFFIX	archiveofourown.org	upstream/v2fly/archiveofourown,upstream/v2fly/category-entertainment
 DOMAIN-SUFFIX	argo-bdp.com	upstream/v2fly/bushiroad,upstream/v2fly/category-entertainment
-DOMAIN-SUFFIX	arkoselabs.com	upstream/dler/media/max
 DOMAIN-SUFFIX	att.tv	upstream/v2fly/attwatchtv,upstream/v2fly/category-entertainment
 DOMAIN-SUFFIX	atttvnow.com	upstream/v2fly/attwatchtv,upstream/v2fly/category-entertainment
 DOMAIN-SUFFIX	attwatchtv.com	upstream/v2fly/attwatchtv,upstream/v2fly/category-entertainment
@@ -1257,6 +1257,7 @@ DOMAIN-SUFFIX	myhulu.com	upstream/v2fly/category-entertainment,upstream/v2fly/di
 DOMAIN-SUFFIX	mynavi.jp	upstream/v2fly/category-entertainment
 DOMAIN-SUFFIX	myq2.com	upstream/v2fly/fox
 DOMAIN-SUFFIX	mytvsuper.com	upstream/dler/media/mytv-super,upstream/sukka/non_ip/stream,upstream/v2fly/category-entertainment,upstream/v2fly/mytvsuper,upstream/v2fly/tvb
+DOMAIN-SUFFIX	myvideo.net.tw	custom/add/streaming/myvideo
 DOMAIN-SUFFIX	natgeomaps.com	upstream/v2fly/category-entertainment,upstream/v2fly/disney,upstream/v2fly/nationalgeographic
 DOMAIN-SUFFIX	nationalgeographic.com	upstream/v2fly/category-entertainment,upstream/v2fly/disney,upstream/v2fly/nationalgeographic
 DOMAIN-SUFFIX	nationalgeographicpartners.com	upstream/v2fly/category-entertainment,upstream/v2fly/disney,upstream/v2fly/nationalgeographic
@@ -1386,6 +1387,7 @@ DOMAIN-SUFFIX	production-public.tubi.io	upstream/sukka/non_ip/stream
 DOMAIN-SUFFIX	promodj.com	upstream/v2fly/category-entertainment
 DOMAIN-SUFFIX	pscdn.co	upstream/dler/media/spotify,upstream/sukka/non_ip/stream,upstream/v2fly/category-entertainment,upstream/v2fly/spotify
 DOMAIN-SUFFIX	psg.cdn.hgc.com.hk	upstream/sukka/non_ip/stream
+DOMAIN-SUFFIX	ptsplus.tv	custom/add/streaming/ptsplus
 DOMAIN-SUFFIX	ptzwx.com	upstream/v2fly/category-entertainment,upstream/v2fly/category-novel
 DOMAIN-SUFFIX	pv-cdn.net	upstream/v2fly/category-entertainment,upstream/v2fly/primevideo
 DOMAIN-SUFFIX	pximg.net	upstream/v2fly/category-entertainment,upstream/v2fly/pixiv
@@ -1666,6 +1668,8 @@ DOMAIN-SUFFIX	yande.re	upstream/v2fly/category-entertainment
 DOMAIN-SUFFIX	yb.uncn.jp	upstream/dler/media/hulu-japan
 DOMAIN-SUFFIX	yfsp.tv	upstream/v2fly/category-entertainment,upstream/v2fly/iyf
 DOMAIN-SUFFIX	yorozoonews.jp	upstream/v2fly/category-entertainment
+DOMAIN-SUFFIX	youku.tv	upstream/v2fly/youku@!cn
+DOMAIN-SUFFIX	youkuplay.com	upstream/v2fly/youku@!cn
 DOMAIN-SUFFIX	yourfantasybeginsnow.com	upstream/v2fly/category-entertainment,upstream/v2fly/sonypictures
 DOMAIN-SUFFIX	youtu.be	upstream/dler/media/youtube,upstream/v2fly/category-entertainment,upstream/v2fly/youtube
 DOMAIN-SUFFIX	youtube	upstream/v2fly/category-entertainment,upstream/v2fly/youtube

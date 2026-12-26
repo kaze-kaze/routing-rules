@@ -1,0 +1,7 @@
+DOMAIN	hellofontpreview.oss-cn-beijing.aliyuncs.com	upstream/v2fly/hanyi
+DOMAIN	hellowebfonts.oss-cn-beijing.aliyuncs.com	upstream/v2fly/hanyi
+DOMAIN-SUFFIX	fontstar.com.cn	upstream/v2fly/hanyi
+DOMAIN-SUFFIX	hanyi.com	upstream/v2fly/hanyi
+DOMAIN-SUFFIX	hanyi.com.cn	upstream/v2fly/hanyi
+DOMAIN-SUFFIX	hellofont.cn	upstream/v2fly/hanyi
+DOMAIN-SUFFIX	hellowebfont.com	upstream/v2fly/hanyi

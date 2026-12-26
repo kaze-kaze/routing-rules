@@ -1,0 +1,4 @@
+# name: dev/test
+# sources: v2fly (MIT)
+# rules: 1
+test.example.com

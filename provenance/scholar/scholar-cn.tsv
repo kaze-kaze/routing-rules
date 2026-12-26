@@ -177,6 +177,7 @@ DOMAIN-SUFFIX	magedu.com	upstream/v2fly/category-education-cn
 DOMAIN-SUFFIX	maimemo.com	upstream/v2fly/category-education-cn
 DOMAIN-SUFFIX	maimemostatus.com	upstream/v2fly/category-education-cn
 DOMAIN-SUFFIX	markji.com	upstream/v2fly/category-education-cn
+DOMAIN-SUFFIX	mathworks.cn	custom/add/scholar/scholar-cn
 DOMAIN-SUFFIX	mddclass.com	upstream/v2fly/category-education-cn
 DOMAIN-SUFFIX	medalink.cn	upstream/v2fly/category-scholar-cn
 DOMAIN-SUFFIX	medicexam.net	upstream/v2fly/category-scholar-cn

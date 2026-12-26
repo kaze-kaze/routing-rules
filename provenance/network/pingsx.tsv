@@ -1,0 +1,2 @@
+DOMAIN	public-us-pingsx.api.clonoth.com	upstream/v2fly/pingsx
+DOMAIN-SUFFIX	ping.sx	upstream/v2fly/pingsx

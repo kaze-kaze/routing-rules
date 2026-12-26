@@ -1,0 +1,5 @@
+# name: life/miaomiaozhe
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,miaomiaoz.com
+DOMAIN-SUFFIX,miaomiaozhe.com

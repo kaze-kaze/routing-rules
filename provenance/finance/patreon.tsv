@@ -1,0 +1,4 @@
+DOMAIN	live-patreon-marketing.pantheonsite.io	upstream/v2fly/patreon
+DOMAIN-SUFFIX	patreon.com	upstream/v2fly/patreon
+DOMAIN-SUFFIX	patreoncommunity.com	upstream/v2fly/patreon
+DOMAIN-SUFFIX	patreonusercontent.com	upstream/v2fly/patreon

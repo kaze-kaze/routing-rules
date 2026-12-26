@@ -1,6 +1,6 @@
 # name: scholar/scholar
 # sources: dler (NONE), v2fly (MIT)
-# rules: 683
+# rules: 682
 DOMAIN,angle.com.tw
 DOMAIN,beck-online.beck.de
 DOMAIN,databank.worldbank.org
@@ -401,7 +401,6 @@ DOMAIN-SUFFIX,ma1lib.org
 DOMAIN-SUFFIX,madsrevolution.net
 DOMAIN-SUFFIX,masterclass.com
 DOMAIN-SUFFIX,mathematica.com
-DOMAIN-SUFFIX,mathworks.cn
 DOMAIN-SUFFIX,mathworks.co.jp
 DOMAIN-SUFFIX,mathworks.co.kr
 DOMAIN-SUFFIX,mathworks.co.uk

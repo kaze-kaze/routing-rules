@@ -1,0 +1,7 @@
+DOMAIN	metrika.kontur.ru	upstream/v2fly/kontur
+DOMAIN	sentry.kontur.host	upstream/v2fly/kontur
+DOMAIN-SUFFIX	kontur-inc.com	upstream/v2fly/kontur
+DOMAIN-SUFFIX	kontur.host	upstream/v2fly/kontur
+DOMAIN-SUFFIX	kontur.ru	upstream/v2fly/kontur
+DOMAIN-SUFFIX	ktalk.host	upstream/v2fly/kontur
+DOMAIN-SUFFIX	ktalk.ru	upstream/v2fly/kontur

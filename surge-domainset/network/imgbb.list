@@ -1,0 +1,6 @@
+# name: network/imgbb
+# sources: v2fly (MIT)
+# rules: 3
+.ibb.co
+.imgbb.com
+.simgbb.com

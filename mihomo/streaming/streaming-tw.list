@@ -1,6 +1,6 @@
 # name: streaming/streaming-tw
-# sources: sukka (AGPL-3.0)
-# rules: 34
+# sources: custom (AGPL-3.0), sukka (AGPL-3.0)
+# rules: 36
 DOMAIN,44wilhpljf.execute-api.ap-southeast-1.amazonaws.com
 DOMAIN,4gtvfreepcvod-cds.cdn.hinet.net
 DOMAIN,ana.video.friday.tw
@@ -33,5 +33,7 @@ DOMAIN-SUFFIX,kktv.com.tw
 DOMAIN-SUFFIX,kktv.me
 DOMAIN-SUFFIX,linetv.tw
 DOMAIN-SUFFIX,mangafox.me
+DOMAIN-SUFFIX,myvideo.net.tw
+DOMAIN-SUFFIX,ptsplus.tv
 DOMAIN-SUFFIX,viblast.com
 PROCESS-NAME,com.linecorp.linetv

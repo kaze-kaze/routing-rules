@@ -1,6 +1,6 @@
 # name: scholar/scholar-cn
 # sources: custom (AGPL-3.0), v2fly (MIT)
-# rules: 329
+# rules: 330
 DOMAIN,moocs.unipus.cn
 DOMAIN,opencourse.pku.edu.cn
 DOMAIN,study.163.com
@@ -180,6 +180,7 @@ DOMAIN-SUFFIX,magedu.com
 DOMAIN-SUFFIX,maimemo.com
 DOMAIN-SUFFIX,maimemostatus.com
 DOMAIN-SUFFIX,markji.com
+DOMAIN-SUFFIX,mathworks.cn
 DOMAIN-SUFFIX,mddclass.com
 DOMAIN-SUFFIX,medalink.cn
 DOMAIN-SUFFIX,medicexam.net

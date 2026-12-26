@@ -1,5 +1,5 @@
 # name: ai/ai
-# sources: dler (NONE), sukka (AGPL-3.0), v2fly (MIT), viewer12 (GPL-2.0)
+# sources: custom (AGPL-3.0), dler (NONE), sukka (AGPL-3.0), v2fly (MIT), viewer12 (GPL-2.0)
 # rules: 855
 102.37.57.54/32
 104.211.223.134/32

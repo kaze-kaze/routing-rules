@@ -1,6 +1,7 @@
 # name: streaming/wetv
-# sources: dler (NONE)
-# rules: 3
+# sources: custom (AGPL-3.0), dler (NONE)
+# rules: 4
+DOMAIN,wetv.qq.com
 DOMAIN-SUFFIX,wetv.vip
 DOMAIN-SUFFIX,wetvinfo.com
 USER-AGENT,WeTV*

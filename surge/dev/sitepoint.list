@@ -1,0 +1,4 @@
+# name: dev/sitepoint
+# sources: v2fly (MIT)
+# rules: 1
+DOMAIN-SUFFIX,sitepoint.com

@@ -1,0 +1,5 @@
+# name: tools/spiceworks
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,spiceworks.com
+DOMAIN-SUFFIX,spiceworksstatic.com

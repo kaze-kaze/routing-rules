@@ -1,0 +1,5 @@
+# name: streaming/ted
+# sources: v2fly (MIT)
+# rules: 2
+.ted.com
+.tedcdn.com

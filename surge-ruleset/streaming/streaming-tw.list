@@ -1,5 +1,5 @@
 # name: streaming/streaming-tw
-# sources: sukka (AGPL-3.0)
+# sources: custom (AGPL-3.0), sukka (AGPL-3.0)
 # rules: 5
 PROCESS-NAME,com.linecorp.linetv
 USER-AGENT,Anime*

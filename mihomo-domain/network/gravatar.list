@@ -1,0 +1,4 @@
+# name: network/gravatar
+# sources: v2fly (MIT)
+# rules: 1
++.gravatar.com

@@ -1,4 +1,4 @@
 # name: streaming/wetv
-# sources: dler (NONE)
+# sources: custom (AGPL-3.0), dler (NONE)
 # rules: 1
 USER-AGENT,WeTV*

@@ -1,6 +1,6 @@
 # name: streaming/streaming
-# sources: dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
-# rules: 1853
+# sources: custom (AGPL-3.0), dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
+# rules: 1857
 44wilhpljf.execute-api.ap-southeast-1.amazonaws.com
 4gtvfreepcvod-cds.cdn.hinet.net
 abematv.akamaized.net
@@ -327,6 +327,7 @@ vudu.com
 weblive-hamivideo.cdn.hinet.net
 weblivea-hamivideo.cdn.hinet.net
 webvodad-hamivideo.cdn.hinet.net
+wetv.qq.com
 ws.audioscrobbler.com
 www.tubi.tv
 www.tubitv.com
@@ -433,7 +434,6 @@ yt3.googleusercontent.com
 +.archiveofourown.net
 +.archiveofourown.org
 +.argo-bdp.com
-+.arkoselabs.com
 +.att.tv
 +.atttvnow.com
 +.attwatchtv.com
@@ -1260,6 +1260,7 @@ yt3.googleusercontent.com
 +.mynavi.jp
 +.myq2.com
 +.mytvsuper.com
++.myvideo.net.tw
 +.natgeomaps.com
 +.nationalgeographic.com
 +.nationalgeographicpartners.com
@@ -1389,6 +1390,7 @@ yt3.googleusercontent.com
 +.promodj.com
 +.pscdn.co
 +.psg.cdn.hgc.com.hk
++.ptsplus.tv
 +.ptzwx.com
 +.pv-cdn.net
 +.pximg.net
@@ -1669,6 +1671,8 @@ yt3.googleusercontent.com
 +.yb.uncn.jp
 +.yfsp.tv
 +.yorozoonews.jp
++.youku.tv
++.youkuplay.com
 +.yourfantasybeginsnow.com
 +.youtu.be
 +.youtube

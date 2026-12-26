@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "main_commit": "35a410675a9e79abcdeb6c1427ddd652918e829c",
+  "main_commit": "9ab5c84a31ad12c50b850b93d299a41348f047ad",
   "sources": {
     "dler": {
       "repo": "dler-io/Rules",
@@ -64,13 +64,14 @@
     "xray": "26.11.9"
   },
   "totals": {
-    "rulesets": 3679,
-    "rules": 565094,
+    "rulesets": 3948,
+    "rules": 569296,
+    "former_addresses": 265,
     "empty": 9,
     "layers": {
       "upstream": 2193,
-      "merged": 1439,
-      "bundle": 47
+      "merged": 1706,
+      "bundle": 49
     }
   }
 }

@@ -1,0 +1,7 @@
+# name: network/geetest
+# sources: v2fly (MIT)
+# rules: 4
+geetest.datasink.sensorsdata.cn
+.geetest.com
+.geevisit.com
+.gsensebot.com

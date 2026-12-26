@@ -1,0 +1,7 @@
+# name: tools/wjx
+# sources: v2fly (MIT)
+# rules: 4
++.sojump.com
++.wjx.cn
++.wjx.com
++.wjx.top

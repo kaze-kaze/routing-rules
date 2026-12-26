@@ -1,13 +1,12 @@
 # name: streaming/hbo
 # sources: dler (NONE), v2fly (MIT)
-# rules: 77
+# rules: 76
 app-analytics-services.com
 kpck4q-launches.appsflyersdk.com
 kpck4q-skadsdkless.appsflyersdk.com
 o0137140.ingest.us.sentry.io
 out053a3bejgh7t0phqa0csou.litix.io
 sdk.iad-01.braze.com
-.arkoselabs.com
 .beforeigners.com
 .branch.io
 .brightline.tv

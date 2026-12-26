@@ -1,6 +1,6 @@
 # name: streaming/streaming-cn
 # sources: dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
-# rules: 711
+# rules: 708
 ads3-normal-hl.zijieapi.com
 ads3-normal.zijieapi.com
 ads5-normal-hl.zijieapi.com
@@ -655,7 +655,6 @@ ykimg.alicdn.com
 .wasu.cn
 .wasu.tv
 .wasumedia.cn
-.webnovel.com
 .wmbd.gamersky.com
 .woaihuoshan.com
 .wohst8.com
@@ -691,9 +690,7 @@ ykimg.alicdn.com
 .ykimg.com
 .yo9.com
 .youku.com
-.youku.tv
 .youkuhonor.com
-.youkuplay.com
 .youxibao.com
 .youxichaguan.com
 .youxiniao.com

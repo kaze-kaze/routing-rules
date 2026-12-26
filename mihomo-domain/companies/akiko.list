@@ -1,0 +1,6 @@
+# name: companies/akiko
+# sources: v2fly (MIT)
+# rules: 3
++.akikocorp.cn
++.emoriko.com
++.sukasuka.cn

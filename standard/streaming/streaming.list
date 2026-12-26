@@ -1,7 +1,7 @@
 # name: streaming/streaming
 # layer: bundle
-# sources: dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
-# rules: 1984
+# sources: custom (AGPL-3.0), dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
+# rules: 1988
 DOMAIN,44wilhpljf.execute-api.ap-southeast-1.amazonaws.com
 DOMAIN,4gtvfreepcvod-cds.cdn.hinet.net
 DOMAIN,abematv.akamaized.net
@@ -328,6 +328,7 @@ DOMAIN,vudu.com
 DOMAIN,weblive-hamivideo.cdn.hinet.net
 DOMAIN,weblivea-hamivideo.cdn.hinet.net
 DOMAIN,webvodad-hamivideo.cdn.hinet.net
+DOMAIN,wetv.qq.com
 DOMAIN,ws.audioscrobbler.com
 DOMAIN,www.tubi.tv
 DOMAIN,www.tubitv.com
@@ -434,7 +435,6 @@ DOMAIN-SUFFIX,archiveofourown.com
 DOMAIN-SUFFIX,archiveofourown.net
 DOMAIN-SUFFIX,archiveofourown.org
 DOMAIN-SUFFIX,argo-bdp.com
-DOMAIN-SUFFIX,arkoselabs.com
 DOMAIN-SUFFIX,att.tv
 DOMAIN-SUFFIX,atttvnow.com
 DOMAIN-SUFFIX,attwatchtv.com
@@ -1261,6 +1261,7 @@ DOMAIN-SUFFIX,myhulu.com
 DOMAIN-SUFFIX,mynavi.jp
 DOMAIN-SUFFIX,myq2.com
 DOMAIN-SUFFIX,mytvsuper.com
+DOMAIN-SUFFIX,myvideo.net.tw
 DOMAIN-SUFFIX,natgeomaps.com
 DOMAIN-SUFFIX,nationalgeographic.com
 DOMAIN-SUFFIX,nationalgeographicpartners.com
@@ -1390,6 +1391,7 @@ DOMAIN-SUFFIX,production-public.tubi.io
 DOMAIN-SUFFIX,promodj.com
 DOMAIN-SUFFIX,pscdn.co
 DOMAIN-SUFFIX,psg.cdn.hgc.com.hk
+DOMAIN-SUFFIX,ptsplus.tv
 DOMAIN-SUFFIX,ptzwx.com
 DOMAIN-SUFFIX,pv-cdn.net
 DOMAIN-SUFFIX,pximg.net
@@ -1670,6 +1672,8 @@ DOMAIN-SUFFIX,yande.re
 DOMAIN-SUFFIX,yb.uncn.jp
 DOMAIN-SUFFIX,yfsp.tv
 DOMAIN-SUFFIX,yorozoonews.jp
+DOMAIN-SUFFIX,youku.tv
+DOMAIN-SUFFIX,youkuplay.com
 DOMAIN-SUFFIX,yourfantasybeginsnow.com
 DOMAIN-SUFFIX,youtu.be
 DOMAIN-SUFFIX,youtube

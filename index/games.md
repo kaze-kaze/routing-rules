@@ -2,7 +2,7 @@
 
 # <a name="top"></a>🎮 游戏
 
-文件夹 `games/`，共 87 份规则集：[全集 3](#bundles) · [国外 64](#global) · [国内 19](#cn) · [还没定 1](#undecided)。
+文件夹 `games/`，共 92 份规则集：[全集 3](#bundles) · [国外 64](#global) · [国内 20](#cn) · [还没定 5](#undecided)。
 
 ## <a name="bundles"></a>⭐ 全集（3）
 
@@ -83,7 +83,7 @@
 | `games/yostar` | 9 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/games/yostar.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/games/yostar.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/games/yostar.srs) | v2fly |
 | `games/zynga` | 3 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/games/zynga.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/games/zynga.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/games/zynga.srs) | v2fly |
 
-## <a name="cn"></a>🐼 国内（19）
+## <a name="cn"></a>🐼 国内（20）
 
 | 规则集 | 规则数 | Surge | Clash | sing-box | 来源 |
 |---|--:|:-:|:-:|:-:|---|
@@ -99,6 +99,7 @@
 | `games/kurogames` | 13 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/games/kurogames.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/games/kurogames.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/games/kurogames.srs) | v2fly |
 | `games/mihoyo-cn` | 17 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/games/mihoyo-cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/games/mihoyo-cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/games/mihoyo-cn.srs) | v2fly |
 | `games/seasun` | 8 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/games/seasun.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/games/seasun.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/games/seasun.srs) | v2fly |
+| `games/starworld` | 25 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/games/starworld.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/games/starworld.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/games/starworld.srs) | v2fly（未按地区收入全集） |
 | `games/taptap` | 7 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/games/taptap.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/games/taptap.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/games/taptap.srs) | v2fly |
 | `games/tencent-games` | 87 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/games/tencent-games.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/games/tencent-games.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/games/tencent-games.srs) | v2fly |
 | `games/tiancity` | 2 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/games/tiancity.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/games/tiancity.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/games/tiancity.srs) | v2fly |
@@ -107,13 +108,17 @@
 | `games/xd` | 12 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/games/xd.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/games/xd.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/games/xd.srs) | v2fly |
 | `games/yokaverse` | 9 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/games/yokaverse.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/games/yokaverse.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/games/yokaverse.srs) | v2fly |
 
-## <a name="undecided"></a>❔ 还没定国内国外（1）
+## <a name="undecided"></a>❔ 还没定国内国外（5）
 
 还没有标成国内或国外，所以不在本大类的国内、国外两个全集里。
 
 | 规则集 | 规则数 | Surge | Clash | sing-box | 来源 |
 |---|--:|:-:|:-:|:-:|---|
+| `games/betboom` | 2 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/games/betboom.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/games/betboom.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/games/betboom.srs) | v2fly |
+| `games/fonbet` | 4 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/games/fonbet.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/games/fonbet.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/games/fonbet.srs) | v2fly |
+| `games/ligastavok` | 4 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/games/ligastavok.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/games/ligastavok.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/games/ligastavok.srs) | v2fly |
 | `games/mihoyo` | 26 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/games/mihoyo.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/games/mihoyo.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/games/mihoyo.srs) | dler · v2fly |
+| `games/winline` | 3 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/games/winline.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/games/winline.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/games/winline.srs) | v2fly |
 
 ---
 

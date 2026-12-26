@@ -1,6 +1,6 @@
 # name: scholar/scholar
 # sources: dler (NONE), v2fly (MIT)
-# rules: 683
+# rules: 682
 angle.com.tw
 beck-online.beck.de
 databank.worldbank.org
@@ -401,7 +401,6 @@ wrds-www.wharton.upenn.edu
 +.madsrevolution.net
 +.masterclass.com
 +.mathematica.com
-+.mathworks.cn
 +.mathworks.co.jp
 +.mathworks.co.kr
 +.mathworks.co.uk

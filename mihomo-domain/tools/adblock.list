@@ -1,0 +1,5 @@
+# name: tools/adblock
+# sources: v2fly (MIT)
+# rules: 2
++.adblockcdn.com
++.getadblock.com

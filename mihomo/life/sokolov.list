@@ -1,0 +1,5 @@
+# name: life/sokolov
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,sokolov.io
+DOMAIN-SUFFIX,sokolov.ru

@@ -1,0 +1,6 @@
+# name: games/winline
+# sources: v2fly (MIT)
+# rules: 3
+DOMAIN-SUFFIX,win-line.ru
+DOMAIN-SUFFIX,winline.ru
+DOMAIN-SUFFIX,winlinebet.ru

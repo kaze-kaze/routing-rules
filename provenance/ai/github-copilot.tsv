@@ -3,5 +3,11 @@ DOMAIN	copilot-telemetry-service.githubusercontent.com	upstream/v2fly/github-cop
 DOMAIN	copilot-telemetry.githubusercontent.com	upstream/v2fly/github-copilot
 DOMAIN	copilot-workspace.githubnext.com	upstream/v2fly/github-copilot
 DOMAIN	copilotprodattachments.blob.core.windows.net	upstream/v2fly/github-copilot
+DOMAIN	production-copilot-host-austriaeast.webpubsub.azure.com	custom/add/ai/github-copilot
+DOMAIN	production-copilot-host-centralus-02.webpubsub.azure.com	custom/add/ai/github-copilot
+DOMAIN	production-copilot-host-centralus.webpubsub.azure.com	custom/add/ai/github-copilot
+DOMAIN	production-copilot-host-eastasia.webpubsub.azure.com	custom/add/ai/github-copilot
 DOMAIN	production-copilot-host-westus.webpubsub.azure.com	upstream/v2fly/github-copilot
+DOMAIN	production-copilot-host-westus3.webpubsub.azure.com	custom/add/ai/github-copilot
+DOMAIN	production-copilot-host.webpubsub.azure.com	custom/add/ai/github-copilot
 DOMAIN-SUFFIX	githubcopilot.com	upstream/v2fly/github-copilot

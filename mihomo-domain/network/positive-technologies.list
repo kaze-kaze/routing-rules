@@ -1,0 +1,6 @@
+# name: network/positive-technologies
+# sources: v2fly (MIT)
+# rules: 3
++.ptcloud.ru
++.ptsecurity.com
++.standoff365.com

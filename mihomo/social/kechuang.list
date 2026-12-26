@@ -1,0 +1,5 @@
+# name: social/kechuang
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,kechuang.org
+DOMAIN-SUFFIX,kexinshe.com

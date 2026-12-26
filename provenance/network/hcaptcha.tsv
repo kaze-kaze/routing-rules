@@ -1,0 +1,3 @@
+DOMAIN-SUFFIX	botstop.com	upstream/v2fly/hcaptcha
+DOMAIN-SUFFIX	hcaptcha.com	upstream/v2fly/hcaptcha
+DOMAIN-SUFFIX	hcaptchastatus.com	upstream/v2fly/hcaptcha

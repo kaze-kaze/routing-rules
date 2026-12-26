@@ -2,7 +2,7 @@
 
 # <a name="top"></a>📚 规则总目录
 
-**3,679** 份规则集 · **565,094** 条规则 · **8** 家上游 · 每天自动同步
+**3,683** 份规则集 · **565,551** 条规则 · **8** 家上游 · 每天自动同步
 
 [怎么引用](#use) · [全集](#bundles) · [按大类找](#folders) · [上游原样](#upstream) · [其他文件](#more)
 
@@ -40,7 +40,7 @@ Clash 的三个拆分文件每份规则集都有，没有规则的也有；三�
 
 ## <a name="bundles"></a>⭐ 全集
 
-可以直接写进配置的大规则集，共 47 份。“内容”一栏是它由什么并起来的，细目见 [`taxonomy.md`](taxonomy.md)。
+可以直接写进配置的大规则集，共 49 份。“内容”一栏是它由什么并起来的，细目见 [`taxonomy.md`](taxonomy.md)。
 
 | 规则集 | 内容 | 规则数 | Surge | Clash | sing-box |
 |---|---|--:|:-:|:-:|:-:|
@@ -57,13 +57,13 @@ Clash 的三个拆分文件每份规则集都有，没有规则的也有；三�
 | 🧭 `geoip/cn` | 7 份上游清单 | 10,140 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/geoip/cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/geoip/cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/geoip/cn.srs) |
 | 🤖 `ai/ai` | 25 个服务 + 8 份上游清单 | 1,493 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/ai/ai.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/ai/ai.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/ai/ai.srs) |
 | 🤖 `ai/ai-cn` | 5 个服务 + 1 份上游清单 | 140 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/ai/ai-cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/ai/ai-cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/ai/ai-cn.srs) |
-| 🎬 `streaming/streaming` | 109 个服务 + 6 份上游清单 | 1,984 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/streaming/streaming.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/streaming/streaming.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/streaming/streaming.srs) |
-| 🎬 `streaming/streaming-cn` | 44 个服务 + 1 份上游清单 | 730 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/streaming/streaming-cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/streaming/streaming-cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/streaming/streaming-cn.srs) |
+| 🎬 `streaming/streaming` | 111 个服务 + 7 份上游清单 | 1,988 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/streaming/streaming.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/streaming/streaming.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/streaming/streaming.srs) |
+| 🎬 `streaming/streaming-cn` | 44 个服务 + 1 份上游清单 | 727 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/streaming/streaming-cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/streaming/streaming-cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/streaming/streaming-cn.srs) |
 | 🎬 `streaming/streaming-eu` | 2 份上游清单 | 10 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/streaming/streaming-eu.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/streaming/streaming-eu.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/streaming/streaming-eu.srs) |
 | 🎬 `streaming/streaming-hk` | 2 份上游清单 | 36 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/streaming/streaming-hk.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/streaming/streaming-hk.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/streaming/streaming-hk.srs) |
 | 🎬 `streaming/streaming-jp` | 2 份上游清单 | 27 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/streaming/streaming-jp.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/streaming/streaming-jp.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/streaming/streaming-jp.srs) |
 | 🎬 `streaming/streaming-kr` | 2 份上游清单 | 3 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/streaming/streaming-kr.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/streaming/streaming-kr.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/streaming/streaming-kr.srs) |
-| 🎬 `streaming/streaming-tw` | 2 份上游清单 | 38 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/streaming/streaming-tw.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/streaming/streaming-tw.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/streaming/streaming-tw.srs) |
+| 🎬 `streaming/streaming-tw` | 2 个服务 + 2 份上游清单 | 40 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/streaming/streaming-tw.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/streaming/streaming-tw.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/streaming/streaming-tw.srs) |
 | 🎬 `streaming/streaming-us` | 2 份上游清单 | 49 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/streaming/streaming-us.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/streaming/streaming-us.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/streaming/streaming-us.srs) |
 | 💬 `social/social` | 57 个服务 + 4 份上游清单 | 1,003 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/social/social.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/social/social.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/social/social.srs) |
 | 💬 `social/social-cn` | 16 个服务 + 1 份上游清单 | 234 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/social/social-cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/social/social-cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/social/social-cn.srs) |
@@ -72,14 +72,16 @@ Clash 的三个拆分文件每份规则集都有，没有规则的也有；三�
 | 🎮 `games/games-cn` | 19 个服务 + 2 份上游清单 | 384 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/games/games-cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/games/games-cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/games/games-cn.srs) |
 | 💻 `dev/dev` | 85 个服务 + 2 份上游清单 | 772 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/dev/dev.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/dev/dev.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/dev/dev.srs) |
 | 💻 `dev/dev-cn` | 24 个服务 + 1 份上游清单 | 155 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/dev/dev-cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/dev/dev-cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/dev/dev-cn.srs) |
+| 🏢 `companies/cn-expat` | 1 份上游清单 | 387 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/companies/cn-expat.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/companies/cn-expat.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/companies/cn-expat.srs) |
 | 💰 `finance/bank-cn` | 1 份上游清单 | 140 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/finance/bank-cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/finance/bank-cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/finance/bank-cn.srs) |
 | 💰 `finance/crypto` | 2 份上游清单 | 418 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/finance/crypto.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/finance/crypto.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/finance/crypto.srs) |
 | 💰 `finance/finance` | 45 个服务 + 4 份上游清单 | 1,564 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/finance/finance.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/finance/finance.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/finance/finance.srs) |
 | 🛒 `life/shopping` | 1 份上游清单 | 1,333 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/life/shopping.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/life/shopping.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/life/shopping.srs) |
 | 📰 `news/news` | 101 个服务 + 3 份上游清单 | 1,646 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/news/news.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/news/news.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/news/news.srs) |
 | 📰 `news/news-cn` | 14 个服务 + 3 份上游清单 | 506 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/news/news-cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/news/news-cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/news/news-cn.srs) |
-| 🎓 `scholar/scholar` | 42 个服务 + 5 份上游清单 | 683 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/scholar/scholar.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/scholar/scholar.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/scholar/scholar.srs) |
-| 🎓 `scholar/scholar-cn` | 15 个服务 + 3 份上游清单 + 自己加的规则 | 329 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/scholar/scholar-cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/scholar/scholar-cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/scholar/scholar-cn.srs) |
+| 🎓 `scholar/scholar` | 42 个服务 + 5 份上游清单 | 682 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/scholar/scholar.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/scholar/scholar.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/scholar/scholar.srs) |
+| 🎓 `scholar/scholar-cn` | 15 个服务 + 3 份上游清单 + 自己加的规则 | 330 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/scholar/scholar-cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/scholar/scholar-cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/scholar/scholar-cn.srs) |
+| 🌐 `network/captcha` | 1 份上游清单 | 55 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/network/captcha.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/network/captcha.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/network/captcha.srs) |
 | 🌐 `network/cdn` | 4 份上游清单 | 4,975 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/network/cdn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/network/cdn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/network/cdn.srs) |
 | 🌐 `network/cdn-cn` | 2 份上游清单 | 145 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/network/cdn-cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/network/cdn-cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/network/cdn-cn.srs) |
 | 🌐 `network/doh` | 1 份上游清单 | 127 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/network/doh.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/network/doh.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/network/doh.srs) |
@@ -104,18 +106,19 @@ Clash 的三个拆分文件每份规则集都有，没有规则的也有；三�
 | 🏠 **直连与局域网** | `direct/` | 2 | 0 | [全部 2 份 →](index/direct.md) |
 | 🧭 **IP 网段** | `geoip/` | 1 | 7 | [全部 8 份 →](index/geoip.md) |
 | 🤖 **AI 服务** | `ai/` | 2 | 30 | [全部 32 份 →](index/ai.md) |
-| 🎬 **流媒体与影音** | `streaming/` | 8 | 150 | [全部 158 份 →](index/streaming.md) |
-| 💬 **社交与通讯** | `social/` | 2 | 73 | [全部 75 份 →](index/social.md) |
-| 🎮 **游戏** | `games/` | 3 | 84 | [全部 87 份 →](index/games.md) |
-| 💻 **开发与技术** | `dev/` | 2 | 109 | [全部 111 份 →](index/dev.md) |
-| 🏢 **大厂全家桶** | `companies/` | 0 | 184 | [全部 184 份 →](index/companies.md) |
-| 💰 **金融与支付** | `finance/` | 3 | 56 | [全部 59 份 →](index/finance.md) |
-| 🛒 **购物与生活** | `life/` | 1 | 91 | [全部 92 份 →](index/life.md) |
-| 📰 **新闻与资讯** | `news/` | 2 | 115 | [全部 117 份 →](index/news.md) |
-| 🎓 **学术与教育** | `scholar/` | 2 | 57 | [全部 59 份 →](index/scholar.md) |
-| 🌐 **网络基础设施** | `network/` | 10 | 138 | [全部 148 份 →](index/network.md) |
-| 🔞 **成人内容** | `adult/` | 1 | 80 | [全部 81 份 →](index/adult.md) |
-| 🧩 **还没归类** | `misc/` | 0 | 265 | [全部 265 份 →](index/misc.md) |
+| 🎬 **流媒体与影音** | `streaming/` | 8 | 159 | [全部 167 份 →](index/streaming.md) |
+| 💬 **社交与通讯** | `social/` | 2 | 84 | [全部 86 份 →](index/social.md) |
+| 🎮 **游戏** | `games/` | 3 | 89 | [全部 92 份 →](index/games.md) |
+| 💻 **开发与技术** | `dev/` | 2 | 121 | [全部 123 份 →](index/dev.md) |
+| 🛠️ **工具与效率** | `tools/` | 0 | 79 | [全部 79 份 →](index/tools.md) |
+| 🏢 **大厂全家桶** | `companies/` | 1 | 199 | [全部 200 份 →](index/companies.md) |
+| 💰 **金融与支付** | `finance/` | 3 | 65 | [全部 68 份 →](index/finance.md) |
+| 🛒 **购物与生活** | `life/` | 1 | 138 | [全部 139 份 →](index/life.md) |
+| 📰 **新闻与资讯** | `news/` | 2 | 127 | [全部 129 份 →](index/news.md) |
+| 🎓 **学术与教育** | `scholar/` | 2 | 68 | [全部 70 份 →](index/scholar.md) |
+| 🌐 **网络基础设施** | `network/` | 11 | 193 | [全部 204 份 →](index/network.md) |
+| 🔞 **成人内容** | `adult/` | 1 | 82 | [全部 83 份 →](index/adult.md) |
+| 🧩 **还没归类** | `misc/` | 0 | 0 | [旧地址 265 个 →](index/misc.md#aliases) |
 
 ## <a name="upstream"></a>📦 上游原样
 

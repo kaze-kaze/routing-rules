@@ -1,0 +1,5 @@
+# name: tools/myoffice-ru
+# sources: v2fly (MIT)
+# rules: 2
++.myoffice.ru
++.myoffice.team

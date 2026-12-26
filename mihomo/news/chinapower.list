@@ -1,0 +1,4 @@
+# name: news/chinapower
+# sources: v2fly (MIT)
+# rules: 1
+DOMAIN,chinapower.csis.org

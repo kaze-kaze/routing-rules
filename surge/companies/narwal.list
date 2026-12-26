@@ -1,0 +1,5 @@
+# name: companies/narwal
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,narwal.com
+DOMAIN-SUFFIX,narwaltech.com

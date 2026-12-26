@@ -1,6 +1,6 @@
 # name: streaming/streaming-tw
-# sources: sukka (AGPL-3.0)
-# rules: 33
+# sources: custom (AGPL-3.0), sukka (AGPL-3.0)
+# rules: 35
 44wilhpljf.execute-api.ap-southeast-1.amazonaws.com
 4gtvfreepcvod-cds.cdn.hinet.net
 ana.video.friday.tw
@@ -33,4 +33,6 @@ www.litv.tv
 +.kktv.me
 +.linetv.tw
 +.mangafox.me
++.myvideo.net.tw
++.ptsplus.tv
 +.viblast.com

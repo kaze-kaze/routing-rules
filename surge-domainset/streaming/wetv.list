@@ -1,5 +1,6 @@
 # name: streaming/wetv
-# sources: dler (NONE)
-# rules: 2
+# sources: custom (AGPL-3.0), dler (NONE)
+# rules: 3
+wetv.qq.com
 .wetv.vip
 .wetvinfo.com

@@ -1,0 +1,6 @@
+# name: tools/slideshare
+# sources: v2fly (MIT)
+# rules: 3
++.slideshare.com
++.slideshare.net
++.slidesharecdn.com

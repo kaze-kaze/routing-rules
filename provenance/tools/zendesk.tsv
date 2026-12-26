@@ -1,0 +1,6 @@
+DOMAIN-SUFFIX	outbound.io	upstream/v2fly/zendesk
+DOMAIN-SUFFIX	zdassets.com	upstream/v2fly/zendesk
+DOMAIN-SUFFIX	zdusercontent.com	upstream/v2fly/zendesk
+DOMAIN-SUFFIX	zendesk.com	upstream/v2fly/zendesk
+DOMAIN-SUFFIX	zndsk.com	upstream/v2fly/zendesk
+DOMAIN-SUFFIX	zopim.com	upstream/v2fly/zendesk

@@ -2,6 +2,12 @@
   "version": 2,
   "rules": [
     {
+      "domain": [
+        "accounts.spacexsi.com",
+        "agent-stores.s3.amazonaws.com",
+        "agent-stores.s3.us-east-1.amazonaws.com",
+        "cursor.blob.core.windows.net"
+      ],
       "domain_suffix": [
         "cursor-cdn.com",
         "cursor.com",

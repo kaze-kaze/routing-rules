@@ -1,0 +1,7 @@
+# name: network/geetest
+# sources: v2fly (MIT)
+# rules: 4
+DOMAIN,geetest.datasink.sensorsdata.cn
+DOMAIN-SUFFIX,geetest.com
+DOMAIN-SUFFIX,geevisit.com
+DOMAIN-SUFFIX,gsensebot.com

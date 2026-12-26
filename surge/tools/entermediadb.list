@@ -1,0 +1,5 @@
+# name: tools/entermediadb
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,entermediadb.net
+DOMAIN-SUFFIX,entermediadb.org

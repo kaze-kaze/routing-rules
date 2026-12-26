@@ -1,0 +1,5 @@
+# name: tools/kindle4rss
+# layer: merged
+# sources: v2fly (MIT)
+# rules: 1
+DOMAIN-SUFFIX,kindle4rss.com

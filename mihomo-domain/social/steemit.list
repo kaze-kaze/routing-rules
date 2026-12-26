@@ -1,0 +1,4 @@
+# name: social/steemit
+# sources: v2fly (MIT)
+# rules: 1
++.steemit.com

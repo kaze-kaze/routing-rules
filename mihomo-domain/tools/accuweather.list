@@ -1,0 +1,5 @@
+# name: tools/accuweather
+# sources: v2fly (MIT)
+# rules: 2
++.accuweather.com
++.awxcdn.com

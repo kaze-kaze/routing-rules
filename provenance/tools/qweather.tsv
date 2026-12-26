@@ -1,0 +1,5 @@
+DOMAIN-SUFFIX	hecdn.net	upstream/v2fly/qweather
+DOMAIN-SUFFIX	heweather.net	upstream/v2fly/qweather
+DOMAIN-SUFFIX	qweather.com	upstream/v2fly/qweather
+DOMAIN-SUFFIX	qweather.net	upstream/v2fly/qweather
+DOMAIN-SUFFIX	qweatherapi.com	upstream/v2fly/qweather

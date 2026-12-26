@@ -1,0 +1,4 @@
+DOMAIN-SUFFIX	disq.us	upstream/v2fly/disqus
+DOMAIN-SUFFIX	disqus.com	upstream/v2fly/disqus
+DOMAIN-SUFFIX	disquscdn.com	upstream/v2fly/disqus
+DOMAIN-SUFFIX	disqusservice.com	upstream/v2fly/disqus

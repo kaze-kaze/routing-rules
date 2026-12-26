@@ -1,0 +1,4 @@
+# name: tools/wikihow
+# sources: v2fly (MIT)
+# rules: 1
++.wikihow.com

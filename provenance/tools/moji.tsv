@@ -1,0 +1,7 @@
+DOMAIN-SUFFIX	ad.api.moji.com	upstream/v2fly/moji
+DOMAIN-SUFFIX	airnut.com	upstream/v2fly/moji
+DOMAIN-SUFFIX	moji.com	upstream/v2fly/moji
+DOMAIN-SUFFIX	moji001.com	upstream/v2fly/moji
+DOMAIN-SUFFIX	moji002.com	upstream/v2fly/moji
+DOMAIN-SUFFIX	mojicdn.com	upstream/v2fly/moji
+DOMAIN-SUFFIX	mojichina.com	upstream/v2fly/moji

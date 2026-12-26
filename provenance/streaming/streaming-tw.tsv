@@ -30,6 +30,8 @@ DOMAIN-SUFFIX	kktv.com.tw	upstream/sukka/non_ip/stream_tw
 DOMAIN-SUFFIX	kktv.me	upstream/sukka/non_ip/stream_tw
 DOMAIN-SUFFIX	linetv.tw	upstream/sukka/non_ip/stream_tw
 DOMAIN-SUFFIX	mangafox.me	upstream/sukka/non_ip/stream_tw
+DOMAIN-SUFFIX	myvideo.net.tw	custom/add/streaming/myvideo
+DOMAIN-SUFFIX	ptsplus.tv	custom/add/streaming/ptsplus
 DOMAIN-SUFFIX	viblast.com	upstream/sukka/non_ip/stream_tw
 PROCESS-NAME	com.linecorp.linetv	upstream/sukka/non_ip/stream_tw
 USER-AGENT	Anime*	upstream/sukka/non_ip/stream_tw

@@ -1,0 +1,4 @@
+# name: network/pixhost
+# sources: v2fly (MIT)
+# rules: 1
++.pixhost.to

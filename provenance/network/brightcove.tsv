@@ -1,0 +1,14 @@
+DOMAIN	bcovlive-a.akamaihd.net	upstream/v2fly/brightcove
+DOMAIN	bcsecure01-a.akamaihd.net	upstream/v2fly/brightcove
+DOMAIN	brightcove.imgix.net	upstream/v2fly/brightcove
+DOMAIN-SUFFIX	bcove.video	upstream/v2fly/brightcove
+DOMAIN-SUFFIX	bcovlive.io	upstream/v2fly/brightcove
+DOMAIN-SUFFIX	bcvp0rtal.com	upstream/v2fly/brightcove
+DOMAIN-SUFFIX	boltdns.net	upstream/v2fly/brightcove
+DOMAIN-SUFFIX	brightcove.com	upstream/v2fly/brightcove
+DOMAIN-SUFFIX	brightcove.net	upstream/v2fly/brightcove
+DOMAIN-SUFFIX	brightcove.services	upstream/v2fly/brightcove
+DOMAIN-SUFFIX	brightcovecdn.com	upstream/v2fly/brightcove
+DOMAIN-SUFFIX	videojs.com	upstream/v2fly/brightcove
+DOMAIN-SUFFIX	zencdn.net	upstream/v2fly/brightcove
+DOMAIN-SUFFIX	zencoder.com	upstream/v2fly/brightcove

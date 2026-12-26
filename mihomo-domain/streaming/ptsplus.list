@@ -1,0 +1,4 @@
+# name: streaming/ptsplus
+# sources: custom (AGPL-3.0)
+# rules: 1
++.ptsplus.tv

@@ -652,7 +652,6 @@ DOMAIN-SUFFIX	vsread.com	upstream/v2fly/category-entertainment-cn
 DOMAIN-SUFFIX	wasu.cn	upstream/v2fly/category-entertainment-cn,upstream/v2fly/wasu
 DOMAIN-SUFFIX	wasu.tv	upstream/v2fly/category-entertainment-cn,upstream/v2fly/wasu
 DOMAIN-SUFFIX	wasumedia.cn	upstream/v2fly/category-entertainment-cn,upstream/v2fly/wasu
-DOMAIN-SUFFIX	webnovel.com	upstream/v2fly/yuewen
 DOMAIN-SUFFIX	wmbd.gamersky.com	upstream/v2fly/category-entertainment-cn,upstream/v2fly/gamersky
 DOMAIN-SUFFIX	woaihuoshan.com	upstream/v2fly/category-entertainment-cn,upstream/v2fly/douyin
 DOMAIN-SUFFIX	wohst8.com	upstream/v2fly/category-entertainment-cn,upstream/v2fly/douyin
@@ -688,9 +687,7 @@ DOMAIN-SUFFIX	ykad-data.youku.com	upstream/v2fly/category-entertainment-cn,upstr
 DOMAIN-SUFFIX	ykimg.com	upstream/dler/media/youku,upstream/v2fly/category-entertainment-cn,upstream/v2fly/youku
 DOMAIN-SUFFIX	yo9.com	upstream/v2fly/bilibili,upstream/v2fly/category-entertainment-cn
 DOMAIN-SUFFIX	youku.com	upstream/dler/media/youku,upstream/v2fly/category-entertainment-cn,upstream/v2fly/youku
-DOMAIN-SUFFIX	youku.tv	upstream/v2fly/youku
 DOMAIN-SUFFIX	youkuhonor.com	upstream/v2fly/category-entertainment-cn,upstream/v2fly/youku
-DOMAIN-SUFFIX	youkuplay.com	upstream/v2fly/youku
 DOMAIN-SUFFIX	youxibao.com	upstream/v2fly/category-entertainment-cn
 DOMAIN-SUFFIX	youxichaguan.com	upstream/v2fly/category-entertainment-cn
 DOMAIN-SUFFIX	youxiniao.com	upstream/v2fly/category-entertainment-cn
