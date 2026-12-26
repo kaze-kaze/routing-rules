@@ -112,6 +112,14 @@ class VerifyRunTest(unittest.TestCase):
     def test_healthy_programs_report_nothing(self):
         self.assertEqual(self.run_verify(), [])
 
+    def test_a_former_name_must_not_reuse_the_current_xray_tag(self):
+        catalog_file = self.dist / "catalog.json"
+        catalog = json.loads(catalog_file.read_text())
+        original = next(item for item in catalog["rulesets"] if item["name"] == "misc/all")
+        catalog["rulesets"].append(dict(original, name="misc/old", alias_of="misc/all"))
+        catalog_file.write_text(json.dumps(catalog))
+        self.assertIn("misc/old: inconsistent former Xray site address for misc/all", self.run_verify())
+
     def test_xray_error_or_warning_lines_fail_even_with_configuration_ok(self):
         for level in ("[Error]", "[Warning]"):
             with self.subTest(level=level):

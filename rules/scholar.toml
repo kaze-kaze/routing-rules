@@ -288,3 +288,67 @@ sources = ["upstream/v2fly/zuoyebang"]
 [service.wikimedia]
 region = "global"
 sources = ["upstream/v2fly/wikimedia"]
+
+[service.aisiku]
+region = "cn"
+sources = ["upstream/v2fly/aisiku"]
+formerly = ["misc/aisiku"]
+auto_bundle = false
+
+[service.betterexplained]
+region = "global"
+sources = ["upstream/v2fly/betterexplained"]
+formerly = ["misc/betterexplained"]
+auto_bundle = false
+
+[service.code]
+region = "global"
+sources = ["upstream/v2fly/code"]
+formerly = ["misc/code"]
+auto_bundle = false
+
+[service.codeforces]
+region = "global"
+sources = ["upstream/v2fly/codeforces"]
+formerly = ["misc/codeforces"]
+auto_bundle = false
+
+[service.egghead]
+region = "global"
+sources = ["upstream/v2fly/egghead"]
+formerly = ["misc/egghead"]
+auto_bundle = false
+
+[service.flibusta]
+region = "none"
+sources = ["upstream/v2fly/flibusta"]
+formerly = ["misc/flibusta"]
+
+[service.ihuman]
+region = "cn"
+sources = ["upstream/v2fly/ihuman"]
+formerly = ["misc/ihuman"]
+auto_bundle = false
+
+[service.jibencaozuo]
+region = "cn"
+sources = ["upstream/v2fly/jibencaozuo"]
+formerly = ["misc/jibencaozuo"]
+auto_bundle = false
+
+[service.mzed]
+region = "global"
+sources = ["upstream/v2fly/mzed"]
+formerly = ["misc/mzed"]
+auto_bundle = false
+
+[service.oreilly]
+region = "global"
+sources = ["upstream/v2fly/oreilly"]
+formerly = ["misc/oreilly"]
+auto_bundle = false
+
+[service.skyeng]
+region = "none"
+sources = ["upstream/v2fly/skyeng"]
+formerly = ["misc/skyeng"]

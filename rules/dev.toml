@@ -470,3 +470,74 @@ sources = ["upstream/v2fly/wix"]
 [service.wordpress]
 region = "global"
 sources = ["upstream/v2fly/wordpress"]
+
+[service.agora]
+region = "cn"
+sources = ["upstream/v2fly/agora"]
+formerly = ["misc/agora"]
+auto_bundle = false
+
+[service.chinaz]
+region = "cn"
+sources = ["upstream/v2fly/chinaz"]
+formerly = ["misc/chinaz"]
+auto_bundle = false
+
+[service.contentful]
+region = "global"
+sources = ["upstream/v2fly/contentful"]
+formerly = ["misc/contentful"]
+auto_bundle = false
+
+[service.discuz]
+region = "cn"
+sources = ["upstream/v2fly/discuz"]
+formerly = ["misc/discuz"]
+auto_bundle = false
+
+[service.localizejs]
+region = "global"
+sources = ["upstream/v2fly/localizejs"]
+formerly = ["misc/localizejs"]
+auto_bundle = false
+
+[service.pastebin]
+region = "global"
+sources = ["upstream/v2fly/pastebin"]
+formerly = ["misc/pastebin"]
+auto_bundle = false
+
+[service.sitepoint]
+region = "global"
+sources = ["upstream/v2fly/sitepoint"]
+formerly = ["misc/sitepoint"]
+auto_bundle = false
+
+[service.test]
+region = "none"
+sources = ["upstream/v2fly/test"]
+formerly = ["misc/test"]
+
+[service.tex]
+region = "global"
+sources = ["upstream/v2fly/tex"]
+formerly = ["misc/tex"]
+auto_bundle = false
+
+[service.tidelift]
+region = "global"
+sources = ["upstream/v2fly/tidelift"]
+formerly = ["misc/tidelift"]
+auto_bundle = false
+
+[service.translatewiki]
+region = "global"
+sources = ["upstream/v2fly/translatewiki"]
+formerly = ["misc/translatewiki"]
+auto_bundle = false
+
+[service.twilio]
+region = "global"
+sources = ["upstream/v2fly/twilio"]
+formerly = ["misc/twilio"]
+auto_bundle = false

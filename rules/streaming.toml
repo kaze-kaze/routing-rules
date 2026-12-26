@@ -9,6 +9,7 @@ title = "流媒体与影音"
 v2fly = [
     "category-entertainment",
     "category-entertainment-cn",
+    "category-media-ir",
     "category-emby",
     "category-acg",
     "category-novel",
@@ -28,6 +29,7 @@ members = [
     "upstream/v2fly/category-acg",
     "upstream/v2fly/category-novel",
     "upstream/v2fly/category-emby",
+    "upstream/v2fly/youku@!cn",
     "upstream/sukka/non_ip/stream",
     "upstream/sukka/ip/stream",
     "news/bbc",
@@ -52,7 +54,12 @@ members = ["upstream/sukka/non_ip/stream_us", "upstream/sukka/ip/stream_us"]
 members = ["upstream/sukka/non_ip/stream_hk", "upstream/sukka/ip/stream_hk"]
 
 [bundle.streaming-tw]
-members = ["upstream/sukka/non_ip/stream_tw", "upstream/sukka/ip/stream_tw"]
+members = [
+    "upstream/sukka/non_ip/stream_tw",
+    "upstream/sukka/ip/stream_tw",
+    "streaming/myvideo",
+    "streaming/ptsplus",
+]
 
 [bundle.streaming-jp]
 members = ["upstream/sukka/non_ip/stream_jp", "upstream/sukka/ip/stream_jp"]
@@ -78,6 +85,14 @@ region = "global"
 sources = ["upstream/dler/media/wetv"]
 
 # Services v2fly has no list for.
+[service.myvideo]
+region = "global"
+sources = []
+
+[service.ptsplus]
+region = "global"
+sources = []
+
 [service.netease-music]
 region = "cn"
 sources = [
@@ -672,3 +687,39 @@ sources = ["upstream/v2fly/yy"]
 [service.zeetv]
 region = "global"
 sources = ["upstream/v2fly/zeetv"]
+
+[service.aparat]
+region = "none"
+sources = ["upstream/v2fly/aparat"]
+formerly = ["misc/aparat"]
+
+[service.filimo]
+region = "none"
+sources = ["upstream/v2fly/filimo"]
+formerly = ["misc/filimo"]
+
+[service.hdrezka]
+region = "none"
+sources = ["upstream/v2fly/hdrezka"]
+formerly = ["misc/hdrezka"]
+
+[service.kinopub]
+region = "none"
+sources = ["upstream/v2fly/kinopub"]
+formerly = ["misc/kinopub"]
+
+[service.kodik]
+region = "none"
+sources = ["upstream/v2fly/kodik"]
+formerly = ["misc/kodik"]
+
+[service.ted]
+region = "global"
+sources = ["upstream/v2fly/ted"]
+formerly = ["misc/ted"]
+auto_bundle = false
+
+[service.vokino]
+region = "none"
+sources = ["upstream/v2fly/vokino"]
+formerly = ["misc/vokino"]

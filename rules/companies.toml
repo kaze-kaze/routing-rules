@@ -1,4 +1,4 @@
-# Big companies with everything they run. There is no bundle here: a company is used on its own.
+# One service per company. No bundle selects all companies.
 
 [folder]
 title = "大厂全家桶"
@@ -54,6 +54,13 @@ names = [
     "chinatower",
     "x",
 ]
+
+# Chinese companies' overseas offerings, including cloud infrastructure.
+# This is a separate reference list, not a blanket proxy or direct policy.
+[bundle.cn-expat]
+members = ["upstream/v2fly/category-cn-expat"]
+match = ["www.alibabacloud.com", "www.tiktok.com"]
+no_match = ["www.aliyun.com", "www.taobao.com"]
 
 # Microsoft download domains that are served from inside China.
 [service.microsoft-cdn]
@@ -795,3 +802,78 @@ sources = ["upstream/v2fly/x"]
 [service.mrbeast]
 region = "global"
 sources = ["upstream/v2fly/mrbeast"]
+
+[service.akiko]
+region = "cn"
+sources = ["upstream/v2fly/akiko"]
+formerly = ["misc/akiko"]
+
+[service.auxgroup]
+region = "cn"
+sources = ["upstream/v2fly/auxgroup"]
+formerly = ["misc/auxgroup"]
+
+[service.cheetahmobile]
+region = "cn"
+sources = ["upstream/v2fly/cheetahmobile"]
+formerly = ["misc/cheetahmobile"]
+
+[service.ctexcel]
+region = "none"
+sources = ["upstream/v2fly/ctexcel"]
+formerly = ["misc/ctexcel"]
+
+[service.focuschina]
+region = "cn"
+sources = ["upstream/v2fly/focuschina"]
+formerly = ["misc/focuschina"]
+
+[service.jutongbao]
+region = "cn"
+sources = ["upstream/v2fly/jutongbao"]
+formerly = ["misc/jutongbao"]
+
+[service.mailru]
+region = "global"
+sources = ["upstream/v2fly/mailru"]
+formerly = ["misc/mailru"]
+
+[service.narwal]
+region = "cn"
+sources = ["upstream/v2fly/narwal"]
+formerly = ["misc/narwal"]
+
+[service.petrochina]
+region = "cn"
+sources = ["upstream/v2fly/petrochina"]
+formerly = ["misc/petrochina"]
+
+[service.rb]
+region = "global"
+sources = ["upstream/v2fly/rb"]
+formerly = ["misc/rb"]
+
+[service.sinopec]
+region = "cn"
+sources = ["upstream/v2fly/sinopec"]
+formerly = ["misc/sinopec"]
+
+[service.skyworth]
+region = "cn"
+sources = ["upstream/v2fly/skyworth"]
+formerly = ["misc/skyworth"]
+
+[service.sumkoo]
+region = "cn"
+sources = ["upstream/v2fly/sumkoo"]
+formerly = ["misc/sumkoo"]
+
+[service.tongfang]
+region = "cn"
+sources = ["upstream/v2fly/tongfang"]
+formerly = ["misc/tongfang"]
+
+[service.youquan]
+region = "cn"
+sources = ["upstream/v2fly/youquan"]
+formerly = ["misc/youquan"]

@@ -366,6 +366,29 @@ class ContentTest(unittest.TestCase):
         new, new_rules = build_of({**PUBLISHED_RULES, **changes})
         return compare(old, new, baseline_rules=old_rules, current_rules=new_rules, **kwargs)
 
+    def test_former_name_is_checked_for_loss_and_content_but_the_same_change_is_reported_once(self):
+        data = catalog({"misc/mix": 1, "tools/mix": 1})
+        data["rulesets"][0]["alias_of"] = "tools/mix"
+        data["report"]["upstream_folders"] = {"upstream/v/mix": ["tools", "dev"]}
+        snap = read_snapshot(data, manifest({}))
+        self.assertEqual(snap.upstream_folders["upstream/v/mix"], ("tools", "dev"))
+
+        def old(name):
+            return frozenset(["DOMAIN,old.example"])
+
+        def current(name):
+            return frozenset(["DOMAIN-SUFFIX,zip"])
+
+        result = compare(snap, snap, baseline_rules=old, current_rules=current)
+        self.assertEqual([change.name for change in result.changed], ["tools/mix"])
+        self.assertEqual(result.wide[0].names, ("tools/mix",))
+        self.assertFalse(result.passes)
+        without = snapshot({"tools/mix": 1})
+        self.assertEqual(compare(snap, without).removed, ("misc/mix",))
+        with self.assertRaisesRegex(SyncError, "former address misc/mix differs"):
+            compare(snap, snap, baseline_rules=old,
+                    current_rules=lambda name: old(name) if name.startswith("misc/") else current(name))
+
     def test_the_same_rules_pass_and_nothing_is_listed(self):
         result = self.compare({})
         self.assertTrue(result.contents)
@@ -789,6 +812,41 @@ class SyncCheckCommandTest(unittest.TestCase):
 
     def test_the_exit_codes_do_not_collide_with_those_of_a_failure(self):
         self.assertEqual((PASS, ABNORMAL), (0, 3))
+
+    def test_domain_regression_holds_a_sync_while_existing_pending_lists_stay_visible(self):
+        from tests.test_routing import profile
+        checks = self.root / "checks"
+        checks.mkdir()
+        (checks / "recommended.json").write_text(json.dumps(profile()))
+        with (self.root / "rules/upstream.toml").open("a") as out:
+            out.write('\n[[pending]]\nlist = "upstream/a/small"\nwhy = "not placed"\nsince = 2026-01-03\n')
+        rules = {"upstream/a/small": ["DOMAIN,old.example"],
+                 "upstream/v2fly/category-ads-all": ["DOMAIN,ad.example"],
+                 "ai/ai": ["DOMAIN,api.openai.com"], "direct/direct": ["DOMAIN-SUFFIX,example.cn"],
+                 "streaming/netflix": ["DOMAIN-SUFFIX,netflix.com"]}
+        self.put_rules("baseline", rules)
+        self.put_rules("dist", {**rules, "direct/direct": [*rules["direct/direct"], "DOMAIN,api.openai.com"]})
+        code, out, err = self.run_check()
+        self.assertEqual(code, ABNORMAL, err)
+        self.assertIn("api.openai.com", out)
+        report = (self.root / "report.md").read_text()
+        self.assertIn("关键域名回归 1 项", report)
+        self.assertIn("`upstream/a/small`（2026-01-03 首次发现", report)
+        self.assertIn("不自动发布", report)
+        self.assertEqual(self.run_check("--routes", "missing.json")[0], 1)
+
+    def test_a_missing_profile_ruleset_still_opens_the_normal_review_path(self):
+        from tests.test_routing import profile
+        (self.root / "profile.json").write_text(json.dumps(profile()))
+        published = {"upstream/v2fly/category-ads-all": ["DOMAIN,ad.example"],
+                     "ai/ai": ["DOMAIN,api.openai.com"], "direct/direct": ["DOMAIN-SUFFIX,example.cn"],
+                     "streaming/netflix": ["DOMAIN-SUFFIX,netflix.com"]}
+        self.put_rules("baseline", published)
+        self.put_rules("dist", {key: value for key, value in published.items() if not key.startswith("upstream/")})
+        code, out, err = self.run_check("--routes", "profile.json")
+        self.assertEqual(code, ABNORMAL, err)
+        self.assertIn("category-ads-all", out)
+        self.assertIn("缺少规则集", (self.root / "report.md").read_text())
 
     def test_a_build_like_the_published_one_passes_and_the_report_is_written(self):
         self.put("baseline", BASE)

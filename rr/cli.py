@@ -9,15 +9,21 @@ import os
 import sys
 import urllib.request
 from collections.abc import Sequence
+from dataclasses import replace
+from datetime import UTC, datetime
 from pathlib import Path
 
 from rr.build import build
-from rr.draft import draft, load_graphs, write_draft
+from rr.custom import load_custom
+from rr.draft import draft, load_graphs, upstream_folders, write_draft
 from rr.fetch import FetchError, update_source
+from rr.layers import build_layers
 from rr.model import ParseError
 from rr.publish import PublishError, package_state, publish
 from rr.rawlayer import BuildError, build_raw_layer
 from rr.recipes import load_recipes
+from rr.review import review
+from rr.routing import DEFAULT_PROFILE, check_profile, compare_routes
 from rr.sources import dump_lock, load_lock, load_sources
 from rr.sync import (ABNORMAL, OUTCOMES, PASS, STAGES, Limits, SyncError, commit_message, compare, load_snapshot,
                      lock_changes, own_requests, publish_state, push_outcome, render_report, review_note,
@@ -69,7 +75,9 @@ def _cmd_build(args: argparse.Namespace) -> int:
         extra = {"compile_srs": functools.partial(compile_srs, tools.sing_box),
                  "tool_versions": tools.versions}
     catalog = build(root, Path(args.out), main_commit=args.main_commit, **extra)
-    print(f"built {len(catalog['rulesets'])} rulesets ({len(catalog['empty'])} empty) -> {args.out}")
+    former = sum(1 for entry in catalog["rulesets"] if entry.get("alias_of"))
+    copies = f", {former} former addresses" if former else ""
+    print(f"built {len(catalog['rulesets']) - former} rulesets ({len(catalog['empty'])} empty{copies}) -> {args.out}")
     leaks = catalog["report"]["leaks"]
     if leaks:
         # An exclusion list only governs its own rule set: say so where nobody can miss it.
@@ -83,19 +91,45 @@ def _cmd_build(args: argparse.Namespace) -> int:
 
 
 def _cmd_draft(args: argparse.Namespace) -> int:
+    if args.routes and not args.review:
+        raise ValueError("draft --routes requires --review FILE")
     root = Path.cwd()
     sources = load_sources(root / "sources.toml")
     raw = build_raw_layer(sources, root / "upstream")
     # An alias may name a service this very run is about to create.
     recipes = load_recipes(root / "rules", check_aliases=False)
-    result = draft(recipes, raw, load_graphs(sources, root / "upstream"))
+    graphs = load_graphs(sources, root / "upstream")
+    today = datetime.now(UTC).date()
+    result = draft(recipes, raw, graphs, today=today)
     for action in result.actions:
         print(action)
     print(f"draft: {len(result.actions)} change(s)")
-    if args.check:
-        return 1 if result.actions else 0
-    write_draft(root / "rules", result)
-    return 0
+    if not args.check:
+        write_draft(root / "rules", result)
+    code = 1 if args.check and result.actions else 0
+    if args.review:
+        if not args.check and result.actions:
+            recipes = load_recipes(root / "rules")
+        lines = review(recipes, upstream_folders(recipes, graphs), today=today, empty=frozenset(raw.empty))
+        if args.routes and not code:
+            # An unchanged snapshot needs only the in-memory layers. Do not
+            # write a complete build or download binaries for the daily check.
+            licenses = {source.id: source.license for source in sources}
+            layers = build_layers(raw, recipes, load_custom(root / "custom"), licenses)
+            sets = {rs.name: rs for rs in raw.rulesets}
+            sets.update((item.ruleset.name, item.ruleset) for item in layers.built)
+
+            def read(name: str) -> frozenset[str]:
+                return frozenset(str(rule) for rule in sets[name].rules)
+
+            routes = compare_routes(Path(args.routes), None, read, after_names=sets.keys())
+            lines.extend(["", *routes.lines])
+            if routes.problems:
+                code = ABNORMAL
+        report = Path(args.review)
+        report.parent.mkdir(parents=True, exist_ok=True)
+        report.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return code
 
 
 def _cmd_verify(args: argparse.Namespace) -> int:
@@ -125,6 +159,12 @@ def _cmd_package_state(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_check_profile(args: argparse.Namespace) -> int:
+    check_profile(Path(args.reference))
+    print("profile: ordered rules and Netflix domains match")
+    return 0
+
+
 def _cmd_sync_check(args: argparse.Namespace) -> int:
     out = Path(args.out)
     current = load_snapshot(out)
@@ -143,10 +183,21 @@ def _cmd_sync_check(args: argparse.Namespace) -> int:
     if baseline_rules is not None and current_rules is None:
         raise SyncError(f"{out} has no standard files to compare with those of the baseline; "
                         "run `python3 -m rr build` first")
-    pending = load_recipes(Path.cwd() / "rules").pending
-    result = compare(baseline, current, pending=pending, baseline_rules=baseline_rules, current_rules=current_rules,
+    recipes = load_recipes(Path.cwd() / "rules")
+    result = compare(baseline, current, pending=recipes.pending, baseline_rules=baseline_rules, current_rules=current_rules,
                      limits=Limits(max_drop=args.max_drop, max_growth=args.max_growth, min_change=args.min_change))
-    report = render_report(result)
+    extra = review(recipes, current.upstream_folders or {}, today=datetime.now(UTC).date(), empty=current.empty,
+                   previous=baseline.upstream_folders if baseline else None,
+                   known=frozenset(baseline.totals) | baseline.empty if baseline else None)
+    profile = Path(args.routes) if args.routes else DEFAULT_PROFILE
+    if args.routes or profile.is_file():
+        if current_rules is None:
+            raise SyncError(f"{out}: checking domain routes requires the current standard files")
+        routes = compare_routes(profile, baseline_rules, current_rules,
+                                before_names=baseline.totals if baseline else None, after_names=current.totals)
+        extra.extend(["", *routes.lines])
+        result = replace(result, problems=(*result.problems, *routes.problems))
+    report = render_report(result, extra=extra)
     if args.report:
         Path(args.report).parent.mkdir(parents=True, exist_ok=True)
         Path(args.report).write_text(report, encoding="utf-8")
@@ -250,7 +301,9 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     draft_cmd = commands.add_parser("draft", help="place upstream lists no recipe mentions yet (appends to rules/)")
     draft_cmd.add_argument("--check", action="store_true",
-                           help="write nothing; exit with 1 when there is something to place")
+                           help="leave recipes alone; exit with 1 when there is something to place")
+    draft_cmd.add_argument("--review", metavar="FILE", help="write the current classification review as Markdown")
+    draft_cmd.add_argument("--routes", metavar="FILE", help="also check this domain profile in the review")
     draft_cmd.set_defaults(run=_cmd_draft)
 
     verify_cmd = commands.add_parser("verify", help="check the products with the official sing-box and xray")
@@ -271,6 +324,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     package.set_defaults(run=_cmd_package_state)
 
     defaults = Limits()
+    profile = commands.add_parser("check-profile", help="compare the domain checks with a local recommended profile")
+    profile.add_argument("reference", metavar="FILE", help="local recommended profile JSON (read only)")
+    profile.set_defaults(run=_cmd_check_profile)
+
     check = commands.add_parser(
         "sync-check", help="compare a build with the published one: may it be published unseen?",
         description="Exit code 0: nothing a person has to look at. 3: a person has to look, the report says at "
@@ -283,6 +340,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                             "was ever published; without this option a missing baseline is an error")
     check.add_argument("--out", default="dist", metavar="DIR", help="the build to check (default: dist)")
     check.add_argument("--report", metavar="FILE", help="write the report here as Markdown instead of printing it")
+    check.add_argument("--routes", metavar="FILE",
+                       help="ordered domain checks (default: checks/recommended.json when present)")
     check.add_argument("--max-drop", type=_percent, default=defaults.max_drop, metavar="PERCENT",
                        help="a source or a bundle may lose this share of its published rules "
                             "(default: %(default)g)")

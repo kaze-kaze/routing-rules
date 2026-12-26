@@ -379,3 +379,29 @@ sources = ["upstream/v2fly/yostar"]
 [service.zynga]
 region = "global"
 sources = ["upstream/v2fly/zynga"]
+
+[service.betboom]
+region = "none"
+sources = ["upstream/v2fly/betboom"]
+formerly = ["misc/betboom"]
+
+[service.fonbet]
+region = "none"
+sources = ["upstream/v2fly/fonbet"]
+formerly = ["misc/fonbet"]
+
+[service.ligastavok]
+region = "none"
+sources = ["upstream/v2fly/ligastavok"]
+formerly = ["misc/ligastavok"]
+
+[service.starworld]
+region = "cn"
+sources = ["upstream/v2fly/starworld"]
+formerly = ["misc/starworld"]
+auto_bundle = false
+
+[service.winline]
+region = "none"
+sources = ["upstream/v2fly/winline"]
+formerly = ["misc/winline"]

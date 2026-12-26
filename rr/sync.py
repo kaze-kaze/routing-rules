@@ -118,6 +118,8 @@ class Snapshot:
     # rule set -> every address the catalog gives out for it: its files, and its categories in the
     # Xray files as 'xray/<file>:<category>'
     artifacts: Mapping[str, frozenset[str]] = field(default_factory=dict)
+    aliases: Mapping[str, str] = field(default_factory=dict)  # former name -> current name
+    upstream_folders: Mapping[str, tuple[str, ...]] | None = None  # absent in older catalogs
 
 
 @dataclass(frozen=True)
@@ -226,6 +228,7 @@ def read_snapshot(catalog: object, manifest: object) -> Snapshot:
     layers: dict[str, str] = {}
     sources: dict[str, str] = {}
     artifacts: dict[str, frozenset[str]] = {}
+    aliases: dict[str, str] = {}
     for entry in entries:
         if not isinstance(entry, dict) or not isinstance(entry.get("name"), str):
             raise SyncError("catalog.json: a rule set has no name")
@@ -238,6 +241,11 @@ def read_snapshot(catalog: object, manifest: object) -> Snapshot:
         if name in totals:
             raise SyncError(f"catalog.json: {name} is listed twice")
         totals[name], layers[name] = total, layer
+        if "alias_of" in entry:
+            target = entry["alias_of"]
+            if layer != "merged" or not isinstance(target, str):
+                raise SyncError(f"catalog.json: {name} has an invalid alias_of")
+            aliases[name] = target
         artifacts[name] = _artifacts(name, entry.get("formats"))
         if layer == "upstream":
             parts = name.split("/")
@@ -245,6 +253,19 @@ def read_snapshot(catalog: object, manifest: object) -> Snapshot:
             if not isinstance(source, str):
                 raise SyncError(f"catalog.json: {name} does not say which source it is from")
             sources[name] = source
+    for name, target in aliases.items():
+        if layers.get(target) != "merged" or target in aliases or totals[name] != totals[target]:
+            raise SyncError(f"catalog.json: {name} does not describe the same service as {target}")
+    report = catalog.get("report", {})
+    if not isinstance(report, dict):
+        raise SyncError("catalog.json: expected a report object")
+    claims = report.get("upstream_folders")
+    if claims is not None:
+        if not isinstance(claims, dict) or not all(
+                isinstance(name, str) and isinstance(folders, list)
+                and all(isinstance(folder, str) for folder in folders) for name, folders in claims.items()):
+            raise SyncError("catalog.json: invalid report.upstream_folders")
+        claims = {name: tuple(folders) for name, folders in claims.items()}
     if not isinstance(manifest, dict) or not isinstance(manifest.get("sources"), dict):
         raise SyncError("manifest.json is not a manifest")
     commits = {}
@@ -256,7 +277,7 @@ def read_snapshot(catalog: object, manifest: object) -> Snapshot:
     main_commit = manifest.get("main_commit")
     return Snapshot(schema=schema, main_commit=main_commit if isinstance(main_commit, str) else None,
                     totals=totals, layers=layers, sources=sources, empty=frozenset(empty), commits=commits,
-                    artifacts=artifacts)
+                    artifacts=artifacts, aliases=aliases, upstream_folders=claims)
 
 
 def load_snapshot(directory: Path) -> Snapshot | None:
@@ -466,6 +487,13 @@ def compare(baseline: Snapshot | None, current: Snapshot, *, pending: Sequence[t
         for name in sorted(current.totals):
             rules = current_rules(name)
             published = baseline_rules(name) if name in baseline.totals else nothing
+            if target := current.aliases.get(name):
+                if rules != current_rules(target):
+                    raise SyncError(f"standard: former address {name} differs from {target}")
+                # Still check the old address on the first move or a retarget.
+                # Afterwards the two names have identical changes and wide rules.
+                if baseline.aliases.get(name) == target and published == baseline_rules(target):
+                    continue
             came, went = rules - published, published - rules
             for line in came:
                 why = wide_reason(line)
@@ -523,7 +551,8 @@ def compare(baseline: Snapshot | None, current: Snapshot, *, pending: Sequence[t
         changed.sort(key=lambda change: (-(change.added + change.removed), change.name))
     else:
         changed = [Change(name, baseline.totals[name], current.totals[name]) for name in both
-                   if baseline.totals[name] != current.totals[name]]
+                   if baseline.totals[name] != current.totals[name]
+                   and not (name in current.aliases and baseline.aliases.get(name) == current.aliases[name])]
         changed.sort(key=lambda change: (-abs(change.new - change.old), change.name))
     known = set(baseline.totals) | baseline.empty
     return Comparison(baseline=baseline, current=current, limits=limits, sources=tuple(sources),
@@ -584,7 +613,7 @@ def _per_layer(names: Sequence[str], layers: Mapping[str, str]) -> str:
     return f"共 {len(names)} 份（{counts}）。"
 
 
-def render_report(result: Comparison) -> str:
+def render_report(result: Comparison, *, extra: Sequence[str] = ()) -> str:
     """The comparison as Markdown, for the person who decides. The conclusion comes last."""
     baseline, current, limits = result.baseline, result.current, result.limits
     lines = ["## 上游同步检查", ""]
@@ -693,14 +722,16 @@ def render_report(result: Comparison) -> str:
     else:
         lines.append(NOTHING)
 
+    if extra:
+        lines += ["", *extra]
     lines += ["", "### 结论", ""]
     if result.passes:
-        lines.append("**放行。** 没有发现要人看的变化。")
+        lines.append("**放行。** 没有触发暂停自动发布的条件。")
     else:
         lines += [f"**需要过目，不自动发布。** 共 {len(result.problems)} 处：", ""]
         lines.extend(f"{number}. {problem}" for number, problem in enumerate(result.problems[:SHOWN_NAMES], start=1))
         if len(result.problems) > SHOWN_NAMES:
-            lines += ["", f"……另有 {len(result.problems) - SHOWN_NAMES} 处没有列出，见上面“消失的规则集”一节。"]
+            lines += ["", f"……另有 {len(result.problems) - SHOWN_NAMES} 处未展开，详见同步检查日志。"]
     small = f"并且不少于 {limits.min_change} 条（小的清单加减几条就会超过比例，所以条数太少的变化不算）"
     gone = "或者线上有的规则集、或者其中给某个软件的文件，在这一版里不见了，不论哪一层。"
     if result.contents:

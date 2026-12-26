@@ -80,10 +80,10 @@ class RecipesTest(unittest.TestCase):
             (self.rules / name).write_text(text, encoding="utf-8")
         return load_recipes(self.rules, **kwargs)
 
-    def test_folders_are_the_eighteen_of_the_design(self):
-        self.assertEqual(len(FOLDERS), 18)
-        self.assertEqual(FOLDERS[:5], ("gfw", "cn", "proxy", "direct", "geoip"))
-        self.assertEqual(FOLDERS[-1], "misc")
+    def test_folders_are_the_nineteen_of_the_design(self):
+        self.assertEqual(FOLDERS, (
+            "gfw", "cn", "proxy", "direct", "geoip", "ai", "streaming", "social", "games", "dev",
+            "tools", "companies", "finance", "life", "news", "scholar", "network", "adult", "misc"))
 
     def test_reads_a_folder_file(self):
         recipes = self.load()
@@ -120,6 +120,57 @@ class RecipesTest(unittest.TestCase):
         self.assertEqual({key: service.name for key, service in recipes.service_keys().items()},
                          {"netflix": "streaming/netflix", "disney": "streaming/disney",
                           "disneyplus": "streaming/disney", "chinanet": "geoip/isp/chinanet"})
+
+    def test_formerly_keeps_full_names_out_of_draft_matching(self):
+        self.files["streaming.toml"] = STREAMING.replace(
+            "[service.netflix]\n", '[service.netflix]\nformerly = ["misc/old-netflix", "geoip/isp/old-netflix"]\n')
+        recipes = self.load()
+        keys = recipes.service_keys()
+        self.assertEqual(keys["netflix"].formerly, ("misc/old-netflix", "geoip/isp/old-netflix"))
+        self.assertEqual(keys["disney"].formerly, ())
+        self.assertNotIn("oldnetflix", keys)
+        self.assertEqual(recipes.aliases, {"disneyplus": "disney"})
+
+    def test_regional_selection_requires_a_boolean(self):
+        for value in ('"false"', '0', '1'):
+            with self.subTest(value=value):
+                self.files["streaming.toml"] = STREAMING.replace(
+                    "[service.netflix]\n", f"[service.netflix]\nauto_bundle = {value}\n")
+                with self.assertRaisesRegex(ValueError, "auto_bundle must be true or false"):
+                    self.load()
+
+    def test_first_seen_dates_are_strict_and_pending_cannot_be_duplicated(self):
+        self.files["upstream.toml"] = UPSTREAM + 'since = "2026-01-02"\n'
+        with self.assertRaisesRegex(ValueError, "since must be a TOML date"):
+            self.load()
+        self.files["upstream.toml"] = UPSTREAM + '[[pending]]\nlist = "upstream/d/proxy"\nwhy = "again"\n'
+        with self.assertRaisesRegex(ValueError, "already pending"):
+            self.load()
+
+    def test_formerly_requires_distinct_full_names_with_valid_keys(self):
+        for value in (
+            '"misc/netflix"', '[1]', '[""]', '["misc/netflix", "misc/netflix"]',
+            '["netflix"]', '["unknown/netflix"]', '["upstream/v/netflix"]',
+            '["misc/"]', '["misc/Netflix"]', '["misc/sub/netflix"]',
+            '["geoip/moon/netflix"]', '["geoip/isp/sub/netflix"]',
+        ):
+            with self.subTest(value=value):
+                self.files["streaming.toml"] = STREAMING.replace(
+                    "[service.netflix]\n", f"[service.netflix]\nformerly = {value}\n")
+                with self.assertRaisesRegex(ValueError, r"rules/streaming\.toml: service 'netflix': formerly\b"):
+                    self.load()
+
+    def test_formerly_cannot_take_a_current_name_or_another_services_former_name(self):
+        self.files["geoip.toml"] = GEOIP.replace(
+            '[service."isp/chinanet"]\n', '[service."isp/chinanet"]\nformerly = ["misc/old-name"]\n')
+        for name in ("streaming/netflix", "streaming/disney", "geoip/isp/chinanet", "geoip/cn", "misc/old-name"):
+            with self.subTest(name=name):
+                self.files["streaming.toml"] = STREAMING.replace(
+                    "[service.netflix]\n", f'[service.netflix]\nformerly = ["{name}"]\n')
+                with self.assertRaises(ValueError) as cm:
+                    self.load()
+                self.assertIn(f"rules/streaming.toml: service 'netflix': formerly: {name!r} is already used by",
+                              str(cm.exception))
 
     def test_everything_that_is_not_valid_is_an_error(self):
         cases = [

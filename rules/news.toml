@@ -9,6 +9,7 @@ v2fly = [
     "category-media",
     "category-media-cn",
     "category-tech-media",
+    "category-tech-media-ru",
     "category-web-archive",
     "category-wiki-cn",
     "category-blog-cn",
@@ -498,3 +499,70 @@ sources = ["upstream/v2fly/zaobao"]
 [service.zee]
 region = "global"
 sources = ["upstream/v2fly/zee"]
+
+[service.4pda]
+region = "none"
+sources = ["upstream/v2fly/4pda"]
+formerly = ["misc/4pda"]
+
+[service.bjyouth]
+region = "cn"
+sources = ["upstream/v2fly/bjyouth"]
+formerly = ["misc/bjyouth"]
+auto_bundle = false
+
+[service.chinapower]
+region = "global"
+sources = ["upstream/v2fly/chinapower"]
+formerly = ["misc/chinapower"]
+auto_bundle = false
+
+[service.comssone]
+region = "none"
+sources = ["upstream/v2fly/comssone"]
+formerly = ["misc/comssone"]
+
+[service.ixbt]
+region = "none"
+sources = ["upstream/v2fly/ixbt"]
+formerly = ["misc/ixbt"]
+
+[service.jianshu]
+region = "cn"
+sources = ["upstream/v2fly/jianshu"]
+formerly = ["misc/jianshu"]
+auto_bundle = false
+
+[service.meduza]
+region = "none"
+sources = ["upstream/v2fly/meduza"]
+formerly = ["misc/meduza"]
+
+[service.overclockers-ru]
+region = "none"
+sources = ["upstream/v2fly/overclockers-ru"]
+formerly = ["misc/overclockers-ru"]
+
+[service.pugpig]
+region = "global"
+sources = ["upstream/v2fly/pugpig"]
+formerly = ["misc/pugpig"]
+auto_bundle = false
+
+[service.tsquare]
+region = "global"
+sources = ["upstream/v2fly/tsquare"]
+formerly = ["misc/tsquare"]
+auto_bundle = false
+
+[service.xdty]
+region = "global"
+sources = ["upstream/v2fly/xdty"]
+formerly = ["misc/xdty"]
+auto_bundle = false
+
+[service.xingrz]
+region = "global"
+sources = ["upstream/v2fly/xingrz"]
+formerly = ["misc/xingrz"]
+auto_bundle = false

@@ -1,0 +1,403 @@
+# Work and personal tools, including office, design, fonts, search and readers.
+# Choose services individually. There is no regional bundle for this folder.
+
+[folder]
+title = "工具与效率"
+
+# Below this line: appended by `python3 -m rr draft`. Edit or move it freely;
+# the tool only ever appends and never rewrites what is here.
+
+[service.accuweather]
+region = "global"
+sources = ["upstream/v2fly/accuweather"]
+formerly = ["misc/accuweather"]
+
+[service.adblock]
+region = "global"
+sources = ["upstream/v2fly/adblock"]
+formerly = ["misc/adblock"]
+
+[service.adblockplus]
+region = "global"
+sources = ["upstream/v2fly/adblockplus"]
+formerly = ["misc/adblockplus"]
+
+[service.adguard]
+region = "global"
+sources = ["upstream/v2fly/adguard"]
+formerly = ["misc/adguard"]
+
+[service.amap]
+region = "cn"
+sources = ["upstream/v2fly/amap"]
+formerly = ["misc/amap"]
+
+[service.aptoide]
+region = "global"
+sources = ["upstream/v2fly/aptoide"]
+formerly = ["misc/aptoide"]
+
+[service.arphic]
+region = "global"
+sources = ["upstream/v2fly/arphic"]
+formerly = ["misc/arphic"]
+
+[service.bitrix]
+region = "none"
+sources = ["upstream/v2fly/bitrix"]
+formerly = ["misc/bitrix"]
+
+[service.blender]
+region = "global"
+sources = ["upstream/v2fly/blender"]
+formerly = ["misc/blender"]
+
+[service.chinaso]
+region = "cn"
+sources = ["upstream/v2fly/chinaso"]
+formerly = ["misc/chinaso"]
+
+[service.cloudconvert]
+region = "global"
+sources = ["upstream/v2fly/cloudconvert"]
+formerly = ["misc/cloudconvert"]
+
+[service.colorfulclouds]
+region = "cn"
+sources = ["upstream/v2fly/colorfulclouds"]
+formerly = ["misc/colorfulclouds"]
+
+[service.decryptipastore]
+region = "global"
+sources = ["upstream/v2fly/decryptipastore"]
+formerly = ["misc/decryptipastore"]
+
+[service.duckduckgo]
+region = "global"
+sources = ["upstream/v2fly/duckduckgo"]
+formerly = ["misc/duckduckgo"]
+
+[service.dyna]
+region = "global"
+sources = ["upstream/v2fly/dyna"]
+formerly = ["misc/dyna"]
+
+[service.easylist]
+region = "global"
+sources = ["upstream/v2fly/easylist"]
+formerly = ["misc/easylist"]
+
+[service.entermediadb]
+region = "global"
+sources = ["upstream/v2fly/entermediadb"]
+formerly = ["misc/entermediadb"]
+
+[service.esri]
+region = "global"
+sources = ["upstream/v2fly/esri"]
+formerly = ["misc/esri"]
+
+[service.evernote]
+region = "global"
+sources = ["upstream/v2fly/evernote"]
+formerly = ["misc/evernote"]
+
+[service.faststone]
+region = "global"
+sources = ["upstream/v2fly/faststone"]
+formerly = ["misc/faststone"]
+
+[service.feedly]
+region = "global"
+sources = ["upstream/v2fly/feedly"]
+formerly = ["misc/feedly"]
+
+[service.figma]
+region = "global"
+sources = ["upstream/v2fly/figma"]
+formerly = ["misc/figma"]
+
+[service.flowus]
+region = "cn"
+sources = ["upstream/v2fly/flowus"]
+formerly = ["misc/flowus"]
+
+[service.fontexplorer]
+region = "global"
+sources = ["upstream/v2fly/fontexplorer"]
+formerly = ["misc/fontexplorer"]
+
+[service.fonts]
+region = "global"
+sources = ["upstream/v2fly/fonts"]
+formerly = ["misc/fonts"]
+
+[service.fontshop]
+region = "global"
+sources = ["upstream/v2fly/fontshop"]
+formerly = ["misc/fontshop"]
+
+[service.fontsinuse]
+region = "global"
+sources = ["upstream/v2fly/fontsinuse"]
+formerly = ["misc/fontsinuse"]
+
+[service.gettyimages]
+region = "global"
+sources = ["upstream/v2fly/gettyimages"]
+formerly = ["misc/gettyimages"]
+
+[service.gismeteo]
+region = "none"
+sources = ["upstream/v2fly/gismeteo"]
+formerly = ["misc/gismeteo"]
+
+[service.glyphs]
+region = "global"
+sources = ["upstream/v2fly/glyphs"]
+formerly = ["misc/glyphs"]
+
+[service.hanyi]
+region = "cn"
+sources = ["upstream/v2fly/hanyi"]
+formerly = ["misc/hanyi"]
+
+[service.iina]
+region = "global"
+sources = ["upstream/v2fly/iina"]
+formerly = ["misc/iina"]
+
+[service.inoreader]
+region = "global"
+sources = ["upstream/v2fly/inoreader"]
+formerly = ["misc/inoreader"]
+
+[service.intsig]
+region = "cn"
+sources = ["upstream/v2fly/intsig"]
+formerly = ["misc/intsig"]
+
+[service.jinshuju]
+region = "cn"
+sources = ["upstream/v2fly/jinshuju"]
+formerly = ["misc/jinshuju"]
+
+[service.jiyukobo]
+region = "global"
+sources = ["upstream/v2fly/jiyukobo"]
+formerly = ["misc/jiyukobo"]
+
+[service.kindle4rss]
+region = "global"
+sources = ["upstream/v2fly/kindle4rss"]
+formerly = ["misc/kindle4rss"]
+
+[service.kontur]
+region = "none"
+sources = ["upstream/v2fly/kontur"]
+formerly = ["misc/kontur"]
+
+[service.linakesi]
+region = "cn"
+sources = ["upstream/v2fly/linakesi"]
+formerly = ["misc/linakesi"]
+
+[service.linguee]
+region = "global"
+sources = ["upstream/v2fly/linguee"]
+formerly = ["misc/linguee"]
+
+[service.linotype]
+region = "global"
+sources = ["upstream/v2fly/linotype"]
+formerly = ["misc/linotype"]
+
+[service.lumion]
+region = "global"
+sources = ["upstream/v2fly/lumion"]
+formerly = ["misc/lumion"]
+
+[service.madshi]
+region = "global"
+sources = ["upstream/v2fly/madshi"]
+formerly = ["misc/madshi"]
+
+[service.mapbox]
+region = "global"
+sources = ["upstream/v2fly/mapbox"]
+formerly = ["misc/mapbox"]
+
+[service.meitu]
+region = "cn"
+sources = ["upstream/v2fly/meitu"]
+formerly = ["misc/meitu"]
+
+[service.moji]
+region = "cn"
+sources = ["upstream/v2fly/moji"]
+formerly = ["misc/moji"]
+
+[service.monotype]
+region = "global"
+sources = ["upstream/v2fly/monotype"]
+formerly = ["misc/monotype"]
+
+[service.moonvy]
+region = "cn"
+sources = ["upstream/v2fly/moonvy"]
+formerly = ["misc/moonvy"]
+
+[service.morisawa]
+region = "global"
+sources = ["upstream/v2fly/morisawa"]
+formerly = ["misc/morisawa"]
+
+[service.myfonts]
+region = "global"
+sources = ["upstream/v2fly/myfonts"]
+formerly = ["misc/myfonts"]
+
+[service.myoffice-ru]
+region = "none"
+sources = ["upstream/v2fly/myoffice-ru"]
+formerly = ["misc/myoffice-ru"]
+
+[service.notion]
+region = "global"
+sources = ["upstream/v2fly/notion"]
+formerly = ["misc/notion"]
+
+[service.okaapps]
+region = "global"
+sources = ["upstream/v2fly/okaapps"]
+formerly = ["misc/okaapps"]
+
+[service.organicmaps]
+region = "global"
+sources = ["upstream/v2fly/organicmaps"]
+formerly = ["misc/organicmaps"]
+
+[service.quip]
+region = "global"
+sources = ["upstream/v2fly/quip"]
+formerly = ["misc/quip"]
+
+[service.qweather]
+region = "cn"
+sources = ["upstream/v2fly/qweather"]
+formerly = ["misc/qweather"]
+
+[service.reabble]
+region = "global"
+sources = ["upstream/v2fly/reabble"]
+formerly = ["misc/reabble"]
+
+[service.realtype]
+region = "global"
+sources = ["upstream/v2fly/realtype"]
+formerly = ["misc/realtype"]
+
+[service.rsshub]
+region = "global"
+sources = ["upstream/v2fly/rsshub"]
+formerly = ["misc/rsshub"]
+
+[service.rsshub-3rd]
+region = "global"
+sources = ["upstream/v2fly/rsshub-3rd"]
+formerly = ["misc/rsshub-3rd"]
+
+[service.setapp]
+region = "global"
+sources = ["upstream/v2fly/setapp"]
+formerly = ["misc/setapp"]
+
+[service.slideshare]
+region = "global"
+sources = ["upstream/v2fly/slideshare"]
+formerly = ["misc/slideshare"]
+
+[service.spiceworks]
+region = "global"
+sources = ["upstream/v2fly/spiceworks"]
+formerly = ["misc/spiceworks"]
+
+[service.startpage]
+region = "global"
+sources = ["upstream/v2fly/startpage"]
+formerly = ["misc/startpage"]
+
+[service.svp]
+region = "global"
+sources = ["upstream/v2fly/svp"]
+formerly = ["misc/svp"]
+
+[service.teambition]
+region = "cn"
+sources = ["upstream/v2fly/teambition"]
+formerly = ["misc/teambition"]
+
+[service.typenetwork]
+region = "global"
+sources = ["upstream/v2fly/typenetwork"]
+formerly = ["misc/typenetwork"]
+
+[service.typography]
+region = "global"
+sources = ["upstream/v2fly/typography"]
+formerly = ["misc/typography"]
+
+[service.uc]
+region = "cn"
+sources = ["upstream/v2fly/uc"]
+formerly = ["misc/uc"]
+
+[service.weathercn]
+region = "cn"
+sources = ["upstream/v2fly/weathercn"]
+formerly = ["misc/weathercn"]
+
+[service.webtype]
+region = "global"
+sources = ["upstream/v2fly/webtype"]
+formerly = ["misc/webtype"]
+
+[service.wikihow]
+region = "global"
+sources = ["upstream/v2fly/wikihow"]
+formerly = ["misc/wikihow"]
+
+[service.windy]
+region = "global"
+sources = ["upstream/v2fly/windy"]
+formerly = ["misc/windy"]
+
+[service.wjx]
+region = "cn"
+sources = ["upstream/v2fly/wjx"]
+formerly = ["misc/wjx"]
+
+[service.wolai]
+region = "cn"
+sources = ["upstream/v2fly/wolai"]
+formerly = ["misc/wolai"]
+
+[service.wps]
+region = "cn"
+sources = ["upstream/v2fly/wps"]
+formerly = ["misc/wps"]
+
+[service.zendesk]
+region = "global"
+sources = ["upstream/v2fly/zendesk"]
+formerly = ["misc/zendesk"]
+
+[service.zeplin]
+region = "global"
+sources = ["upstream/v2fly/zeplin"]
+formerly = ["misc/zeplin"]
+
+[service.zoho]
+region = "global"
+sources = ["upstream/v2fly/zoho"]
+formerly = ["misc/zoho"]

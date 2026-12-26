@@ -272,3 +272,54 @@ sources = ["upstream/v2fly/wynd"]
 [service.zb]
 region = "global"
 sources = ["upstream/v2fly/zb"]
+
+[service.8btc]
+region = "cn"
+sources = ["upstream/v2fly/8btc"]
+formerly = ["misc/8btc"]
+
+[service.afdian]
+region = "cn"
+sources = ["upstream/v2fly/afdian"]
+formerly = ["misc/afdian"]
+
+[service.buymeacoffee]
+region = "global"
+sources = ["upstream/v2fly/buymeacoffee"]
+formerly = ["misc/buymeacoffee"]
+auto_bundle = false
+
+[service.gofundme]
+region = "global"
+sources = ["upstream/v2fly/gofundme"]
+formerly = ["misc/gofundme"]
+auto_bundle = false
+
+[service.liberapay]
+region = "global"
+sources = ["upstream/v2fly/liberapay"]
+formerly = ["misc/liberapay"]
+auto_bundle = false
+
+[service.opencollective]
+region = "global"
+sources = ["upstream/v2fly/opencollective"]
+formerly = ["misc/opencollective"]
+auto_bundle = false
+
+[service.patreon]
+region = "global"
+sources = ["upstream/v2fly/patreon"]
+formerly = ["misc/patreon"]
+auto_bundle = false
+
+[service.sber]
+region = "global"
+sources = ["upstream/v2fly/sber"]
+formerly = ["misc/sber"]
+auto_bundle = false
+
+[service.suishouji]
+region = "cn"
+sources = ["upstream/v2fly/suishouji"]
+formerly = ["misc/suishouji"]

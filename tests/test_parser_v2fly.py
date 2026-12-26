@@ -73,5 +73,5 @@ class V2flyTest(unittest.TestCase):
         files = {"a": "include:b\ninclude:c @ads\ninclude:d @-cn\nexample.com\n", "b": "b.example\n",
                  "c": "c.example @ads\n", "d": "d.example\n"}
         graph = include_graph(files, "v:data")
-        self.assertEqual(graph["a"], (Include("b", False), Include("c", True), Include("d", True)))
+        self.assertEqual(graph["a"], (Include("b", False), Include("c", True, frozenset(["ads"])), Include("d", True)))
         self.assertEqual(graph["b"], ())

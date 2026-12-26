@@ -231,6 +231,43 @@ class BuildTest(unittest.TestCase):
             with self.subTest(title=title):
                 self.assertIn(f"## {title}\n\n（无）\n", taxonomy)
 
+    def test_former_addresses_are_still_published_but_do_not_inflate_service_counts(self):
+        (self.repo / "rules/misc.toml").write_text('[folder]\ntitle = "还没归类"\n')
+        (self.repo / "rules/tools.toml").write_text(
+            RULES_MISC.replace("misc/mix", "tools/mix").replace("还没归类", "工具") + 'formerly = ["misc/mix"]\n')
+        out = self.repo / "dist"
+        compiled = []
+
+        def compile_srs(source, target):
+            compiled.append(target.relative_to(out).as_posix())
+            target.write_bytes(source.read_bytes())
+
+        catalog = build(self.repo, out, compile_srs=compile_srs)
+        by = {entry["name"]: entry for entry in catalog["rulesets"]}
+        self.assertEqual(by["misc/mix"]["alias_of"], "tools/mix")
+        self.assertNotIn("alias_of", by["tools/mix"])
+        self.assertEqual(catalog["folders"][0]["services"], 1)
+        self.assertEqual(catalog["folders"][1]["services"], 0)
+        self.assertEqual(by["misc/mix"]["formats"]["xray"]["site"]["tag"], "misc/mix")
+        self.assertEqual(by["misc/mix"]["formats"]["xray"]["ip"]["tag"], "misc/mix")
+        self.assertIn("sing-box/tools/mix.srs", compiled)
+        self.assertNotIn("sing-box/misc/mix.srs", compiled)
+        self.assertEqual((out / "sing-box/misc/mix.srs").read_bytes(),
+                         (out / "sing-box/tools/mix.srs").read_bytes())
+
+        def content(name, fmt):
+            path = by[name]["formats"][fmt]["path"]
+            return [line for line in (out / path).read_text().splitlines() if not line.startswith("#")]
+
+        for fmt in ("standard", "surge", "surge-domainset", "surge-ruleset", "mihomo", "mihomo-domain",
+                    "mihomo-ipcidr", "mihomo-classical", "sing-box"):
+            with self.subTest(fmt=fmt):
+                self.assertEqual(content("misc/mix", fmt), content("tools/mix", fmt))
+        self.assertIn("| `misc/mix` | `tools/mix` |", (out / "taxonomy.md").read_text())
+        self.assertIn("合成 1、全集 1", (out / "overview.md").read_text())
+        totals = json.loads((out / "manifest.json").read_text())["totals"]
+        self.assertEqual((totals["rulesets"], totals["rules"], totals["former_addresses"]), (5, 13, 1))
+
     def test_build_is_deterministic(self):
         build(self.repo, self.repo / "d1", main_commit="abc")
         build(self.repo, self.repo / "d2", main_commit="abc")

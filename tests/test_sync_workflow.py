@@ -201,7 +201,12 @@ done
 for word in "$@"; do
   case "$word" in
     fetch) [ -z "${FAKE_FETCH:-}" ] || sh "$FAKE_FETCH" || exit $?; echo "fetched"; exit 0 ;;
-    draft|unittest|build|verify|publish) echo "played $word"; exit 0 ;;
+    draft)
+      if [ "$4" = "--check" ] && [ "$5" = "--review" ] && [ "$7" = "--routes" ] && [ "$8" = "checks/recommended.json" ]; then
+        printf '### 分类复查\n### 推荐配置域名分流\n' > "$6"
+      fi
+      echo "played $word"; exit 0 ;;
+    unittest|build|verify|publish) echo "played $word"; exit 0 ;;
   esac
 done
 exec "$REAL_PYTHON" "$@"
@@ -245,6 +250,13 @@ class Harness(unittest.TestCase):
         git("init", "-q", "-b", "main", str(seed), cwd=self.tmp)
         (seed / "upstream/a").mkdir(parents=True)
         (seed / "rules").mkdir()
+        (seed / "checks").mkdir()
+        (seed / "checks/recommended.json").write_text(json.dumps({
+            "rules": [{"type": "domain", "value": "raw.githubusercontent.com", "to": "proxy"},
+                      {"type": "ruleset", "value": "ai/ai", "to": "ai"},
+                      {"type": "ruleset", "value": "streaming/netflix", "to": "netflix"}],
+            "netflix": {"group": "netflix", "domains": ["netflix.com"]},
+            "critical": {"ai": ["api.openai.com"]}, "watch": []}))
         (seed / "upstream/a/x.list").write_text("DOMAIN,a.com\n")
         (seed / "rules/upstream.toml").write_text(RULES_UPSTREAM)
         (seed / "sources.lock.json").write_text(json.dumps(lock(a=C1)))
@@ -333,7 +345,7 @@ class ScriptTest(Harness):
         code, out, outputs = self.run_step("fetch")
         self.assertEqual(code, 0, out)
         self.assertEqual(outputs, {"base": self.base, "changed": "false"})
-        self.assertEqual(self.summary(), "上游没有更新。\n")
+        self.assertEqual(self.summary(), "上游没有更新。\n### 分类复查\n### 推荐配置域名分流\n")
 
     def test_fetch_with_news_goes_on(self):
         news = self.tmp / "news.sh"
@@ -409,12 +421,14 @@ class ScriptTest(Harness):
         git("push", "-q", str(self.remote), "release", cwd=release)
 
     def build_dist(self, rulesets):
+        from tests.test_sync import lines
         (self.repo / "dist").mkdir()
-        (self.repo / "dist/catalog.json").write_text(json.dumps(catalog(rulesets)))
+        self.with_rules(self.repo / "dist", {name: lines("example", size) for name, size in rulesets.items()})
         (self.repo / "dist/manifest.json").write_text(json.dumps(manifest({"a": C2, "b": C1})))
 
     def with_rules(self, root, contents):
         """The catalog, the manifest and the standard files of a build made of these rules, written under root."""
+        contents = {"streaming/netflix": ["DOMAIN-SUFFIX,netflix.com"], **contents}
         (root / "catalog.json").write_text(json.dumps(catalog({name: len(rules) for name, rules in contents.items()})))
         (root / "manifest.json").write_text(json.dumps(manifest({"a": C1, "b": C1})))
         for name, rules in contents.items():
@@ -458,6 +472,16 @@ class ScriptTest(Harness):
         self.assertEqual(outputs, {"verdict": "abnormal"})
         self.assertIn(f"`{wide}`", self.summary())
         self.assertIn("范围极大", self.summary())
+
+    def test_check_blocks_a_critical_host_lost_even_when_no_rule_count_changes(self):
+        self.publish_rules({"ai/ai": ["DOMAIN,api.openai.com"]})
+        (self.repo / "dist").mkdir()
+        self.with_rules(self.repo / "dist", {"ai/ai": ["DOMAIN,other.example"]})
+        code, out, outputs = self.run_step("check")
+        self.assertEqual(code, 0, out)
+        self.assertEqual(outputs, {"verdict": "abnormal"})
+        self.assertIn("关键域名回归 1 项", self.summary())
+        self.assertIn("api.openai.com", self.summary())
 
     def test_check_passes_a_build_like_the_published_one(self):
         self.publish_release(BASE)

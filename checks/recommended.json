@@ -1,0 +1,215 @@
+{
+  "rules": [
+    {"type": "domain", "value": "raw.githubusercontent.com", "to": "proxy"},
+    {"type": "ruleset", "value": "upstream/dler/apple-push", "to": "apple-push"},
+    {"type": "ruleset", "value": "upstream/v2fly/category-ads-all", "to": "ads"},
+    {"type": "ruleset", "value": "scholar/scholar", "to": "scholar"},
+    {"type": "ruleset", "value": "direct/direct", "to": "direct"},
+    {"type": "ruleset", "value": "upstream/v2fly/microsoft@cn", "to": "direct"},
+    {"type": "ruleset", "value": "upstream/v2fly/steam@cn", "to": "direct"},
+    {"type": "ruleset", "value": "cn/google-cn", "to": "direct"},
+    {"type": "ruleset", "value": "streaming/streaming-cn", "to": "direct"},
+    {"type": "ruleset", "value": "finance/paypal", "to": "paypal"},
+    {"type": "ruleset", "value": "ai/ai", "to": "ai"},
+    {"type": "ruleset", "value": "companies/icloudprivaterelay", "to": "proxy"},
+    {"type": "ruleset", "value": "cn/apple-cn", "to": "direct"},
+    {"type": "ruleset", "value": "streaming/youtube", "to": "youtube"},
+    {"type": "ruleset", "value": "streaming/netflix", "to": "netflix"},
+    {"type": "ruleset", "value": "streaming/disney", "to": "disney"},
+    {"type": "ruleset", "value": "streaming/spotify", "to": "spotify"},
+    {"type": "ruleset", "value": "streaming/streaming", "to": "streaming"},
+    {"type": "ruleset", "value": "social/telegram", "to": "telegram"},
+    {"type": "ruleset", "value": "finance/crypto", "to": "crypto"},
+    {"type": "ruleset", "value": "gfw/gfw", "to": "proxy"},
+    {"type": "ruleset", "value": "games/game-download", "to": "direct"},
+    {"type": "ruleset", "value": "games/steam", "to": "steam"},
+    {"type": "ruleset", "value": "companies/apple", "to": "apple"},
+    {"type": "ruleset", "value": "companies/microsoft", "to": "microsoft"},
+    {"type": "ruleset", "value": "cn/domestic", "to": "direct"},
+    {"type": "ruleset", "value": "proxy/proxy", "to": "proxy"},
+    {"type": "ruleset", "value": "direct/lan", "to": "direct"},
+    {"type": "ruleset", "value": "geoip/cn", "to": "direct"}
+  ],
+  "netflix": {
+    "group": "netflix",
+    "domains": [
+      "fast.com",
+      "netflix.ca",
+      "netflix.com",
+      "netflix.com.edgesuite.net",
+      "netflix.net",
+      "netflixdnstest0.com",
+      "netflixdnstest1.com",
+      "netflixdnstest2.com",
+      "netflixdnstest3.com",
+      "netflixdnstest4.com",
+      "netflixdnstest5.com",
+      "netflixdnstest6.com",
+      "netflixdnstest7.com",
+      "netflixdnstest8.com",
+      "netflixdnstest9.com",
+      "netflixdnstest10.com",
+      "netflixinvestor.com",
+      "netflixtechblog.com",
+      "nflxext.com",
+      "nflximg.com",
+      "nflximg.net",
+      "nflxsearch.net",
+      "nflxso.net",
+      "nflxvideo.net"
+    ]
+  },
+  "critical": {
+    "ai": [
+      "chatgpt.com",
+      "api.openai.com",
+      "api.anthropic.com",
+      "claude.ai",
+      "gemini.google.com",
+      "api.cursor.sh",
+      "api.githubcopilot.com",
+      "production-copilot-host-westus.webpubsub.azure.com",
+      "cdn.openaimerge.com",
+      "accounts.spacexsi.com",
+      "anysphere-binaries.s3.us-east-1.amazonaws.com",
+      "agent-stores.s3.us-east-1.amazonaws.com",
+      "agent-stores.s3.amazonaws.com",
+      "cursor.blob.core.windows.net",
+      "origin-tracker.githubusercontent.com",
+      "default.exp-tas.com",
+      "copilot-reports.github.com",
+      "production-copilot-host-centralus.webpubsub.azure.com",
+      "production-copilot-host-centralus-02.webpubsub.azure.com",
+      "production-copilot-host-eastasia.webpubsub.azure.com",
+      "production-copilot-host-austriaeast.webpubsub.azure.com",
+      "production-copilot-host-westus3.webpubsub.azure.com",
+      "production-copilot-host.webpubsub.azure.com",
+      "openai-api.arkoselabs.com",
+      "gateway.ai.cloudflare.com",
+      "api.jetbrains.ai",
+      "client-api.arkoselabs.com",
+      "api.jetbrains.cloud"
+    ],
+    "crypto": [
+      "www.okx.com",
+      "www.okx.com.cdn.cloudflare.net",
+      "ws.okx.com",
+      "www.binance.com",
+      "binancefuture.com"
+    ],
+    "paypal": [
+      "www.paypal.com"
+    ],
+    "telegram": [
+      "api.telegram.org"
+    ],
+    "proxy": [
+      "raw.githubusercontent.com",
+      "github.com",
+      "api.github.com",
+      "api.cloudflare.com",
+      "pay.google.com",
+      "account.jetbrains.com",
+      "hcaptcha.com",
+      "awswaf.com",
+      "challenges.cloudflare.com",
+      "payments.google.com",
+      "oauth.account.jetbrains.com"
+    ],
+    "scholar": [
+      "scholar.google.com",
+      "www.mathworks.com"
+    ],
+    "direct": [
+      "chat.deepseek.com",
+      "kimi.com",
+      "doubao.com",
+      "modelscope.ai",
+      "codebuddy.ai",
+      "geevisit.com",
+      "gsensebot.com",
+      "www.bilibili.com",
+      "www.iqiyi.com",
+      "www.youku.com",
+      "v.qq.com",
+      "alibaba.cdn.steampipe.steamcontent.com",
+      "assets1.xboxlive.cn",
+      "download.windowsupdate.com",
+      "store.apple.com",
+      "www.shanghaidisneyresort.com"
+    ],
+    "netflix": [
+      "www.netflix.com",
+      "fast.com",
+      "www.nflxvideo.net"
+    ],
+    "disney": [
+      "www.disneyplus.com"
+    ],
+    "spotify": [
+      "api.spotify.com"
+    ],
+    "youtube": [
+      "www.youtube.com"
+    ],
+    "streaming": [
+      "www.bilibili.tv",
+      "iq.com",
+      "youku.tv",
+      "youkuplay.com",
+      "webnovel.com",
+      "wetv.vip",
+      "wetv.qq.com",
+      "myvideo.net.tw",
+      "ptsplus.tv",
+      "www.mytvsuper.com",
+      "www.litv.tv"
+    ],
+    "apple-push": [
+      "api.push.apple.com"
+    ],
+    "apple": [
+      "appleid.apple.com",
+      "developer.apple.com"
+    ],
+    "microsoft": [
+      "www.microsoft.com",
+      "login.live.com"
+    ],
+    "steam": [
+      "www.steamdeck.com",
+      "help.steampowered.com"
+    ],
+    "fallback": [
+      "test.example.com"
+    ]
+  },
+  "watch": [
+    "www.mathworks.cn",
+    "steamcommunity.com",
+    "store.steampowered.com",
+    "store.apple.com.edgekey.net",
+    "dash.cloudflare.com",
+    "captcha.px-cloud.net",
+    "arkoselabs.com",
+    "docs.sentry.io",
+    "www.bing.com",
+    "intl.iqiyi.com",
+    "inter.iqiyi.com",
+    "intl-rcd.iqiyi.com",
+    "intl-subscription.iqiyi.com",
+    "www.webnovel.com",
+    "www.pts.org.tw",
+    "cn.mathworks.com",
+    "www.geetest.com",
+    "one.example.blob.core.windows.net",
+    "another.s3.us-east-1.amazonaws.com",
+    "other.webpubsub.azure.com",
+    "static.cloudflareinsights.com",
+    "cache.video.iqiyi.com",
+    "dreamcast.hk",
+    "upos-hz-mirrorakam.akamaized.net",
+    "www.oreilly.com.cn",
+    "browser.sentry-cdn.com"
+  ]
+}

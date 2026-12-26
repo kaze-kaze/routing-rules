@@ -5,7 +5,7 @@
 # The order in which a new v2fly list looks for its folder: the first folder whose
 # [draft] v2fly lists lead to it becomes its home. What no folder claims goes to misc.
 folder_priority = [
-    "ai", "games", "streaming", "social", "dev", "finance",
+    "ai", "games", "streaming", "social", "dev", "tools", "finance",
     "scholar", "news", "life", "network", "adult", "companies",
 ]
 # Names that mean something different in every upstream. A list with one of these
@@ -200,11 +200,3 @@ why = "the same rules as category-web-archive, which is in news/news"
 
 # Below this line: appended by `python3 -m rr draft`. Edit or move it freely;
 # the tool only ever appends and never rewrites what is here.
-
-[[pending]]
-list = "upstream/v2fly/category-cn-expat"
-why = "v2fly group list; add it to a bundle or to [[keep]]"
-
-[[pending]]
-list = "upstream/v2fly/category-captcha"
-why = "v2fly group list; add it to a bundle or to [[keep]]"

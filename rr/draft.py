@@ -11,6 +11,7 @@ import shutil
 import tempfile
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
+from datetime import date
 from pathlib import Path
 
 from rr.names import match_key
@@ -64,11 +65,33 @@ def _reach(graph: Graph, starts: Sequence[str], *, filtered: bool) -> frozenset[
         if name in seen:
             continue
         seen.add(name)
-        todo.extend(include.target for include in graph.get(name, ()) if filtered or not include.filtered)
+        for include in graph.get(name, ()):
+            if include.filtered and not filtered:
+                continue
+            # A category that borrowed only an app's ads is not a home for
+            # that app. Keep regional filters and negative filters like @-ads.
+            if include.required.intersection(("ads", "telemetry")):
+                continue
+            todo.append(include.target)
     return frozenset(seen)
 
 
-def draft(recipes: Recipes, raw: RawLayer, graphs: Mapping[str, Graph]) -> DraftResult:
+def upstream_folders(recipes: Recipes, graphs: Mapping[str, Graph]) -> dict[str, tuple[str, ...]]:
+    """All folder claims on each list, in the same order used for new services.
+
+    Record the upstream evidence separately from manual choices. This way a
+    change upstream remains visible even when the service stays put.
+    """
+    roots = {folder.id: folder.v2fly for folder in recipes.folders}
+    claims: dict[str, list[str]] = {}
+    for source, graph in graphs.items():
+        for folder in recipes.draft.folder_priority:
+            for leaf in _reach(graph, roots.get(folder, ()), filtered=True):
+                claims.setdefault(f"upstream/{source}/{leaf}", []).append(folder)
+    return {name: tuple(claims[name]) for name in sorted(claims)}
+
+
+def draft(recipes: Recipes, raw: RawLayer, graphs: Mapping[str, Graph], *, today: date | None = None) -> DraftResult:
     """Decide where every upstream list that is not placed yet goes.
 
     graphs: source id -> include graph, one entry per source that uses the
@@ -92,6 +115,11 @@ def draft(recipes: Recipes, raw: RawLayer, graphs: Mapping[str, Graph]) -> Draft
     hinted = {key: folder.id for folder in recipes.folders for key in folder.names}
     taken = {folder.id: {service.key for service in folder.services} | {bundle.key for bundle in folder.bundles}
              for folder in recipes.folders}
+    for service in recipes.services():
+        for former in service.formerly:
+            folder, key = former.split("/", 1)
+            if folder in taken:
+                taken[folder].add(key)
     region_cn = rules.get(recipes.draft.region_cn, frozenset())
     region_global = rules.get(recipes.draft.region_global, frozenset())
 
@@ -101,12 +129,8 @@ def draft(recipes: Recipes, raw: RawLayer, graphs: Mapping[str, Graph]) -> Draft
     keep: list[tuple[str, str]] = []
     pending: list[tuple[str, str]] = []
     actions: list[str] = []
-    reach_cache: dict[tuple[str, str], frozenset[str]] = {}
-
-    def reach(source: str, what: str, starts: Sequence[str], *, filtered: bool) -> frozenset[str]:
-        if (source, what) not in reach_cache:
-            reach_cache[source, what] = _reach(graphs[source], starts, filtered=filtered)
-        return reach_cache[source, what]
+    claims = upstream_folders(recipes, graphs)
+    ads = {source: _reach(graph, recipes.draft.ads, filtered=False) for source, graph in graphs.items()}
 
     def pend(name: str, why: str) -> None:
         pending.append((name, why))
@@ -160,10 +184,8 @@ def draft(recipes: Recipes, raw: RawLayer, graphs: Mapping[str, Graph]) -> Draft
         # first folder in priority order whose v2fly lists lead to it, else misc.
         folder = hinted.get(key)
         if folder is None and from_graph:
-            folder = next((candidate for candidate in recipes.draft.folder_priority
-                           if candidate in folders and leaf in reach(
-                               source, candidate, folders[candidate].v2fly, filtered=True)), None)
-            if folder is None and leaf in reach(source, "", recipes.draft.ads, filtered=False):
+            folder = next(iter(claims.get(name, ())), None)
+            if folder is None and leaf in ads[source]:
                 keep.append((name, WHY_ADS))
                 actions.append(f"keep {name} ({WHY_ADS})")
                 return None
@@ -193,17 +215,19 @@ def draft(recipes: Recipes, raw: RawLayer, graphs: Mapping[str, Graph]) -> Draft
         place(name)
 
     blocks: dict[str, list[str]] = {}
+    since = f"since = {today.isoformat()}\n" if today else ""
     for service in sorted(created.values(), key=lambda service: (service.folder, service.key)):
         sources = ", ".join(_quote(source) for source in sorted(service.sources))
+        date_line = since if service.folder == "misc" else ""
         blocks.setdefault(f"{service.folder}.toml", []).append(
-            f"\n[service.{_table_key(service.key)}]\nregion = {_quote(service.region)}\nsources = [{sources}]\n")
+            f"\n[service.{_table_key(service.key)}]\nregion = {_quote(service.region)}\nsources = [{sources}]\n{date_line}")
     for folder, service_key, source in sorted(added):
         blocks.setdefault(f"{folder}.toml", []).append(
             f"\n[[added]]\nservice = {_quote(service_key)}\nsource = {_quote(source)}\n")
     for name, why in sorted(keep):
         blocks.setdefault(UPSTREAM_FILE, []).append(f"\n[[keep]]\nmatch = [{_quote(name)}]\nwhy = {_quote(why)}\n")
     for name, why in sorted(pending):
-        blocks.setdefault(UPSTREAM_FILE, []).append(f"\n[[pending]]\nlist = {_quote(name)}\nwhy = {_quote(why)}\n")
+        blocks.setdefault(UPSTREAM_FILE, []).append(f"\n[[pending]]\nlist = {_quote(name)}\nwhy = {_quote(why)}\n{since}")
     return DraftResult(appends={file: "".join(parts) for file, parts in blocks.items()},
                        actions=tuple(sorted(actions)))
 

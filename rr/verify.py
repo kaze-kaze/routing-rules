@@ -17,6 +17,7 @@ import subprocess
 from collections.abc import Sequence
 from pathlib import Path
 
+from rr.adapters.xray import xray_tag
 from rr.model import Kind, ParseError, Rule
 from rr.standard import load_standard
 from rr.tools import ToolPaths
@@ -165,6 +166,21 @@ def verify(out_dir: Path, tools: ToolPaths, *, work_dir: Path | None = None) -> 
         return [f"cannot read {out_dir / 'catalog.json'}: {exc}"]
     entries = catalog["rulesets"]
     problems: list[str] = []
+    by_name = {entry["name"]: entry for entry in entries}
+    for entry in entries:
+        if not (current := entry.get("alias_of")):
+            continue
+        if current not in by_name:
+            problems.append(f"{entry['name']}: unknown alias target {current}")
+            continue
+        # Loading every tag below would not catch a copy that points at the
+        # current tag instead of publishing its own former tag.
+        original = by_name[current]["formats"].get("xray", {})
+        copy = entry["formats"].get("xray", {})
+        for kind in ("site", "ip"):
+            expected = dict(original[kind], tag=xray_tag(entry["name"])) if kind in original else None
+            if copy.get(kind) != expected:
+                problems.append(f"{entry['name']}: inconsistent former Xray {kind} address for {current}")
     with_binary = [entry for entry in entries if "binary" in entry["formats"].get("sing-box", {})]
     for entry in with_binary:
         binary = entry["formats"]["sing-box"]["binary"]

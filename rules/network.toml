@@ -7,6 +7,7 @@ title = "网络基础设施"
 [draft]
 # A new v2fly list that one of these lists includes becomes a service of this folder.
 v2fly = [
+    "category-captcha",
     "category-cdn-!cn",
     "category-cdn-cn",
     "category-netdisk-!cn",
@@ -85,7 +86,7 @@ members = [
 ]
 match = ["www.speedtest.net"]
 
-# Each of the six bundles below is one v2fly category as it is: the services that
+# Each of the seven bundles below is one v2fly category as it is: the services that
 # category includes, and the domains it lists itself.
 [bundle.netdisk]
 members = ["upstream/v2fly/category-netdisk-!cn"]
@@ -111,6 +112,12 @@ match = ["dns.google", "cloudflare-dns.com"]
 [bundle.ntp]
 members = ["upstream/v2fly/category-ntp"]
 match = ["pool.ntp.org", "time.apple.com"]
+
+# Challenges shared by unrelated domestic and overseas sites.
+[bundle.captcha]
+members = ["upstream/v2fly/category-captcha"]
+match = ["hcaptcha.com", "www.geetest.com"]
+no_match = ["www.cloudflare.com"]
 
 # Private BitTorrent trackers.
 [bundle.pt]
@@ -672,3 +679,278 @@ sources = ["upstream/v2fly/yunfanjiasu"]
 [service.zdns]
 region = "cn"
 sources = ["upstream/v2fly/zdns"]
+
+[service.0x0]
+region = "global"
+sources = ["upstream/v2fly/0x0"]
+formerly = ["misc/0x0"]
+
+[service.1337x]
+region = "global"
+sources = ["upstream/v2fly/1337x"]
+formerly = ["misc/1337x"]
+
+[service.addtoany]
+region = "global"
+sources = ["upstream/v2fly/addtoany"]
+formerly = ["misc/addtoany"]
+
+[service.amplitude]
+region = "global"
+sources = ["upstream/v2fly/amplitude"]
+formerly = ["misc/amplitude"]
+
+[service.avaxhome]
+region = "global"
+sources = ["upstream/v2fly/avaxhome"]
+formerly = ["misc/avaxhome"]
+
+[service.brightcove]
+region = "global"
+sources = ["upstream/v2fly/brightcove"]
+formerly = ["misc/brightcove"]
+
+[service.btdig]
+region = "global"
+sources = ["upstream/v2fly/btdig"]
+formerly = ["misc/btdig"]
+
+[service.capitalonline]
+region = "cn"
+sources = ["upstream/v2fly/capitalonline"]
+formerly = ["misc/capitalonline"]
+
+[service.casimages]
+region = "global"
+sources = ["upstream/v2fly/casimages"]
+formerly = ["misc/casimages"]
+
+[service.cloudinary]
+region = "global"
+sources = ["upstream/v2fly/cloudinary"]
+formerly = ["misc/cloudinary"]
+
+[service.demonoid]
+region = "global"
+sources = ["upstream/v2fly/demonoid"]
+formerly = ["misc/demonoid"]
+
+[service.dsn-host]
+region = "none"
+sources = ["upstream/v2fly/dsn-host"]
+formerly = ["misc/dsn-host"]
+
+[service.geetest]
+region = "cn"
+sources = ["upstream/v2fly/geetest"]
+formerly = ["misc/geetest"]
+
+[service.getui]
+region = "cn"
+sources = ["upstream/v2fly/getui"]
+formerly = ["misc/getui"]
+
+[service.gfycat]
+region = "global"
+sources = ["upstream/v2fly/gfycat"]
+formerly = ["misc/gfycat"]
+
+[service.google-registry-tld]
+region = "global"
+sources = ["upstream/v2fly/google-registry-tld"]
+formerly = ["misc/google-registry-tld"]
+
+[service.gravatar]
+region = "global"
+sources = ["upstream/v2fly/gravatar"]
+formerly = ["misc/gravatar"]
+
+[service.hcaptcha]
+region = "global"
+sources = ["upstream/v2fly/hcaptcha"]
+formerly = ["misc/hcaptcha"]
+
+[service.imagebam]
+region = "global"
+sources = ["upstream/v2fly/imagebam"]
+formerly = ["misc/imagebam"]
+
+[service.imagecurl]
+region = "global"
+sources = ["upstream/v2fly/imagecurl"]
+formerly = ["misc/imagecurl"]
+
+[service.imageshack]
+region = "global"
+sources = ["upstream/v2fly/imageshack"]
+formerly = ["misc/imageshack"]
+
+[service.imagetwist]
+region = "global"
+sources = ["upstream/v2fly/imagetwist"]
+formerly = ["misc/imagetwist"]
+
+[service.imgbb]
+region = "global"
+sources = ["upstream/v2fly/imgbb"]
+formerly = ["misc/imgbb"]
+
+[service.imgur]
+region = "global"
+sources = ["upstream/v2fly/imgur"]
+formerly = ["misc/imgur"]
+
+[service.infrapedia]
+region = "global"
+sources = ["upstream/v2fly/infrapedia"]
+formerly = ["misc/infrapedia"]
+
+[service.ishumei]
+region = "cn"
+sources = ["upstream/v2fly/ishumei"]
+formerly = ["misc/ishumei"]
+
+[service.jiguang]
+region = "cn"
+sources = ["upstream/v2fly/jiguang"]
+formerly = ["misc/jiguang"]
+
+[service.jwplayer]
+region = "global"
+sources = ["upstream/v2fly/jwplayer"]
+formerly = ["misc/jwplayer"]
+
+[service.maocloud]
+region = "cn"
+sources = ["upstream/v2fly/maocloud"]
+formerly = ["misc/maocloud"]
+
+[service.netcraze]
+region = "none"
+sources = ["upstream/v2fly/netcraze"]
+formerly = ["misc/netcraze"]
+
+[service.nyaa]
+region = "global"
+sources = ["upstream/v2fly/nyaa"]
+formerly = ["misc/nyaa"]
+
+[service.pingpe]
+region = "global"
+sources = ["upstream/v2fly/pingpe"]
+formerly = ["misc/pingpe"]
+
+[service.pingsx]
+region = "global"
+sources = ["upstream/v2fly/pingsx"]
+formerly = ["misc/pingsx"]
+
+[service.piratebay]
+region = "global"
+sources = ["upstream/v2fly/piratebay"]
+formerly = ["misc/piratebay"]
+
+[service.pixhost]
+region = "global"
+sources = ["upstream/v2fly/pixhost"]
+formerly = ["misc/pixhost"]
+
+[service.polocloud]
+region = "none"
+sources = ["upstream/v2fly/polocloud"]
+formerly = ["misc/polocloud"]
+
+[service.polyv]
+region = "cn"
+sources = ["upstream/v2fly/polyv"]
+formerly = ["misc/polyv"]
+
+[service.positive-technologies]
+region = "none"
+sources = ["upstream/v2fly/positive-technologies"]
+formerly = ["misc/positive-technologies"]
+
+[service.postimages]
+region = "global"
+sources = ["upstream/v2fly/postimages"]
+formerly = ["misc/postimages"]
+
+[service.pstorage]
+region = "global"
+sources = ["upstream/v2fly/pstorage"]
+formerly = ["misc/pstorage"]
+
+[service.qianxin]
+region = "cn"
+sources = ["upstream/v2fly/qianxin"]
+formerly = ["misc/qianxin"]
+
+[service.rarbg]
+region = "global"
+sources = ["upstream/v2fly/rarbg"]
+formerly = ["misc/rarbg"]
+
+[service.sb]
+region = "global"
+sources = ["upstream/v2fly/sb"]
+formerly = ["misc/sb"]
+
+[service.scaleflex]
+region = "global"
+sources = ["upstream/v2fly/scaleflex"]
+formerly = ["misc/scaleflex"]
+
+[service.scenesource]
+region = "global"
+sources = ["upstream/v2fly/scenesource"]
+formerly = ["misc/scenesource"]
+
+[service.servicepipe]
+region = "none"
+sources = ["upstream/v2fly/servicepipe"]
+formerly = ["misc/servicepipe"]
+
+[service.sharethis]
+region = "global"
+sources = ["upstream/v2fly/sharethis"]
+formerly = ["misc/sharethis"]
+
+[service.snodehome]
+region = "cn"
+sources = ["upstream/v2fly/snodehome"]
+formerly = ["misc/snodehome"]
+
+[service.tendcloud]
+region = "cn"
+sources = ["upstream/v2fly/tendcloud"]
+formerly = ["misc/tendcloud"]
+
+[service.transtelecom]
+region = "none"
+sources = ["upstream/v2fly/transtelecom"]
+formerly = ["misc/transtelecom"]
+
+[service.umeng]
+region = "cn"
+sources = ["upstream/v2fly/umeng"]
+formerly = ["misc/umeng"]
+
+[service.vaptcha]
+region = "cn"
+sources = ["upstream/v2fly/vaptcha"]
+formerly = ["misc/vaptcha"]
+
+[service.wistia]
+region = "global"
+sources = ["upstream/v2fly/wistia"]
+formerly = ["misc/wistia"]
+
+[service.wiwide]
+region = "cn"
+sources = ["upstream/v2fly/wiwide"]
+formerly = ["misc/wiwide"]
+
+[service.zhangtao]
+region = "cn"
+sources = ["upstream/v2fly/zhangtao"]
+formerly = ["misc/zhangtao"]

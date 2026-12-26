@@ -16,10 +16,16 @@ DOMAIN-KEYWORD,stripe
 # Stripe 的 Link 和 PayPal 旗下的 Venmo
 DOMAIN-SUFFIX,link.com
 DOMAIN-SUFFIX,venmo.com
+DOMAIN,pay.google.com
+DOMAIN-SUFFIX,payments.google.com
 
 # 人机验证
 DOMAIN-SUFFIX,challenges.cloudflare.com
 DOMAIN-SUFFIX,recaptcha.net
+DOMAIN-SUFFIX,hcaptcha.com
+DOMAIN-SUFFIX,awswaf.com
+DOMAIN-SUFFIX,px-cloud.net
+# Arkose 的 client-api 和 openai-api 仍在同一组，避免登录途中切换出口。
 
 # 登录
 DOMAIN-SUFFIX,auth0.com
@@ -27,8 +33,11 @@ DOMAIN-SUFFIX,login.microsoftonline.com
 DOMAIN-SUFFIX,login.live.com
 DOMAIN-SUFFIX,identitytoolkit.googleapis.com
 DOMAIN-SUFFIX,securetoken.googleapis.com
+DOMAIN-SUFFIX,account.jetbrains.com
 
 # 其他共用的
+DOMAIN,api.cloudflare.com
+DOMAIN,static.cloudflareinsights.com
 DOMAIN-SUFFIX,api.github.com
 DOMAIN-SUFFIX,www.bing.com
 DOMAIN-SUFFIX,play.google.com
