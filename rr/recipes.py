@@ -7,7 +7,8 @@ import fnmatch
 import re
 import tomllib
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field, replace
+from datetime import date
 from pathlib import Path
 
 from rr.match import parse_probe
@@ -42,6 +43,7 @@ class Service:
     no_match: tuple[str, ...]
     formerly: tuple[str, ...] = ()  # full names kept as published copies
     auto_bundle: bool = True  # selection by region only, not explicit bundle members
+    since: date | None = None  # when an unclassified service was first drafted
 
     @property
     def name(self) -> str:
@@ -95,6 +97,7 @@ class Recipes:
     keep: tuple[tuple[tuple[str, ...], str], ...]  # (patterns, why), in file order
     pending: tuple[tuple[str, str], ...]  # (list name, why), in file order
     markers: tuple[Rule, ...] = ()  # rules dropped from every merged and bundle rule set, in file order
+    pending_since: Mapping[str, date] = field(default_factory=dict)
 
     def services(self) -> tuple[Service, ...]:
         """The services of every folder, sorted by name."""
@@ -150,6 +153,12 @@ class _Reader:
     def string(self, value: object, what: str) -> str:
         if not isinstance(value, str) or not value.strip():
             self.fail(f"{what} must be a string that is not empty")
+        return value
+
+    def since(self, table: Mapping, what: str) -> date | None:
+        value = table.get("since")
+        if value is not None and type(value) is not date:
+            self.fail(f"{what}: since must be a TOML date (YYYY-MM-DD)")
         return value
 
     def strings(self, value: object, what: str) -> tuple[str, ...]:
@@ -227,21 +236,24 @@ def _load_folder(folder: str, data: dict) -> Folder:
             reader.fail(f"[draft] names: {key!r} is not a match key ([a-z0-9]+)")
 
     sources: dict[str, list[str]] = {}
-    services = {}
+    services: dict[str, Service] = {}
     for key, table in reader.table(data.get("service", {}), "[service]").items():
         what = f"service {key!r}"
         _check_key(reader, folder, what, key)
         reader.keys(table, what, required=("region", "sources"),
-                    optional=("match", "no_match", "formerly", "auto_bundle"))
+                    optional=("match", "no_match", "formerly", "auto_bundle", "since"))
         if table["region"] not in REGIONS:
             reader.fail(f"{what}: region must be one of {', '.join(REGIONS)}, not {table['region']!r}")
         auto_bundle = table.get("auto_bundle", True)
         if not isinstance(auto_bundle, bool):
             reader.fail(f"{what}: auto_bundle must be true or false")
         sources[key] = list(reader.upstream_names(table["sources"], f"{what}: sources"))
-        services[key] = (table["region"], reader.probes(table.get("match", []), f"{what}: match"),
-                         reader.probes(table.get("no_match", []), f"{what}: no_match"),
-                         _former_names(reader, table.get("formerly", []), f"{what}: formerly"), auto_bundle)
+        services[key] = Service(
+            folder=folder, key=key, region=table["region"], sources=(),
+            match=reader.probes(table.get("match", []), f"{what}: match"),
+            no_match=reader.probes(table.get("no_match", []), f"{what}: no_match"),
+            formerly=_former_names(reader, table.get("formerly", []), f"{what}: formerly"),
+            auto_bundle=auto_bundle, since=reader.since(table, what))
 
     bundles = []
     for key, table in reader.table(data.get("bundle", {}), "[bundle]").items():
@@ -278,9 +290,8 @@ def _load_folder(folder: str, data: dict) -> Folder:
 
     return Folder(
         id=folder, title=title, v2fly=v2fly, names=names,
-        services=tuple(Service(folder=folder, key=key, region=region, sources=tuple(sorted(sources[key])),
-                               match=match, no_match=no_match, formerly=formerly, auto_bundle=auto_bundle)
-                       for key, (region, match, no_match, formerly, auto_bundle) in sorted(services.items())),
+        services=tuple(replace(service, sources=tuple(sorted(sources[key])))
+                       for key, service in sorted(services.items())),
         bundles=tuple(sorted(bundles, key=lambda bundle: bundle.key)))
 
 
@@ -296,7 +307,7 @@ def _marker(reader: _Reader, text: object) -> Rule:
         reader.fail(f"[markers] drop: {text!r}: {exc}")
 
 
-def _load_upstream(data: dict) -> tuple[DraftRules, dict[str, str], tuple, tuple, tuple[Rule, ...]]:
+def _load_upstream(data: dict) -> tuple[DraftRules, dict[str, str], tuple, tuple, dict[str, date], tuple[Rule, ...]]:
     reader = _Reader(UPSTREAM_FILE)
     reader.keys(data, "top level", required=("draft",), optional=("aliases", "keep", "pending", "markers"),
                 noun="table")
@@ -330,15 +341,22 @@ def _load_upstream(data: dict) -> tuple[DraftRules, dict[str, str], tuple, tuple
         keep.append((patterns, reader.string(item["why"], f"[[keep]] #{index}: why")))
 
     pending = []
+    pending_since = {}
+    waiting = set()
     for index, item in enumerate(reader.tables(data.get("pending", []), "pending"), start=1):
-        reader.keys(item, f"[[pending]] #{index}", required=("list", "why"))
+        reader.keys(item, f"[[pending]] #{index}", required=("list", "why"), optional=("since",))
         (name,) = reader.upstream_names([item["list"]], f"[[pending]] #{index}: list")
+        if name in waiting:
+            reader.fail(f"[[pending]] #{index}: {name!r} is already pending")
+        waiting.add(name)
+        if since := reader.since(item, f"[[pending]] #{index}"):
+            pending_since[name] = since
         pending.append((name, reader.string(item["why"], f"[[pending]] #{index}: why")))
 
     markers = reader.keys(data.get("markers", {"drop": []}), "[markers]", required=("drop",))["drop"]
     if not isinstance(markers, list):
         reader.fail("[markers] drop must be a list of rules in the standard format")
-    return draft, aliases, tuple(keep), tuple(pending), tuple(_marker(reader, text) for text in markers)
+    return draft, aliases, tuple(keep), tuple(pending), pending_since, tuple(_marker(reader, text) for text in markers)
 
 
 def _check_former_names(folders: tuple[Folder, ...]) -> None:
@@ -373,7 +391,7 @@ def load_recipes(rules_dir: Path, *, check_aliases: bool = True) -> Recipes:
                              f"only {UPSTREAM_FILE} and one <folder>.toml per folder do")
 
     # Each file on its own first, then what only shows across files.
-    draft, aliases, keep, pending, markers = _load_upstream(_read(rules_dir, UPSTREAM_FILE))
+    draft, aliases, keep, pending, pending_since, markers = _load_upstream(_read(rules_dir, UPSTREAM_FILE))
     folders = tuple(_load_folder(folder, _read(rules_dir, f"{folder}.toml"))
                     for folder in FOLDERS if (rules_dir / f"{folder}.toml").is_file())
 
@@ -402,4 +420,5 @@ def load_recipes(rules_dir: Path, *, check_aliases: bool = True) -> Recipes:
             raise ValueError(f"rules/{UPSTREAM_FILE}: [aliases]: {alias!r} points to {target!r}, "
                              "which is not a service")
     _check_former_names(folders)
-    return Recipes(folders=folders, draft=draft, aliases=aliases, keep=keep, pending=pending, markers=markers)
+    return Recipes(folders=folders, draft=draft, aliases=aliases, keep=keep, pending=pending,
+                   pending_since=pending_since, markers=markers)

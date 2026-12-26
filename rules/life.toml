@@ -7,6 +7,11 @@ title = "购物与生活"
 # A new v2fly list that one of these lists includes becomes a service of this folder.
 v2fly = [
     "category-ecommerce",
+    "category-ecommerce-ru",
+    "category-retail-ru",
+    "category-shopping-ir",
+    "category-travel-ru",
+    "category-travel-ir",
     "category-logistics-cn",
     "category-food-cn",
     "category-automobile-cn",

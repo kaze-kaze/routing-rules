@@ -13,6 +13,7 @@ from rr.adapters import mihomo, mihomo_split, singbox, surge, surge_split, xray
 from rr.catalog import (build_catalog, build_manifest, provenance_path, render_overview, render_sources_md,
                         render_taxonomy)
 from rr.custom import load_custom
+from rr.draft import load_graphs, upstream_folders
 from rr.index import render_index
 from rr.layers import Built, build_layers
 from rr.rawlayer import BuildError, build_raw_layer
@@ -120,6 +121,8 @@ def build(repo_root: Path, out_dir: Path, *, main_commit: str | None = None,
                 shutil.copyfile(out_dir / refs[current]["binary"], out_dir / refs[old]["binary"])
 
     catalog = build_catalog(raw, layers, recipes, outputs, licenses)
+    claims = upstream_folders(recipes, load_graphs(sources, repo_root / "upstream"))
+    catalog["report"]["upstream_folders"] = {name: list(folders) for name, folders in claims.items()}
     manifest = build_manifest(sources, lock, catalog, main_commit=main_commit,
                               tool_versions=tool_versions or {})
     _write(out_dir, "catalog.json", _json(catalog))

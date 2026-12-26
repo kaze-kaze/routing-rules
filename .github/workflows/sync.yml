@@ -66,6 +66,13 @@ jobs:
           fi
           if [ -z "$(git status --porcelain)" ]; then
             echo "上游没有更新。" >> "$GITHUB_STEP_SUMMARY"
+            report="$RUNNER_TEMP/sync/classification.md"
+            code=0
+            python3 -m rr draft --check --review "$report" --routes checks/recommended.json || code=$?
+            if [ -f "$report" ]; then
+              cat "$report" >> "$GITHUB_STEP_SUMMARY"
+            fi
+            if [ "$code" -ne 0 ]; then exit "$code"; fi
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
@@ -146,7 +153,8 @@ jobs:
           fi
           git archive FETCH_HEAD "${paths[@]}" | tar -x -C "$work/baseline"
           code=0
-          python3 -m rr sync-check --baseline "$work/baseline" --out dist --report "$work/report.md" || code=$?
+          python3 -m rr sync-check --baseline "$work/baseline" --out dist --report "$work/report.md" \
+            --routes checks/recommended.json || code=$?
           if [ -f "$work/report.md" ]; then
             cat "$work/report.md" >> "$GITHUB_STEP_SUMMARY"
           fi

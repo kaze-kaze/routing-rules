@@ -139,6 +139,14 @@ class RecipesTest(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "auto_bundle must be true or false"):
                     self.load()
 
+    def test_first_seen_dates_are_strict_and_pending_cannot_be_duplicated(self):
+        self.files["upstream.toml"] = UPSTREAM + 'since = "2026-01-02"\n'
+        with self.assertRaisesRegex(ValueError, "since must be a TOML date"):
+            self.load()
+        self.files["upstream.toml"] = UPSTREAM + '[[pending]]\nlist = "upstream/d/proxy"\nwhy = "again"\n'
+        with self.assertRaisesRegex(ValueError, "already pending"):
+            self.load()
+
     def test_formerly_requires_distinct_full_names_with_valid_keys(self):
         for value in (
             '"misc/netflix"', '[1]', '[""]', '["misc/netflix", "misc/netflix"]',

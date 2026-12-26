@@ -7,6 +7,7 @@ title = "网络基础设施"
 [draft]
 # A new v2fly list that one of these lists includes becomes a service of this folder.
 v2fly = [
+    "category-captcha",
     "category-cdn-!cn",
     "category-cdn-cn",
     "category-netdisk-!cn",

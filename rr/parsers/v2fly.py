@@ -163,6 +163,7 @@ def parse_dir(files: Mapping[str, str], where: str) -> dict[str, ParseResult]:
 class Include(NamedTuple):
     target: str
     filtered: bool  # the include line carries @attr or @-attr
+    required: frozenset[str] = frozenset()  # only positive filters, e.g. @ads
 
 
 def include_graph(files: Mapping[str, str], where: str) -> dict[str, tuple[Include, ...]]:
@@ -172,6 +173,6 @@ def include_graph(files: Mapping[str, str], where: str) -> dict[str, tuple[Inclu
     """
     parse_dir(files, where)  # the checks of the whole directory: unknown targets, cycles
     lists = _parse_files(files, where)
-    return {name: tuple(Include(include.target, bool(include.must or include.ban))
+    return {name: tuple(Include(include.target, bool(include.must or include.ban), include.must)
                         for include in lists[name].includes)
             for name in sorted(lists)}

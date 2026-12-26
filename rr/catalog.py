@@ -347,7 +347,7 @@ def render_taxonomy(recipes: Recipes, layers: Layers, raw: RawLayer) -> str:
     counts = "、".join(f"{label} {sum(1 for service in misc if service.region == region)}"
                       for region, label in REGION_LABELS)
     lines += ["", "## 还在 misc 里的", "", f"共 {len(misc)} 个：{counts}", "",
-              " ".join(service.key for service in misc)]
+              " ".join(service.key for service in misc) or NOTHING]
 
     former = [item for item in layers.built if item.alias_of]
     if former:
