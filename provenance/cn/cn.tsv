@@ -57917,7 +57917,7 @@ DOMAIN-SUFFIX	kuaishangkf.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	kuaishebao.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	kuaishiedu.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	kuaishou-gz.com	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	kuaishou.cn	upstream/v2fly/geolocation-cn
+DOMAIN-SUFFIX	kuaishou.cn	upstream/sukka/non_ip/domestic,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	kuaishou.com	upstream/chinalist/accelerated-domains.china,upstream/sukka/non_ip/domestic,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	kuaishouapp.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	kuaishouapp.net	upstream/chinalist/accelerated-domains.china
@@ -83663,7 +83663,7 @@ DOMAIN-SUFFIX	ssports.net	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	ssptqt.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	ssqgx.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	ssqzj.com	upstream/chinalist/accelerated-domains.china
-DOMAIN-SUFFIX	ssrcdn.com	upstream/chinalist/accelerated-domains.china
+DOMAIN-SUFFIX	ssrcdn.com	upstream/chinalist/accelerated-domains.china,upstream/sukka/non_ip/domestic
 DOMAIN-SUFFIX	ssrcr.com	upstream/chinalist/accelerated-domains.china
 DOMAIN-SUFFIX	ssreader.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	ssreader.com	upstream/chinalist/accelerated-domains.china

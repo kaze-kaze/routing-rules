@@ -1,7 +1,7 @@
 # name: upstream/sukka/domainset/cdn
 # origin: sukka:List/domainset/cdn.conf
 # license: AGPL-3.0
-# rules: 4704
+# rules: 4707
 0x0.st
 3dna.nationbuilder.com
 4gtvimg2.4gtv.tv
@@ -166,6 +166,7 @@ assets.cloudpilot.ai
 assets.cmcmarkets.com
 assets.codeguru.com
 assets.codepen.io
+assets.coderabbit.ai
 assets.coinbase.com
 assets.coingecko.com
 assets.context.ly
@@ -2173,6 +2174,7 @@ media.infosec.exchange
 media.inhumanity.com
 media.invisioncic.com
 media.istockphoto.com
+media.jewelfeed.com
 media.karousell.com
 media.kit.com
 media.lantern.io
@@ -3805,6 +3807,7 @@ zzz.wxw.moe
 +.edgestorewebcdn.azureedge.net
 +.eggjs.org
 +.ehgt.org
++.elfsightcdn.com
 +.els-cdn.com
 +.embedgram.com
 +.emotivecdn.io

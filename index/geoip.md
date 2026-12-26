@@ -10,15 +10,15 @@
 
 | 规则集 | 内容 | 规则数 | Surge | Clash | sing-box |
 |---|---|--:|:-:|:-:|:-:|
-| `geoip/cn` | 7 份上游清单 | 10,140 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/geoip/cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/geoip/cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/geoip/cn.srs) |
+| `geoip/cn` | 7 份上游清单 | 10,145 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/geoip/cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/geoip/cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/geoip/cn.srs) |
 
 ## <a name="cn"></a>🐼 国内（7）
 
 | 规则集 | 规则数 | Surge | Clash | sing-box | 来源 |
 |---|--:|:-:|:-:|:-:|---|
-| `geoip/isp/cernet` | 578 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/geoip/isp/cernet.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/geoip/isp/cernet.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/geoip/isp/cernet.srs) | gaoyifan |
+| `geoip/isp/cernet` | 225 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/geoip/isp/cernet.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/geoip/isp/cernet.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/geoip/isp/cernet.srs) | gaoyifan |
 | `geoip/isp/chinanet` | 3,008 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/geoip/isp/chinanet.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/geoip/isp/chinanet.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/geoip/isp/chinanet.srs) | gaoyifan |
-| `geoip/isp/cmcc` | 1,197 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/geoip/isp/cmcc.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/geoip/isp/cmcc.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/geoip/isp/cmcc.srs) | gaoyifan |
+| `geoip/isp/cmcc` | 1,196 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/geoip/isp/cmcc.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/geoip/isp/cmcc.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/geoip/isp/cmcc.srs) | gaoyifan |
 | `geoip/isp/cstnet` | 47 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/geoip/isp/cstnet.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/geoip/isp/cstnet.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/geoip/isp/cstnet.srs) | gaoyifan |
 | `geoip/isp/drpeng` | 40 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/geoip/isp/drpeng.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/geoip/isp/drpeng.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/geoip/isp/drpeng.srs) | gaoyifan |
 | `geoip/isp/googlecn` | 2 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/geoip/isp/googlecn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/geoip/isp/googlecn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/geoip/isp/googlecn.srs) | gaoyifan |

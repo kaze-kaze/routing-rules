@@ -4865,7 +4865,7 @@ DOMAIN-SUFFIX	kuaihou.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	kuaiji.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	kuaikanmanhua.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	kuailepipixia.com	upstream/v2fly/geolocation-cn
-DOMAIN-SUFFIX	kuaishou.cn	upstream/v2fly/geolocation-cn
+DOMAIN-SUFFIX	kuaishou.cn	upstream/sukka/non_ip/domestic,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	kuaishou.com	upstream/sukka/non_ip/domestic,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	kuaishouapps.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	kuaishoupay.com	upstream/v2fly/geolocation-cn
@@ -6841,6 +6841,7 @@ DOMAIN-SUFFIX	sslawy.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	sslibrary.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	sspai.com	upstream/dler/domestic,upstream/sukka/non_ip/domestic,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	ssports.com	upstream/v2fly/geolocation-cn
+DOMAIN-SUFFIX	ssrcdn.com	upstream/sukka/non_ip/domestic
 DOMAIN-SUFFIX	ssreader.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	ssreader.com.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	ssvideo.cn	upstream/v2fly/geolocation-cn

@@ -1,7 +1,7 @@
 # name: upstream/sukka/non_ip/domestic
 # origin: sukka:List/non_ip/domestic.conf
 # license: AGPL-3.0
-# rules: 881
+# rules: 883
 DOMAIN,acg.tv
 DOMAIN,app.jianguoyun.com
 DOMAIN,app.viayoo.com
@@ -501,6 +501,7 @@ DOMAIN-SUFFIX,ksosoft.com
 DOMAIN-SUFFIX,ksurl.cn
 DOMAIN-SUFFIX,ksyun.com
 DOMAIN-SUFFIX,ku6.com
+DOMAIN-SUFFIX,kuaishou.cn
 DOMAIN-SUFFIX,kuaishou.com
 DOMAIN-SUFFIX,kuaishouzt.com
 DOMAIN-SUFFIX,kugou.com
@@ -723,6 +724,7 @@ DOMAIN-SUFFIX,soufunimg.com
 DOMAIN-SUFFIX,soulapp.cn
 DOMAIN-SUFFIX,speedtest.cn
 DOMAIN-SUFFIX,sspai.com
+DOMAIN-SUFFIX,ssrcdn.com
 DOMAIN-SUFFIX,staticdn.net
 DOMAIN-SUFFIX,steam.clngaa.com
 DOMAIN-SUFFIX,steam.ksyna.com

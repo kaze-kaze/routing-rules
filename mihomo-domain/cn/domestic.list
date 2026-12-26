@@ -1,6 +1,6 @@
 # name: cn/domestic
 # sources: custom (AGPL-3.0), dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
-# rules: 8917
+# rules: 8918
 account-cn.alibabacloud.com
 acg.tv
 ads3-normal-hl.zijieapi.com
@@ -6844,6 +6844,7 @@ ykimg.alicdn.com
 +.sslibrary.com
 +.sspai.com
 +.ssports.com
++.ssrcdn.com
 +.ssreader.cn
 +.ssreader.com.cn
 +.ssvideo.cn

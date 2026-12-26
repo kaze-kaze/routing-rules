@@ -1,6 +1,6 @@
 # name: network/cdn
 # sources: sukka (AGPL-3.0), v2fly (MIT)
-# rules: 4891
+# rules: 4894
 0x0.st
 3dna.nationbuilder.com
 4gtvimg2.4gtv.tv
@@ -165,6 +165,7 @@ assets.cloudpilot.ai
 assets.cmcmarkets.com
 assets.codeguru.com
 assets.codepen.io
+assets.coderabbit.ai
 assets.coinbase.com
 assets.coingecko.com
 assets.context.ly
@@ -2176,6 +2177,7 @@ media.infosec.exchange
 media.inhumanity.com
 media.invisioncic.com
 media.istockphoto.com
+media.jewelfeed.com
 media.karousell.com
 media.kit.com
 media.lantern.io
@@ -3944,6 +3946,7 @@ zzz.wxw.moe
 +.edgesuite.net
 +.eggjs.org
 +.ehgt.org
++.elfsightcdn.com
 +.els-cdn.com
 +.embedgram.com
 +.emotivecdn.io

@@ -162,6 +162,7 @@ DOMAIN	assets.cloudpilot.ai	upstream/sukka/domainset/cdn
 DOMAIN	assets.cmcmarkets.com	upstream/sukka/domainset/cdn
 DOMAIN	assets.codeguru.com	upstream/sukka/domainset/cdn
 DOMAIN	assets.codepen.io	upstream/sukka/domainset/cdn
+DOMAIN	assets.coderabbit.ai	upstream/sukka/domainset/cdn
 DOMAIN	assets.coinbase.com	upstream/sukka/domainset/cdn
 DOMAIN	assets.coingecko.com	upstream/sukka/domainset/cdn
 DOMAIN	assets.context.ly	upstream/sukka/domainset/cdn
@@ -2173,6 +2174,7 @@ DOMAIN	media.infosec.exchange	upstream/sukka/domainset/cdn
 DOMAIN	media.inhumanity.com	upstream/sukka/domainset/cdn
 DOMAIN	media.invisioncic.com	upstream/sukka/domainset/cdn
 DOMAIN	media.istockphoto.com	upstream/sukka/domainset/cdn
+DOMAIN	media.jewelfeed.com	upstream/sukka/domainset/cdn
 DOMAIN	media.karousell.com	upstream/sukka/domainset/cdn
 DOMAIN	media.kit.com	upstream/sukka/domainset/cdn
 DOMAIN	media.lantern.io	upstream/sukka/domainset/cdn
@@ -3941,6 +3943,7 @@ DOMAIN-SUFFIX	edgestorewebcdn.azureedge.net	upstream/sukka/domainset/cdn
 DOMAIN-SUFFIX	edgesuite.net	upstream/v2fly/category-cdn-!cn
 DOMAIN-SUFFIX	eggjs.org	upstream/sukka/domainset/cdn
 DOMAIN-SUFFIX	ehgt.org	upstream/sukka/domainset/cdn
+DOMAIN-SUFFIX	elfsightcdn.com	upstream/sukka/domainset/cdn
 DOMAIN-SUFFIX	els-cdn.com	upstream/sukka/domainset/cdn
 DOMAIN-SUFFIX	embedgram.com	upstream/sukka/domainset/cdn
 DOMAIN-SUFFIX	emotivecdn.io	upstream/sukka/domainset/cdn

@@ -2,7 +2,7 @@
 # layer: upstream
 # origin: sukka:List/domainset/download.conf
 # license: AGPL-3.0
-# rules: 1971
+# rules: 1970
 DOMAIN,addins.deepl.com
 DOMAIN,alpha-gnu-org.ip-connect.vn.ua
 DOMAIN,alpha.gnu.org
@@ -1074,7 +1074,6 @@ DOMAIN,mirrors-ubuntu.behostings.com
 DOMAIN,mirrors.accretive-networks.net
 DOMAIN,mirrors.advancedhosters.com
 DOMAIN,mirrors.ae-online.de
-DOMAIN,mirrors.aliyun.com
 DOMAIN,mirrors.arpnetworks.com
 DOMAIN,mirrors.asnet.am
 DOMAIN,mirrors.atlas.net.co

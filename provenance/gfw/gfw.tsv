@@ -200,6 +200,7 @@ DOMAIN-SUFFIX	aniscartujo.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	annas-archive.gd	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	annas-archive.gl	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	annas-archive.pk	upstream/gfwlist/gfwlist
+DOMAIN-SUFFIX	anntw.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	anobii.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	anonfiles.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	anonymouse.org	upstream/gfwlist/gfwlist
@@ -283,6 +284,7 @@ DOMAIN-SUFFIX	asianfanfics.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	asiansexdiary.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	asiaone.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	asiasociety.org	upstream/gfwlist/gfwlist
+DOMAIN-SUFFIX	asiatimes.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	ask.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	askstudent.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	askynz.net	upstream/gfwlist/gfwlist
@@ -537,10 +539,12 @@ DOMAIN-SUFFIX	bullog.org	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	bullogger.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	bumingbai.net	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	bunbunhk.com	upstream/gfwlist/gfwlist
+DOMAIN-SUFFIX	bunshun.jp	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	busayari.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	business-humanrights.org	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	business.page	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	businessinsider.com	upstream/gfwlist/gfwlist
+DOMAIN-SUFFIX	businessinsider.jp	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	businesstoday.com.tw	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	busu.org	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	buygpt.pro	upstream/gfwlist/gfwlist
@@ -622,6 +626,7 @@ DOMAIN-SUFFIX	cdn.seatguru.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	cdn.softlayer.net	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	cdn.statically.io	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	cdninstagram.com	upstream/gfwlist/gfwlist
+DOMAIN-SUFFIX	cdns.com.tw	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	cdp1998.org	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	cdp2006.org	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	cdpeu.org	upstream/gfwlist/gfwlist
@@ -663,6 +668,8 @@ DOMAIN-SUFFIX	chenpokongvip.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	chenshan20042005.wordpress.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	cherrysave.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	chhongbi.org	upstream/gfwlist/gfwlist
+DOMAIN-SUFFIX	chiangraitimes.com	upstream/gfwlist/gfwlist
+DOMAIN-SUFFIX	chibanippo.co.jp	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	chii.in	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	china-mmm.net	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	china-review.com.ua	upstream/gfwlist/gfwlist
@@ -720,6 +727,7 @@ DOMAIN-SUFFIX	chromecast.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	chromeexperiments.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	chromestatus.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	cht.com.tw	upstream/gfwlist/gfwlist
+DOMAIN-SUFFIX	chugoku-np.co.jp	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	ci-en.jp	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	cia.gov	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	cici.com	upstream/gfwlist/gfwlist
@@ -775,6 +783,7 @@ DOMAIN-SUFFIX	cna.com.tw	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	cnbbnews.wordpress.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	cnbeta.com.tw	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	cnd.org	upstream/gfwlist/gfwlist
+DOMAIN-SUFFIX	cnews.com.tw	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	cnnews.chosun.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	cnpolitics.org	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	cnyes.com	upstream/gfwlist/gfwlist
@@ -940,6 +949,7 @@ DOMAIN-SUFFIX	devio.us	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	devpn.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	devv.ai	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	dh.net	upstream/gfwlist/gfwlist
+DOMAIN-SUFFIX	diamond.jp	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	diaoyuislands.org	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	digiland.tw	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	digisfera.com	upstream/gfwlist/gfwlist
@@ -1459,6 +1469,7 @@ DOMAIN-SUFFIX	gle	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	global.bing.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	global.ssl.fastly.net	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	globaljihad.net	upstream/gfwlist/gfwlist
+DOMAIN-SUFFIX	globalnewstv.com.tw	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	globalrescue.net	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	globalvoices.org	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	globalvoicesonline.org	upstream/gfwlist/gfwlist
@@ -1768,6 +1779,7 @@ DOMAIN-SUFFIX	guaguass.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	guangming.com.my	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	guishan.org	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	gumroad.com	upstream/gfwlist/gfwlist
+DOMAIN-SUFFIX	gunosy.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	gunsamerica.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	gutteruncensored.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	gvlib.com	upstream/gfwlist/gfwlist
@@ -1874,6 +1886,7 @@ DOMAIN-SUFFIX	hmvdigital.ca	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	hmvdigital.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	hnjhj.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	hojemacau.com.mo	upstream/gfwlist/gfwlist
+DOMAIN-SUFFIX	hokkaido-np.co.jp	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	hola.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	hola.org	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	hole.thu.monster	upstream/gfwlist/gfwlist
@@ -1951,6 +1964,7 @@ DOMAIN-SUFFIX	hybrid-analysis.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	hyperbeam.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	hyperrate.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	hypothes.is	upstream/gfwlist/gfwlist
+DOMAIN-SUFFIX	i-meihua.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	i.111666.best	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	i.lithium.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	i2p2.de	upstream/gfwlist/gfwlist
@@ -2093,6 +2107,7 @@ DOMAIN-SUFFIX	iwara.tv	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	ixquick.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	iyouport.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	iyouport.org	upstream/gfwlist/gfwlist
+DOMAIN-SUFFIX	j-cast.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	j.mp	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	jable.tv	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	jamestown.org	upstream/gfwlist/gfwlist
@@ -2114,6 +2129,7 @@ DOMAIN-SUFFIX	javhuge.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	javlibrary.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	javmobile.net	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	javseen.com	upstream/gfwlist/gfwlist
+DOMAIN-SUFFIX	jbpress.ismedia.jp	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	jcpenney.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	jex.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	jgoodies.com	upstream/gfwlist/gfwlist
@@ -2160,6 +2176,7 @@ DOMAIN-SUFFIX	kagyuoffice.org	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	kagyuoffice.org.tw	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	kakao.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	kanald.com.tr	upstream/gfwlist/gfwlist
+DOMAIN-SUFFIX	kanaloco.jp	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	kannewyork.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	kanshifang.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	kantie.org	upstream/gfwlist/gfwlist
@@ -2197,6 +2214,7 @@ DOMAIN-SUFFIX	kk-whys.co.jp	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	kkbox.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	kknews.cc	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	knowyourmeme.com	upstream/gfwlist/gfwlist
+DOMAIN-SUFFIX	kobe-np.co.jp	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	kobo.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	kobobooks.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	kompozer.net	upstream/gfwlist/gfwlist
@@ -2216,6 +2234,7 @@ DOMAIN-SUFFIX	kurtmunger.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	kwcg.ca	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	kwongwah.com.my	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	kxsw.life	upstream/gfwlist/gfwlist
+DOMAIN-SUFFIX	kyoto-np.co.jp	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	kzaobao.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	kzeng.info	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	lab.skk.moe	upstream/gfwlist/gfwlist
@@ -2357,6 +2376,7 @@ DOMAIN-SUFFIX	madrau.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	madthumbs.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	mahjongsoul.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	main-ecnpaper-economist.content.pugpig.com	upstream/gfwlist/gfwlist
+DOMAIN-SUFFIX	mainichi.jp	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	maiplus.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	makemymood.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	mandiant.com	upstream/gfwlist/gfwlist
@@ -2618,7 +2638,9 @@ DOMAIN-SUFFIX	newhighlandvision.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	newindianexpress.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	newmitbbs.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	news.ebc.net.tw	upstream/gfwlist/gfwlist
+DOMAIN-SUFFIX	news.livedoor.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	news.mt.co.kr	upstream/gfwlist/gfwlist
+DOMAIN-SUFFIX	news.ntv.co.jp	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	news.seehua.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	news.tvbs.com.tw	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	news.ycombinator.com	upstream/gfwlist/gfwlist
@@ -2626,8 +2648,10 @@ DOMAIN-SUFFIX	news1.kr	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	news18.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	newsancai.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	newsblur.com	upstream/gfwlist/gfwlist
+DOMAIN-SUFFIX	newsdig.tbs.co.jp	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	newshub.co.nz	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	newsmax.com	upstream/gfwlist/gfwlist
+DOMAIN-SUFFIX	newspicks.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	newstamago.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	newstapa.org	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	newstatesman.com	upstream/gfwlist/gfwlist
@@ -2657,6 +2681,7 @@ DOMAIN-SUFFIX	nic.cz.cc	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	nic.gov	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	nicoseiga.jp	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	nicovideo.jp	upstream/gfwlist/gfwlist
+DOMAIN-SUFFIX	nifty.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	nightswatch.top	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	nikke-en.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	nikke-jp.com	upstream/gfwlist/gfwlist
@@ -2665,6 +2690,7 @@ DOMAIN-SUFFIX	nikke.hotcool.tw	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	nikkei.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	ninjaproxy.ninja	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	nirsoft.net	upstream/gfwlist/gfwlist
+DOMAIN-SUFFIX	nishinippon.co.jp	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	nitter.cc	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	nitter.net	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	niu.moe	upstream/gfwlist/gfwlist
@@ -2741,6 +2767,7 @@ DOMAIN-SUFFIX	ok.ru	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	okayfreedom.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	okcoin.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	okex.com	upstream/gfwlist/gfwlist
+DOMAIN-SUFFIX	okinawatimes.co.jp	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	okk.tw	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	oklink.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	okpool.me	upstream/gfwlist/gfwlist
@@ -2905,6 +2932,7 @@ DOMAIN-SUFFIX	pinterest.nz	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	pinterest.ph	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	pinterest.pt	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	pinterest.se	upstream/gfwlist/gfwlist
+DOMAIN-SUFFIX	pinview.com.tw	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	pixeldrain.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	pixelqi.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	pixiv.net	upstream/gfwlist/gfwlist
@@ -2974,6 +3002,7 @@ DOMAIN-SUFFIX	premproxy.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	presentation.new	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	presentationzen.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	president.ir	upstream/gfwlist/gfwlist
+DOMAIN-SUFFIX	president.jp	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	presidentlee.tw	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	prestige-av.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	primevideo.com	upstream/gfwlist/gfwlist
@@ -3307,9 +3336,11 @@ DOMAIN-SUFFIX	slickvpn.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	slides.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	slides.new	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	slideshare.net	upstream/gfwlist/gfwlist
+DOMAIN-SUFFIX	slownews.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	slutmoonbeam.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	sm-miracle.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	smartdnsproxy.com	upstream/gfwlist/gfwlist
+DOMAIN-SUFFIX	smartnews.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	smh.com.au	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	smn.news	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	snapseed.com	upstream/gfwlist/gfwlist
@@ -3489,6 +3520,7 @@ DOMAIN-SUFFIX	taiwanhot.net	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	taiwanjustice.net	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	taiwanncf.org.tw	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	taiwannews.com.tw	upstream/gfwlist/gfwlist
+DOMAIN-SUFFIX	taiwantimes.com.tw	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	taiwantoday.tw	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	taiwantt.org.tw	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	talkatone.com	upstream/gfwlist/gfwlist
@@ -3503,6 +3535,7 @@ DOMAIN-SUFFIX	tapanwap.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	tapatalk.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	taptap.io	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	tardigrade.io	upstream/gfwlist/gfwlist
+DOMAIN-SUFFIX	taronews.tw	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	tarr.uspto.gov	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	taup.net	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	taweet.com	upstream/gfwlist/gfwlist
@@ -3544,6 +3577,9 @@ DOMAIN-SUFFIX	tfiflve.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	tg-me.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	tg.dev	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	tgstat.com	upstream/gfwlist/gfwlist
+DOMAIN-SUFFIX	thaiexaminer.com	upstream/gfwlist/gfwlist
+DOMAIN-SUFFIX	thaipbsworld.com	upstream/gfwlist/gfwlist
+DOMAIN-SUFFIX	thaipublica.org	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	the-sun.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	theatlantic.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	theatrum-belli.com	upstream/gfwlist/gfwlist
@@ -3694,6 +3730,7 @@ DOMAIN-SUFFIX	togetter.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	token.im	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	tokenlon.im	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	tokenplus.app	upstream/gfwlist/gfwlist
+DOMAIN-SUFFIX	tokyo-np.co.jp	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	tokyo-porn-tube.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	tokyocn.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	tomp3.cc	upstream/gfwlist/gfwlist
@@ -3833,6 +3870,7 @@ DOMAIN-SUFFIX	twt.tl	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	twtkr.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	twttr.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	tx.me	upstream/gfwlist/gfwlist
+DOMAIN-SUFFIX	txbiz.tv-tokyo.co.jp	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	tybio.com.tw	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	tycool.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	typepad.com	upstream/gfwlist/gfwlist
@@ -4216,6 +4254,7 @@ DOMAIN-SUFFIX	www.wan-press.org	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	www.websnapr.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	www.xicons.org	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	www.zensur.freerk.com	upstream/gfwlist/gfwlist
+DOMAIN-SUFFIX	www3.nhk.or.jp	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	wxw.cat	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	wxw.moe	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	x-art.com	upstream/gfwlist/gfwlist
@@ -4322,6 +4361,7 @@ DOMAIN-SUFFIX	yizhihongxing.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	yobit.net	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	yobt.tv	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	yogichen.org	upstream/gfwlist/gfwlist
+DOMAIN-SUFFIX	yomiuri.co.jp	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	you-get.org	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	you.com	upstream/gfwlist/gfwlist
 DOMAIN-SUFFIX	youjizz.com	upstream/gfwlist/gfwlist

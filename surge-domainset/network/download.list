@@ -1,6 +1,6 @@
 # name: network/download
 # sources: sukka (AGPL-3.0)
-# rules: 1971
+# rules: 1970
 addins.deepl.com
 alpha-gnu-org.ip-connect.vn.ua
 alpha.gnu.org
@@ -1072,7 +1072,6 @@ mirrors-ubuntu.behostings.com
 mirrors.accretive-networks.net
 mirrors.advancedhosters.com
 mirrors.ae-online.de
-mirrors.aliyun.com
 mirrors.arpnetworks.com
 mirrors.asnet.am
 mirrors.atlas.net.co
