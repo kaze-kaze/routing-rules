@@ -1,0 +1,2 @@
+# 去掉所有站点共用的 Sentry 整域，保留上游单列的各家专用主机。
+DOMAIN-SUFFIX,sentry.io

@@ -28,6 +28,7 @@ members = [
     "upstream/v2fly/category-acg",
     "upstream/v2fly/category-novel",
     "upstream/v2fly/category-emby",
+    "upstream/v2fly/youku@!cn",
     "upstream/sukka/non_ip/stream",
     "upstream/sukka/ip/stream",
     "news/bbc",
@@ -52,7 +53,12 @@ members = ["upstream/sukka/non_ip/stream_us", "upstream/sukka/ip/stream_us"]
 members = ["upstream/sukka/non_ip/stream_hk", "upstream/sukka/ip/stream_hk"]
 
 [bundle.streaming-tw]
-members = ["upstream/sukka/non_ip/stream_tw", "upstream/sukka/ip/stream_tw"]
+members = [
+    "upstream/sukka/non_ip/stream_tw",
+    "upstream/sukka/ip/stream_tw",
+    "streaming/myvideo",
+    "streaming/ptsplus",
+]
 
 [bundle.streaming-jp]
 members = ["upstream/sukka/non_ip/stream_jp", "upstream/sukka/ip/stream_jp"]
@@ -78,6 +84,14 @@ region = "global"
 sources = ["upstream/dler/media/wetv"]
 
 # Services v2fly has no list for.
+[service.myvideo]
+region = "global"
+sources = []
+
+[service.ptsplus]
+region = "global"
+sources = []
+
 [service.netease-music]
 region = "cn"
 sources = [

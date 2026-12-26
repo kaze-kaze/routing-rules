@@ -19,3 +19,6 @@ DOMAIN-SUFFIX,uoj.ac
 DOMAIN-SUFFIX,vijos.org
 DOMAIN-SUFFIX,xmoj.tech
 DOMAIN-SUFFIX,yundouxueyuan.com
+
+# MathWorks 中国站归到国内学术，国际站和其他国家站仍在海外学术。
+DOMAIN-SUFFIX,mathworks.cn

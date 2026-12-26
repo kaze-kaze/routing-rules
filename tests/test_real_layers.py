@@ -88,8 +88,9 @@ class RealLayersTest(unittest.TestCase):
                 self.assertEqual(old.ruleset.rules, current.ruleset.rules)
         bundles = [item for item in self.by.values() if item.ruleset.layer == "bundle"]
         members = {member for item in bundles for member in item.members}
-        self.assertTrue({"companies/cn-expat", "network/captcha", "network/google-registry-tld",
-                         "dev/test"}.isdisjoint(members))
+        self.assertTrue({"companies/cn-expat", "network/captcha"}.isdisjoint(members))
+        for key, folder in examples.items():
+            self.assertNotIn(f"{folder}/{key}", members)
         self.assertFalse(any(member.startswith("misc/") for member in members))
 
     def test_regions(self):
@@ -201,12 +202,33 @@ class RealLayersTest(unittest.TestCase):
             ("ai/ai", "www.paypal.com", False), ("ai/ai", "js.stripe.com", False), ("ai/ai", "venmo.com", False),
             ("ai/ai", "link.com", False), ("ai/ai", "www.braintreegateway.com", False),
             ("ai/ai", "challenges.cloudflare.com", False), ("ai/ai", "fonts.gstatic.com", False),
+            ("ai/ai", "api.cloudflare.com", False), ("ai/ai", "gateway.ai.cloudflare.com", True),
+            ("ai/ai", "static.cloudflareinsights.com", False), ("ai/ai", "api.jetbrains.cloud", True),
+            ("ai/ai", "pay.google.com", False), ("ai/ai", "account.jetbrains.com", False),
+            ("ai/ai", "payments.google.com", False),
+            ("ai/ai", "oauth.account.jetbrains.com", False), ("ai/ai", "api.jetbrains.ai", True),
+            ("ai/ai", "hcaptcha.com", False), ("ai/ai", "captcha.px-cloud.net", False),
+            ("ai/ai", "awswaf.com", False), ("ai/ai", "docs.sentry.io", False),
+            ("ai/ai", "client-api.arkoselabs.com", True), ("ai/ai", "openai-api.arkoselabs.com", True),
+            ("ai/github-copilot", "production-copilot-host-centralus-02.webpubsub.azure.com", True),
+            ("ai/github-copilot", "unrelated.webpubsub.azure.com", False),
+            ("ai/cursor", "cursor.blob.core.windows.net", True), ("ai/cursor", "other.blob.core.windows.net", False),
+            ("ai/cursor", "agent-stores.s3.amazonaws.com", True), ("ai/cursor", "unrelated.s3.amazonaws.com", False),
+            ("ai/cursor", "accounts.spacexsi.com", True),
             ("cn/cn", "amazonaws.com.cn", True), ("cn/cn", "ntp.ntsc.ac.cn", True),
             ("cn/domestic", "www.baidu.com", True), ("cn/domestic", "www.baidu.cn", True),
             ("cn/domestic", "www.example.cn", False),
             ("direct/direct", "avistaz.to", False),
             ("streaming/streaming-cn", "www.bilibili.tv", False), ("streaming/streaming-cn", "www.iq.com", False),
             ("streaming/streaming-cn", "www.bilibili.com", True), ("streaming/streaming-cn", "www.iqiyi.com", True),
+            ("streaming/streaming-cn", "www.youku.com", True), ("streaming/streaming-cn", "www.youku.tv", False),
+            ("streaming/streaming-cn", "webnovel.com", False), ("streaming/streaming", "www.webnovel.com", True),
+            ("streaming/streaming", "youkuplay.com", True), ("streaming/streaming", "wetv.qq.com", True),
+            ("streaming/streaming", "client-api.arkoselabs.com", False),
+            ("streaming/streaming-tw", "myvideo.net.tw", True), ("streaming/streaming-tw", "www.ptsplus.tv", True),
+            ("streaming/wetv", "v.qq.com", False), ("streaming/ptsplus", "www.pts.org.tw", False),
+            ("scholar/scholar", "www.mathworks.cn", False), ("scholar/scholar", "www.mathworks.com", True),
+            ("scholar/scholar-cn", "ww2.mathworks.cn", True),
             ("scholar/scholar", "leetcode.cn", False), ("scholar/scholar", "www.luogu.com.cn", False),
             ("scholar/scholar", "www.acwing.com", False), ("scholar/scholar-cn", "leetcode.cn", True),
             ("scholar/scholar-cn", "www.luogu.com.cn", True), ("scholar/scholar-cn", "www.acwing.com", True),
