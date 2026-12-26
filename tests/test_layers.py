@@ -54,6 +54,7 @@ LISTS = {
     "upstream/s/ip/stream_us": [],                      # an upstream list that is empty today
 }
 NETFLIX_FROM = "upstream/d/media/netflix, upstream/v/netflix"
+FORMER_NETFLIX = STREAMING.replace("[service.netflix]\n", '[service.netflix]\nformerly = ["misc/netflix"]\n')
 
 
 def raw_layer(lists):
@@ -93,6 +94,16 @@ class LayersTest(unittest.TestCase):
         self.assertEqual((netflix.folder, netflix.region, netflix.members, netflix.excluded),
                          ("streaming", "global", ("upstream/d/media/netflix", "upstream/v/netflix"), 0))
         self.assertEqual((layers.unused_excludes, layers.leaks), ((), ()))
+
+    def test_opting_out_of_selection_by_region_preserves_explicit_and_raw_members(self):
+        streaming = FORMER_NETFLIX.replace("[service.netflix]\n", "[service.netflix]\nauto_bundle = false\n")
+        _, by = self.build(streaming)
+        self.assertEqual(by["streaming/netflix"].region, "global")
+        self.assertNotIn("streaming/netflix", by["streaming/streaming"].members)
+        self.assertEqual({rule.value for rule in by["streaming/streaming"].ruleset.rules},
+                         {"netflix.com", "stray.example"})
+        self.assertEqual(by["streaming/streaming-us"].ruleset.rules, by["streaming/netflix"].ruleset.rules)
+        self.assertEqual(by["misc/netflix"].ruleset.rules, by["streaming/netflix"].ruleset.rules)
 
     def test_a_bundle_takes_services_by_region_and_lists_minus_without(self):
         _layers, by = self.build()
@@ -170,6 +181,48 @@ class LayersTest(unittest.TestCase):
                          ["fast.example", "netflix.com", "45.57.0.0/17", "Argo*"])
         self.assertEqual(layers.unused_excludes, (("streaming/netflix", "DOMAIN-SUFFIX,absent.example"),))
         self.assertEqual(layers.leaks, ())
+
+    def test_a_former_name_copies_the_finished_service_without_joining_its_old_bundle(self):
+        (self.rules / "misc.toml").write_text('''
+[folder]
+title = "其他"
+
+[bundle.misc]
+services = "global"
+members = ["upstream/v/bilibili"]
+''', encoding="utf-8")
+        lists = {**LISTS, "upstream/v/netflix": LISTS["upstream/v/netflix"] + ["DOMAIN,mark.example"]}
+        layers, by = self.build(
+            streaming=FORMER_NETFLIX, lists=lists,
+            upstream=UPSTREAM + '\n[markers]\ndrop = ["DOMAIN,mark.example"]\n',
+            add={"streaming/netflix": (Rule(S, "fast.example"),)},
+            drop={"streaming/netflix": (Rule(Kind.USER_AGENT, "Argo*"),)},
+            exclude={"streaming/netflix": (Rule(S, "nflxvideo.net"), Rule(S, "absent.example"))})
+        old, current = by["misc/netflix"], by["streaming/netflix"]
+        self.assertEqual((old.folder, old.ruleset.layer, old.alias_of), ("misc", "merged", "streaming/netflix"))
+        self.assertIsNone(current.alias_of)
+        self.assertEqual([rule.value for rule in old.ruleset.rules], ["fast.example", "netflix.com", "45.57.0.0/17"])
+        self.assertEqual(old.ruleset.rules, current.ruleset.rules)
+        self.assertEqual(old.ruleset.credits, current.ruleset.credits)
+        self.assertEqual(old.origins, current.origins)
+        self.assertEqual(old.members, current.members)
+        self.assertEqual((old.excluded, old.markers_dropped), (2, 1))
+        self.assertEqual(layers.unused_excludes, (("streaming/netflix", "DOMAIN-SUFFIX,absent.example"),))
+        self.assertEqual(by["misc/misc"].members, ("upstream/v/bilibili",))
+        self.assertEqual(by["misc/misc"].ruleset.rules, (Rule(S, "bilibili.com"),))
+        self.assertEqual(by["streaming/streaming"].members,
+                         ("streaming/netflix", "upstream/v/category-entertainment"))
+
+    def test_a_former_name_cannot_be_a_bundle_member_or_a_custom_target(self):
+        streaming = FORMER_NETFLIX.replace('"streaming/netflix"]', '"misc/netflix"]')
+        custom = {"misc/netflix": (Rule(S, "nflxvideo.net"),)}
+        with self.assertRaises(BuildError) as cm:
+            self.build(streaming=streaming, add=custom, exclude=custom, drop=custom)
+        self.assertEqual(str(cm.exception).splitlines(), [
+            "rules/streaming.toml: streaming/streaming-us: unknown rule set misc/netflix",
+            "custom/add/misc/netflix.list: no rule set named misc/netflix",
+            "custom/exclude/misc/netflix.list: no rule set named misc/netflix",
+            "custom/drop/misc/netflix.list: no rule set named misc/netflix"])
 
     def test_an_exclusion_that_did_not_take_effect_fails_and_names_the_rule(self):
         with self.assertRaises(BuildError) as cm:

@@ -339,3 +339,69 @@ sources = ["upstream/v2fly/zhihu"]
 [service.zoom]
 region = "global"
 sources = ["upstream/v2fly/zoom"]
+
+[service.b3log]
+region = "cn"
+sources = ["upstream/v2fly/b3log"]
+formerly = ["misc/b3log"]
+auto_bundle = false
+
+[service.chatango]
+region = "global"
+sources = ["upstream/v2fly/chatango"]
+formerly = ["misc/chatango"]
+auto_bundle = false
+
+[service.disqus]
+region = "global"
+sources = ["upstream/v2fly/disqus"]
+formerly = ["misc/disqus"]
+auto_bundle = false
+
+[service.dribbble]
+region = "global"
+sources = ["upstream/v2fly/dribbble"]
+formerly = ["misc/dribbble"]
+auto_bundle = false
+
+[service.fandom]
+region = "global"
+sources = ["upstream/v2fly/fandom"]
+formerly = ["misc/fandom"]
+auto_bundle = false
+
+[service.kechuang]
+region = "cn"
+sources = ["upstream/v2fly/kechuang"]
+formerly = ["misc/kechuang"]
+auto_bundle = false
+
+[service.lavteam]
+region = "global"
+sources = ["upstream/v2fly/lavteam"]
+formerly = ["misc/lavteam"]
+auto_bundle = false
+
+[service.miraheze]
+region = "global"
+sources = ["upstream/v2fly/miraheze"]
+formerly = ["misc/miraheze"]
+auto_bundle = false
+
+[service.scp]
+region = "global"
+sources = ["upstream/v2fly/scp"]
+formerly = ["misc/scp"]
+auto_bundle = false
+
+[service.steemit]
+region = "global"
+sources = ["upstream/v2fly/steemit"]
+formerly = ["misc/steemit"]
+auto_bundle = false
+
+[service.wikidot]
+region = "global"
+sources = ["upstream/v2fly/wikidot"]
+formerly = ["misc/wikidot"]
+auto_bundle = false

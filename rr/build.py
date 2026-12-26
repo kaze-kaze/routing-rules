@@ -82,7 +82,7 @@ def build(repo_root: Path, out_dir: Path, *, main_commit: str | None = None,
     """Build everything into out_dir and return the catalog.
 
     compile_srs(json_path, srs_path), when given, is called once per sing-box
-    source file, in rule set name order.
+    source file in rule set name order. Former addresses reuse that result.
     """
     _claim_out_dir(out_dir)
     sources = load_sources(repo_root / "sources.toml")
@@ -111,9 +111,13 @@ def build(repo_root: Path, out_dir: Path, *, main_commit: str | None = None,
             _write(out_dir, rel, data)
     if compile_srs is not None:
         refs = outputs[singbox.NAME].refs
+        former = {item.ruleset.name: item.alias_of for item in layers.built if item.alias_of}
         for rs in rulesets:
-            if rs.name in refs:
+            if rs.name in refs and rs.name not in former:
                 compile_srs(out_dir / refs[rs.name]["path"], out_dir / refs[rs.name]["binary"])
+        for old, current in former.items():
+            if old in refs:
+                shutil.copyfile(out_dir / refs[current]["binary"], out_dir / refs[old]["binary"])
 
     catalog = build_catalog(raw, layers, recipes, outputs, licenses)
     manifest = build_manifest(sources, lock, catalog, main_commit=main_commit,

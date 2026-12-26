@@ -672,3 +672,39 @@ sources = ["upstream/v2fly/yy"]
 [service.zeetv]
 region = "global"
 sources = ["upstream/v2fly/zeetv"]
+
+[service.aparat]
+region = "none"
+sources = ["upstream/v2fly/aparat"]
+formerly = ["misc/aparat"]
+
+[service.filimo]
+region = "none"
+sources = ["upstream/v2fly/filimo"]
+formerly = ["misc/filimo"]
+
+[service.hdrezka]
+region = "none"
+sources = ["upstream/v2fly/hdrezka"]
+formerly = ["misc/hdrezka"]
+
+[service.kinopub]
+region = "none"
+sources = ["upstream/v2fly/kinopub"]
+formerly = ["misc/kinopub"]
+
+[service.kodik]
+region = "none"
+sources = ["upstream/v2fly/kodik"]
+formerly = ["misc/kodik"]
+
+[service.ted]
+region = "global"
+sources = ["upstream/v2fly/ted"]
+formerly = ["misc/ted"]
+auto_bundle = false
+
+[service.vokino]
+region = "none"
+sources = ["upstream/v2fly/vokino"]
+formerly = ["misc/vokino"]

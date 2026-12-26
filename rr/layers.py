@@ -4,7 +4,7 @@ and the bundle layer (rule sets put together from lists, services and bundles)."
 from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from rr.custom import CUSTOM_LICENSE, Custom
 from rr.exclude import apply_drops, apply_excludes
@@ -31,11 +31,12 @@ class Built:
     no_match: tuple[str, ...]
     excluded: int  # rules removed by its custom/drop and custom/exclude lists
     markers_dropped: int = 0  # marker rules ([markers] drop) kept out of it, directly or through its members
+    alias_of: str | None = None  # for a published copy, the current name of its service
 
 
 @dataclass(frozen=True)
 class Layers:
-    built: tuple[Built, ...]  # services and bundles together, sorted by name
+    built: tuple[Built, ...]  # services, bundles and published copies, sorted by name
     unused_excludes: tuple[tuple[str, str], ...]  # (rule set, "KIND,value") lines that removed nothing
     leaks: tuple[tuple[str, str, str], ...]  # (rule set, "KIND,value", bundle): excluded there, still matched here
     # (rule set, kind of rule left in it, exclusion lines, such rules): exclusions nothing here can check
@@ -106,6 +107,7 @@ def _bundle_order(bundles: Mapping[str, Bundle]) -> list[str]:
 def build_layers(raw: RawLayer, recipes: Recipes, custom: Custom, licenses: Mapping[str, str]) -> Layers:
     """Put every service and every bundle together.
 
+    Copy the finished services to their former published names.
     Raises BuildError when the recipes and the raw layer do not fit together,
     when a result is empty, when an assertion fails, or when an exclusion did
     not take effect. The raw layer itself is never changed.
@@ -186,8 +188,7 @@ def build_layers(raw: RawLayer, recipes: Recipes, custom: Custom, licenses: Mapp
     contains: dict[str, frozenset[str]] = {}  # bundle -> every service and bundle inside it, at any depth
     for name in _bundle_order(bundles):
         bundle = bundles[name]
-        selected = [service.name for service in services.values()
-                    if service.folder == bundle.folder and service.region == bundle.services]
+        selected = [service.name for service in services.values() if bundle.selects(service)]
         without = frozenset(rule for other in bundle.without for rule in raw_rules(other))
         parts: list[Origins] = []
         inside = set(selected)
@@ -204,6 +205,11 @@ def build_layers(raw: RawLayer, recipes: Recipes, custom: Custom, licenses: Mapp
 
     if problems:
         raise BuildError("\n".join(problems))
+    for name, service in services.items():
+        current = built[name]
+        for former in service.formerly:
+            built[former] = replace(current, ruleset=replace(current.ruleset, name=former),
+                                    folder=former.split("/", 1)[0], alias_of=name)
     return Layers(built=tuple(built[name] for name in sorted(built)),
                   unused_excludes=tuple(sorted(unused, key=lambda item: item[0])),
                   leaks=_leaks(built, contains, custom),

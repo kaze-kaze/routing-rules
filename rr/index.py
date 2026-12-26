@@ -19,7 +19,7 @@ FRONT = "README.md"
 NOTHING = "（无）"
 ICONS = {"gfw": "🧱", "cn": "🐼", "proxy": "🚀", "direct": "🏠", "geoip": "🧭", "ai": "🤖", "streaming": "🎬",
          "social": "💬", "games": "🎮", "dev": "💻", "companies": "🏢", "finance": "💰", "life": "🛒",
-         "news": "📰", "scholar": "🎓", "network": "🌐", "adult": "🔞", "misc": "🧩"}
+         "news": "📰", "scholar": "🎓", "network": "🌐", "adult": "🔞", "tools": "🛠️", "misc": "🧩"}
 DEFAULT_ICON = "📁"
 UPSTREAM_ICON = "📦"
 
@@ -34,6 +34,8 @@ _SECTIONS = (
     ("global", "🌍 国外", "国外", None),
     ("cn", "🐼 国内", "国内", None),
     ("undecided", "❔ 还没定国内国外", "还没定", "还没有标成国内或国外，所以不在本大类的国内、国外两个全集里。"),
+    ("aliases", "🔗 兼容地址", "旧地址", "已有配置可以继续用表里的旧链接。新配置请用新地址，"
+     f"写法见[怎么引用](../{FRONT}#use)。"),
 )
 _OTHER_BUCKET = "other"
 _BUCKET_LABELS = {_OTHER_BUCKET: "其他"}
@@ -80,7 +82,14 @@ def _service_table(services: Sequence[Mapping], repo: str) -> list[str]:
     lines = [f"| 规则集 | 规则数 | {_PROGRAMS} | 来源 |", f"|---|--:|{_LINK_COLUMNS}|---|"]
     for item in services:
         sources = " · ".join(source["id"] for source in item.get("sources", ())) or "—"
-        lines.append(f"| `{item['name']}` | {item['total']:,} | {_links(item, repo)} | {sources} |")
+        note = "（未按地区收入全集）" if item.get("auto_bundle") is False else ""
+        lines.append(f"| `{item['name']}` | {item['total']:,} | {_links(item, repo)} | {sources}{note} |")
+    return lines
+
+
+def _alias_table(aliases: Sequence[Mapping], repo: str) -> list[str]:
+    lines = [f"| 旧地址 | 新地址 | {_PROGRAMS} |", f"|---|---|{_LINK_COLUMNS}|"]
+    lines.extend(f"| `{item['name']}` | `{item['alias_of']}` | {_links(item, repo)} |" for item in aliases)
     return lines
 
 
@@ -95,7 +104,8 @@ def _page(lines: Sequence[str]) -> str:
 
 
 def _front(repo: str, rulesets: Sequence[Mapping], folders: Sequence[Mapping],
-           by_folder: Mapping[str, Sequence[Mapping]], by_source: Mapping[str, Sequence[Mapping]],
+           by_folder: Mapping[str, Sequence[Mapping]], aliases_by_folder: Mapping[str, Sequence[Mapping]],
+           by_source: Mapping[str, Sequence[Mapping]],
            sources: Mapping[str, Mapping], layers: Mapping[str, str], icons: Mapping[str, str]) -> str:
     bundles = [item for folder in folders for item in by_folder[folder["id"]] if item["layer"] == "bundle"]
     raw_lists = sum(len(lists) for lists in by_source.values())
@@ -165,8 +175,13 @@ def _front(repo: str, rulesets: Sequence[Mapping], folders: Sequence[Mapping],
     for folder in folders:
         items = by_folder[folder["id"]]
         count = sum(1 for item in items if item["layer"] == "bundle")
+        path = f"index/{folder['id']}.md"
+        directory = f"[全部 {len(items):,} 份 →]({path})"
+        if aliases := aliases_by_folder.get(folder["id"]):
+            alias_link = f"[旧地址 {len(aliases):,} 个 →]({path}#aliases)"
+            directory = f"{directory} · {alias_link}" if items else alias_link
         lines.append(f"| {icons[folder['id']]} **{folder['title']}** | `{folder['id']}/` | {count} | "
-                     f"{len(items) - count} | [全部 {len(items):,} 份 →](index/{folder['id']}.md) |")
+                     f"{len(items) - count} | {directory} |")
     lines += [
         "",
         '## <a name="upstream"></a>📦 上游原样',
@@ -238,21 +253,26 @@ def _origin(source: Mapping | None, lists: Sequence[Mapping], sources_md: str) -
     return text + "。"
 
 
-def _folder_page(folder: Mapping, items: Sequence[Mapping], layers: Mapping[str, str], repo: str,
-                 icon: str) -> str:
+def _folder_page(folder: Mapping, items: Sequence[Mapping], aliases: Sequence[Mapping],
+                 layers: Mapping[str, str], repo: str, icon: str) -> str:
     home = f"[← 总目录](../{FRONT})"
-    groups = {"bundles": [item for item in items if item["layer"] == "bundle"],
-              "global": [], "cn": [], "undecided": []}
+    groups: dict[str, list[Mapping]] = {"bundles": [], "global": [], "cn": [], "undecided": [],
+                                       "aliases": list(aliases)}
     for item in items:
-        if item["layer"] != "bundle":
+        if item["layer"] == "bundle":
+            groups["bundles"].append(item)
+        else:
             region = item.get("region")
             groups[region if region in ("global", "cn") else "undecided"].append(item)
     lines = [home, "", f'# <a name="top"></a>{icon} {folder["title"]}', ""]
-    if not items:
+    if not items and not aliases:
         return _page([*lines, f"文件夹 `{folder['id']}/`。", "", NOTHING])
     nav = " · ".join(f"[{label} {len(groups[anchor]):,}](#{anchor})"
                      for anchor, _heading, label, _note in _SECTIONS if groups[anchor])
-    lines += [f"文件夹 `{folder['id']}/`，共 {len(items):,} 份规则集：{nav}。", ""]
+    summary = f"文件夹 `{folder['id']}/`，共 {len(items):,} 份规则集"
+    if aliases:
+        summary += f"，保留 {len(aliases):,} 个旧地址"
+    lines += [f"{summary}：{nav}。", ""]
     for anchor, heading, _label, note in _SECTIONS:
         group = groups[anchor]
         if not group:
@@ -260,7 +280,12 @@ def _folder_page(folder: Mapping, items: Sequence[Mapping], layers: Mapping[str,
         lines += [f'## <a name="{anchor}"></a>{heading}（{len(group):,}）', ""]
         if note:
             lines += [note, ""]
-        lines += _bundle_table(group, layers, repo) if anchor == "bundles" else _service_table(group, repo)
+        if anchor == "bundles":
+            lines += _bundle_table(group, layers, repo)
+        elif anchor == "aliases":
+            lines += _alias_table(group, repo)
+        else:
+            lines += _service_table(group, repo)
         lines.append("")
     return _page([*lines, "---", "", f"[↑ 回到顶部](#top) · {home}"])
 
@@ -315,26 +340,31 @@ def _source_pages(source: str, lists: Sequence[Mapping], info: Mapping | None, r
 
 def render_index(catalog: Mapping, manifest: Mapping, *, repo: str = REPO) -> dict[str, str]:
     """Every page of the directory: path relative to the output root -> text."""
-    rulesets = sorted(catalog["rulesets"], key=lambda item: item["name"])
+    entries = sorted(catalog["rulesets"], key=lambda item: item["name"])
+    rulesets = [item for item in entries if not item.get("alias_of")]
     layers = {item["name"]: item["layer"] for item in rulesets}
     folders = [folder for folder in catalog["folders"] if folder["id"] != "upstream"]
     icons = {folder["id"]: ICONS.get(folder["id"], DEFAULT_ICON) for folder in folders}
     by_folder: dict[str, list[Mapping]] = {folder["id"]: [] for folder in folders}
+    aliases_by_folder: dict[str, list[Mapping]] = {}
     sources = manifest.get("sources", {})
     raw_lists = [item for item in rulesets if item["layer"] == "upstream"]
     # The order of sources.toml first; a source only the catalog knows comes after, by name.
     by_source: dict[str, list[Mapping]] = {
         source: [] for source in [*sources, *sorted({item["source"] for item in raw_lists} - set(sources))]}
-    for item in rulesets:
-        if item["layer"] == "upstream":
+    for item in entries:
+        if item.get("alias_of"):
+            aliases_by_folder.setdefault(item["folder"], []).append(item)
+        elif item["layer"] == "upstream":
             by_source[item["source"]].append(item)
         elif item["folder"] in by_folder:
             by_folder[item["folder"]].append(item)
 
-    pages = {FRONT: _front(repo, rulesets, folders, by_folder, by_source, sources, layers, icons)}
+    pages = {FRONT: _front(repo, rulesets, folders, by_folder, aliases_by_folder, by_source, sources, layers, icons)}
     for folder in folders:
-        pages[f"index/{folder['id']}.md"] = _folder_page(folder, by_folder[folder["id"]], layers, repo,
-                                                        icons[folder["id"]])
+        folder_id = folder["id"]
+        pages[f"index/{folder_id}.md"] = _folder_page(folder, by_folder[folder_id], aliases_by_folder.get(folder_id, ()),
+                                                      layers, repo, icons[folder_id])
     for source, lists in by_source.items():
         pages.update(_source_pages(source, lists, sources.get(source), repo))
     return pages

@@ -416,3 +416,238 @@ sources = ["upstream/v2fly/zto-express"]
 [service.goqsystem]
 region = "global"
 sources = ["upstream/v2fly/goqsystem"]
+
+[service.51job]
+region = "cn"
+sources = ["upstream/v2fly/51job"]
+formerly = ["misc/51job"]
+
+[service.aerogard]
+region = "global"
+sources = ["upstream/v2fly/aerogard"]
+formerly = ["misc/aerogard"]
+
+[service.airwick]
+region = "global"
+sources = ["upstream/v2fly/airwick"]
+formerly = ["misc/airwick"]
+
+[service.aviasales]
+region = "none"
+sources = ["upstream/v2fly/aviasales"]
+formerly = ["misc/aviasales"]
+
+[service.beisen]
+region = "cn"
+sources = ["upstream/v2fly/beisen"]
+formerly = ["misc/beisen"]
+
+[service.bmw]
+region = "global"
+sources = ["upstream/v2fly/bmw"]
+formerly = ["misc/bmw"]
+
+[service.bridgestone]
+region = "global"
+sources = ["upstream/v2fly/bridgestone"]
+formerly = ["misc/bridgestone"]
+
+[service.calgoncarbon]
+region = "global"
+sources = ["upstream/v2fly/calgoncarbon"]
+formerly = ["misc/calgoncarbon"]
+
+[service.cdek]
+region = "none"
+sources = ["upstream/v2fly/cdek"]
+formerly = ["misc/cdek"]
+
+[service.clearasil]
+region = "global"
+sources = ["upstream/v2fly/clearasil"]
+formerly = ["misc/clearasil"]
+
+[service.dettol]
+region = "global"
+sources = ["upstream/v2fly/dettol"]
+formerly = ["misc/dettol"]
+
+[service.dingdatech]
+region = "cn"
+sources = ["upstream/v2fly/dingdatech"]
+formerly = ["misc/dingdatech"]
+
+[service.divar]
+region = "none"
+sources = ["upstream/v2fly/divar"]
+formerly = ["misc/divar"]
+
+[service.dongjiao]
+region = "cn"
+sources = ["upstream/v2fly/dongjiao"]
+formerly = ["misc/dongjiao"]
+
+[service.durex]
+region = "global"
+sources = ["upstream/v2fly/durex"]
+formerly = ["misc/durex"]
+
+[service.enfa]
+region = "global"
+sources = ["upstream/v2fly/enfa"]
+formerly = ["misc/enfa"]
+
+[service.finish]
+region = "global"
+sources = ["upstream/v2fly/finish"]
+formerly = ["misc/finish"]
+
+[service.hupun]
+region = "cn"
+sources = ["upstream/v2fly/hupun"]
+formerly = ["misc/hupun"]
+
+[service.jushuitan]
+region = "cn"
+sources = ["upstream/v2fly/jushuitan"]
+formerly = ["misc/jushuitan"]
+
+[service.keep]
+region = "cn"
+sources = ["upstream/v2fly/keep"]
+formerly = ["misc/keep"]
+
+[service.lagou]
+region = "cn"
+sources = ["upstream/v2fly/lagou"]
+formerly = ["misc/lagou"]
+
+[service.liepin]
+region = "cn"
+sources = ["upstream/v2fly/liepin"]
+formerly = ["misc/liepin"]
+
+[service.lysol]
+region = "global"
+sources = ["upstream/v2fly/lysol"]
+formerly = ["misc/lysol"]
+
+[service.magnit]
+region = "none"
+sources = ["upstream/v2fly/magnit"]
+formerly = ["misc/magnit"]
+
+[service.meadjohnson]
+region = "global"
+sources = ["upstream/v2fly/meadjohnson"]
+formerly = ["misc/meadjohnson"]
+
+[service.miaomiaozhe]
+region = "cn"
+sources = ["upstream/v2fly/miaomiaozhe"]
+formerly = ["misc/miaomiaozhe"]
+
+[service.mini]
+region = "global"
+sources = ["upstream/v2fly/mini"]
+formerly = ["misc/mini"]
+
+[service.mortein]
+region = "global"
+sources = ["upstream/v2fly/mortein"]
+formerly = ["misc/mortein"]
+
+[service.mosmetro]
+region = "none"
+sources = ["upstream/v2fly/mosmetro"]
+formerly = ["misc/mosmetro"]
+
+[service.movefree]
+region = "global"
+sources = ["upstream/v2fly/movefree"]
+formerly = ["misc/movefree"]
+
+[service.mucinex]
+region = "global"
+sources = ["upstream/v2fly/mucinex"]
+formerly = ["misc/mucinex"]
+
+[service.mvideo]
+region = "none"
+sources = ["upstream/v2fly/mvideo"]
+formerly = ["misc/mvideo"]
+
+[service.nurofen]
+region = "global"
+sources = ["upstream/v2fly/nurofen"]
+formerly = ["misc/nurofen"]
+
+[service.oskelly]
+region = "none"
+sources = ["upstream/v2fly/oskelly"]
+formerly = ["misc/oskelly"]
+
+[service.smena]
+region = "none"
+sources = ["upstream/v2fly/smena"]
+formerly = ["misc/smena"]
+
+[service.snapp]
+region = "none"
+sources = ["upstream/v2fly/snapp"]
+formerly = ["misc/snapp"]
+
+[service.sokolov]
+region = "none"
+sources = ["upstream/v2fly/sokolov"]
+formerly = ["misc/sokolov"]
+
+[service.strepsils]
+region = "global"
+sources = ["upstream/v2fly/strepsils"]
+formerly = ["misc/strepsils"]
+
+[service.vanish]
+region = "global"
+sources = ["upstream/v2fly/vanish"]
+formerly = ["misc/vanish"]
+
+[service.veet]
+region = "global"
+sources = ["upstream/v2fly/veet"]
+formerly = ["misc/veet"]
+
+[service.volvo]
+region = "global"
+sources = ["upstream/v2fly/volvo"]
+formerly = ["misc/volvo"]
+
+[service.whoosh]
+region = "none"
+sources = ["upstream/v2fly/whoosh"]
+formerly = ["misc/whoosh"]
+
+[service.woolite]
+region = "global"
+sources = ["upstream/v2fly/woolite"]
+formerly = ["misc/woolite"]
+
+[service.x5]
+region = "global"
+sources = ["upstream/v2fly/x5"]
+formerly = ["misc/x5"]
+
+[service.youzan]
+region = "cn"
+sources = ["upstream/v2fly/youzan"]
+formerly = ["misc/youzan"]
+
+[service.yuanbei]
+region = "cn"
+sources = ["upstream/v2fly/yuanbei"]
+formerly = ["misc/yuanbei"]
+
+[service.zhubajie]
+region = "cn"
+sources = ["upstream/v2fly/zhubajie"]
+formerly = ["misc/zhubajie"]

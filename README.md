@@ -22,17 +22,20 @@
 | `social/` 社交与通讯 | `social`、`social-cn` 是全集；其余如 `telegram`、`discord` | [Surge](https://github.com/kaze-kaze/routing-rules/tree/release/surge/social) · [Clash](https://github.com/kaze-kaze/routing-rules/tree/release/mihomo/social) |
 | `games/` 游戏 | `games`、`games-cn`、`game-download` 是全集；其余如 `steam`、`epicgames` | [Surge](https://github.com/kaze-kaze/routing-rules/tree/release/surge/games) · [Clash](https://github.com/kaze-kaze/routing-rules/tree/release/mihomo/games) |
 | `dev/` 开发与技术 | `dev`、`dev-cn` 是全集；其余如 `github`、`docker` | [Surge](https://github.com/kaze-kaze/routing-rules/tree/release/surge/dev) · [Clash](https://github.com/kaze-kaze/routing-rules/tree/release/mihomo/dev) |
-| `companies/` 大厂全家桶 | 一家公司一份，如 `google`、`apple`、`microsoft`、`tencent`；没有全集 | [Surge](https://github.com/kaze-kaze/routing-rules/tree/release/surge/companies) · [Clash](https://github.com/kaze-kaze/routing-rules/tree/release/mihomo/companies) |
+| `tools/` 工具与效率 | 办公、设计、字体、搜索、阅读等，按需选用，如 `figma`、`notion`、`wps` | [Surge](https://github.com/kaze-kaze/routing-rules/tree/release/surge/tools) · [Clash](https://github.com/kaze-kaze/routing-rules/tree/release/mihomo/tools) |
+| `companies/` 大厂全家桶 | 一家公司一份，如 `google`、`apple`、`microsoft`、`tencent`。另有单独的中国企业海外业务清单 `cn-expat` | [Surge](https://github.com/kaze-kaze/routing-rules/tree/release/surge/companies) · [Clash](https://github.com/kaze-kaze/routing-rules/tree/release/mihomo/companies) |
 | `finance/` 金融与支付 | `finance`、`crypto`、`bank-cn` 是全集；其余如 `paypal`、`binance` | [Surge](https://github.com/kaze-kaze/routing-rules/tree/release/surge/finance) · [Clash](https://github.com/kaze-kaze/routing-rules/tree/release/mihomo/finance) |
 | `life/` 购物与生活 | `shopping` 是全集；其余如 `ebay`、`airbnb`、`meituan` | [Surge](https://github.com/kaze-kaze/routing-rules/tree/release/surge/life) · [Clash](https://github.com/kaze-kaze/routing-rules/tree/release/mihomo/life) |
 | `news/` 新闻与资讯 | `news`、`news-cn` 是全集；其余如 `bbc`、`nytimes` | [Surge](https://github.com/kaze-kaze/routing-rules/tree/release/surge/news) · [Clash](https://github.com/kaze-kaze/routing-rules/tree/release/mihomo/news) |
 | `scholar/` 学术与教育 | `scholar`、`scholar-cn` 是全集；其余如 `wikimedia`、`coursera` | [Surge](https://github.com/kaze-kaze/routing-rules/tree/release/surge/scholar) · [Clash](https://github.com/kaze-kaze/routing-rules/tree/release/mihomo/scholar) |
-| `network/` 网络基础设施 | 全集有 `cdn`、`cdn-cn`、`download`、`speedtest`、`netdisk`、`netdisk-cn`、`vpn`、`doh`、`ntp`、`pt`；其余如 `cloudflare` | [Surge](https://github.com/kaze-kaze/routing-rules/tree/release/surge/network) · [Clash](https://github.com/kaze-kaze/routing-rules/tree/release/mihomo/network) |
+| `network/` 网络基础设施 | 全集有 `cdn`、`cdn-cn`、`download`、`speedtest`、`netdisk`、`netdisk-cn`、`vpn`、`doh`、`ntp`、`pt`、`captcha`；其余如 `cloudflare` | [Surge](https://github.com/kaze-kaze/routing-rules/tree/release/surge/network) · [Clash](https://github.com/kaze-kaze/routing-rules/tree/release/mihomo/network) |
 | `adult/` 成人内容 | `adult` 是全集；其余一个站点一份 | [Surge](https://github.com/kaze-kaze/routing-rules/tree/release/surge/adult) · [Clash](https://github.com/kaze-kaze/routing-rules/tree/release/mihomo/adult) |
-| `misc/` 还没归类 | 还没有归进上面各类的服务 | [Surge](https://github.com/kaze-kaze/routing-rules/tree/release/surge/misc) · [Clash](https://github.com/kaze-kaze/routing-rules/tree/release/mihomo/misc) |
+| `misc/` 还没归类 | 新增的待分类服务，以及已搬到其他目录的旧订阅地址 | [Surge](https://github.com/kaze-kaze/routing-rules/tree/release/surge/misc) · [Clash](https://github.com/kaze-kaze/routing-rules/tree/release/mihomo/misc) |
 | `upstream/` 上游原样 | 每家上游的每份清单各一份，不合并，按来源分文件夹，如 `upstream/v2fly/openai` | [Surge](https://github.com/kaze-kaze/routing-rules/tree/release/surge/upstream) · [Clash](https://github.com/kaze-kaze/routing-rules/tree/release/mihomo/upstream) |
 
-每个全集由什么组成，看 [`taxonomy.md`](https://github.com/kaze-kaze/routing-rules/blob/release/taxonomy.md)。
+每个全集由什么组成、旧地址对应哪个新地址，看 [`taxonomy.md`](https://github.com/kaze-kaze/routing-rules/blob/release/taxonomy.md)。已有订阅和 Xray 分类名可以继续用，旧地址与新地址同步更新。目录和概览只数独立的规则集。`manifest.json` 统计全部发布地址，与 `catalog.json` 一一对应，其中的旧地址数记在 `totals.former_addresses`。
+
+`companies/cn-expat` 包含中国企业面向海外的业务和云节点。`network/captcha` 同时包含国内外网站共用的验证服务。这两份清单供单独查找和选用，未整份并入国内或国外总表。验证码尽量跟随登录网站的出口。
 
 ## 怎么引用
 
@@ -248,10 +251,11 @@ https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/xray/rr-ip
 
 哪些上游清单合成哪个服务、每个全集由什么组成，都写在 [`rules/`](rules) 下，不在代码里：
 
-- `rules/<大类>.toml`：每个大类一个文件，里面是这个大类的全集（`[bundle.…]`）和服务（`[service.…]`）。可以手改：给服务换个大类，就把它那一段剪到另一个文件里；想改某个服务算国内还是国外，改它的 `region`。
+- `rules/<大类>.toml` 里写这个大类的全集（`[bundle.…]`）和服务（`[service.…]`）。搬动已经发布的服务时，把服务段和关联的 `[[added]]` 一起搬走，更新引用和 `custom/` 路径，并把旧全名追加到服务的 `formerly` 里，例如 `formerly = ["misc/figma"]`。旧名只供订阅，编辑和引用配方时用新名。
+- 服务的 `region` 决定按地区收录时属于哪一组。只想整理目录、保留地区信息，同时保持原有全集不变时，用 `auto_bundle = false` 退出按地区自动收录。全集显式列在 `members` 里的服务和上游总表仍然生效。
 - `rules/upstream.toml`：别名表（`[aliases]`）、故意只留在原料层的清单（`[[keep]]`）、等人处理的清单（`[[pending]]`）。
 
-`rules/` 下只认这 19 个文件，写法从严：多出别的文件、不认识的键，构建都会报错。名字以 `.` 开头的文件除外（比如 Mac 上的 `.DS_Store`、编辑器的临时文件），它们会被忽略。
+`rules/` 下只认各大类的配方和 `upstream.toml`。多出别的文件、写了不认识的键，构建都会报错。名字以 `.` 开头的文件除外（比如 Mac 上的 `.DS_Store`、编辑器的临时文件），它们会被忽略。
 
 上游多了新清单时，跑 `python3 -m rr draft`。它按名字把新清单并进已有的服务，或者起草成一个新服务，**只往这些文件的末尾追加**，不改动已经写在里面的内容。有清单没有归位时，构建会失败并提示跑这条命令。
 

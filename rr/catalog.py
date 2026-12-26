@@ -51,7 +51,7 @@ def _formats(rs: RuleSet, outputs: Mapping[str, AdapterOutput]) -> dict:
 def _built_entry(built: Built, aliases: Mapping[str, list[str]], outputs: Mapping[str, AdapterOutput],
                  licenses: Mapping[str, str]) -> dict:
     rs = built.ruleset
-    return {
+    entry = {
         "name": rs.name, "layer": rs.layer, "folder": built.folder, "region": built.region,
         "aliases": aliases.get(rs.name, []), "members": list(built.members),
         "sources": [{"id": source, "license": license} for source, license in rs.credits],
@@ -59,6 +59,9 @@ def _built_entry(built: Built, aliases: Mapping[str, list[str]], outputs: Mappin
         "excluded": built.excluded, "provenance": provenance_path(rs.name),
         "assert": {"match": list(built.match), "no_match": list(built.no_match)},
         "formats": _formats(rs, outputs)}
+    if built.alias_of:
+        entry["alias_of"] = built.alias_of
+    return entry
 
 
 def build_catalog(raw: RawLayer, layers: Layers, recipes: Recipes, outputs: Mapping[str, AdapterOutput],
@@ -70,6 +73,10 @@ def build_catalog(raw: RawLayer, layers: Layers, recipes: Recipes, outputs: Mapp
         if target in by_key:
             aliases.setdefault(by_key[target], []).append(alias)
     rulesets = [_built_entry(built, aliases, outputs, licenses) for built in layers.built]
+    opt_out = {service.name for service in recipes.services() if not service.auto_bundle}
+    for entry in rulesets:
+        if entry["name"] in opt_out:
+            entry["auto_bundle"] = False
     rulesets += [{"name": rs.name, "layer": "upstream", "folder": "upstream", "source": rs.source,
                   "origin": rs.origin, "license": rs.license_in(licenses), "total": len(rs.rules),
                   "counts": rs.counts(), "notes": dict(rs.notes), "formats": _formats(rs, outputs)}
@@ -79,7 +86,7 @@ def build_catalog(raw: RawLayer, layers: Layers, recipes: Recipes, outputs: Mapp
     folders.append({"id": "upstream", "title": "原料层", "services": 0, "bundles": []})
     report = {
         # how many merged and bundle rule sets a marker rule ([markers] drop) was kept out of
-        "marker_rules_dropped": sum(1 for built in layers.built if built.markers_dropped),
+        "marker_rules_dropped": sum(1 for built in layers.built if built.markers_dropped and not built.alias_of),
         "unused_excludes": [{"ruleset": name, "line": line} for name, line in layers.unused_excludes],
         "leaks": [{"ruleset": name, "line": line, "bundle": bundle} for name, line, bundle in layers.leaks],
         "unverified": [{"ruleset": name, "reason": reason, "lines": lines, "rules": rules}
@@ -90,6 +97,10 @@ def build_catalog(raw: RawLayer, layers: Layers, recipes: Recipes, outputs: Mapp
 
 def build_manifest(sources: Sequence[Source], lock: Mapping[str, dict], catalog: dict, *,
                    main_commit: str | None, tool_versions: Mapping[str, str]) -> dict:
+    # A manifest counts physical outputs, including every published address.
+    # The human-readable index and overview count independent services.
+    rulesets = catalog["rulesets"]
+    former = sum(1 for entry in rulesets if entry.get("alias_of"))
     return {
         "schema": 1,
         "main_commit": main_commit,
@@ -99,10 +110,11 @@ def build_manifest(sources: Sequence[Source], lock: Mapping[str, dict], catalog:
                                 "license": source.license}
                     for source in sources},
         "tools": dict(tool_versions),
-        "totals": {"rulesets": len(catalog["rulesets"]),
-                   "rules": sum(entry["total"] for entry in catalog["rulesets"]),
+        "totals": {"rulesets": len(rulesets),
+                   "rules": sum(entry["total"] for entry in rulesets),
+                   **({"former_addresses": former} if former else {}),
                    "empty": len(catalog["empty"]),
-                   "layers": {layer: sum(1 for entry in catalog["rulesets"] if entry["layer"] == layer)
+                   "layers": {layer: sum(1 for entry in rulesets if entry["layer"] == layer)
                               for layer in ("upstream", "merged", "bundle")}},
     }
 
@@ -179,7 +191,8 @@ def _unverified_section(unverified: Sequence[tuple[str, str, int, int]]) -> list
 
 
 def render_overview(catalog: dict, sources: Sequence[Source]) -> str:
-    rulesets = catalog["rulesets"]
+    rulesets = [entry for entry in catalog["rulesets"] if not entry.get("alias_of")]
+    former = len(catalog["rulesets"]) - len(rulesets)
     report = catalog.get("report", {})
     software = [name for name in SOFTWARE if any(name in entry["formats"] for entry in rulesets)] \
         or list(SOFTWARE)
@@ -190,6 +203,8 @@ def render_overview(catalog: dict, sources: Sequence[Source]) -> str:
         "",
         f"- 规则集：{len(rulesets)} 份（{layers}）",
         f"- 规则：{sum(entry['total'] for entry in rulesets)} 条",
+        *([f"- 另有 {former} 个旧地址跟随新地址更新，不重复计数。对应关系见 [分类总表](taxonomy.md#旧地址)。"]
+          if former else []),
         f"- 空清单：{len(catalog['empty'])} 份",
         f"- 去掉了标记规则的合成版和全集：{report.get('marker_rules_dropped', 0)} 份"
         "（上游作者写在每个文件里的记号，只留在原料层；清单见 `rules/upstream.toml` 的 `[markers]`）",
@@ -300,9 +315,15 @@ def render_taxonomy(recipes: Recipes, layers: Layers, raw: RawLayer) -> str:
         lines += ["", f"### {bundle.name}", "", f"规则 {len(rs.rules)} 条；来源：{credits}", ""]
         lines.extend(f"- {member}" for member in bundle.members)
         if bundle.services:
-            count = sum(1 for service in recipes.services()
-                        if service.folder == bundle.folder and service.region == bundle.services)
-            lines.append(f"- 本大类全部{dict(REGION_LABELS)[bundle.services]}服务，共 {count} 个")
+            region = dict(REGION_LABELS)[bundle.services]
+            local = [service for service in recipes.services()
+                     if service.folder == bundle.folder and service.region == bundle.services]
+            excluded = [service.key for service in local if not bundle.selects(service)]
+            if excluded:
+                lines.append(f"- 按地区收录本大类的{region}服务，共 {len(local) - len(excluded)} 个")
+                lines.append(f"- 未按地区自动收录：{'、'.join(excluded)}")
+            else:
+                lines.append(f"- 本大类全部{region}服务，共 {len(local)} 个")
         if bundle.without:
             lines.append(f"- 去掉和这些清单相同的规则：{'、'.join(bundle.without)}")
 
@@ -327,6 +348,12 @@ def render_taxonomy(recipes: Recipes, layers: Layers, raw: RawLayer) -> str:
                       for region, label in REGION_LABELS)
     lines += ["", "## 还在 misc 里的", "", f"共 {len(misc)} 个：{counts}", "",
               " ".join(service.key for service in misc)]
+
+    former = [item for item in layers.built if item.alias_of]
+    if former:
+        lines += ["", "## 旧地址", "", "原来的订阅地址和 Xray 分类名可以继续用。修改配方或增减规则时请用新地址。",
+                  "", "| 旧地址 | 新地址 |", "|---|---|"]
+        lines.extend(f"| `{item.ruleset.name}` | `{item.alias_of}` |" for item in former)
 
     lines += ["", "## 标记还没定的服务", ""]
     undecided = [(folder.id, [service.key for service in folder.services if service.region == "none"])

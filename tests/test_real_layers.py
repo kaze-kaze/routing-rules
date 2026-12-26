@@ -37,7 +37,7 @@ class RealLayersTest(unittest.TestCase):
         cls.by = {built.ruleset.name: built for built in cls.layers.built}
 
     def test_scale(self):
-        layers = [built.ruleset.layer for built in self.layers.built]
+        layers = [built.ruleset.layer for built in self.layers.built if not built.alias_of]
         self.assertGreaterEqual(layers.count("bundle"), 40)
         self.assertGreater(layers.count("merged"), 1000)
 
@@ -75,8 +75,22 @@ class RealLayersTest(unittest.TestCase):
                      "ai/google-gemini", "ai/apple-intelligence"]:
             with self.subTest(name=name):
                 self.assertIn(name, self.by)
-        misc = [name for name in self.by if name.startswith("misc/")]
+        misc = [name for name, item in self.by.items() if name.startswith("misc/") and not item.alias_of]
         self.assertLess(len(misc), 410)
+
+    def test_published_misc_services_track_their_new_homes_without_joining_other_bundles(self):
+        examples = {"figma": "tools", "notion": "tools", "hcaptcha": "network", "test": "dev",
+                    "google-registry-tld": "network", "moonvy": "tools", "oreilly": "scholar"}
+        for key, folder in examples.items():
+            with self.subTest(key=key):
+                old, current = self.by[f"misc/{key}"], self.by[f"{folder}/{key}"]
+                self.assertEqual(old.alias_of, current.ruleset.name)
+                self.assertEqual(old.ruleset.rules, current.ruleset.rules)
+        bundles = [item for item in self.by.values() if item.ruleset.layer == "bundle"]
+        members = {member for item in bundles for member in item.members}
+        self.assertTrue({"companies/cn-expat", "network/captcha", "network/google-registry-tld",
+                         "dev/test"}.isdisjoint(members))
+        self.assertFalse(any(member.startswith("misc/") for member in members))
 
     def test_regions(self):
         expected = {"streaming/netflix": "global", "streaming/tiktok": "global", "streaming/bilibili": "cn",

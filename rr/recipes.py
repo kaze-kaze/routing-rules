@@ -17,7 +17,7 @@ from rr.standard import parse_rule
 
 # The folders of the merged and bundle layers, in display order.
 FOLDERS = ("gfw", "cn", "proxy", "direct", "geoip", "ai", "streaming", "social", "games", "dev",
-           "companies", "finance", "life", "news", "scholar", "network", "adult", "misc")
+           "tools", "companies", "finance", "life", "news", "scholar", "network", "adult", "misc")
 GEOIP_SUBFOLDERS = ("country", "isp", "cloud")
 REGIONS = ("cn", "global", "none")
 UPSTREAM_FILE = "upstream.toml"
@@ -40,6 +40,8 @@ class Service:
     sources: tuple[str, ...]  # sorted, unique; [[added]] entries already folded in
     match: tuple[str, ...]  # normalized probes, in file order
     no_match: tuple[str, ...]
+    formerly: tuple[str, ...] = ()  # full names kept as published copies
+    auto_bundle: bool = True  # selection by region only, not explicit bundle members
 
     @property
     def name(self) -> str:
@@ -59,6 +61,10 @@ class Bundle:
     @property
     def name(self) -> str:
         return f"{self.folder}/{self.key}"
+
+    def selects(self, service: Service) -> bool:
+        """Selection by region is independent of explicitly named members."""
+        return service.auto_bundle and service.folder == self.folder and service.region == self.services
 
 
 @dataclass(frozen=True)
@@ -198,6 +204,16 @@ def _check_key(reader: _Reader, folder: str, what: str, key: str) -> None:
         reader.fail(f"{what}: a key must look like [a-z0-9][a-z0-9.!-]*")
 
 
+def _former_names(reader: _Reader, value: object, what: str) -> tuple[str, ...]:
+    names = reader.strings(value, what)
+    for name in names:
+        folder, slash, key = name.partition("/")
+        if not slash or folder not in FOLDERS:
+            reader.fail(f"{what}: {name!r} must be a full name in a service folder")
+        _check_key(reader, folder, f"{what}: {name!r}", key)
+    return names
+
+
 def _load_folder(folder: str, data: dict) -> Folder:
     reader = _Reader(f"{folder}.toml")
     reader.keys(data, "top level", required=("folder",),
@@ -215,12 +231,17 @@ def _load_folder(folder: str, data: dict) -> Folder:
     for key, table in reader.table(data.get("service", {}), "[service]").items():
         what = f"service {key!r}"
         _check_key(reader, folder, what, key)
-        reader.keys(table, what, required=("region", "sources"), optional=("match", "no_match"))
+        reader.keys(table, what, required=("region", "sources"),
+                    optional=("match", "no_match", "formerly", "auto_bundle"))
         if table["region"] not in REGIONS:
             reader.fail(f"{what}: region must be one of {', '.join(REGIONS)}, not {table['region']!r}")
+        auto_bundle = table.get("auto_bundle", True)
+        if not isinstance(auto_bundle, bool):
+            reader.fail(f"{what}: auto_bundle must be true or false")
         sources[key] = list(reader.upstream_names(table["sources"], f"{what}: sources"))
         services[key] = (table["region"], reader.probes(table.get("match", []), f"{what}: match"),
-                         reader.probes(table.get("no_match", []), f"{what}: no_match"))
+                         reader.probes(table.get("no_match", []), f"{what}: no_match"),
+                         _former_names(reader, table.get("formerly", []), f"{what}: formerly"), auto_bundle)
 
     bundles = []
     for key, table in reader.table(data.get("bundle", {}), "[bundle]").items():
@@ -258,8 +279,8 @@ def _load_folder(folder: str, data: dict) -> Folder:
     return Folder(
         id=folder, title=title, v2fly=v2fly, names=names,
         services=tuple(Service(folder=folder, key=key, region=region, sources=tuple(sorted(sources[key])),
-                               match=match, no_match=no_match)
-                       for key, (region, match, no_match) in sorted(services.items())),
+                               match=match, no_match=no_match, formerly=formerly, auto_bundle=auto_bundle)
+                       for key, (region, match, no_match, formerly, auto_bundle) in sorted(services.items())),
         bundles=tuple(sorted(bundles, key=lambda bundle: bundle.key)))
 
 
@@ -320,6 +341,18 @@ def _load_upstream(data: dict) -> tuple[DraftRules, dict[str, str], tuple, tuple
     return draft, aliases, tuple(keep), tuple(pending), tuple(_marker(reader, text) for text in markers)
 
 
+def _check_former_names(folders: tuple[Folder, ...]) -> None:
+    claimed = {service.name: "a service" for folder in folders for service in folder.services}
+    claimed.update({bundle.name: "a bundle" for folder in folders for bundle in folder.bundles})
+    for folder in folders:
+        reader = _Reader(f"{folder.id}.toml")
+        for service in folder.services:
+            for name in service.formerly:
+                if name in claimed:
+                    reader.fail(f"service {service.key!r}: formerly: {name!r} is already used by {claimed[name]}")
+                claimed[name] = f"service {service.name!r} as a former name"
+
+
 def load_recipes(rules_dir: Path, *, check_aliases: bool = True) -> Recipes:
     """Read rules/upstream.toml and rules/<folder>.toml.
 
@@ -368,4 +401,5 @@ def load_recipes(rules_dir: Path, *, check_aliases: bool = True) -> Recipes:
         if check_aliases and target not in by_key:
             raise ValueError(f"rules/{UPSTREAM_FILE}: [aliases]: {alias!r} points to {target!r}, "
                              "which is not a service")
+    _check_former_names(folders)
     return Recipes(folders=folders, draft=draft, aliases=aliases, keep=keep, pending=pending, markers=markers)

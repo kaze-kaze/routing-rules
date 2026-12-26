@@ -334,3 +334,15 @@ sources = ["upstream/v2fly/yunlaopo"]
 [service.zhimeishe]
 region = "global"
 sources = ["upstream/v2fly/zhimeishe"]
+
+[service.awempire]
+region = "global"
+sources = ["upstream/v2fly/awempire"]
+formerly = ["misc/awempire"]
+auto_bundle = false
+
+[service.illusion]
+region = "global"
+sources = ["upstream/v2fly/illusion"]
+formerly = ["misc/illusion"]
+auto_bundle = false

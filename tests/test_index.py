@@ -170,6 +170,29 @@ class RenderIndexTest(unittest.TestCase):
         self.assertGreater(rules, 1000)
         self.assertIn(f"**{len(CATALOG['rulesets'])}** 份规则集 · **{rules:,}** 条规则 · **5** 家上游", front)
 
+    def test_a_moved_service_counts_under_its_new_folder_and_keeps_its_old_address(self):
+        moved = service("tools/figma", "global", ["a"], total=37, mihomo=False)
+        alias = service("misc/figma", None, ["a"], total=37, mihomo=False, alias_of=moved["name"])
+        catalog = {**CATALOG,
+                   "folders": [*CATALOG["folders"], {"id": "tools", "title": "工具", "services": 1, "bundles": []}],
+                   "rulesets": [*CATALOG["rulesets"], moved, alias]}
+        pages = render_index(catalog, MANIFEST, repo="o/r")
+        front = pages["README.md"]
+        rules = sum(item["total"] for item in CATALOG["rulesets"]) + moved["total"]
+        self.assertIn(f"**{len(CATALOG['rulesets']) + 1}** 份规则集 · **{rules:,}** 条规则", front)
+        self.assertIn("| 🛠️ **工具** | `tools/` | 0 | 1 | [全部 1 份 →](index/tools.md) |", front)
+        self.assertIn("| 🧩 **还没归类** | `misc/` | 0 | 0 | [旧地址 1 个 →](index/misc.md#aliases) |", front)
+
+        tools_page, misc_page = pages["index/tools.md"], pages["index/misc.md"]
+        self.assertIn('[国外 1](#global)', tools_page)
+        self.assertIn(f"| `tools/figma` | 37 | [.list]({RAW}/release/surge/tools/figma.list) |", tools_page)
+        self.assertIn('## <a name="aliases"></a>🔗 兼容地址（1）', misc_page)
+        self.assertIn("共 0 份规则集，保留 1 个旧地址：[旧地址 1](#aliases)", misc_page)
+        self.assertIn("[怎么引用](../README.md#use)", misc_page)
+        self.assertIn(f"| `misc/figma` | `tools/figma` | [.list]({RAW}/release/surge/misc/figma.list) | — | "
+                      f"[.srs]({RAW}/release-bin/sing-box/misc/figma.srs) |", misc_page)
+        self.assertNotIn('name="undecided"', misc_page)
+
     def test_the_front_page_says_how_an_address_is_written(self):
         front = self.pages["README.md"]
         for line in [f"`{RAW}/release/surge/<名字>.list`", f"`{RAW}/release/mihomo/<名字>.list`",

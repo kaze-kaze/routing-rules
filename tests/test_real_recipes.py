@@ -13,7 +13,7 @@ finance/bank-cn life/shopping news/news news/news-cn scholar/scholar scholar/sch
 network/download network/speedtest adult/adult""".split())
 NETWORK_BUNDLES = {"netdisk": "category-netdisk-!cn", "netdisk-cn": "category-netdisk-cn",
                    "vpn": "category-vpnservices", "doh": "category-doh", "ntp": "category-ntp",
-                   "pt": "category-pt"}
+                   "pt": "category-pt", "captcha": "category-captcha"}
 # Probes a bundle must at least carry: (must match, must not match). The first six rows are the plan's.
 ASSERTIONS = {
     "ai/ai": (("chatgpt.com", "claude.ai", "api.anthropic.com"), ("www.baidu.com",)),
@@ -54,6 +54,12 @@ class RealRecipesTest(unittest.TestCase):
                 bundle = self.bundles[f"network/{key}"]
                 self.assertEqual((bundle.services, bundle.members, bundle.without), (None, (V + category,), ()))
                 self.assertFalse(self.recipes.is_kept(V + category))     # used now, so no longer "kept on purpose"
+
+    def test_overseas_offerings_are_available_separately(self):
+        bundle = self.bundles["companies/cn-expat"]
+        self.assertEqual((bundle.services, bundle.members, bundle.without), (None, (V + "category-cn-expat",), ()))
+        for name in ("category-captcha", "category-cn-expat"):
+            self.assertNotIn(V + name, dict(self.recipes.pending))
 
     def test_the_required_assertions_are_written_down(self):
         for name, (match, no_match) in ASSERTIONS.items():
