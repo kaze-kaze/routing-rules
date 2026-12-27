@@ -1,12 +1,14 @@
 # name: upstream/sukka/non_ip/domestic
 # origin: sukka:List/non_ip/domestic.conf
 # license: AGPL-3.0
-# rules: 879
+# rules: 924
 acg.tv
 app.jianguoyun.com
 app.viayoo.com
 assets1.xboxlive.cn
 assets2.xboxlive.cn
+autopatchcn.bhsr.com
+autopatchcn.juequling.com
 b23.tv
 cdnstatic.tencentcs.com
 challenges.cloudflare-cn.com
@@ -22,6 +24,7 @@ i.dell.com
 kms.03k.org
 lv.queniujq.cn
 media.cdn.queniuqe.com
+mirrors.huaweicloud.com
 ocsp.globalsign.com
 ocsp2.globalsign.com
 res.viayoo.com
@@ -41,6 +44,8 @@ www.viayoo.com
 .115img.com
 .12306.cn
 .12306.com
+.123684.com
+.123865.com
 .123pan.com
 .126.com
 .126.net
@@ -112,6 +117,7 @@ www.viayoo.com
 .ac.cn
 .acfun.cn
 .acgvideo.com
+.adcdownload.apple.com
 .addlink.cn
 .aicdn.com
 .aicoinstorge.com
@@ -144,11 +150,16 @@ www.viayoo.com
 .aliyuncs.com
 .aliyundrive.com
 .aliyundrive.net
+.allawnfs.com
+.allawnofs.com
 .amap.com
 .amemv.com
 .anjuke.com
 .anticheatexpert.com
 .antpcdn.com
+.aod.itunes.apple.com
+.appldnld.apple.com
+.appldnld.g.aaplimg.com
 .appsimg.com
 .aqara.cn
 .assets.msn.cn
@@ -156,6 +167,7 @@ www.viayoo.com
 .authing.co
 .autonavi.com
 .awtmt.com
+.b.c2r.ts.cdn.office.net
 .baidu.cn
 .baidu.com
 .baidubce.com
@@ -228,6 +240,9 @@ www.viayoo.com
 .cdn-go.cn
 .cdngslb.com
 .cdnjtzy.com
+.cds-cdn.v.aaplimg.com
+.cds.apple.com
+.cdsassets.apple.com
 .changyan.com
 .chaoxing.com
 .chaoxingv.com
@@ -287,12 +302,15 @@ www.viayoo.com
 .dbankcdn.cn
 .dbankcdn.com
 .dbankcloud.com
+.dbankedge.cn
+.dbankedge.net
 .dcarapi.com
 .dcarimg.com
 .dcarlive.com
 .dcarstatic.com
 .dcarvod.com
 .dcloud.io
+.devstreaming-cdn.apple.com
 .dewu.com
 .dfcfw.com
 .dianping.com
@@ -336,6 +354,12 @@ www.viayoo.com
 .douyucdn2.cn
 .douyuscdn.com
 .douyutv.com
+.download.developer.apple.com
+.download.parallels.cn
+.download.prss.microsoft.com
+.download.visualstudio.microsoft.com
+.download.windowsupdate.com
+.downloads.prss.microsoft.com
 .dpfile.com
 .duapp.com
 .duba.net
@@ -355,6 +379,7 @@ www.viayoo.com
 .email.cn
 .etao.com
 .eudic.net
+.f.c2r.ts.cdn.office.net
 .fang.com
 .feelgood.cn
 .feiliao.com
@@ -440,6 +465,8 @@ www.viayoo.com
 .hwht.com
 .hwtrip.com
 .hwwt8.com
+.hycdn.cn
+.hycdn.com
 .i4.cn
 .ialicdn.com
 .ibreader.com
@@ -456,6 +483,8 @@ www.viayoo.com
 .ifengimg.com
 .igamecj.com
 .infoq.cn
+.iosapps.itunes.apple.com
+.iosapps.itunes.g.aaplimg.com
 .ip138.com
 .ipanda.cn
 .ipanda.com
@@ -545,7 +574,9 @@ www.viayoo.com
 .meixincdn.com
 .meizu.cn
 .meizu.com
+.mesu.apple.com
 .mgtv.com
+.mhystatic.com
 .mi-fds.com
 .mi-idc.com
 .mi-img.com
@@ -570,6 +601,7 @@ www.viayoo.com
 .msstatic.com
 .mtyun.com
 .mubu.com
+.mvod.itunes.apple.com
 .mxhichina.com
 .myalicdn.com
 .myapp.com
@@ -586,6 +618,7 @@ www.viayoo.com
 .netease.im
 .netstatic.net
 .news.cn
+.nexitech.cn
 .nga.cn
 .ngabbs.com
 .niu.com
@@ -595,6 +628,8 @@ www.viayoo.com
 .nubia.cn
 .nubia.com
 .oceanengine.com
+.officecdn.microsoft.com
+.officecdnmac.microsoft.com
 .officewebapps.cn
 .okr.com
 .oneplus.cn
@@ -613,8 +648,11 @@ www.viayoo.com
 .oray.net
 .orayimg.com
 .org.cn
+.oscdn.apple.com
 .oschina.net
 .osgeo.cn
+.osxapps.itunes.apple.com
+.osxapps.itunes.g.aaplimg.com
 .ourdvs.com
 .outlook.cn
 .pchome.net
@@ -730,8 +768,13 @@ www.viayoo.com
 .steam.ksyna.com
 .steamchina.com
 .steamserver.net
+.storeedge.microsoft.com
+.streamingaudio.itunes.apple.com
 .suning.cn
 .suning.com
+.swcdn.apple.com
+.swcdn.g.aaplimg.com
+.swdist.apple.com
 .szbdyd.com
 .t.cn
 .t3go.cn
@@ -777,6 +820,8 @@ www.viayoo.com
 .udqqimg.com
 .unionpay.com
 .upaiyun.com
+.updates-http.cdn-apple.com
+.updates.cdn-apple.com
 .upyun.com
 .v-56.com
 .variflight.com

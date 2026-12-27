@@ -69,7 +69,7 @@
 
 ### cn/cn
 
-规则 111023 条；来源：chinalist（WTFPL）、dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
+规则 111053 条；来源：chinalist（WTFPL）、dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
 
 - upstream/chinalist/accelerated-domains.china
 - upstream/dler/domestic
@@ -79,7 +79,7 @@
 
 ### cn/domestic
 
-规则 8937 条；来源：custom（AGPL-3.0）、dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
+规则 8975 条；来源：custom（AGPL-3.0）、dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
 
 - upstream/dler/domestic
 - upstream/sukka/ip/domestic
@@ -189,7 +189,7 @@
 
 ### geoip/cn
 
-规则 10145 条；来源：chnroutes2（CC-BY-SA-4.0）、dler（NONE）、gaoyifan（MIT）、sukka（CC-BY-SA-2.0）
+规则 10140 条；来源：chnroutes2（CC-BY-SA-4.0）、dler（NONE）、gaoyifan（MIT）、sukka（CC-BY-SA-2.0）
 
 - upstream/chnroutes2/chnroutes
 - upstream/dler/domestic-ips
@@ -219,7 +219,7 @@
 
 ### network/cdn
 
-规则 4978 条；来源：sukka（AGPL-3.0）、v2fly（MIT）
+规则 4982 条；来源：sukka（AGPL-3.0）、v2fly（MIT）
 
 - upstream/sukka/domainset/cdn
 - upstream/sukka/ip/cdn
@@ -228,7 +228,7 @@
 
 ### network/cdn-cn
 
-规则 145 条；来源：sukka（AGPL-3.0）、v2fly（MIT）
+规则 237 条；来源：sukka（AGPL-3.0）、v2fly（MIT）
 
 - upstream/sukka/non_ip/domestic_cdn
 - upstream/v2fly/category-cdn-cn
@@ -273,7 +273,7 @@
 
 ### network/speedtest
 
-规则 3922 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
+规则 3924 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
 
 - upstream/dler/speedtest
 - upstream/sukka/domainset/speedtest

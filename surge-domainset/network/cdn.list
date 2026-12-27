@@ -1,6 +1,6 @@
 # name: network/cdn
 # sources: sukka (AGPL-3.0), v2fly (MIT)
-# rules: 4894
+# rules: 4898
 0x0.st
 3dna.nationbuilder.com
 4gtvimg2.4gtv.tv
@@ -770,6 +770,7 @@ cdn.javmiku.com
 cdn.jetboost.io
 cdn.jetphotos.com
 cdn.jitbit.com
+cdn.jjdsn.site
 cdn.joincommunity.xyz
 cdn.joinhoney.com
 cdn.jolipage.co
@@ -1864,6 +1865,7 @@ img.fortawesome.com
 img.freepik.com
 img.fzf404.art
 img.gs
+img.gurenla.com
 img.hellofresh.com
 img.helpnetsecurity.com
 img.hentaihaven.xxx
@@ -3470,6 +3472,7 @@ www.gstatic.com
 www.pngmart.com
 www.tbstat.com
 www.typescriptlang.org
+wwwfile.realtek.com
 wwwimages2.adobe.com
 ximage.c-spanvideo.org
 xpaywalletcdn.azureedge.net
@@ -3654,6 +3657,7 @@ zzz.wxw.moe
 .betterstackcdn.com
 .bftuvip.com
 .bfzypic.com
+.bgbstatic.com
 .bgstatic.com
 .biccam.com
 .bigcdn.cc

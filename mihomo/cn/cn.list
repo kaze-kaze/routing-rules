@@ -1,6 +1,6 @@
 # name: cn/cn
 # sources: chinalist (WTFPL), dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
-# rules: 111017
+# rules: 111047
 DOMAIN,account-cn.alibabacloud.com
 DOMAIN,acg.tv
 DOMAIN,ads3-normal-hl.zijieapi.com
@@ -16,6 +16,8 @@ DOMAIN,app.moegirl.org.cn
 DOMAIN,app.viayoo.com
 DOMAIN,assets1.xboxlive.cn
 DOMAIN,assets2.xboxlive.cn
+DOMAIN,autopatchcn.bhsr.com
+DOMAIN,autopatchcn.juequling.com
 DOMAIN,b23.tv
 DOMAIN,cdnstatic.tencentcs.com
 DOMAIN,challenges.cloudflare-cn.com
@@ -48,6 +50,7 @@ DOMAIN,log5-applog-hl.fqnovel.com
 DOMAIN,log5-applog.fqnovel.com
 DOMAIN,lv.queniujq.cn
 DOMAIN,media.cdn.queniuqe.com
+DOMAIN,mirrors.huaweicloud.com
 DOMAIN,moocs.unipus.cn
 DOMAIN,ntp.aliyun.com
 DOMAIN,ntp.tencent.com
@@ -9196,6 +9199,7 @@ DOMAIN-SUFFIX,adbox.sina.com.cn
 DOMAIN-SUFFIX,adbrkwai.com
 DOMAIN-SUFFIX,adbxb.com
 DOMAIN-SUFFIX,adcdn.com
+DOMAIN-SUFFIX,adcdownload.apple.com
 DOMAIN-SUFFIX,adcomeon.com
 DOMAIN-SUFFIX,adcotechina.com
 DOMAIN-SUFFIX,addaad.com
@@ -11535,6 +11539,7 @@ DOMAIN-SUFFIX,aoch.com
 DOMAIN-SUFFIX,aochengcdn.com
 DOMAIN-SUFFIX,aocslb.com
 DOMAIN-SUFFIX,aocter.net
+DOMAIN-SUFFIX,aod.itunes.apple.com
 DOMAIN-SUFFIX,aodabo.tech
 DOMAIN-SUFFIX,aodaliyaqianzheng.com
 DOMAIN-SUFFIX,aodbw.com
@@ -11805,6 +11810,8 @@ DOMAIN-SUFFIX,appjiagu.com
 DOMAIN-SUFFIX,appkaifa.com
 DOMAIN-SUFFIX,appkefu.com
 DOMAIN-SUFFIX,applausefz.com
+DOMAIN-SUFFIX,appldnld.apple.com
+DOMAIN-SUFFIX,appldnld.g.aaplimg.com
 DOMAIN-SUFFIX,apple-corer.com
 DOMAIN-SUFFIX,apple.www.letv.com
 DOMAIN-SUFFIX,apple110.com
@@ -18987,7 +18994,10 @@ DOMAIN-SUFFIX,cdrqxh.com
 DOMAIN-SUFFIX,cdrsigc.com
 DOMAIN-SUFFIX,cdrtvu.com
 DOMAIN-SUFFIX,cdruzhu.com
+DOMAIN-SUFFIX,cds-cdn.v.aaplimg.com
 DOMAIN-SUFFIX,cds-seal.com
+DOMAIN-SUFFIX,cds.apple.com
+DOMAIN-SUFFIX,cdsassets.apple.com
 DOMAIN-SUFFIX,cdsb.com
 DOMAIN-SUFFIX,cdsb.mobi
 DOMAIN-SUFFIX,cdscdscdn.com
@@ -27721,6 +27731,7 @@ DOMAIN-SUFFIX,devotiongroup.com
 DOMAIN-SUFFIX,devourad.com
 DOMAIN-SUFFIX,devsapp.net
 DOMAIN-SUFFIX,devskyr.com
+DOMAIN-SUFFIX,devstreaming-cdn.apple.com
 DOMAIN-SUFFIX,devui.design
 DOMAIN-SUFFIX,devusa.djicdn.com
 DOMAIN-SUFFIX,devweixin.com
@@ -29502,9 +29513,13 @@ DOMAIN-SUFFIX,downjoy.com
 DOMAIN-SUFFIX,downke.com
 DOMAIN-SUFFIX,downkr.com
 DOMAIN-SUFFIX,downkuai.com
+DOMAIN-SUFFIX,download.developer.apple.com
+DOMAIN-SUFFIX,download.parallels.cn
+DOMAIN-SUFFIX,download.prss.microsoft.com
 DOMAIN-SUFFIX,download.visualstudio.microsoft.com
 DOMAIN-SUFFIX,download.windowsupdate.com
 DOMAIN-SUFFIX,downloads.ltd
+DOMAIN-SUFFIX,downloads.prss.microsoft.com
 DOMAIN-SUFFIX,downok.com
 DOMAIN-SUFFIX,downos.com
 DOMAIN-SUFFIX,downpp.com
@@ -50475,6 +50490,8 @@ DOMAIN-SUFFIX,ios114.com
 DOMAIN-SUFFIX,ios222.com
 DOMAIN-SUFFIX,ios28.com
 DOMAIN-SUFFIX,ios98.com
+DOMAIN-SUFFIX,iosapps.itunes.apple.com
+DOMAIN-SUFFIX,iosapps.itunes.g.aaplimg.com
 DOMAIN-SUFFIX,iosask.com
 DOMAIN-SUFFIX,ioser.fun
 DOMAIN-SUFFIX,iosfengwo.com
@@ -64199,6 +64216,7 @@ DOMAIN-SUFFIX,mesonart.com
 DOMAIN-SUFFIX,mesowe.com
 DOMAIN-SUFFIX,mesresearch.com
 DOMAIN-SUFFIX,messecloud.com
+DOMAIN-SUFFIX,mesu.apple.com
 DOMAIN-SUFFIX,meta-stone.com
 DOMAIN-SUFFIX,meta-verse.co
 DOMAIN-SUFFIX,meta-xuantan.com
@@ -66198,6 +66216,7 @@ DOMAIN-SUFFIX,mv8.net
 DOMAIN-SUFFIX,mvad.com
 DOMAIN-SUFFIX,mvashanghai.org
 DOMAIN-SUFFIX,mvhere.com
+DOMAIN-SUFFIX,mvod.itunes.apple.com
 DOMAIN-SUFFIX,mvorgexv.com
 DOMAIN-SUFFIX,mvote.net
 DOMAIN-SUFFIX,mvpdj.com
@@ -67621,6 +67640,7 @@ DOMAIN-SUFFIX,newzhizao.com
 DOMAIN-SUFFIX,newzhongyuan.com
 DOMAIN-SUFFIX,nexanl.com
 DOMAIN-SUFFIX,nexaparty.com
+DOMAIN-SUFFIX,nexitech.cn
 DOMAIN-SUFFIX,nexprint.com
 DOMAIN-SUFFIX,next-bei.com
 DOMAIN-SUFFIX,next-playground.com
@@ -69671,6 +69691,7 @@ DOMAIN-SUFFIX,officeaid02.com
 DOMAIN-SUFFIX,officebai.com
 DOMAIN-SUFFIX,officebay.net
 DOMAIN-SUFFIX,officecdn.microsoft.com
+DOMAIN-SUFFIX,officecdnmac.microsoft.com
 DOMAIN-SUFFIX,officectrl.com
 DOMAIN-SUFFIX,officemkt.download.prss.microsoft.com
 DOMAIN-SUFFIX,officemktuat.download.prss.microsoft.com
@@ -70349,6 +70370,7 @@ DOMAIN-SUFFIX,osbzr.com
 DOMAIN-SUFFIX,osc.cool
 DOMAIN-SUFFIX,oscaches.com
 DOMAIN-SUFFIX,oscarzhoud.com
+DOMAIN-SUFFIX,oscdn.apple.com
 DOMAIN-SUFFIX,oschina.com
 DOMAIN-SUFFIX,oschina.io
 DOMAIN-SUFFIX,oschina.net
@@ -70410,6 +70432,8 @@ DOMAIN-SUFFIX,osvlabs.com
 DOMAIN-SUFFIX,osw3c.com
 DOMAIN-SUFFIX,oswhy.com
 DOMAIN-SUFFIX,osx.cx
+DOMAIN-SUFFIX,osxapps.itunes.apple.com
+DOMAIN-SUFFIX,osxapps.itunes.g.aaplimg.com
 DOMAIN-SUFFIX,osxxy.com
 DOMAIN-SUFFIX,osyunwei.com
 DOMAIN-SUFFIX,ota-cn-sdc.blurdev.com
@@ -83983,6 +84007,7 @@ DOMAIN-SUFFIX,stray-soul.com
 DOMAIN-SUFFIX,streamax.com
 DOMAIN-SUFFIX,streamaxtech.com
 DOMAIN-SUFFIX,streamcomputing.com
+DOMAIN-SUFFIX,streamingaudio.itunes.apple.com
 DOMAIN-SUFFIX,streamlake.com
 DOMAIN-SUFFIX,streamlakeapi.com
 DOMAIN-SUFFIX,streammetal.com
@@ -84695,10 +84720,13 @@ DOMAIN-SUFFIX,swat-js.com
 DOMAIN-SUFFIX,swatou.com
 DOMAIN-SUFFIX,swaywm.com
 DOMAIN-SUFFIX,swbbsc.com
+DOMAIN-SUFFIX,swcdn.apple.com
+DOMAIN-SUFFIX,swcdn.g.aaplimg.com
 DOMAIN-SUFFIX,swceb.com
 DOMAIN-SUFFIX,swchina.org
 DOMAIN-SUFFIX,swckc.com
 DOMAIN-SUFFIX,swdcmg.com
+DOMAIN-SUFFIX,swdist.apple.com
 DOMAIN-SUFFIX,swdyz.com
 DOMAIN-SUFFIX,sweet-data.com
 DOMAIN-SUFFIX,sweetalkos.com
@@ -91278,6 +91306,8 @@ DOMAIN-SUFFIX,upchinaproduct.com
 DOMAIN-SUFFIX,upcv.tech
 DOMAIN-SUFFIX,upd.kaspersky.com
 DOMAIN-SUFFIX,update8.com
+DOMAIN-SUFFIX,updates-http.cdn-apple.com
+DOMAIN-SUFFIX,updates.cdn-apple.com
 DOMAIN-SUFFIX,updeals.com
 DOMAIN-SUFFIX,updf.com
 DOMAIN-SUFFIX,updownstream.xyz

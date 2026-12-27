@@ -1,7 +1,7 @@
 # name: upstream/sukka/domainset/cdn
 # origin: sukka:List/domainset/cdn.conf
 # license: AGPL-3.0
-# rules: 4707
+# rules: 4711
 0x0.st
 3dna.nationbuilder.com
 4gtvimg2.4gtv.tv
@@ -767,6 +767,7 @@ cdn.javmiku.com
 cdn.jetboost.io
 cdn.jetphotos.com
 cdn.jitbit.com
+cdn.jjdsn.site
 cdn.joincommunity.xyz
 cdn.joinhoney.com
 cdn.jolipage.co
@@ -1861,6 +1862,7 @@ img.fortawesome.com
 img.freepik.com
 img.fzf404.art
 img.gs
+img.gurenla.com
 img.hellofresh.com
 img.helpnetsecurity.com
 img.hentaihaven.xxx
@@ -3467,6 +3469,7 @@ www.gstatic.com
 www.pngmart.com
 www.tbstat.com
 www.typescriptlang.org
+wwwfile.realtek.com
 wwwimages2.adobe.com
 ximage.c-spanvideo.org
 xpaywalletcdn.azureedge.net
@@ -3579,6 +3582,7 @@ zzz.wxw.moe
 +.betterstackcdn.com
 +.bftuvip.com
 +.bfzypic.com
++.bgbstatic.com
 +.bgstatic.com
 +.biccam.com
 +.bigcdn.cc

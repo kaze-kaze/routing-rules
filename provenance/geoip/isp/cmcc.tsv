@@ -920,7 +920,6 @@ IP-CIDR	43.243.128.0/22	upstream/gaoyifan/cmcc,upstream/gaoyifan/cmcc46
 IP-CIDR	43.247.184.0/22	upstream/gaoyifan/cmcc,upstream/gaoyifan/cmcc46
 IP-CIDR	43.248.0.0/24	upstream/gaoyifan/cmcc,upstream/gaoyifan/cmcc46
 IP-CIDR	43.248.101.0/24	upstream/gaoyifan/cmcc,upstream/gaoyifan/cmcc46
-IP-CIDR	43.248.117.0/24	upstream/gaoyifan/cmcc,upstream/gaoyifan/cmcc46
 IP-CIDR	43.248.130.0/24	upstream/gaoyifan/cmcc,upstream/gaoyifan/cmcc46
 IP-CIDR	43.248.132.0/24	upstream/gaoyifan/cmcc,upstream/gaoyifan/cmcc46
 IP-CIDR	43.248.134.0/23	upstream/gaoyifan/cmcc,upstream/gaoyifan/cmcc46
@@ -931,7 +930,6 @@ IP-CIDR	43.248.184.0/21	upstream/gaoyifan/cmcc,upstream/gaoyifan/cmcc46
 IP-CIDR	43.248.196.0/22	upstream/gaoyifan/cmcc,upstream/gaoyifan/cmcc46
 IP-CIDR	43.248.2.0/23	upstream/gaoyifan/cmcc,upstream/gaoyifan/cmcc46
 IP-CIDR	43.248.200.0/21	upstream/gaoyifan/cmcc,upstream/gaoyifan/cmcc46
-IP-CIDR	43.248.97.0/24	upstream/gaoyifan/cmcc,upstream/gaoyifan/cmcc46
 IP-CIDR	43.248.98.0/24	upstream/gaoyifan/cmcc,upstream/gaoyifan/cmcc46
 IP-CIDR	43.249.192.0/22	upstream/gaoyifan/cmcc,upstream/gaoyifan/cmcc46
 IP-CIDR	43.251.244.0/22	upstream/gaoyifan/cmcc,upstream/gaoyifan/cmcc46

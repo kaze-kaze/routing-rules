@@ -1,6 +1,6 @@
 # name: cn/cn
 # sources: chinalist (WTFPL), dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
-# rules: 111004
+# rules: 111034
 account-cn.alibabacloud.com
 acg.tv
 ads3-normal-hl.zijieapi.com
@@ -16,6 +16,8 @@ app.moegirl.org.cn
 app.viayoo.com
 assets1.xboxlive.cn
 assets2.xboxlive.cn
+autopatchcn.bhsr.com
+autopatchcn.juequling.com
 b23.tv
 cdnstatic.tencentcs.com
 challenges.cloudflare-cn.com
@@ -48,6 +50,7 @@ log5-applog-hl.fqnovel.com
 log5-applog.fqnovel.com
 lv.queniujq.cn
 media.cdn.queniuqe.com
+mirrors.huaweicloud.com
 moocs.unipus.cn
 ntp.aliyun.com
 ntp.tencent.com
@@ -9196,6 +9199,7 @@ ykimg.alicdn.com
 +.adbrkwai.com
 +.adbxb.com
 +.adcdn.com
++.adcdownload.apple.com
 +.adcomeon.com
 +.adcotechina.com
 +.addaad.com
@@ -11535,6 +11539,7 @@ ykimg.alicdn.com
 +.aochengcdn.com
 +.aocslb.com
 +.aocter.net
++.aod.itunes.apple.com
 +.aodabo.tech
 +.aodaliyaqianzheng.com
 +.aodbw.com
@@ -11805,6 +11810,8 @@ ykimg.alicdn.com
 +.appkaifa.com
 +.appkefu.com
 +.applausefz.com
++.appldnld.apple.com
++.appldnld.g.aaplimg.com
 +.apple-corer.com
 +.apple.www.letv.com
 +.apple110.com
@@ -18987,7 +18994,10 @@ ykimg.alicdn.com
 +.cdrsigc.com
 +.cdrtvu.com
 +.cdruzhu.com
++.cds-cdn.v.aaplimg.com
 +.cds-seal.com
++.cds.apple.com
++.cdsassets.apple.com
 +.cdsb.com
 +.cdsb.mobi
 +.cdscdscdn.com
@@ -27721,6 +27731,7 @@ ykimg.alicdn.com
 +.devourad.com
 +.devsapp.net
 +.devskyr.com
++.devstreaming-cdn.apple.com
 +.devui.design
 +.devusa.djicdn.com
 +.devweixin.com
@@ -29502,9 +29513,13 @@ ykimg.alicdn.com
 +.downke.com
 +.downkr.com
 +.downkuai.com
++.download.developer.apple.com
++.download.parallels.cn
++.download.prss.microsoft.com
 +.download.visualstudio.microsoft.com
 +.download.windowsupdate.com
 +.downloads.ltd
++.downloads.prss.microsoft.com
 +.downok.com
 +.downos.com
 +.downpp.com
@@ -50475,6 +50490,8 @@ ykimg.alicdn.com
 +.ios222.com
 +.ios28.com
 +.ios98.com
++.iosapps.itunes.apple.com
++.iosapps.itunes.g.aaplimg.com
 +.iosask.com
 +.ioser.fun
 +.iosfengwo.com
@@ -64199,6 +64216,7 @@ ykimg.alicdn.com
 +.mesowe.com
 +.mesresearch.com
 +.messecloud.com
++.mesu.apple.com
 +.meta-stone.com
 +.meta-verse.co
 +.meta-xuantan.com
@@ -66198,6 +66216,7 @@ ykimg.alicdn.com
 +.mvad.com
 +.mvashanghai.org
 +.mvhere.com
++.mvod.itunes.apple.com
 +.mvorgexv.com
 +.mvote.net
 +.mvpdj.com
@@ -67621,6 +67640,7 @@ ykimg.alicdn.com
 +.newzhongyuan.com
 +.nexanl.com
 +.nexaparty.com
++.nexitech.cn
 +.nexprint.com
 +.next-bei.com
 +.next-playground.com
@@ -69671,6 +69691,7 @@ ykimg.alicdn.com
 +.officebai.com
 +.officebay.net
 +.officecdn.microsoft.com
++.officecdnmac.microsoft.com
 +.officectrl.com
 +.officemkt.download.prss.microsoft.com
 +.officemktuat.download.prss.microsoft.com
@@ -70349,6 +70370,7 @@ ykimg.alicdn.com
 +.osc.cool
 +.oscaches.com
 +.oscarzhoud.com
++.oscdn.apple.com
 +.oschina.com
 +.oschina.io
 +.oschina.net
@@ -70410,6 +70432,8 @@ ykimg.alicdn.com
 +.osw3c.com
 +.oswhy.com
 +.osx.cx
++.osxapps.itunes.apple.com
++.osxapps.itunes.g.aaplimg.com
 +.osxxy.com
 +.osyunwei.com
 +.ota-cn-sdc.blurdev.com
@@ -83983,6 +84007,7 @@ ykimg.alicdn.com
 +.streamax.com
 +.streamaxtech.com
 +.streamcomputing.com
++.streamingaudio.itunes.apple.com
 +.streamlake.com
 +.streamlakeapi.com
 +.streammetal.com
@@ -84695,10 +84720,13 @@ ykimg.alicdn.com
 +.swatou.com
 +.swaywm.com
 +.swbbsc.com
++.swcdn.apple.com
++.swcdn.g.aaplimg.com
 +.swceb.com
 +.swchina.org
 +.swckc.com
 +.swdcmg.com
++.swdist.apple.com
 +.swdyz.com
 +.sweet-data.com
 +.sweetalkos.com
@@ -91278,6 +91306,8 @@ ykimg.alicdn.com
 +.upcv.tech
 +.upd.kaspersky.com
 +.update8.com
++.updates-http.cdn-apple.com
++.updates.cdn-apple.com
 +.updeals.com
 +.updf.com
 +.updownstream.xyz

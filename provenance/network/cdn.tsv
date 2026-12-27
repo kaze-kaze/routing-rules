@@ -767,6 +767,7 @@ DOMAIN	cdn.javmiku.com	upstream/sukka/domainset/cdn
 DOMAIN	cdn.jetboost.io	upstream/sukka/domainset/cdn
 DOMAIN	cdn.jetphotos.com	upstream/sukka/domainset/cdn
 DOMAIN	cdn.jitbit.com	upstream/sukka/domainset/cdn
+DOMAIN	cdn.jjdsn.site	upstream/sukka/domainset/cdn
 DOMAIN	cdn.joincommunity.xyz	upstream/sukka/domainset/cdn
 DOMAIN	cdn.joinhoney.com	upstream/sukka/domainset/cdn
 DOMAIN	cdn.jolipage.co	upstream/sukka/domainset/cdn
@@ -1861,6 +1862,7 @@ DOMAIN	img.fortawesome.com	upstream/sukka/domainset/cdn
 DOMAIN	img.freepik.com	upstream/sukka/domainset/cdn
 DOMAIN	img.fzf404.art	upstream/sukka/domainset/cdn
 DOMAIN	img.gs	upstream/sukka/domainset/cdn
+DOMAIN	img.gurenla.com	upstream/sukka/domainset/cdn
 DOMAIN	img.hellofresh.com	upstream/sukka/domainset/cdn
 DOMAIN	img.helpnetsecurity.com	upstream/sukka/domainset/cdn
 DOMAIN	img.hentaihaven.xxx	upstream/sukka/domainset/cdn
@@ -3467,6 +3469,7 @@ DOMAIN	www.gstatic.com	upstream/sukka/domainset/cdn
 DOMAIN	www.pngmart.com	upstream/sukka/domainset/cdn
 DOMAIN	www.tbstat.com	upstream/sukka/domainset/cdn
 DOMAIN	www.typescriptlang.org	upstream/sukka/domainset/cdn
+DOMAIN	wwwfile.realtek.com	upstream/sukka/domainset/cdn
 DOMAIN	wwwimages2.adobe.com	upstream/sukka/domainset/cdn
 DOMAIN	ximage.c-spanvideo.org	upstream/sukka/domainset/cdn
 DOMAIN	xpaywalletcdn.azureedge.net	upstream/sukka/domainset/cdn
@@ -3651,6 +3654,7 @@ DOMAIN-SUFFIX	bestjavcdn.com	upstream/sukka/domainset/cdn
 DOMAIN-SUFFIX	betterstackcdn.com	upstream/sukka/domainset/cdn
 DOMAIN-SUFFIX	bftuvip.com	upstream/sukka/domainset/cdn
 DOMAIN-SUFFIX	bfzypic.com	upstream/sukka/domainset/cdn
+DOMAIN-SUFFIX	bgbstatic.com	upstream/sukka/domainset/cdn
 DOMAIN-SUFFIX	bgstatic.com	upstream/sukka/domainset/cdn
 DOMAIN-SUFFIX	biccam.com	upstream/sukka/domainset/cdn
 DOMAIN-SUFFIX	bigcdn.cc	upstream/sukka/domainset/cdn
