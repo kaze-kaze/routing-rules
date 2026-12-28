@@ -1,7 +1,7 @@
 # name: upstream/v2fly/geolocation-!cn
 # origin: v2fly:data/geolocation-!cn
 # license: MIT
-# rules: 26159
+# rules: 26179
 DOMAIN,1l-hit.mail.ru
 DOMAIN,1l-hit.vkplay.ru
 DOMAIN,1password.drift.click
@@ -645,6 +645,7 @@ DOMAIN,itunes-apple.com.akadns.net
 DOMAIN,itunes.apple.com
 DOMAIN,itunesconnect.apple.com
 DOMAIN,izattime.qcomgeo2.com
+DOMAIN,jnn-pa.googleapis.com
 DOMAIN,js-cdn.music.apple.com
 DOMAIN,km.support.apple.com
 DOMAIN,kp-config-smart-tv.akamaized.net
@@ -793,6 +794,7 @@ DOMAIN,o.pki.goog
 DOMAIN,o1158394.ingest.us.sentry.io
 DOMAIN,o207216.ingest.sentry.io
 DOMAIN,o207216.ingest.us.sentry.io
+DOMAIN,o30969.ingest.us.sentry.io
 DOMAIN,o33249.ingest.sentry.io
 DOMAIN,o33249.ingest.us.sentry.io
 DOMAIN,o4504926511693824.ingest.sentry.io
@@ -1148,6 +1150,7 @@ DOMAIN,steamugcquincy.blob.core.windows.net
 DOMAIN,steamusercontent-a.akamaihd.net
 DOMAIN,steamuserimages-a.akamaihd.net
 DOMAIN,steamvideo-a.akamaihd.net
+DOMAIN,stitch.googleapis.com
 DOMAIN,stocks-sparkline-lb.apple.com.akadns.net
 DOMAIN,stocks-sparkline.apple.com
 DOMAIN,store.apple.com
@@ -1321,6 +1324,7 @@ DOMAIN,weblive-hamivideo.cdn.hinet.net
 DOMAIN,weblivea-hamivideo.cdn.hinet.net
 DOMAIN,webvodad-hamivideo.cdn.hinet.net
 DOMAIN,whiteline.mail.ru
+DOMAIN,wide-youtube.l.google.com
 DOMAIN,widgets.stripst.com
 DOMAIN,windbg.download.prss.microsoft.com
 DOMAIN,wip.adobe.com
@@ -1452,6 +1456,10 @@ DOMAIN,xtls.github.io
 DOMAIN,xtratime.qcomgeo2.com
 DOMAIN,xz.pphimalayanrt.com
 DOMAIN,yangzhi.app
+DOMAIN,youtube-ui.l.google.com
+DOMAIN,youtube.googleapis.com
+DOMAIN,youtubeembeddedplayer.googleapis.com
+DOMAIN,youtubei.googleapis.com
 DOMAIN,yt3.googleusercontent.com
 DOMAIN,zeenews-fonts.s3.amazonaws.com
 DOMAIN,zftksc.cdn-settings.appsflyersdk.com
@@ -21606,6 +21614,7 @@ DOMAIN-SUFFIX,steamygamer.com
 DOMAIN-SUFFIX,steelbrick.com
 DOMAIN-SUFFIX,steemit.com
 DOMAIN-SUFFIX,steezylist.com
+DOMAIN-SUFFIX,stel.com
 DOMAIN-SUFFIX,stellasora.global
 DOMAIN-SUFFIX,stellasora.jp
 DOMAIN-SUFFIX,stepdaughter.love
@@ -21619,6 +21628,7 @@ DOMAIN-SUFFIX,stileproject.com
 DOMAIN-SUFFIX,stimorolsex.com
 DOMAIN-SUFFIX,stin31.ru
 DOMAIN-SUFFIX,stingrayengine.com
+DOMAIN-SUFFIX,stitch.google.com
 DOMAIN-SUFFIX,stitch.withgoogle.com
 DOMAIN-SUFFIX,stlouisbmw.net
 DOMAIN-SUFFIX,stmicroelectronics.com.cn
@@ -23141,6 +23151,7 @@ DOMAIN-SUFFIX,v0.com
 DOMAIN-SUFFIX,v0.dev
 DOMAIN-SUFFIX,v2ex.co
 DOMAIN-SUFFIX,v2ex.com
+DOMAIN-SUFFIX,v2ex.pro
 DOMAIN-SUFFIX,v2fly.org
 DOMAIN-SUFFIX,v2ph.com
 DOMAIN-SUFFIX,v2ray.com
@@ -24350,7 +24361,6 @@ DOMAIN-SUFFIX,wibes.com
 DOMAIN-SUFFIX,wibes.ru
 DOMAIN-SUFFIX,widberri.ru
 DOMAIN-SUFFIX,widberris.ru
-DOMAIN-SUFFIX,wide-youtube.l.google.com
 DOMAIN-SUFFIX,widevine.com
 DOMAIN-SUFFIX,wieldberris.ru
 DOMAIN-SUFFIX,wife-home-videos.com
@@ -25620,7 +25630,6 @@ DOMAIN-SUFFIX,youtu.be
 DOMAIN-SUFFIX,youtube
 DOMAIN-SUFFIX,youtube-3rd-party.com
 DOMAIN-SUFFIX,youtube-nocookie.com
-DOMAIN-SUFFIX,youtube-ui.l.google.com
 DOMAIN-SUFFIX,youtube.ae
 DOMAIN-SUFFIX,youtube.al
 DOMAIN-SUFFIX,youtube.am
@@ -25644,11 +25653,16 @@ DOMAIN-SUFFIX,youtube.co.hu
 DOMAIN-SUFFIX,youtube.co.id
 DOMAIN-SUFFIX,youtube.co.il
 DOMAIN-SUFFIX,youtube.co.in
+DOMAIN-SUFFIX,youtube.co.it
 DOMAIN-SUFFIX,youtube.co.jp
 DOMAIN-SUFFIX,youtube.co.ke
 DOMAIN-SUFFIX,youtube.co.kr
 DOMAIN-SUFFIX,youtube.co.ma
+DOMAIN-SUFFIX,youtube.co.me
+DOMAIN-SUFFIX,youtube.co.ni
+DOMAIN-SUFFIX,youtube.co.nl
 DOMAIN-SUFFIX,youtube.co.nz
+DOMAIN-SUFFIX,youtube.co.rs
 DOMAIN-SUFFIX,youtube.co.th
 DOMAIN-SUFFIX,youtube.co.tz
 DOMAIN-SUFFIX,youtube.co.ug
@@ -25666,6 +25680,7 @@ DOMAIN-SUFFIX,youtube.com.bo
 DOMAIN-SUFFIX,youtube.com.br
 DOMAIN-SUFFIX,youtube.com.by
 DOMAIN-SUFFIX,youtube.com.co
+DOMAIN-SUFFIX,youtube.com.cy
 DOMAIN-SUFFIX,youtube.com.do
 DOMAIN-SUFFIX,youtube.com.ec
 DOMAIN-SUFFIX,youtube.com.ee
@@ -25679,6 +25694,7 @@ DOMAIN-SUFFIX,youtube.com.hn
 DOMAIN-SUFFIX,youtube.com.hr
 DOMAIN-SUFFIX,youtube.com.jm
 DOMAIN-SUFFIX,youtube.com.jo
+DOMAIN-SUFFIX,youtube.com.kh
 DOMAIN-SUFFIX,youtube.com.kw
 DOMAIN-SUFFIX,youtube.com.lb
 DOMAIN-SUFFIX,youtube.com.lv
@@ -25711,17 +25727,19 @@ DOMAIN-SUFFIX,youtube.cr
 DOMAIN-SUFFIX,youtube.cz
 DOMAIN-SUFFIX,youtube.de
 DOMAIN-SUFFIX,youtube.dk
+DOMAIN-SUFFIX,youtube.ec
 DOMAIN-SUFFIX,youtube.ee
 DOMAIN-SUFFIX,youtube.es
 DOMAIN-SUFFIX,youtube.fi
 DOMAIN-SUFFIX,youtube.fr
 DOMAIN-SUFFIX,youtube.ge
-DOMAIN-SUFFIX,youtube.googleapis.com
 DOMAIN-SUFFIX,youtube.gr
 DOMAIN-SUFFIX,youtube.gt
 DOMAIN-SUFFIX,youtube.hk
+DOMAIN-SUFFIX,youtube.hn
 DOMAIN-SUFFIX,youtube.hr
 DOMAIN-SUFFIX,youtube.hu
+DOMAIN-SUFFIX,youtube.id
 DOMAIN-SUFFIX,youtube.ie
 DOMAIN-SUFFIX,youtube.in
 DOMAIN-SUFFIX,youtube.iq
@@ -25732,6 +25750,7 @@ DOMAIN-SUFFIX,youtube.jp
 DOMAIN-SUFFIX,youtube.kr
 DOMAIN-SUFFIX,youtube.kz
 DOMAIN-SUFFIX,youtube.la
+DOMAIN-SUFFIX,youtube.li
 DOMAIN-SUFFIX,youtube.lk
 DOMAIN-SUFFIX,youtube.lt
 DOMAIN-SUFFIX,youtube.lu
@@ -25773,9 +25792,9 @@ DOMAIN-SUFFIX,youtube.ua
 DOMAIN-SUFFIX,youtube.ug
 DOMAIN-SUFFIX,youtube.uy
 DOMAIN-SUFFIX,youtube.vn
+DOMAIN-SUFFIX,youtubebrandcast.com
 DOMAIN-SUFFIX,youtubecisco.com
 DOMAIN-SUFFIX,youtubeeducation.com
-DOMAIN-SUFFIX,youtubeembeddedplayer.googleapis.com
 DOMAIN-SUFFIX,youtubefanfest.com
 DOMAIN-SUFFIX,youtubegaming.com
 DOMAIN-SUFFIX,youtubego.co.id
@@ -25784,9 +25803,10 @@ DOMAIN-SUFFIX,youtubego.com
 DOMAIN-SUFFIX,youtubego.com.br
 DOMAIN-SUFFIX,youtubego.id
 DOMAIN-SUFFIX,youtubego.in
-DOMAIN-SUFFIX,youtubei.googleapis.com
 DOMAIN-SUFFIX,youtubekids.com
 DOMAIN-SUFFIX,youtubemobilesupport.com
+DOMAIN-SUFFIX,youtubemusic.com
+DOMAIN-SUFFIX,youtubetv.com
 DOMAIN-SUFFIX,youwuss.com
 DOMAIN-SUFFIX,youx.xxx
 DOMAIN-SUFFIX,youyu.services

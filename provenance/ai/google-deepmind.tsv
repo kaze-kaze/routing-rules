@@ -27,6 +27,7 @@ DOMAIN	notebooklm-pa.googleapis.com	upstream/v2fly/google-deepmind
 DOMAIN	notebooklm.googleapis.com	upstream/v2fly/google-deepmind
 DOMAIN	proactivebackend-pa.googleapis.com	upstream/v2fly/google-deepmind
 DOMAIN	robinfrontend-pa.googleapis.com	upstream/v2fly/google-deepmind
+DOMAIN	stitch.googleapis.com	upstream/v2fly/google-deepmind
 DOMAIN	webchannel-alkalimakersuite-pa.clients.google.com	upstream/v2fly/google-deepmind
 DOMAIN	webchannel-alkalimakersuite-pa.clients6.google.com	upstream/v2fly/google-deepmind
 DOMAIN-SUFFIX	ai.dev	upstream/v2fly/google-deepmind
@@ -58,4 +59,5 @@ DOMAIN-SUFFIX	notebooklm.google	upstream/v2fly/google-deepmind
 DOMAIN-SUFFIX	notebooklm.google.com	upstream/v2fly/google-deepmind
 DOMAIN-SUFFIX	opal.google	upstream/v2fly/google-deepmind
 DOMAIN-SUFFIX	opal.google.com	upstream/v2fly/google-deepmind
+DOMAIN-SUFFIX	stitch.google.com	upstream/v2fly/google-deepmind
 DOMAIN-SUFFIX	stitch.withgoogle.com	upstream/v2fly/google-deepmind

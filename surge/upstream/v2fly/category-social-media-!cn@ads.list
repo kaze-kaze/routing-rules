@@ -1,7 +1,7 @@
 # name: upstream/v2fly/category-social-media-!cn@ads
 # origin: v2fly:data/category-social-media-!cn@ads
 # license: MIT
-# rules: 21
+# rules: 22
 DOMAIN,adblogger.vk.com
 DOMAIN,adblogger.vk.ru
 DOMAIN,ads.vk.com
@@ -9,6 +9,7 @@ DOMAIN,ads.vk.ru
 DOMAIN,adv.vk.ru
 DOMAIN,advk.vk.ru
 DOMAIN,analytics.vk.ru
+DOMAIN,o30969.ingest.us.sentry.io
 DOMAIN,stats.vk-portal.net
 DOMAIN,target.vk.com
 DOMAIN-SUFFIX,ads-twitter.com

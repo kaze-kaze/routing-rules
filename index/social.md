@@ -2,7 +2,7 @@
 
 # <a name="top"></a>💬 社交与通讯
 
-文件夹 `social/`，共 86 份规则集：[全集 2](#bundles) · [国外 66](#global) · [国内 18](#cn)。
+文件夹 `social/`，共 87 份规则集：[全集 2](#bundles) · [国外 67](#global) · [国内 18](#cn)。
 
 ## <a name="bundles"></a>⭐ 全集（2）
 
@@ -10,10 +10,10 @@
 
 | 规则集 | 内容 | 规则数 | Surge | Clash | sing-box |
 |---|---|--:|:-:|:-:|:-:|
-| `social/social` | 57 个服务 + 4 份上游清单 | 1,003 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/social/social.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/social/social.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/social/social.srs) |
+| `social/social` | 58 个服务 + 4 份上游清单 | 1,005 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/social/social.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/social/social.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/social/social.srs) |
 | `social/social-cn` | 16 个服务 + 1 份上游清单 | 234 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/social/social-cn.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/social/social-cn.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/social/social-cn.srs) |
 
-## <a name="global"></a>🌍 国外（66）
+## <a name="global"></a>🌍 国外（67）
 
 | 规则集 | 规则数 | Surge | Clash | sing-box | 来源 |
 |---|--:|:-:|:-:|:-:|---|
@@ -76,7 +76,8 @@
 | `social/threads` | 2 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/social/threads.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/social/threads.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/social/threads.srs) | v2fly |
 | `social/tumblr` | 1 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/social/tumblr.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/social/tumblr.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/social/tumblr.srs) | v2fly |
 | `social/tutanota` | 6 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/social/tutanota.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/social/tutanota.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/social/tutanota.srs) | v2fly |
-| `social/twitter` | 24 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/social/twitter.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/social/twitter.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/social/twitter.srs) | v2fly |
+| `social/twitter` | 25 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/social/twitter.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/social/twitter.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/social/twitter.srs) | v2fly |
+| `social/v2ex` | 3 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/social/v2ex.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/social/v2ex.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/social/v2ex.srs) | v2fly |
 | `social/viber` | 6 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/social/viber.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/social/viber.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/social/viber.srs) | v2fly |
 | `social/vk` | 52 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/social/vk.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/social/vk.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/social/vk.srs) | v2fly |
 | `social/whatsapp` | 11 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/social/whatsapp.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/social/whatsapp.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/social/whatsapp.srs) | v2fly |

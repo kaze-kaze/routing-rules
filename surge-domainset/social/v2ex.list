@@ -1,0 +1,6 @@
+# name: social/v2ex
+# sources: v2fly (MIT)
+# rules: 3
+.v2ex.co
+.v2ex.com
+.v2ex.pro

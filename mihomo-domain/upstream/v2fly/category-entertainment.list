@@ -1,7 +1,7 @@
 # name: upstream/v2fly/category-entertainment
 # origin: v2fly:data/category-entertainment
 # license: MIT
-# rules: 2200
+# rules: 2215
 a.ppy.sh
 a4e8s8k3.map2.ssl.hwcdn.net
 abematv.akamaized.net
@@ -151,6 +151,7 @@ is-ssl.mzstatic.com-cn-lb.itunes-apple.com.akadns.net
 itunes-apple.com.akadns.net
 itunes.apple.com
 itunesconnect.apple.com
+jnn-pa.googleapis.com
 js-cdn.music.apple.com
 kp-config-smart-tv.akamaized.net
 kp-configs-smart-tv.s3.eu-central-1.amazonaws.com
@@ -291,8 +292,13 @@ wb-agora-hydra-file-storage-k1.s3.amazonaws.com
 weblive-hamivideo.cdn.hinet.net
 weblivea-hamivideo.cdn.hinet.net
 webvodad-hamivideo.cdn.hinet.net
+wide-youtube.l.google.com
 ws.audioscrobbler.com
 xz.pphimalayanrt.com
+youtube-ui.l.google.com
+youtube.googleapis.com
+youtubeembeddedplayer.googleapis.com
+youtubei.googleapis.com
 yt3.googleusercontent.com
 +.100classicbooks.com
 +.112263.com
@@ -1938,7 +1944,6 @@ yt3.googleusercontent.com
 +.wgcrowd.io
 +.wheelpop.com
 +.whvn.cc
-+.wide-youtube.l.google.com
 +.wii-u.com
 +.wiifit.com
 +.wiifitu.com
@@ -2019,7 +2024,6 @@ yt3.googleusercontent.com
 +.youtube
 +.youtube-3rd-party.com
 +.youtube-nocookie.com
-+.youtube-ui.l.google.com
 +.youtube.ae
 +.youtube.al
 +.youtube.am
@@ -2043,11 +2047,16 @@ yt3.googleusercontent.com
 +.youtube.co.id
 +.youtube.co.il
 +.youtube.co.in
++.youtube.co.it
 +.youtube.co.jp
 +.youtube.co.ke
 +.youtube.co.kr
 +.youtube.co.ma
++.youtube.co.me
++.youtube.co.ni
++.youtube.co.nl
 +.youtube.co.nz
++.youtube.co.rs
 +.youtube.co.th
 +.youtube.co.tz
 +.youtube.co.ug
@@ -2065,6 +2074,7 @@ yt3.googleusercontent.com
 +.youtube.com.br
 +.youtube.com.by
 +.youtube.com.co
++.youtube.com.cy
 +.youtube.com.do
 +.youtube.com.ec
 +.youtube.com.ee
@@ -2078,6 +2088,7 @@ yt3.googleusercontent.com
 +.youtube.com.hr
 +.youtube.com.jm
 +.youtube.com.jo
++.youtube.com.kh
 +.youtube.com.kw
 +.youtube.com.lb
 +.youtube.com.lv
@@ -2110,17 +2121,19 @@ yt3.googleusercontent.com
 +.youtube.cz
 +.youtube.de
 +.youtube.dk
++.youtube.ec
 +.youtube.ee
 +.youtube.es
 +.youtube.fi
 +.youtube.fr
 +.youtube.ge
-+.youtube.googleapis.com
 +.youtube.gr
 +.youtube.gt
 +.youtube.hk
++.youtube.hn
 +.youtube.hr
 +.youtube.hu
++.youtube.id
 +.youtube.ie
 +.youtube.in
 +.youtube.iq
@@ -2131,6 +2144,7 @@ yt3.googleusercontent.com
 +.youtube.kr
 +.youtube.kz
 +.youtube.la
++.youtube.li
 +.youtube.lk
 +.youtube.lt
 +.youtube.lu
@@ -2172,8 +2186,8 @@ yt3.googleusercontent.com
 +.youtube.ug
 +.youtube.uy
 +.youtube.vn
++.youtubebrandcast.com
 +.youtubeeducation.com
-+.youtubeembeddedplayer.googleapis.com
 +.youtubefanfest.com
 +.youtubegaming.com
 +.youtubego.co.id
@@ -2182,9 +2196,10 @@ yt3.googleusercontent.com
 +.youtubego.com.br
 +.youtubego.id
 +.youtubego.in
-+.youtubei.googleapis.com
 +.youtubekids.com
 +.youtubemobilesupport.com
++.youtubemusic.com
++.youtubetv.com
 +.yt.be
 +.ytimg.com
 +.yucf.top

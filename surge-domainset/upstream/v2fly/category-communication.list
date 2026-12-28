@@ -1,7 +1,7 @@
 # name: upstream/v2fly/category-communication
 # origin: v2fly:data/category-communication
 # license: MIT
-# rules: 160
+# rules: 161
 discord-attachments-uploads-prd.storage.googleapis.com
 hammerandchisel.ssl.zendesk.com
 .adsgram.ai
@@ -122,6 +122,7 @@ hammerandchisel.ssl.zendesk.com
 .slackcertified.com
 .slackdemo.com
 .slackhq.com
+.stel.com
 .t.me
 .tdesktop.com
 .teamspeak-services.com

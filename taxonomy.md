@@ -11,7 +11,7 @@
 | geoip | IP 网段 | 7 | 7 | 0 | 0 | geoip/cn |
 | ai | AI 服务 | 30 | 5 | 25 | 0 | ai/ai、ai/ai-cn |
 | streaming | 流媒体与影音 | 159 | 44 | 109 | 6 | streaming/streaming、streaming/streaming-cn、streaming/streaming-eu、streaming/streaming-hk、streaming/streaming-jp、streaming/streaming-kr、streaming/streaming-tw、streaming/streaming-us |
-| social | 社交与通讯 | 84 | 18 | 66 | 0 | social/social、social/social-cn |
+| social | 社交与通讯 | 85 | 18 | 67 | 0 | social/social、social/social-cn |
 | games | 游戏 | 89 | 20 | 64 | 5 | games/game-download、games/games、games/games-cn |
 | dev | 开发与技术 | 121 | 27 | 93 | 1 | dev/dev、dev/dev-cn |
 | tools | 工具与效率 | 79 | 18 | 57 | 4 | — |
@@ -38,7 +38,7 @@
 
 ### ai/ai
 
-规则 1493 条；来源：custom（AGPL-3.0）、dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）、viewer12（GPL-2.0）
+规则 1495 条；来源：custom（AGPL-3.0）、dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）、viewer12（GPL-2.0）
 
 - upstream/dler/ai-suite
 - upstream/sukka/ip/ai
@@ -189,7 +189,7 @@
 
 ### geoip/cn
 
-规则 10140 条；来源：chnroutes2（CC-BY-SA-4.0）、dler（NONE）、gaoyifan（MIT）、sukka（CC-BY-SA-2.0）
+规则 10141 条；来源：chnroutes2（CC-BY-SA-4.0）、dler（NONE）、gaoyifan（MIT）、sukka（CC-BY-SA-2.0）
 
 - upstream/chnroutes2/chnroutes
 - upstream/dler/domestic-ips
@@ -308,7 +308,7 @@
 
 ### proxy/proxy
 
-规则 27154 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
+规则 27174 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
 
 - upstream/dler/proxy
 - upstream/sukka/non_ip/global
@@ -345,13 +345,13 @@
 
 ### social/social
 
-规则 1003 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
+规则 1005 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
 
 - upstream/v2fly/category-communication
 - upstream/v2fly/category-forums
 - upstream/v2fly/category-social-media-!cn
 - upstream/v2fly/category-voip
-- 按地区收录本大类的国外服务，共 57 个
+- 按地区收录本大类的国外服务，共 58 个
 - 未按地区自动收录：chatango、disqus、dribbble、fandom、lavteam、miraheze、scp、steemit、wikidot
 
 ### social/social-cn
@@ -364,7 +364,7 @@
 
 ### streaming/streaming
 
-规则 1988 条；来源：custom（AGPL-3.0）、dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
+规则 2005 条；来源：custom（AGPL-3.0）、dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
 
 - news/bbc
 - news/fox
@@ -607,7 +607,7 @@
 
 | 原因 | 原料份数 |
 |---|---|
-| attribute variants of v2fly lists | 477 |
+| attribute variants of v2fly lists | 479 |
 | the author's personal lists | 6 |
 | ads and telemetry: out of scope | 14 |
 | logical rules for one setup, not the list of a service | 2 |

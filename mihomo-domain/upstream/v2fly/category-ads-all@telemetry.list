@@ -1,7 +1,7 @@
 # name: upstream/v2fly/category-ads-all@telemetry
 # origin: v2fly:data/category-ads-all@telemetry
 # license: MIT
-# rules: 198
+# rules: 199
 analytics-stage.wildberries.ru
 analytics.mobile.yandex.net
 analytics.wildberries.ru
@@ -23,6 +23,7 @@ metrics.21-school.ru
 metrika.kontur.ru
 o207216.ingest.sentry.io
 o207216.ingest.us.sentry.io
+o30969.ingest.us.sentry.io
 o33249.ingest.sentry.io
 o33249.ingest.us.sentry.io
 o4504926511693824.ingest.sentry.io

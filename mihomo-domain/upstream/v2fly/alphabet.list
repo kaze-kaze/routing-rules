@@ -1,7 +1,7 @@
 # name: upstream/v2fly/alphabet
 # origin: v2fly:data/alphabet
 # license: MIT
-# rules: 1147
+# rules: 1164
 2mdn-cn.net
 2mdn.net
 admob-cn.com
@@ -122,6 +122,7 @@ gstaticadssl.l.google.com
 gtm.oasisfeng.com
 i.pki.goog
 imasdk.googleapis.com
+jnn-pa.googleapis.com
 labstailwind.pa.googleapis.com
 mtalk-dev.google.com
 mtalk-staging.google.com
@@ -241,6 +242,7 @@ ssl.gstatic.com
 staging-controlbe.floonet.goog
 staging-databe.floonet.goog
 staging.databe.floonet.goog
+stitch.googleapis.com
 tac.googleapis.com
 tools.google.com
 update.crashlytics.com
@@ -248,6 +250,7 @@ update.googleapis.com
 wear.googleapis.com
 webchannel-alkalimakersuite-pa.clients.google.com
 webchannel-alkalimakersuite-pa.clients6.google.com
+wide-youtube.l.google.com
 www-google-analytics.l.google.com
 www-googletagmanager.l.google.com
 www.destinationurl.com
@@ -255,6 +258,10 @@ www.gstatic.com
 www.pxcc.com
 www.recaptcha-cn.net
 www.recaptcha.net
+youtube-ui.l.google.com
+youtube.googleapis.com
+youtubeembeddedplayer.googleapis.com
+youtubei.googleapis.com
 yt3.googleusercontent.com
 +.0emm.com
 +.1e100.net
@@ -908,6 +915,7 @@ yt3.googleusercontent.com
 +.stadia.dev
 +.stcroixmosquito.com
 +.stcroixmosquitoproject.com
++.stitch.google.com
 +.stitch.withgoogle.com
 +.studywatchbyverily.com
 +.studywatchbyverily.org
@@ -953,7 +961,6 @@ yt3.googleusercontent.com
 +.weltweitwachsen.de
 +.whatbrowser.org
 +.whats.new
-+.wide-youtube.l.google.com
 +.widevine.com
 +.wing.com
 +.withgoogle.com
@@ -980,7 +987,6 @@ yt3.googleusercontent.com
 +.youtube
 +.youtube-3rd-party.com
 +.youtube-nocookie.com
-+.youtube-ui.l.google.com
 +.youtube.ae
 +.youtube.al
 +.youtube.am
@@ -1004,11 +1010,16 @@ yt3.googleusercontent.com
 +.youtube.co.id
 +.youtube.co.il
 +.youtube.co.in
++.youtube.co.it
 +.youtube.co.jp
 +.youtube.co.ke
 +.youtube.co.kr
 +.youtube.co.ma
++.youtube.co.me
++.youtube.co.ni
++.youtube.co.nl
 +.youtube.co.nz
++.youtube.co.rs
 +.youtube.co.th
 +.youtube.co.tz
 +.youtube.co.ug
@@ -1026,6 +1037,7 @@ yt3.googleusercontent.com
 +.youtube.com.br
 +.youtube.com.by
 +.youtube.com.co
++.youtube.com.cy
 +.youtube.com.do
 +.youtube.com.ec
 +.youtube.com.ee
@@ -1039,6 +1051,7 @@ yt3.googleusercontent.com
 +.youtube.com.hr
 +.youtube.com.jm
 +.youtube.com.jo
++.youtube.com.kh
 +.youtube.com.kw
 +.youtube.com.lb
 +.youtube.com.lv
@@ -1071,17 +1084,19 @@ yt3.googleusercontent.com
 +.youtube.cz
 +.youtube.de
 +.youtube.dk
++.youtube.ec
 +.youtube.ee
 +.youtube.es
 +.youtube.fi
 +.youtube.fr
 +.youtube.ge
-+.youtube.googleapis.com
 +.youtube.gr
 +.youtube.gt
 +.youtube.hk
++.youtube.hn
 +.youtube.hr
 +.youtube.hu
++.youtube.id
 +.youtube.ie
 +.youtube.in
 +.youtube.iq
@@ -1092,6 +1107,7 @@ yt3.googleusercontent.com
 +.youtube.kr
 +.youtube.kz
 +.youtube.la
++.youtube.li
 +.youtube.lk
 +.youtube.lt
 +.youtube.lu
@@ -1133,8 +1149,8 @@ yt3.googleusercontent.com
 +.youtube.ug
 +.youtube.uy
 +.youtube.vn
++.youtubebrandcast.com
 +.youtubeeducation.com
-+.youtubeembeddedplayer.googleapis.com
 +.youtubefanfest.com
 +.youtubegaming.com
 +.youtubego.co.id
@@ -1143,9 +1159,10 @@ yt3.googleusercontent.com
 +.youtubego.com.br
 +.youtubego.id
 +.youtubego.in
-+.youtubei.googleapis.com
 +.youtubekids.com
 +.youtubemobilesupport.com
++.youtubemusic.com
++.youtubetv.com
 +.yt.be
 +.ytimg.com
 +.zukunftswerkstatt.de

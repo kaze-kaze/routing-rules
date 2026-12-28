@@ -2,7 +2,7 @@
 # layer: upstream
 # origin: v2fly:data/category-ru
 # license: MIT
-# rules: 2475
+# rules: 2476
 DOMAIN,1l-hit.mail.ru
 DOMAIN,1l-hit.vkplay.ru
 DOMAIN,activate.activation-v2.kaspersky.com
@@ -1393,6 +1393,7 @@ DOMAIN-SUFFIX,oknovrossiu.ru
 DOMAIN-SUFFIX,okolo.app
 DOMAIN-SUFFIX,oktadm.ru
 DOMAIN-SUFFIX,oktech.ru
+DOMAIN-SUFFIX,omgtu.ru
 DOMAIN-SUFFIX,oms.karelia.ru
 DOMAIN-SUFFIX,omsk.ru
 DOMAIN-SUFFIX,omskportal.ru

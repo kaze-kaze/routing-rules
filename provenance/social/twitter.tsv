@@ -1,3 +1,4 @@
+DOMAIN	o30969.ingest.us.sentry.io	upstream/v2fly/twitter
 DOMAIN-SUFFIX	ads-twitter.com	upstream/v2fly/twitter
 DOMAIN-SUFFIX	cms-twdigitalassets.com	upstream/v2fly/twitter
 DOMAIN-SUFFIX	periscope.tv	upstream/v2fly/twitter

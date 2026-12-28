@@ -74,7 +74,7 @@
     {
       "id": "social",
       "title": "社交与通讯",
-      "services": 84,
+      "services": 85,
       "bundles": [
         "social/social",
         "social/social-cn"
@@ -6029,10 +6029,10 @@
         }
       ],
       "license": "AGPL-3.0 + GPL-2.0 + MIT + NONE",
-      "total": 1493,
+      "total": 1495,
       "counts": {
-        "DOMAIN": 159,
-        "DOMAIN-SUFFIX": 466,
+        "DOMAIN": 160,
+        "DOMAIN-SUFFIX": 467,
         "DOMAIN-KEYWORD": 10,
         "DOMAIN-REGEX": 1,
         "IP-CIDR": 855,
@@ -6063,7 +6063,7 @@
         },
         "surge-domainset": {
           "path": "surge-domainset/ai/ai.list",
-          "rules": 625
+          "rules": 627
         },
         "surge-ruleset": {
           "path": "surge-ruleset/ai/ai.list",
@@ -6080,7 +6080,7 @@
         },
         "mihomo-domain": {
           "path": "mihomo-domain/ai/ai.list",
-          "rules": 625
+          "rules": 627
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/ai/ai.list",
@@ -7184,10 +7184,10 @@
         }
       ],
       "license": "MIT",
-      "total": 61,
+      "total": 63,
       "counts": {
-        "DOMAIN": 31,
-        "DOMAIN-SUFFIX": 30
+        "DOMAIN": 32,
+        "DOMAIN-SUFFIX": 31
       },
       "excluded": 0,
       "provenance": "provenance/ai/google-deepmind.tsv",
@@ -7204,7 +7204,7 @@
         },
         "surge-domainset": {
           "path": "surge-domainset/ai/google-deepmind.list",
-          "rules": 61
+          "rules": 63
         },
         "surge-ruleset": {
           "path": "surge-ruleset/ai/google-deepmind.list",
@@ -7215,7 +7215,7 @@
         },
         "mihomo-domain": {
           "path": "mihomo-domain/ai/google-deepmind.list",
-          "rules": 61
+          "rules": 63
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/ai/google-deepmind.list",
@@ -7255,10 +7255,10 @@
         }
       ],
       "license": "MIT",
-      "total": 61,
+      "total": 63,
       "counts": {
-        "DOMAIN": 31,
-        "DOMAIN-SUFFIX": 30
+        "DOMAIN": 32,
+        "DOMAIN-SUFFIX": 31
       },
       "excluded": 0,
       "provenance": "provenance/ai/google-gemini.tsv",
@@ -7275,7 +7275,7 @@
         },
         "surge-domainset": {
           "path": "surge-domainset/ai/google-gemini.list",
-          "rules": 61
+          "rules": 63
         },
         "surge-ruleset": {
           "path": "surge-ruleset/ai/google-gemini.list",
@@ -7286,7 +7286,7 @@
         },
         "mihomo-domain": {
           "path": "mihomo-domain/ai/google-gemini.list",
-          "rules": 61
+          "rules": 63
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/ai/google-gemini.list",
@@ -9368,10 +9368,10 @@
         }
       ],
       "license": "MIT",
-      "total": 1149,
+      "total": 1166,
       "counts": {
-        "DOMAIN": 254,
-        "DOMAIN-SUFFIX": 893,
+        "DOMAIN": 261,
+        "DOMAIN-SUFFIX": 903,
         "DOMAIN-REGEX": 2
       },
       "excluded": 0,
@@ -9392,7 +9392,7 @@
         },
         "surge-domainset": {
           "path": "surge-domainset/companies/alphabet.list",
-          "rules": 1147
+          "rules": 1164
         },
         "surge-ruleset": {
           "path": "surge-ruleset/companies/alphabet.list",
@@ -9406,7 +9406,7 @@
         },
         "mihomo-domain": {
           "path": "mihomo-domain/companies/alphabet.list",
-          "rules": 1147
+          "rules": 1164
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/companies/alphabet.list",
@@ -13148,10 +13148,10 @@
         }
       ],
       "license": "MIT",
-      "total": 1139,
+      "total": 1156,
       "counts": {
-        "DOMAIN": 254,
-        "DOMAIN-SUFFIX": 883,
+        "DOMAIN": 261,
+        "DOMAIN-SUFFIX": 893,
         "DOMAIN-REGEX": 2
       },
       "excluded": 0,
@@ -13172,7 +13172,7 @@
         },
         "surge-domainset": {
           "path": "surge-domainset/companies/google.list",
-          "rules": 1137
+          "rules": 1154
         },
         "surge-ruleset": {
           "path": "surge-ruleset/companies/google.list",
@@ -13186,7 +13186,7 @@
         },
         "mihomo-domain": {
           "path": "mihomo-domain/companies/google.list",
-          "rules": 1137
+          "rules": 1154
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/companies/google.list",
@@ -21980,8 +21980,9 @@
         }
       ],
       "license": "MIT",
-      "total": 29,
+      "total": 30,
       "counts": {
+        "DOMAIN": 1,
         "DOMAIN-SUFFIX": 29
       },
       "excluded": 0,
@@ -21999,7 +22000,7 @@
         },
         "surge-domainset": {
           "path": "surge-domainset/companies/x.list",
-          "rules": 29
+          "rules": 30
         },
         "surge-ruleset": {
           "path": "surge-ruleset/companies/x.list",
@@ -22010,7 +22011,7 @@
         },
         "mihomo-domain": {
           "path": "mihomo-domain/companies/x.list",
-          "rules": 29
+          "rules": 30
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/companies/x.list",
@@ -42523,10 +42524,10 @@
         }
       ],
       "license": "CC-BY-SA-2.0 + CC-BY-SA-4.0 + MIT + NONE",
-      "total": 10140,
+      "total": 10141,
       "counts": {
-        "IP-CIDR": 6715,
-        "IP-CIDR6": 3425
+        "IP-CIDR": 6711,
+        "IP-CIDR6": 3430
       },
       "excluded": 0,
       "provenance": "provenance/geoip/cn.tsv",
@@ -42552,7 +42553,7 @@
         },
         "surge-ruleset": {
           "path": "surge-ruleset/geoip/cn.list",
-          "rules": 10140
+          "rules": 10141
         },
         "mihomo": {
           "path": "mihomo/geoip/cn.list"
@@ -42563,7 +42564,7 @@
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/geoip/cn.list",
-          "rules": 10140
+          "rules": 10141
         },
         "mihomo-classical": {
           "path": "mihomo-classical/geoip/cn.list",
@@ -42599,10 +42600,10 @@
         }
       ],
       "license": "MIT",
-      "total": 240,
+      "total": 208,
       "counts": {
         "IP-CIDR": 84,
-        "IP-CIDR6": 156
+        "IP-CIDR6": 124
       },
       "excluded": 0,
       "provenance": "provenance/geoip/isp/cernet.tsv",
@@ -42623,7 +42624,7 @@
         },
         "surge-ruleset": {
           "path": "surge-ruleset/geoip/isp/cernet.list",
-          "rules": 240
+          "rules": 208
         },
         "mihomo": {
           "path": "mihomo/geoip/isp/cernet.list"
@@ -42634,7 +42635,7 @@
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/geoip/isp/cernet.list",
-          "rules": 240
+          "rules": 208
         },
         "mihomo-classical": {
           "path": "mihomo-classical/geoip/isp/cernet.list",
@@ -42670,9 +42671,9 @@
         }
       ],
       "license": "MIT",
-      "total": 3007,
+      "total": 3011,
       "counts": {
-        "IP-CIDR": 2578,
+        "IP-CIDR": 2582,
         "IP-CIDR6": 429
       },
       "excluded": 0,
@@ -42694,7 +42695,7 @@
         },
         "surge-ruleset": {
           "path": "surge-ruleset/geoip/isp/chinanet.list",
-          "rules": 3007
+          "rules": 3011
         },
         "mihomo": {
           "path": "mihomo/geoip/isp/chinanet.list"
@@ -42705,7 +42706,7 @@
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/geoip/isp/chinanet.list",
-          "rules": 3007
+          "rules": 3011
         },
         "mihomo-classical": {
           "path": "mihomo-classical/geoip/isp/chinanet.list",
@@ -42741,9 +42742,9 @@
         }
       ],
       "license": "MIT",
-      "total": 1194,
+      "total": 1195,
       "counts": {
-        "IP-CIDR": 1035,
+        "IP-CIDR": 1036,
         "IP-CIDR6": 159
       },
       "excluded": 0,
@@ -42765,7 +42766,7 @@
         },
         "surge-ruleset": {
           "path": "surge-ruleset/geoip/isp/cmcc.list",
-          "rules": 1194
+          "rules": 1195
         },
         "mihomo": {
           "path": "mihomo/geoip/isp/cmcc.list"
@@ -42776,7 +42777,7 @@
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/geoip/isp/cmcc.list",
-          "rules": 1194
+          "rules": 1195
         },
         "mihomo-classical": {
           "path": "mihomo-classical/geoip/isp/cmcc.list",
@@ -43024,9 +43025,9 @@
         }
       ],
       "license": "MIT",
-      "total": 2557,
+      "total": 2552,
       "counts": {
-        "IP-CIDR": 1838,
+        "IP-CIDR": 1833,
         "IP-CIDR6": 719
       },
       "excluded": 0,
@@ -43048,7 +43049,7 @@
         },
         "surge-ruleset": {
           "path": "surge-ruleset/geoip/isp/unicom.list",
-          "rules": 2557
+          "rules": 2552
         },
         "mihomo": {
           "path": "mihomo/geoip/isp/unicom.list"
@@ -43059,7 +43060,7 @@
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/geoip/isp/unicom.list",
-          "rules": 2557
+          "rules": 2552
         },
         "mihomo-classical": {
           "path": "mihomo-classical/geoip/isp/unicom.list",
@@ -93964,10 +93965,10 @@
         }
       ],
       "license": "AGPL-3.0 + MIT + NONE",
-      "total": 27154,
+      "total": 27174,
       "counts": {
-        "DOMAIN": 1470,
-        "DOMAIN-SUFFIX": 25457,
+        "DOMAIN": 1478,
+        "DOMAIN-SUFFIX": 25469,
         "DOMAIN-KEYWORD": 9,
         "DOMAIN-REGEX": 157,
         "IP-CIDR": 57,
@@ -93995,7 +93996,7 @@
         },
         "surge-domainset": {
           "path": "surge-domainset/proxy/proxy.list",
-          "rules": 26927
+          "rules": 26947
         },
         "surge-ruleset": {
           "path": "surge-ruleset/proxy/proxy.list",
@@ -94012,7 +94013,7 @@
         },
         "mihomo-domain": {
           "path": "mihomo-domain/proxy/proxy.list",
-          "rules": 26927
+          "rules": 26947
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/proxy/proxy.list",
@@ -103490,6 +103491,7 @@
         "social/tumblr",
         "social/tutanota",
         "social/twitter",
+        "social/v2ex",
         "social/viber",
         "social/vk",
         "social/whatsapp",
@@ -103515,10 +103517,10 @@
         }
       ],
       "license": "AGPL-3.0 + MIT + NONE",
-      "total": 1003,
+      "total": 1005,
       "counts": {
-        "DOMAIN": 19,
-        "DOMAIN-SUFFIX": 960,
+        "DOMAIN": 20,
+        "DOMAIN-SUFFIX": 961,
         "IP-CIDR": 14,
         "IP-CIDR6": 4,
         "IP-ASN": 5,
@@ -103544,7 +103546,7 @@
         },
         "surge-domainset": {
           "path": "surge-domainset/social/social.list",
-          "rules": 979
+          "rules": 981
         },
         "surge-ruleset": {
           "path": "surge-ruleset/social/social.list",
@@ -103558,7 +103560,7 @@
         },
         "mihomo-domain": {
           "path": "mihomo-domain/social/social.list",
-          "rules": 979
+          "rules": 981
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/social/social.list",
@@ -104409,8 +104411,9 @@
         }
       ],
       "license": "MIT",
-      "total": 24,
+      "total": 25,
       "counts": {
+        "DOMAIN": 1,
         "DOMAIN-SUFFIX": 24
       },
       "excluded": 0,
@@ -104428,7 +104431,7 @@
         },
         "surge-domainset": {
           "path": "surge-domainset/social/twitter.list",
-          "rules": 24
+          "rules": 25
         },
         "surge-ruleset": {
           "path": "surge-ruleset/social/twitter.list",
@@ -104439,7 +104442,7 @@
         },
         "mihomo-domain": {
           "path": "mihomo-domain/social/twitter.list",
-          "rules": 24
+          "rules": 25
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/social/twitter.list",
@@ -104457,6 +104460,74 @@
           "site": {
             "file": "rr-site.dat",
             "tag": "social/twitter"
+          }
+        }
+      }
+    },
+    {
+      "name": "social/v2ex",
+      "layer": "merged",
+      "folder": "social",
+      "region": "global",
+      "aliases": [],
+      "members": [
+        "upstream/v2fly/v2ex"
+      ],
+      "sources": [
+        {
+          "id": "v2fly",
+          "license": "MIT"
+        }
+      ],
+      "license": "MIT",
+      "total": 3,
+      "counts": {
+        "DOMAIN-SUFFIX": 3
+      },
+      "excluded": 0,
+      "provenance": "provenance/social/v2ex.tsv",
+      "assert": {
+        "match": [],
+        "no_match": []
+      },
+      "formats": {
+        "standard": {
+          "path": "standard/social/v2ex.list"
+        },
+        "surge": {
+          "path": "surge/social/v2ex.list"
+        },
+        "surge-domainset": {
+          "path": "surge-domainset/social/v2ex.list",
+          "rules": 3
+        },
+        "surge-ruleset": {
+          "path": "surge-ruleset/social/v2ex.list",
+          "rules": 0
+        },
+        "mihomo": {
+          "path": "mihomo/social/v2ex.list"
+        },
+        "mihomo-domain": {
+          "path": "mihomo-domain/social/v2ex.list",
+          "rules": 3
+        },
+        "mihomo-ipcidr": {
+          "path": "mihomo-ipcidr/social/v2ex.list",
+          "rules": 0
+        },
+        "mihomo-classical": {
+          "path": "mihomo-classical/social/v2ex.list",
+          "rules": 0
+        },
+        "sing-box": {
+          "path": "sing-box/social/v2ex.json",
+          "binary": "sing-box/social/v2ex.srs"
+        },
+        "xray": {
+          "site": {
+            "file": "rr-site.dat",
+            "tag": "social/v2ex"
           }
         }
       }
@@ -114142,10 +114213,10 @@
         }
       ],
       "license": "AGPL-3.0 + MIT + NONE",
-      "total": 1988,
+      "total": 2005,
       "counts": {
-        "DOMAIN": 333,
-        "DOMAIN-SUFFIX": 1524,
+        "DOMAIN": 337,
+        "DOMAIN-SUFFIX": 1537,
         "DOMAIN-KEYWORD": 14,
         "DOMAIN-REGEX": 7,
         "IP-CIDR": 33,
@@ -114175,7 +114246,7 @@
         },
         "surge-domainset": {
           "path": "surge-domainset/streaming/streaming.list",
-          "rules": 1857
+          "rules": 1874
         },
         "surge-ruleset": {
           "path": "surge-ruleset/streaming/streaming.list",
@@ -114192,7 +114263,7 @@
         },
         "mihomo-domain": {
           "path": "mihomo-domain/streaming/streaming.list",
-          "rules": 1857
+          "rules": 1874
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/streaming/streaming.list",
@@ -116961,10 +117032,10 @@
         }
       ],
       "license": "MIT + NONE",
-      "total": 186,
+      "total": 205,
       "counts": {
-        "DOMAIN": 1,
-        "DOMAIN-SUFFIX": 181,
+        "DOMAIN": 7,
+        "DOMAIN-SUFFIX": 194,
         "USER-AGENT": 4
       },
       "excluded": 0,
@@ -116982,7 +117053,7 @@
         },
         "surge-domainset": {
           "path": "surge-domainset/streaming/youtube.list",
-          "rules": 182
+          "rules": 201
         },
         "surge-ruleset": {
           "path": "surge-ruleset/streaming/youtube.list",
@@ -116996,7 +117067,7 @@
         },
         "mihomo-domain": {
           "path": "mihomo-domain/streaming/youtube.list",
-          "rules": 182
+          "rules": 201
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/streaming/youtube.list",
@@ -122776,9 +122847,9 @@
       "source": "chnroutes2",
       "origin": "chnroutes.txt",
       "license": "CC-BY-SA-4.0",
-      "total": 3860,
+      "total": 3857,
       "counts": {
-        "IP-CIDR": 3860
+        "IP-CIDR": 3857
       },
       "notes": {},
       "formats": {
@@ -122794,7 +122865,7 @@
         },
         "surge-ruleset": {
           "path": "surge-ruleset/upstream/chnroutes2/chnroutes.list",
-          "rules": 3860
+          "rules": 3857
         },
         "mihomo": {
           "path": "mihomo/upstream/chnroutes2/chnroutes.list"
@@ -122805,7 +122876,7 @@
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/upstream/chnroutes2/chnroutes.list",
-          "rules": 3860
+          "rules": 3857
         },
         "mihomo-classical": {
           "path": "mihomo-classical/upstream/chnroutes2/chnroutes.list",
@@ -126963,10 +127034,10 @@
       "source": "gaoyifan",
       "origin": "cernet46.txt",
       "license": "MIT",
-      "total": 240,
+      "total": 208,
       "counts": {
         "IP-CIDR": 84,
-        "IP-CIDR6": 156
+        "IP-CIDR6": 124
       },
       "notes": {},
       "formats": {
@@ -126982,7 +127053,7 @@
         },
         "surge-ruleset": {
           "path": "surge-ruleset/upstream/gaoyifan/cernet46.list",
-          "rules": 240
+          "rules": 208
         },
         "mihomo": {
           "path": "mihomo/upstream/gaoyifan/cernet46.list"
@@ -126993,7 +127064,7 @@
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/upstream/gaoyifan/cernet46.list",
-          "rules": 240
+          "rules": 208
         },
         "mihomo-classical": {
           "path": "mihomo-classical/upstream/gaoyifan/cernet46.list",
@@ -127018,9 +127089,9 @@
       "source": "gaoyifan",
       "origin": "cernet6.txt",
       "license": "MIT",
-      "total": 156,
+      "total": 124,
       "counts": {
-        "IP-CIDR6": 156
+        "IP-CIDR6": 124
       },
       "notes": {},
       "formats": {
@@ -127036,7 +127107,7 @@
         },
         "surge-ruleset": {
           "path": "surge-ruleset/upstream/gaoyifan/cernet6.list",
-          "rules": 156
+          "rules": 124
         },
         "mihomo": {
           "path": "mihomo/upstream/gaoyifan/cernet6.list"
@@ -127047,7 +127118,7 @@
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/upstream/gaoyifan/cernet6.list",
-          "rules": 156
+          "rules": 124
         },
         "mihomo-classical": {
           "path": "mihomo-classical/upstream/gaoyifan/cernet6.list",
@@ -127126,9 +127197,9 @@
       "source": "gaoyifan",
       "origin": "china-rir.txt",
       "license": "MIT",
-      "total": 6244,
+      "total": 6240,
       "counts": {
-        "IP-CIDR": 6244
+        "IP-CIDR": 6240
       },
       "notes": {},
       "formats": {
@@ -127144,7 +127215,7 @@
         },
         "surge-ruleset": {
           "path": "surge-ruleset/upstream/gaoyifan/china-rir.list",
-          "rules": 6244
+          "rules": 6240
         },
         "mihomo": {
           "path": "mihomo/upstream/gaoyifan/china-rir.list"
@@ -127155,7 +127226,7 @@
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/upstream/gaoyifan/china-rir.list",
-          "rules": 6244
+          "rules": 6240
         },
         "mihomo-classical": {
           "path": "mihomo-classical/upstream/gaoyifan/china-rir.list",
@@ -127180,10 +127251,10 @@
       "source": "gaoyifan",
       "origin": "china-rir46.txt",
       "license": "MIT",
-      "total": 9669,
+      "total": 9670,
       "counts": {
-        "IP-CIDR": 6244,
-        "IP-CIDR6": 3425
+        "IP-CIDR": 6240,
+        "IP-CIDR6": 3430
       },
       "notes": {},
       "formats": {
@@ -127199,7 +127270,7 @@
         },
         "surge-ruleset": {
           "path": "surge-ruleset/upstream/gaoyifan/china-rir46.list",
-          "rules": 9669
+          "rules": 9670
         },
         "mihomo": {
           "path": "mihomo/upstream/gaoyifan/china-rir46.list"
@@ -127210,7 +127281,7 @@
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/upstream/gaoyifan/china-rir46.list",
-          "rules": 9669
+          "rules": 9670
         },
         "mihomo-classical": {
           "path": "mihomo-classical/upstream/gaoyifan/china-rir46.list",
@@ -127235,9 +127306,9 @@
       "source": "gaoyifan",
       "origin": "china-rir6.txt",
       "license": "MIT",
-      "total": 3425,
+      "total": 3430,
       "counts": {
-        "IP-CIDR6": 3425
+        "IP-CIDR6": 3430
       },
       "notes": {},
       "formats": {
@@ -127253,7 +127324,7 @@
         },
         "surge-ruleset": {
           "path": "surge-ruleset/upstream/gaoyifan/china-rir6.list",
-          "rules": 3425
+          "rules": 3430
         },
         "mihomo": {
           "path": "mihomo/upstream/gaoyifan/china-rir6.list"
@@ -127264,7 +127335,7 @@
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/upstream/gaoyifan/china-rir6.list",
-          "rules": 3425
+          "rules": 3430
         },
         "mihomo-classical": {
           "path": "mihomo-classical/upstream/gaoyifan/china-rir6.list",
@@ -127289,10 +127360,10 @@
       "source": "gaoyifan",
       "origin": "china46.txt",
       "license": "MIT",
-      "total": 5430,
+      "total": 5398,
       "counts": {
         "IP-CIDR": 4109,
-        "IP-CIDR6": 1321
+        "IP-CIDR6": 1289
       },
       "notes": {},
       "formats": {
@@ -127308,7 +127379,7 @@
         },
         "surge-ruleset": {
           "path": "surge-ruleset/upstream/gaoyifan/china46.list",
-          "rules": 5430
+          "rules": 5398
         },
         "mihomo": {
           "path": "mihomo/upstream/gaoyifan/china46.list"
@@ -127319,7 +127390,7 @@
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/upstream/gaoyifan/china46.list",
-          "rules": 5430
+          "rules": 5398
         },
         "mihomo-classical": {
           "path": "mihomo-classical/upstream/gaoyifan/china46.list",
@@ -127344,9 +127415,9 @@
       "source": "gaoyifan",
       "origin": "china6.txt",
       "license": "MIT",
-      "total": 1321,
+      "total": 1289,
       "counts": {
-        "IP-CIDR6": 1321
+        "IP-CIDR6": 1289
       },
       "notes": {},
       "formats": {
@@ -127362,7 +127433,7 @@
         },
         "surge-ruleset": {
           "path": "surge-ruleset/upstream/gaoyifan/china6.list",
-          "rules": 1321
+          "rules": 1289
         },
         "mihomo": {
           "path": "mihomo/upstream/gaoyifan/china6.list"
@@ -127373,7 +127444,7 @@
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/upstream/gaoyifan/china6.list",
-          "rules": 1321
+          "rules": 1289
         },
         "mihomo-classical": {
           "path": "mihomo-classical/upstream/gaoyifan/china6.list",
@@ -127398,9 +127469,9 @@
       "source": "gaoyifan",
       "origin": "chinanet.txt",
       "license": "MIT",
-      "total": 2578,
+      "total": 2582,
       "counts": {
-        "IP-CIDR": 2578
+        "IP-CIDR": 2582
       },
       "notes": {},
       "formats": {
@@ -127416,7 +127487,7 @@
         },
         "surge-ruleset": {
           "path": "surge-ruleset/upstream/gaoyifan/chinanet.list",
-          "rules": 2578
+          "rules": 2582
         },
         "mihomo": {
           "path": "mihomo/upstream/gaoyifan/chinanet.list"
@@ -127427,7 +127498,7 @@
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/upstream/gaoyifan/chinanet.list",
-          "rules": 2578
+          "rules": 2582
         },
         "mihomo-classical": {
           "path": "mihomo-classical/upstream/gaoyifan/chinanet.list",
@@ -127452,9 +127523,9 @@
       "source": "gaoyifan",
       "origin": "chinanet46.txt",
       "license": "MIT",
-      "total": 3007,
+      "total": 3011,
       "counts": {
-        "IP-CIDR": 2578,
+        "IP-CIDR": 2582,
         "IP-CIDR6": 429
       },
       "notes": {},
@@ -127471,7 +127542,7 @@
         },
         "surge-ruleset": {
           "path": "surge-ruleset/upstream/gaoyifan/chinanet46.list",
-          "rules": 3007
+          "rules": 3011
         },
         "mihomo": {
           "path": "mihomo/upstream/gaoyifan/chinanet46.list"
@@ -127482,7 +127553,7 @@
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/upstream/gaoyifan/chinanet46.list",
-          "rules": 3007
+          "rules": 3011
         },
         "mihomo-classical": {
           "path": "mihomo-classical/upstream/gaoyifan/chinanet46.list",
@@ -127561,9 +127632,9 @@
       "source": "gaoyifan",
       "origin": "cmcc.txt",
       "license": "MIT",
-      "total": 1035,
+      "total": 1036,
       "counts": {
-        "IP-CIDR": 1035
+        "IP-CIDR": 1036
       },
       "notes": {},
       "formats": {
@@ -127579,7 +127650,7 @@
         },
         "surge-ruleset": {
           "path": "surge-ruleset/upstream/gaoyifan/cmcc.list",
-          "rules": 1035
+          "rules": 1036
         },
         "mihomo": {
           "path": "mihomo/upstream/gaoyifan/cmcc.list"
@@ -127590,7 +127661,7 @@
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/upstream/gaoyifan/cmcc.list",
-          "rules": 1035
+          "rules": 1036
         },
         "mihomo-classical": {
           "path": "mihomo-classical/upstream/gaoyifan/cmcc.list",
@@ -127615,9 +127686,9 @@
       "source": "gaoyifan",
       "origin": "cmcc46.txt",
       "license": "MIT",
-      "total": 1194,
+      "total": 1195,
       "counts": {
-        "IP-CIDR": 1035,
+        "IP-CIDR": 1036,
         "IP-CIDR6": 159
       },
       "notes": {},
@@ -127634,7 +127705,7 @@
         },
         "surge-ruleset": {
           "path": "surge-ruleset/upstream/gaoyifan/cmcc46.list",
-          "rules": 1194
+          "rules": 1195
         },
         "mihomo": {
           "path": "mihomo/upstream/gaoyifan/cmcc46.list"
@@ -127645,7 +127716,7 @@
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/upstream/gaoyifan/cmcc46.list",
-          "rules": 1194
+          "rules": 1195
         },
         "mihomo-classical": {
           "path": "mihomo-classical/upstream/gaoyifan/cmcc46.list",
@@ -128158,9 +128229,9 @@
       "source": "gaoyifan",
       "origin": "unicom.txt",
       "license": "MIT",
-      "total": 1838,
+      "total": 1833,
       "counts": {
-        "IP-CIDR": 1838
+        "IP-CIDR": 1833
       },
       "notes": {},
       "formats": {
@@ -128176,7 +128247,7 @@
         },
         "surge-ruleset": {
           "path": "surge-ruleset/upstream/gaoyifan/unicom.list",
-          "rules": 1838
+          "rules": 1833
         },
         "mihomo": {
           "path": "mihomo/upstream/gaoyifan/unicom.list"
@@ -128187,7 +128258,7 @@
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/upstream/gaoyifan/unicom.list",
-          "rules": 1838
+          "rules": 1833
         },
         "mihomo-classical": {
           "path": "mihomo-classical/upstream/gaoyifan/unicom.list",
@@ -128212,9 +128283,9 @@
       "source": "gaoyifan",
       "origin": "unicom46.txt",
       "license": "MIT",
-      "total": 2557,
+      "total": 2552,
       "counts": {
-        "IP-CIDR": 1838,
+        "IP-CIDR": 1833,
         "IP-CIDR6": 719
       },
       "notes": {},
@@ -128231,7 +128302,7 @@
         },
         "surge-ruleset": {
           "path": "surge-ruleset/upstream/gaoyifan/unicom46.list",
-          "rules": 2557
+          "rules": 2552
         },
         "mihomo": {
           "path": "mihomo/upstream/gaoyifan/unicom46.list"
@@ -128242,7 +128313,7 @@
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/upstream/gaoyifan/unicom46.list",
-          "rules": 2557
+          "rules": 2552
         },
         "mihomo-classical": {
           "path": "mihomo-classical/upstream/gaoyifan/unicom46.list",
@@ -128931,9 +129002,9 @@
       "source": "sukka",
       "origin": "List/ip/china_ip_ipv6.conf",
       "license": "CC-BY-SA-2.0",
-      "total": 1321,
+      "total": 1289,
       "counts": {
-        "IP-CIDR6": 1321
+        "IP-CIDR6": 1289
       },
       "notes": {},
       "formats": {
@@ -128949,7 +129020,7 @@
         },
         "surge-ruleset": {
           "path": "surge-ruleset/upstream/sukka/ip/china_ip_ipv6.list",
-          "rules": 1321
+          "rules": 1289
         },
         "mihomo": {
           "path": "mihomo/upstream/sukka/ip/china_ip_ipv6.list"
@@ -128960,7 +129031,7 @@
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/upstream/sukka/ip/china_ip_ipv6.list",
-          "rules": 1321
+          "rules": 1289
         },
         "mihomo-classical": {
           "path": "mihomo-classical/upstream/sukka/ip/china_ip_ipv6.list",
@@ -136016,10 +136087,10 @@
       "source": "v2fly",
       "origin": "data/alphabet",
       "license": "MIT",
-      "total": 1149,
+      "total": 1166,
       "counts": {
-        "DOMAIN": 254,
-        "DOMAIN-SUFFIX": 893,
+        "DOMAIN": 261,
+        "DOMAIN-SUFFIX": 903,
         "DOMAIN-REGEX": 2
       },
       "notes": {},
@@ -136035,7 +136106,7 @@
         },
         "surge-domainset": {
           "path": "surge-domainset/upstream/v2fly/alphabet.list",
-          "rules": 1147
+          "rules": 1164
         },
         "surge-ruleset": {
           "path": "surge-ruleset/upstream/v2fly/alphabet.list",
@@ -136049,7 +136120,7 @@
         },
         "mihomo-domain": {
           "path": "mihomo-domain/upstream/v2fly/alphabet.list",
-          "rules": 1147
+          "rules": 1164
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/upstream/v2fly/alphabet.list",
@@ -146973,9 +147044,9 @@
       "source": "v2fly",
       "origin": "data/category-ads",
       "license": "MIT",
-      "total": 857,
+      "total": 858,
       "counts": {
-        "DOMAIN": 161,
+        "DOMAIN": 162,
         "DOMAIN-SUFFIX": 695,
         "DOMAIN-REGEX": 1
       },
@@ -146992,7 +147063,7 @@
         },
         "surge-domainset": {
           "path": "surge-domainset/upstream/v2fly/category-ads.list",
-          "rules": 856
+          "rules": 857
         },
         "surge-ruleset": {
           "path": "surge-ruleset/upstream/v2fly/category-ads.list",
@@ -147006,7 +147077,7 @@
         },
         "mihomo-domain": {
           "path": "mihomo-domain/upstream/v2fly/category-ads.list",
-          "rules": 856
+          "rules": 857
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/upstream/v2fly/category-ads.list",
@@ -147035,9 +147106,9 @@
       "source": "v2fly",
       "origin": "data/category-ads-all",
       "license": "MIT",
-      "total": 917,
+      "total": 918,
       "counts": {
-        "DOMAIN": 161,
+        "DOMAIN": 162,
         "DOMAIN-SUFFIX": 755,
         "DOMAIN-REGEX": 1
       },
@@ -147054,7 +147125,7 @@
         },
         "surge-domainset": {
           "path": "surge-domainset/upstream/v2fly/category-ads-all.list",
-          "rules": 916
+          "rules": 917
         },
         "surge-ruleset": {
           "path": "surge-ruleset/upstream/v2fly/category-ads-all.list",
@@ -147068,7 +147139,7 @@
         },
         "mihomo-domain": {
           "path": "mihomo-domain/upstream/v2fly/category-ads-all.list",
-          "rules": 916
+          "rules": 917
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/upstream/v2fly/category-ads-all.list",
@@ -147151,9 +147222,9 @@
       "source": "v2fly",
       "origin": "data/category-ads-all@ads",
       "license": "MIT",
-      "total": 790,
+      "total": 791,
       "counts": {
-        "DOMAIN": 160,
+        "DOMAIN": 161,
         "DOMAIN-SUFFIX": 629,
         "DOMAIN-REGEX": 1
       },
@@ -147170,7 +147241,7 @@
         },
         "surge-domainset": {
           "path": "surge-domainset/upstream/v2fly/category-ads-all@ads.list",
-          "rules": 789
+          "rules": 790
         },
         "surge-ruleset": {
           "path": "surge-ruleset/upstream/v2fly/category-ads-all@ads.list",
@@ -147184,7 +147255,7 @@
         },
         "mihomo-domain": {
           "path": "mihomo-domain/upstream/v2fly/category-ads-all@ads.list",
-          "rules": 789
+          "rules": 790
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/upstream/v2fly/category-ads-all@ads.list",
@@ -147213,9 +147284,9 @@
       "source": "v2fly",
       "origin": "data/category-ads-all@telemetry",
       "license": "MIT",
-      "total": 198,
+      "total": 199,
       "counts": {
-        "DOMAIN": 52,
+        "DOMAIN": 53,
         "DOMAIN-SUFFIX": 146
       },
       "notes": {},
@@ -147228,7 +147299,7 @@
         },
         "surge-domainset": {
           "path": "surge-domainset/upstream/v2fly/category-ads-all@telemetry.list",
-          "rules": 198
+          "rules": 199
         },
         "surge-ruleset": {
           "path": "surge-ruleset/upstream/v2fly/category-ads-all@telemetry.list",
@@ -147239,7 +147310,7 @@
         },
         "mihomo-domain": {
           "path": "mihomo-domain/upstream/v2fly/category-ads-all@telemetry.list",
-          "rules": 198
+          "rules": 199
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/upstream/v2fly/category-ads-all@telemetry.list",
@@ -147268,9 +147339,9 @@
       "source": "v2fly",
       "origin": "data/category-ads-and-telemetry",
       "license": "MIT",
-      "total": 900,
+      "total": 901,
       "counts": {
-        "DOMAIN": 175,
+        "DOMAIN": 176,
         "DOMAIN-SUFFIX": 724,
         "DOMAIN-REGEX": 1
       },
@@ -147287,7 +147358,7 @@
         },
         "surge-domainset": {
           "path": "surge-domainset/upstream/v2fly/category-ads-and-telemetry.list",
-          "rules": 899
+          "rules": 900
         },
         "surge-ruleset": {
           "path": "surge-ruleset/upstream/v2fly/category-ads-and-telemetry.list",
@@ -147301,7 +147372,7 @@
         },
         "mihomo-domain": {
           "path": "mihomo-domain/upstream/v2fly/category-ads-and-telemetry.list",
-          "rules": 899
+          "rules": 900
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/upstream/v2fly/category-ads-and-telemetry.list",
@@ -147384,9 +147455,9 @@
       "source": "v2fly",
       "origin": "data/category-ads-and-telemetry@ads",
       "license": "MIT",
-      "total": 746,
+      "total": 747,
       "counts": {
-        "DOMAIN": 160,
+        "DOMAIN": 161,
         "DOMAIN-SUFFIX": 585,
         "DOMAIN-REGEX": 1
       },
@@ -147403,7 +147474,7 @@
         },
         "surge-domainset": {
           "path": "surge-domainset/upstream/v2fly/category-ads-and-telemetry@ads.list",
-          "rules": 745
+          "rules": 746
         },
         "surge-ruleset": {
           "path": "surge-ruleset/upstream/v2fly/category-ads-and-telemetry@ads.list",
@@ -147417,7 +147488,7 @@
         },
         "mihomo-domain": {
           "path": "mihomo-domain/upstream/v2fly/category-ads-and-telemetry@ads.list",
-          "rules": 745
+          "rules": 746
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/upstream/v2fly/category-ads-and-telemetry@ads.list",
@@ -147501,9 +147572,9 @@
       "source": "v2fly",
       "origin": "data/category-ads-and-telemetry@telemetry",
       "license": "MIT",
-      "total": 239,
+      "total": 240,
       "counts": {
-        "DOMAIN": 66,
+        "DOMAIN": 67,
         "DOMAIN-SUFFIX": 173
       },
       "notes": {},
@@ -147516,7 +147587,7 @@
         },
         "surge-domainset": {
           "path": "surge-domainset/upstream/v2fly/category-ads-and-telemetry@telemetry.list",
-          "rules": 239
+          "rules": 240
         },
         "surge-ruleset": {
           "path": "surge-ruleset/upstream/v2fly/category-ads-and-telemetry@telemetry.list",
@@ -147527,7 +147598,7 @@
         },
         "mihomo-domain": {
           "path": "mihomo-domain/upstream/v2fly/category-ads-and-telemetry@telemetry.list",
-          "rules": 239
+          "rules": 240
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/upstream/v2fly/category-ads-and-telemetry@telemetry.list",
@@ -147664,9 +147735,9 @@
       "source": "v2fly",
       "origin": "data/category-ads@ads",
       "license": "MIT",
-      "total": 746,
+      "total": 747,
       "counts": {
-        "DOMAIN": 160,
+        "DOMAIN": 161,
         "DOMAIN-SUFFIX": 585,
         "DOMAIN-REGEX": 1
       },
@@ -147683,7 +147754,7 @@
         },
         "surge-domainset": {
           "path": "surge-domainset/upstream/v2fly/category-ads@ads.list",
-          "rules": 745
+          "rules": 746
         },
         "surge-ruleset": {
           "path": "surge-ruleset/upstream/v2fly/category-ads@ads.list",
@@ -147697,7 +147768,7 @@
         },
         "mihomo-domain": {
           "path": "mihomo-domain/upstream/v2fly/category-ads@ads.list",
-          "rules": 745
+          "rules": 746
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/upstream/v2fly/category-ads@ads.list",
@@ -147726,9 +147797,9 @@
       "source": "v2fly",
       "origin": "data/category-ads@telemetry",
       "license": "MIT",
-      "total": 198,
+      "total": 199,
       "counts": {
-        "DOMAIN": 52,
+        "DOMAIN": 53,
         "DOMAIN-SUFFIX": 146
       },
       "notes": {},
@@ -147741,7 +147812,7 @@
         },
         "surge-domainset": {
           "path": "surge-domainset/upstream/v2fly/category-ads@telemetry.list",
-          "rules": 198
+          "rules": 199
         },
         "surge-ruleset": {
           "path": "surge-ruleset/upstream/v2fly/category-ads@telemetry.list",
@@ -147752,7 +147823,7 @@
         },
         "mihomo-domain": {
           "path": "mihomo-domain/upstream/v2fly/category-ads@telemetry.list",
-          "rules": 198
+          "rules": 199
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/upstream/v2fly/category-ads@telemetry.list",
@@ -147781,10 +147852,10 @@
       "source": "v2fly",
       "origin": "data/category-ai-!cn",
       "license": "MIT",
-      "total": 254,
+      "total": 256,
       "counts": {
-        "DOMAIN": 54,
-        "DOMAIN-SUFFIX": 199,
+        "DOMAIN": 55,
+        "DOMAIN-SUFFIX": 200,
         "DOMAIN-REGEX": 1
       },
       "notes": {},
@@ -147800,7 +147871,7 @@
         },
         "surge-domainset": {
           "path": "surge-domainset/upstream/v2fly/category-ai-!cn.list",
-          "rules": 253
+          "rules": 255
         },
         "surge-ruleset": {
           "path": "surge-ruleset/upstream/v2fly/category-ai-!cn.list",
@@ -147814,7 +147885,7 @@
         },
         "mihomo-domain": {
           "path": "mihomo-domain/upstream/v2fly/category-ai-!cn.list",
-          "rules": 253
+          "rules": 255
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/upstream/v2fly/category-ai-!cn.list",
@@ -148005,10 +148076,10 @@
       "source": "v2fly",
       "origin": "data/category-ai-chat-!cn",
       "license": "MIT",
-      "total": 254,
+      "total": 256,
       "counts": {
-        "DOMAIN": 54,
-        "DOMAIN-SUFFIX": 199,
+        "DOMAIN": 55,
+        "DOMAIN-SUFFIX": 200,
         "DOMAIN-REGEX": 1
       },
       "notes": {},
@@ -148024,7 +148095,7 @@
         },
         "surge-domainset": {
           "path": "surge-domainset/upstream/v2fly/category-ai-chat-!cn.list",
-          "rules": 253
+          "rules": 255
         },
         "surge-ruleset": {
           "path": "surge-ruleset/upstream/v2fly/category-ai-chat-!cn.list",
@@ -148038,7 +148109,7 @@
         },
         "mihomo-domain": {
           "path": "mihomo-domain/upstream/v2fly/category-ai-chat-!cn.list",
-          "rules": 253
+          "rules": 255
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/upstream/v2fly/category-ai-chat-!cn.list",
@@ -150024,10 +150095,10 @@
       "source": "v2fly",
       "origin": "data/category-communication",
       "license": "MIT",
-      "total": 160,
+      "total": 161,
       "counts": {
         "DOMAIN": 2,
-        "DOMAIN-SUFFIX": 158
+        "DOMAIN-SUFFIX": 159
       },
       "notes": {},
       "formats": {
@@ -150039,7 +150110,7 @@
         },
         "surge-domainset": {
           "path": "surge-domainset/upstream/v2fly/category-communication.list",
-          "rules": 160
+          "rules": 161
         },
         "surge-ruleset": {
           "path": "surge-ruleset/upstream/v2fly/category-communication.list",
@@ -150050,7 +150121,7 @@
         },
         "mihomo-domain": {
           "path": "mihomo-domain/upstream/v2fly/category-communication.list",
-          "rules": 160
+          "rules": 161
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/upstream/v2fly/category-communication.list",
@@ -150133,10 +150204,10 @@
       "source": "v2fly",
       "origin": "data/category-companies",
       "license": "MIT",
-      "total": 8714,
+      "total": 8731,
       "counts": {
-        "DOMAIN": 995,
-        "DOMAIN-SUFFIX": 7713,
+        "DOMAIN": 1002,
+        "DOMAIN-SUFFIX": 7723,
         "DOMAIN-REGEX": 6
       },
       "notes": {},
@@ -150152,7 +150223,7 @@
         },
         "surge-domainset": {
           "path": "surge-domainset/upstream/v2fly/category-companies.list",
-          "rules": 8708
+          "rules": 8725
         },
         "surge-ruleset": {
           "path": "surge-ruleset/upstream/v2fly/category-companies.list",
@@ -150166,7 +150237,7 @@
         },
         "mihomo-domain": {
           "path": "mihomo-domain/upstream/v2fly/category-companies.list",
-          "rules": 8708
+          "rules": 8725
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/upstream/v2fly/category-companies.list",
@@ -151796,9 +151867,9 @@
       "source": "v2fly",
       "origin": "data/category-education-ru",
       "license": "MIT",
-      "total": 21,
+      "total": 22,
       "counts": {
-        "DOMAIN-SUFFIX": 21
+        "DOMAIN-SUFFIX": 22
       },
       "notes": {},
       "formats": {
@@ -151810,7 +151881,7 @@
         },
         "surge-domainset": {
           "path": "surge-domainset/upstream/v2fly/category-education-ru.list",
-          "rules": 21
+          "rules": 22
         },
         "surge-ruleset": {
           "path": "surge-ruleset/upstream/v2fly/category-education-ru.list",
@@ -151821,7 +151892,7 @@
         },
         "mihomo-domain": {
           "path": "mihomo-domain/upstream/v2fly/category-education-ru.list",
-          "rules": 21
+          "rules": 22
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/upstream/v2fly/category-education-ru.list",
@@ -152121,10 +152192,10 @@
       "source": "v2fly",
       "origin": "data/category-entertainment",
       "license": "MIT",
-      "total": 2210,
+      "total": 2225,
       "counts": {
-        "DOMAIN": 292,
-        "DOMAIN-SUFFIX": 1908,
+        "DOMAIN": 298,
+        "DOMAIN-SUFFIX": 1917,
         "DOMAIN-REGEX": 10
       },
       "notes": {},
@@ -152140,7 +152211,7 @@
         },
         "surge-domainset": {
           "path": "surge-domainset/upstream/v2fly/category-entertainment.list",
-          "rules": 2200
+          "rules": 2215
         },
         "surge-ruleset": {
           "path": "surge-ruleset/upstream/v2fly/category-entertainment.list",
@@ -152154,7 +152225,7 @@
         },
         "mihomo-domain": {
           "path": "mihomo-domain/upstream/v2fly/category-entertainment.list",
-          "rules": 2200
+          "rules": 2215
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/upstream/v2fly/category-entertainment.list",
@@ -153185,10 +153256,10 @@
       "source": "v2fly",
       "origin": "data/category-forums",
       "license": "MIT",
-      "total": 115,
+      "total": 116,
       "counts": {
         "DOMAIN": 2,
-        "DOMAIN-SUFFIX": 113
+        "DOMAIN-SUFFIX": 114
       },
       "notes": {},
       "formats": {
@@ -153200,7 +153271,7 @@
         },
         "surge-domainset": {
           "path": "surge-domainset/upstream/v2fly/category-forums.list",
-          "rules": 115
+          "rules": 116
         },
         "surge-ruleset": {
           "path": "surge-ruleset/upstream/v2fly/category-forums.list",
@@ -153211,7 +153282,7 @@
         },
         "mihomo-domain": {
           "path": "mihomo-domain/upstream/v2fly/category-forums.list",
-          "rules": 115
+          "rules": 116
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/upstream/v2fly/category-forums.list",
@@ -157317,10 +157388,10 @@
       "source": "v2fly",
       "origin": "data/category-ru",
       "license": "MIT",
-      "total": 2475,
+      "total": 2476,
       "counts": {
         "DOMAIN": 236,
-        "DOMAIN-SUFFIX": 2239
+        "DOMAIN-SUFFIX": 2240
       },
       "notes": {},
       "formats": {
@@ -157332,7 +157403,7 @@
         },
         "surge-domainset": {
           "path": "surge-domainset/upstream/v2fly/category-ru.list",
-          "rules": 2475
+          "rules": 2476
         },
         "surge-ruleset": {
           "path": "surge-ruleset/upstream/v2fly/category-ru.list",
@@ -157343,7 +157414,7 @@
         },
         "mihomo-domain": {
           "path": "mihomo-domain/upstream/v2fly/category-ru.list",
-          "rules": 2475
+          "rules": 2476
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/upstream/v2fly/category-ru.list",
@@ -157917,9 +157988,9 @@
       "source": "v2fly",
       "origin": "data/category-social-media-!cn",
       "license": "MIT",
-      "total": 627,
+      "total": 628,
       "counts": {
-        "DOMAIN": 15,
+        "DOMAIN": 16,
         "DOMAIN-SUFFIX": 612
       },
       "notes": {},
@@ -157932,7 +158003,7 @@
         },
         "surge-domainset": {
           "path": "surge-domainset/upstream/v2fly/category-social-media-!cn.list",
-          "rules": 627
+          "rules": 628
         },
         "surge-ruleset": {
           "path": "surge-ruleset/upstream/v2fly/category-social-media-!cn.list",
@@ -157943,7 +158014,7 @@
         },
         "mihomo-domain": {
           "path": "mihomo-domain/upstream/v2fly/category-social-media-!cn.list",
-          "rules": 627
+          "rules": 628
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/upstream/v2fly/category-social-media-!cn.list",
@@ -157972,9 +158043,9 @@
       "source": "v2fly",
       "origin": "data/category-social-media-!cn@ads",
       "license": "MIT",
-      "total": 21,
+      "total": 22,
       "counts": {
-        "DOMAIN": 9,
+        "DOMAIN": 10,
         "DOMAIN-SUFFIX": 12
       },
       "notes": {},
@@ -157987,7 +158058,7 @@
         },
         "surge-domainset": {
           "path": "surge-domainset/upstream/v2fly/category-social-media-!cn@ads.list",
-          "rules": 21
+          "rules": 22
         },
         "surge-ruleset": {
           "path": "surge-ruleset/upstream/v2fly/category-social-media-!cn@ads.list",
@@ -157998,7 +158069,7 @@
         },
         "mihomo-domain": {
           "path": "mihomo-domain/upstream/v2fly/category-social-media-!cn@ads.list",
-          "rules": 21
+          "rules": 22
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/upstream/v2fly/category-social-media-!cn@ads.list",
@@ -158081,9 +158152,9 @@
       "source": "v2fly",
       "origin": "data/category-social-media-!cn@telemetry",
       "license": "MIT",
-      "total": 1,
+      "total": 2,
       "counts": {
-        "DOMAIN": 1
+        "DOMAIN": 2
       },
       "notes": {},
       "formats": {
@@ -158095,7 +158166,7 @@
         },
         "surge-domainset": {
           "path": "surge-domainset/upstream/v2fly/category-social-media-!cn@telemetry.list",
-          "rules": 1
+          "rules": 2
         },
         "surge-ruleset": {
           "path": "surge-ruleset/upstream/v2fly/category-social-media-!cn@telemetry.list",
@@ -158106,7 +158177,7 @@
         },
         "mihomo-domain": {
           "path": "mihomo-domain/upstream/v2fly/category-social-media-!cn@telemetry.list",
-          "rules": 1
+          "rules": 2
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/upstream/v2fly/category-social-media-!cn@telemetry.list",
@@ -177022,10 +177093,10 @@
       "source": "v2fly",
       "origin": "data/geolocation-!cn",
       "license": "MIT",
-      "total": 26159,
+      "total": 26179,
       "counts": {
-        "DOMAIN": 1454,
-        "DOMAIN-SUFFIX": 24548,
+        "DOMAIN": 1462,
+        "DOMAIN-SUFFIX": 24560,
         "DOMAIN-REGEX": 157
       },
       "notes": {},
@@ -177041,7 +177112,7 @@
         },
         "surge-domainset": {
           "path": "surge-domainset/upstream/v2fly/geolocation-!cn.list",
-          "rules": 26002
+          "rules": 26022
         },
         "surge-ruleset": {
           "path": "surge-ruleset/upstream/v2fly/geolocation-!cn.list",
@@ -177055,7 +177126,7 @@
         },
         "mihomo-domain": {
           "path": "mihomo-domain/upstream/v2fly/geolocation-!cn.list",
-          "rules": 26002
+          "rules": 26022
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/upstream/v2fly/geolocation-!cn.list",
@@ -177139,9 +177210,9 @@
       "source": "v2fly",
       "origin": "data/geolocation-!cn@ads",
       "license": "MIT",
-      "total": 300,
+      "total": 301,
       "counts": {
-        "DOMAIN": 133,
+        "DOMAIN": 134,
         "DOMAIN-SUFFIX": 167
       },
       "notes": {},
@@ -177154,7 +177225,7 @@
         },
         "surge-domainset": {
           "path": "surge-domainset/upstream/v2fly/geolocation-!cn@ads.list",
-          "rules": 300
+          "rules": 301
         },
         "surge-ruleset": {
           "path": "surge-ruleset/upstream/v2fly/geolocation-!cn@ads.list",
@@ -177165,7 +177236,7 @@
         },
         "mihomo-domain": {
           "path": "mihomo-domain/upstream/v2fly/geolocation-!cn@ads.list",
-          "rules": 300
+          "rules": 301
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/upstream/v2fly/geolocation-!cn@ads.list",
@@ -177256,9 +177327,9 @@
       "source": "v2fly",
       "origin": "data/geolocation-!cn@telemetry",
       "license": "MIT",
-      "total": 93,
+      "total": 94,
       "counts": {
-        "DOMAIN": 50,
+        "DOMAIN": 51,
         "DOMAIN-SUFFIX": 43
       },
       "notes": {},
@@ -177271,7 +177342,7 @@
         },
         "surge-domainset": {
           "path": "surge-domainset/upstream/v2fly/geolocation-!cn@telemetry.list",
-          "rules": 93
+          "rules": 94
         },
         "surge-ruleset": {
           "path": "surge-ruleset/upstream/v2fly/geolocation-!cn@telemetry.list",
@@ -177282,7 +177353,7 @@
         },
         "mihomo-domain": {
           "path": "mihomo-domain/upstream/v2fly/geolocation-!cn@telemetry.list",
-          "rules": 93
+          "rules": 94
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/upstream/v2fly/geolocation-!cn@telemetry.list",
@@ -179337,10 +179408,10 @@
       "source": "v2fly",
       "origin": "data/google",
       "license": "MIT",
-      "total": 1139,
+      "total": 1156,
       "counts": {
-        "DOMAIN": 254,
-        "DOMAIN-SUFFIX": 883,
+        "DOMAIN": 261,
+        "DOMAIN-SUFFIX": 893,
         "DOMAIN-REGEX": 2
       },
       "notes": {},
@@ -179356,7 +179427,7 @@
         },
         "surge-domainset": {
           "path": "surge-domainset/upstream/v2fly/google.list",
-          "rules": 1137
+          "rules": 1154
         },
         "surge-ruleset": {
           "path": "surge-ruleset/upstream/v2fly/google.list",
@@ -179370,7 +179441,7 @@
         },
         "mihomo-domain": {
           "path": "mihomo-domain/upstream/v2fly/google.list",
-          "rules": 1137
+          "rules": 1154
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/upstream/v2fly/google.list",
@@ -179399,10 +179470,10 @@
       "source": "v2fly",
       "origin": "data/google-deepmind",
       "license": "MIT",
-      "total": 61,
+      "total": 63,
       "counts": {
-        "DOMAIN": 31,
-        "DOMAIN-SUFFIX": 30
+        "DOMAIN": 32,
+        "DOMAIN-SUFFIX": 31
       },
       "notes": {},
       "formats": {
@@ -179414,7 +179485,7 @@
         },
         "surge-domainset": {
           "path": "surge-domainset/upstream/v2fly/google-deepmind.list",
-          "rules": 61
+          "rules": 63
         },
         "surge-ruleset": {
           "path": "surge-ruleset/upstream/v2fly/google-deepmind.list",
@@ -179425,7 +179496,7 @@
         },
         "mihomo-domain": {
           "path": "mihomo-domain/upstream/v2fly/google-deepmind.list",
-          "rules": 61
+          "rules": 63
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/upstream/v2fly/google-deepmind.list",
@@ -179454,10 +179525,10 @@
       "source": "v2fly",
       "origin": "data/google-gemini",
       "license": "MIT",
-      "total": 61,
+      "total": 63,
       "counts": {
-        "DOMAIN": 31,
-        "DOMAIN-SUFFIX": 30
+        "DOMAIN": 32,
+        "DOMAIN-SUFFIX": 31
       },
       "notes": {},
       "formats": {
@@ -179469,7 +179540,7 @@
         },
         "surge-domainset": {
           "path": "surge-domainset/upstream/v2fly/google-gemini.list",
-          "rules": 61
+          "rules": 63
         },
         "surge-ruleset": {
           "path": "surge-ruleset/upstream/v2fly/google-gemini.list",
@@ -179480,7 +179551,7 @@
         },
         "mihomo-domain": {
           "path": "mihomo-domain/upstream/v2fly/google-gemini.list",
-          "rules": 61
+          "rules": 63
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/upstream/v2fly/google-gemini.list",
@@ -225843,9 +225914,9 @@
       "source": "v2fly",
       "origin": "data/telegram",
       "license": "MIT",
-      "total": 21,
+      "total": 22,
       "counts": {
-        "DOMAIN-SUFFIX": 21
+        "DOMAIN-SUFFIX": 22
       },
       "notes": {},
       "formats": {
@@ -225857,7 +225928,7 @@
         },
         "surge-domainset": {
           "path": "surge-domainset/upstream/v2fly/telegram.list",
-          "rules": 21
+          "rules": 22
         },
         "surge-ruleset": {
           "path": "surge-ruleset/upstream/v2fly/telegram.list",
@@ -225868,7 +225939,7 @@
         },
         "mihomo-domain": {
           "path": "mihomo-domain/upstream/v2fly/telegram.list",
-          "rules": 21
+          "rules": 22
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/upstream/v2fly/telegram.list",
@@ -230332,8 +230403,9 @@
       "source": "v2fly",
       "origin": "data/twitter",
       "license": "MIT",
-      "total": 24,
+      "total": 25,
       "counts": {
+        "DOMAIN": 1,
         "DOMAIN-SUFFIX": 24
       },
       "notes": {},
@@ -230346,7 +230418,7 @@
         },
         "surge-domainset": {
           "path": "surge-domainset/upstream/v2fly/twitter.list",
-          "rules": 24
+          "rules": 25
         },
         "surge-ruleset": {
           "path": "surge-ruleset/upstream/v2fly/twitter.list",
@@ -230357,7 +230429,7 @@
         },
         "mihomo-domain": {
           "path": "mihomo-domain/upstream/v2fly/twitter.list",
-          "rules": 24
+          "rules": 25
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/upstream/v2fly/twitter.list",
@@ -230386,8 +230458,9 @@
       "source": "v2fly",
       "origin": "data/twitter@ads",
       "license": "MIT",
-      "total": 1,
+      "total": 2,
       "counts": {
+        "DOMAIN": 1,
         "DOMAIN-SUFFIX": 1
       },
       "notes": {},
@@ -230400,7 +230473,7 @@
         },
         "surge-domainset": {
           "path": "surge-domainset/upstream/v2fly/twitter@ads.list",
-          "rules": 1
+          "rules": 2
         },
         "surge-ruleset": {
           "path": "surge-ruleset/upstream/v2fly/twitter@ads.list",
@@ -230411,7 +230484,7 @@
         },
         "mihomo-domain": {
           "path": "mihomo-domain/upstream/v2fly/twitter@ads.list",
-          "rules": 1
+          "rules": 2
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/upstream/v2fly/twitter@ads.list",
@@ -230429,6 +230502,60 @@
           "site": {
             "file": "rr-site.dat",
             "tag": "upstream/v2fly/twitter_at_ads"
+          }
+        }
+      }
+    },
+    {
+      "name": "upstream/v2fly/twitter@telemetry",
+      "layer": "upstream",
+      "folder": "upstream",
+      "source": "v2fly",
+      "origin": "data/twitter@telemetry",
+      "license": "MIT",
+      "total": 1,
+      "counts": {
+        "DOMAIN": 1
+      },
+      "notes": {},
+      "formats": {
+        "standard": {
+          "path": "standard/upstream/v2fly/twitter@telemetry.list"
+        },
+        "surge": {
+          "path": "surge/upstream/v2fly/twitter@telemetry.list"
+        },
+        "surge-domainset": {
+          "path": "surge-domainset/upstream/v2fly/twitter@telemetry.list",
+          "rules": 1
+        },
+        "surge-ruleset": {
+          "path": "surge-ruleset/upstream/v2fly/twitter@telemetry.list",
+          "rules": 0
+        },
+        "mihomo": {
+          "path": "mihomo/upstream/v2fly/twitter@telemetry.list"
+        },
+        "mihomo-domain": {
+          "path": "mihomo-domain/upstream/v2fly/twitter@telemetry.list",
+          "rules": 1
+        },
+        "mihomo-ipcidr": {
+          "path": "mihomo-ipcidr/upstream/v2fly/twitter@telemetry.list",
+          "rules": 0
+        },
+        "mihomo-classical": {
+          "path": "mihomo-classical/upstream/v2fly/twitter@telemetry.list",
+          "rules": 0
+        },
+        "sing-box": {
+          "path": "sing-box/upstream/v2fly/twitter@telemetry.json",
+          "binary": "sing-box/upstream/v2fly/twitter@telemetry.srs"
+        },
+        "xray": {
+          "site": {
+            "file": "rr-site.dat",
+            "tag": "upstream/v2fly/twitter_at_telemetry"
           }
         }
       }
@@ -232050,6 +232177,60 @@
           "site": {
             "file": "rr-site.dat",
             "tag": "upstream/v2fly/uu-chat"
+          }
+        }
+      }
+    },
+    {
+      "name": "upstream/v2fly/v2ex",
+      "layer": "upstream",
+      "folder": "upstream",
+      "source": "v2fly",
+      "origin": "data/v2ex",
+      "license": "MIT",
+      "total": 3,
+      "counts": {
+        "DOMAIN-SUFFIX": 3
+      },
+      "notes": {},
+      "formats": {
+        "standard": {
+          "path": "standard/upstream/v2fly/v2ex.list"
+        },
+        "surge": {
+          "path": "surge/upstream/v2fly/v2ex.list"
+        },
+        "surge-domainset": {
+          "path": "surge-domainset/upstream/v2fly/v2ex.list",
+          "rules": 3
+        },
+        "surge-ruleset": {
+          "path": "surge-ruleset/upstream/v2fly/v2ex.list",
+          "rules": 0
+        },
+        "mihomo": {
+          "path": "mihomo/upstream/v2fly/v2ex.list"
+        },
+        "mihomo-domain": {
+          "path": "mihomo-domain/upstream/v2fly/v2ex.list",
+          "rules": 3
+        },
+        "mihomo-ipcidr": {
+          "path": "mihomo-ipcidr/upstream/v2fly/v2ex.list",
+          "rules": 0
+        },
+        "mihomo-classical": {
+          "path": "mihomo-classical/upstream/v2fly/v2ex.list",
+          "rules": 0
+        },
+        "sing-box": {
+          "path": "sing-box/upstream/v2fly/v2ex.json",
+          "binary": "sing-box/upstream/v2fly/v2ex.srs"
+        },
+        "xray": {
+          "site": {
+            "file": "rr-site.dat",
+            "tag": "upstream/v2fly/v2ex"
           }
         }
       }
@@ -237157,8 +237338,9 @@
       "source": "v2fly",
       "origin": "data/x",
       "license": "MIT",
-      "total": 29,
+      "total": 30,
       "counts": {
+        "DOMAIN": 1,
         "DOMAIN-SUFFIX": 29
       },
       "notes": {},
@@ -237171,7 +237353,7 @@
         },
         "surge-domainset": {
           "path": "surge-domainset/upstream/v2fly/x.list",
-          "rules": 29
+          "rules": 30
         },
         "surge-ruleset": {
           "path": "surge-ruleset/upstream/v2fly/x.list",
@@ -237182,7 +237364,7 @@
         },
         "mihomo-domain": {
           "path": "mihomo-domain/upstream/v2fly/x.list",
-          "rules": 29
+          "rules": 30
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/upstream/v2fly/x.list",
@@ -237374,8 +237556,9 @@
       "source": "v2fly",
       "origin": "data/x@ads",
       "license": "MIT",
-      "total": 1,
+      "total": 2,
       "counts": {
+        "DOMAIN": 1,
         "DOMAIN-SUFFIX": 1
       },
       "notes": {},
@@ -237388,7 +237571,7 @@
         },
         "surge-domainset": {
           "path": "surge-domainset/upstream/v2fly/x@ads.list",
-          "rules": 1
+          "rules": 2
         },
         "surge-ruleset": {
           "path": "surge-ruleset/upstream/v2fly/x@ads.list",
@@ -237399,7 +237582,7 @@
         },
         "mihomo-domain": {
           "path": "mihomo-domain/upstream/v2fly/x@ads.list",
-          "rules": 1
+          "rules": 2
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/upstream/v2fly/x@ads.list",
@@ -237417,6 +237600,60 @@
           "site": {
             "file": "rr-site.dat",
             "tag": "upstream/v2fly/x_at_ads"
+          }
+        }
+      }
+    },
+    {
+      "name": "upstream/v2fly/x@telemetry",
+      "layer": "upstream",
+      "folder": "upstream",
+      "source": "v2fly",
+      "origin": "data/x@telemetry",
+      "license": "MIT",
+      "total": 1,
+      "counts": {
+        "DOMAIN": 1
+      },
+      "notes": {},
+      "formats": {
+        "standard": {
+          "path": "standard/upstream/v2fly/x@telemetry.list"
+        },
+        "surge": {
+          "path": "surge/upstream/v2fly/x@telemetry.list"
+        },
+        "surge-domainset": {
+          "path": "surge-domainset/upstream/v2fly/x@telemetry.list",
+          "rules": 1
+        },
+        "surge-ruleset": {
+          "path": "surge-ruleset/upstream/v2fly/x@telemetry.list",
+          "rules": 0
+        },
+        "mihomo": {
+          "path": "mihomo/upstream/v2fly/x@telemetry.list"
+        },
+        "mihomo-domain": {
+          "path": "mihomo-domain/upstream/v2fly/x@telemetry.list",
+          "rules": 1
+        },
+        "mihomo-ipcidr": {
+          "path": "mihomo-ipcidr/upstream/v2fly/x@telemetry.list",
+          "rules": 0
+        },
+        "mihomo-classical": {
+          "path": "mihomo-classical/upstream/v2fly/x@telemetry.list",
+          "rules": 0
+        },
+        "sing-box": {
+          "path": "sing-box/upstream/v2fly/x@telemetry.json",
+          "binary": "sing-box/upstream/v2fly/x@telemetry.srs"
+        },
+        "xray": {
+          "site": {
+            "file": "rr-site.dat",
+            "tag": "upstream/v2fly/x_at_telemetry"
           }
         }
       }
@@ -240351,10 +240588,10 @@
       "source": "v2fly",
       "origin": "data/youtube",
       "license": "MIT",
-      "total": 179,
+      "total": 194,
       "counts": {
-        "DOMAIN": 1,
-        "DOMAIN-SUFFIX": 178
+        "DOMAIN": 7,
+        "DOMAIN-SUFFIX": 187
       },
       "notes": {},
       "formats": {
@@ -240366,7 +240603,7 @@
         },
         "surge-domainset": {
           "path": "surge-domainset/upstream/v2fly/youtube.list",
-          "rules": 179
+          "rules": 194
         },
         "surge-ruleset": {
           "path": "surge-ruleset/upstream/v2fly/youtube.list",
@@ -240377,7 +240614,7 @@
         },
         "mihomo-domain": {
           "path": "mihomo-domain/upstream/v2fly/youtube.list",
-          "rules": 179
+          "rules": 194
         },
         "mihomo-ipcidr": {
           "path": "mihomo-ipcidr/upstream/v2fly/youtube.list",
@@ -245934,6 +246171,9 @@
       ],
       "upstream/v2fly/uu-chat": [
         "adult"
+      ],
+      "upstream/v2fly/v2ex": [
+        "social"
       ],
       "upstream/v2fly/v2ray": [
         "network"

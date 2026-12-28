@@ -1,7 +1,7 @@
 # name: upstream/v2fly/geolocation-!cn@telemetry
 # origin: v2fly:data/geolocation-!cn@telemetry
 # license: MIT
-# rules: 93
+# rules: 94
 analytics-stage.wildberries.ru
 analytics.mobile.yandex.net
 analytics.wildberries.ru
@@ -27,6 +27,7 @@ mc.yango.com
 o1158394.ingest.us.sentry.io
 o207216.ingest.sentry.io
 o207216.ingest.us.sentry.io
+o30969.ingest.us.sentry.io
 o33249.ingest.sentry.io
 o33249.ingest.us.sentry.io
 o4504926511693824.ingest.sentry.io

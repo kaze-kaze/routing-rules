@@ -6,7 +6,7 @@
 
 | 规则集 | 规则数 | Surge | Clash | sing-box |
 |---|--:|:-:|:-:|:-:|
-| `upstream/chnroutes2/chnroutes` | 3,860 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/upstream/chnroutes2/chnroutes.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/upstream/chnroutes2/chnroutes.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/upstream/chnroutes2/chnroutes.srs) |
+| `upstream/chnroutes2/chnroutes` | 3,857 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/upstream/chnroutes2/chnroutes.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/upstream/chnroutes2/chnroutes.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/upstream/chnroutes2/chnroutes.srs) |
 
 ---
 

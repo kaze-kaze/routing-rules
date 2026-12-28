@@ -1,7 +1,7 @@
 # name: upstream/v2fly/category-companies
 # origin: v2fly:data/category-companies
 # license: MIT
-# rules: 8708
+# rules: 8725
 1l-hit.mail.ru
 1l-hit.vkplay.ru
 2mdn-cn.net
@@ -458,6 +458,7 @@ itacademyuat.download.prss.microsoft.com
 itunes-apple.com.akadns.net
 itunes.apple.com
 itunesconnect.apple.com
+jnn-pa.googleapis.com
 js-cdn.music.apple.com
 km.support.apple.com
 kp-config-smart-tv.akamaized.net
@@ -812,6 +813,7 @@ stats.rustore.ru
 stats.telega.info
 stats.vk-portal.net
 status.alibabacloud.com
+stitch.googleapis.com
 stocks-sparkline-lb.apple.com.akadns.net
 stocks-sparkline.apple.com
 store.apple.com
@@ -881,6 +883,7 @@ weatherkit.apple.com
 webchannel-alkalimakersuite-pa.clients.google.com
 webchannel-alkalimakersuite-pa.clients6.google.com
 whiteline.mail.ru
+wide-youtube.l.google.com
 windbg.download.prss.microsoft.com
 wip.adobe.com
 wip1.adobe.com
@@ -996,6 +999,10 @@ www.recaptcha.net
 www.support.apple.com
 xp.apple.com
 xray.mail.ru
+youtube-ui.l.google.com
+youtube.googleapis.com
+youtubeembeddedplayer.googleapis.com
+youtubei.googleapis.com
 yt3.googleusercontent.com
 .01.org
 .0emm.com
@@ -7474,6 +7481,7 @@ yt3.googleusercontent.com
 .stcroixmosquitoproject.com
 .steelbrick.com
 .stingrayengine.com
+.stitch.google.com
 .stitch.withgoogle.com
 .stmicroelectronics.com.cn
 .storage.live.com
@@ -8078,7 +8086,6 @@ yt3.googleusercontent.com
 .whyfacebook.com
 .whyiwantciscotelepresence.com
 .whynotbi.com
-.wide-youtube.l.google.com
 .widevine.com
 .wifi-mx.com
 .wifiman.com
@@ -8513,7 +8520,6 @@ yt3.googleusercontent.com
 .youtube
 .youtube-3rd-party.com
 .youtube-nocookie.com
-.youtube-ui.l.google.com
 .youtube.ae
 .youtube.al
 .youtube.am
@@ -8537,11 +8543,16 @@ yt3.googleusercontent.com
 .youtube.co.id
 .youtube.co.il
 .youtube.co.in
+.youtube.co.it
 .youtube.co.jp
 .youtube.co.ke
 .youtube.co.kr
 .youtube.co.ma
+.youtube.co.me
+.youtube.co.ni
+.youtube.co.nl
 .youtube.co.nz
+.youtube.co.rs
 .youtube.co.th
 .youtube.co.tz
 .youtube.co.ug
@@ -8559,6 +8570,7 @@ yt3.googleusercontent.com
 .youtube.com.br
 .youtube.com.by
 .youtube.com.co
+.youtube.com.cy
 .youtube.com.do
 .youtube.com.ec
 .youtube.com.ee
@@ -8572,6 +8584,7 @@ yt3.googleusercontent.com
 .youtube.com.hr
 .youtube.com.jm
 .youtube.com.jo
+.youtube.com.kh
 .youtube.com.kw
 .youtube.com.lb
 .youtube.com.lv
@@ -8604,17 +8617,19 @@ yt3.googleusercontent.com
 .youtube.cz
 .youtube.de
 .youtube.dk
+.youtube.ec
 .youtube.ee
 .youtube.es
 .youtube.fi
 .youtube.fr
 .youtube.ge
-.youtube.googleapis.com
 .youtube.gr
 .youtube.gt
 .youtube.hk
+.youtube.hn
 .youtube.hr
 .youtube.hu
+.youtube.id
 .youtube.ie
 .youtube.in
 .youtube.iq
@@ -8625,6 +8640,7 @@ yt3.googleusercontent.com
 .youtube.kr
 .youtube.kz
 .youtube.la
+.youtube.li
 .youtube.lk
 .youtube.lt
 .youtube.lu
@@ -8666,9 +8682,9 @@ yt3.googleusercontent.com
 .youtube.ug
 .youtube.uy
 .youtube.vn
+.youtubebrandcast.com
 .youtubecisco.com
 .youtubeeducation.com
-.youtubeembeddedplayer.googleapis.com
 .youtubefanfest.com
 .youtubegaming.com
 .youtubego.co.id
@@ -8677,9 +8693,10 @@ yt3.googleusercontent.com
 .youtubego.com.br
 .youtubego.id
 .youtubego.in
-.youtubei.googleapis.com
 .youtubekids.com
 .youtubemobilesupport.com
+.youtubemusic.com
+.youtubetv.com
 .ypncdn.com
 .ysm.yahoo.com
 .yt.be

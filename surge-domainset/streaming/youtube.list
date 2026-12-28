@@ -1,6 +1,12 @@
 # name: streaming/youtube
 # sources: dler (NONE), v2fly (MIT)
-# rules: 182
+# rules: 201
+jnn-pa.googleapis.com
+wide-youtube.l.google.com
+youtube-ui.l.google.com
+youtube.googleapis.com
+youtubeembeddedplayer.googleapis.com
+youtubei.googleapis.com
 yt3.googleusercontent.com
 .ads.youtube.com
 .ggpht.cn
@@ -8,7 +14,6 @@ yt3.googleusercontent.com
 .googlevideo.com
 .gvt1.com
 .video.google.com
-.wide-youtube.l.google.com
 .withyoutube.com
 .youtu.be
 .youtube
@@ -38,11 +43,16 @@ yt3.googleusercontent.com
 .youtube.co.id
 .youtube.co.il
 .youtube.co.in
+.youtube.co.it
 .youtube.co.jp
 .youtube.co.ke
 .youtube.co.kr
 .youtube.co.ma
+.youtube.co.me
+.youtube.co.ni
+.youtube.co.nl
 .youtube.co.nz
+.youtube.co.rs
 .youtube.co.th
 .youtube.co.tz
 .youtube.co.ug
@@ -60,6 +70,7 @@ yt3.googleusercontent.com
 .youtube.com.br
 .youtube.com.by
 .youtube.com.co
+.youtube.com.cy
 .youtube.com.do
 .youtube.com.ec
 .youtube.com.ee
@@ -73,6 +84,7 @@ yt3.googleusercontent.com
 .youtube.com.hr
 .youtube.com.jm
 .youtube.com.jo
+.youtube.com.kh
 .youtube.com.kw
 .youtube.com.lb
 .youtube.com.lv
@@ -105,6 +117,7 @@ yt3.googleusercontent.com
 .youtube.cz
 .youtube.de
 .youtube.dk
+.youtube.ec
 .youtube.ee
 .youtube.es
 .youtube.fi
@@ -114,8 +127,10 @@ yt3.googleusercontent.com
 .youtube.gr
 .youtube.gt
 .youtube.hk
+.youtube.hn
 .youtube.hr
 .youtube.hu
+.youtube.id
 .youtube.ie
 .youtube.in
 .youtube.iq
@@ -126,6 +141,7 @@ yt3.googleusercontent.com
 .youtube.kr
 .youtube.kz
 .youtube.la
+.youtube.li
 .youtube.lk
 .youtube.lt
 .youtube.lu
@@ -167,6 +183,7 @@ yt3.googleusercontent.com
 .youtube.ug
 .youtube.uy
 .youtube.vn
+.youtubebrandcast.com
 .youtubeeducation.com
 .youtubeembeddedplayer.googleapis.com
 .youtubefanfest.com
@@ -180,6 +197,8 @@ yt3.googleusercontent.com
 .youtubei.googleapis.com
 .youtubekids.com
 .youtubemobilesupport.com
+.youtubemusic.com
+.youtubetv.com
 .yt.be
 .yt3.ggpht.com
 .ytimg.com

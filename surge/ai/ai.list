@@ -1,6 +1,6 @@
 # name: ai/ai
 # sources: custom (AGPL-3.0), dler (NONE), sukka (AGPL-3.0), v2fly (MIT), viewer12 (GPL-2.0)
-# rules: 1492
+# rules: 1494
 DOMAIN,accounts.spacex.ai
 DOMAIN,accounts.spacexsi.com
 DOMAIN,agent-stores.s3.amazonaws.com
@@ -150,6 +150,7 @@ DOMAIN,server.self-serve.windsurf.com
 DOMAIN,services.bingapis.com
 DOMAIN,setup.workos.com
 DOMAIN,specs.q.us-east-1.amazonaws.com
+DOMAIN,stitch.googleapis.com
 DOMAIN,streetviewpixels-pa.googleapis.com
 DOMAIN,sydney.bing.com
 DOMAIN,telemetry.aws-language-servers.us-east-1.amazonaws.com
@@ -562,6 +563,7 @@ DOMAIN-SUFFIX,sourcery.ai
 DOMAIN-SUFFIX,speechify.com
 DOMAIN-SUFFIX,spicywriter.com
 DOMAIN-SUFFIX,stability.ai
+DOMAIN-SUFFIX,stitch.google.com
 DOMAIN-SUFFIX,stitch.withgoogle.com
 DOMAIN-SUFFIX,stytch.com
 DOMAIN-SUFFIX,sudowrite.com

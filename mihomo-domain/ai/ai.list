@@ -1,6 +1,6 @@
 # name: ai/ai
 # sources: custom (AGPL-3.0), dler (NONE), sukka (AGPL-3.0), v2fly (MIT), viewer12 (GPL-2.0)
-# rules: 625
+# rules: 627
 accounts.spacex.ai
 accounts.spacexsi.com
 agent-stores.s3.amazonaws.com
@@ -150,6 +150,7 @@ server.self-serve.windsurf.com
 services.bingapis.com
 setup.workos.com
 specs.q.us-east-1.amazonaws.com
+stitch.googleapis.com
 streetviewpixels-pa.googleapis.com
 sydney.bing.com
 telemetry.aws-language-servers.us-east-1.amazonaws.com
@@ -562,6 +563,7 @@ workos.imgix.net
 +.speechify.com
 +.spicywriter.com
 +.stability.ai
++.stitch.google.com
 +.stitch.withgoogle.com
 +.stytch.com
 +.sudowrite.com

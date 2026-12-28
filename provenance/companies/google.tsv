@@ -118,6 +118,7 @@ DOMAIN	gstaticadssl.l.google.com	upstream/v2fly/google
 DOMAIN	gtm.oasisfeng.com	upstream/v2fly/google
 DOMAIN	i.pki.goog	upstream/v2fly/google
 DOMAIN	imasdk.googleapis.com	upstream/v2fly/google
+DOMAIN	jnn-pa.googleapis.com	upstream/v2fly/google
 DOMAIN	labstailwind.pa.googleapis.com	upstream/v2fly/google
 DOMAIN	mtalk-dev.google.com	upstream/v2fly/google
 DOMAIN	mtalk-staging.google.com	upstream/v2fly/google
@@ -237,6 +238,7 @@ DOMAIN	ssl.gstatic.com	upstream/v2fly/google
 DOMAIN	staging-controlbe.floonet.goog	upstream/v2fly/google
 DOMAIN	staging-databe.floonet.goog	upstream/v2fly/google
 DOMAIN	staging.databe.floonet.goog	upstream/v2fly/google
+DOMAIN	stitch.googleapis.com	upstream/v2fly/google
 DOMAIN	tac.googleapis.com	upstream/v2fly/google
 DOMAIN	tools.google.com	upstream/v2fly/google
 DOMAIN	update.crashlytics.com	upstream/v2fly/google
@@ -244,6 +246,7 @@ DOMAIN	update.googleapis.com	upstream/v2fly/google
 DOMAIN	wear.googleapis.com	upstream/v2fly/google
 DOMAIN	webchannel-alkalimakersuite-pa.clients.google.com	upstream/v2fly/google
 DOMAIN	webchannel-alkalimakersuite-pa.clients6.google.com	upstream/v2fly/google
+DOMAIN	wide-youtube.l.google.com	upstream/v2fly/google
 DOMAIN	www-google-analytics.l.google.com	upstream/v2fly/google
 DOMAIN	www-googletagmanager.l.google.com	upstream/v2fly/google
 DOMAIN	www.destinationurl.com	upstream/v2fly/google
@@ -251,6 +254,10 @@ DOMAIN	www.gstatic.com	upstream/v2fly/google
 DOMAIN	www.pxcc.com	upstream/v2fly/google
 DOMAIN	www.recaptcha-cn.net	upstream/v2fly/google
 DOMAIN	www.recaptcha.net	upstream/v2fly/google
+DOMAIN	youtube-ui.l.google.com	upstream/v2fly/google
+DOMAIN	youtube.googleapis.com	upstream/v2fly/google
+DOMAIN	youtubeembeddedplayer.googleapis.com	upstream/v2fly/google
+DOMAIN	youtubei.googleapis.com	upstream/v2fly/google
 DOMAIN	yt3.googleusercontent.com	upstream/v2fly/google
 DOMAIN-SUFFIX	0emm.com	upstream/v2fly/google
 DOMAIN-SUFFIX	1e100.net	upstream/v2fly/google
@@ -898,6 +905,7 @@ DOMAIN-SUFFIX	solveforx.com	upstream/v2fly/google
 DOMAIN-SUFFIX	stadia.dev	upstream/v2fly/google
 DOMAIN-SUFFIX	stcroixmosquito.com	upstream/v2fly/google
 DOMAIN-SUFFIX	stcroixmosquitoproject.com	upstream/v2fly/google
+DOMAIN-SUFFIX	stitch.google.com	upstream/v2fly/google
 DOMAIN-SUFFIX	stitch.withgoogle.com	upstream/v2fly/google
 DOMAIN-SUFFIX	studywatchbyverily.com	upstream/v2fly/google
 DOMAIN-SUFFIX	studywatchbyverily.org	upstream/v2fly/google
@@ -940,7 +948,6 @@ DOMAIN-SUFFIX	webrtc.org	upstream/v2fly/google
 DOMAIN-SUFFIX	weltweitwachsen.de	upstream/v2fly/google
 DOMAIN-SUFFIX	whatbrowser.org	upstream/v2fly/google
 DOMAIN-SUFFIX	whats.new	upstream/v2fly/google
-DOMAIN-SUFFIX	wide-youtube.l.google.com	upstream/v2fly/google
 DOMAIN-SUFFIX	widevine.com	upstream/v2fly/google
 DOMAIN-SUFFIX	withgoogle.com	upstream/v2fly/google
 DOMAIN-SUFFIX	withyoutube.com	upstream/v2fly/google
@@ -966,7 +973,6 @@ DOMAIN-SUFFIX	youtu.be	upstream/v2fly/google
 DOMAIN-SUFFIX	youtube	upstream/v2fly/google
 DOMAIN-SUFFIX	youtube-3rd-party.com	upstream/v2fly/google
 DOMAIN-SUFFIX	youtube-nocookie.com	upstream/v2fly/google
-DOMAIN-SUFFIX	youtube-ui.l.google.com	upstream/v2fly/google
 DOMAIN-SUFFIX	youtube.ae	upstream/v2fly/google
 DOMAIN-SUFFIX	youtube.al	upstream/v2fly/google
 DOMAIN-SUFFIX	youtube.am	upstream/v2fly/google
@@ -990,11 +996,16 @@ DOMAIN-SUFFIX	youtube.co.hu	upstream/v2fly/google
 DOMAIN-SUFFIX	youtube.co.id	upstream/v2fly/google
 DOMAIN-SUFFIX	youtube.co.il	upstream/v2fly/google
 DOMAIN-SUFFIX	youtube.co.in	upstream/v2fly/google
+DOMAIN-SUFFIX	youtube.co.it	upstream/v2fly/google
 DOMAIN-SUFFIX	youtube.co.jp	upstream/v2fly/google
 DOMAIN-SUFFIX	youtube.co.ke	upstream/v2fly/google
 DOMAIN-SUFFIX	youtube.co.kr	upstream/v2fly/google
 DOMAIN-SUFFIX	youtube.co.ma	upstream/v2fly/google
+DOMAIN-SUFFIX	youtube.co.me	upstream/v2fly/google
+DOMAIN-SUFFIX	youtube.co.ni	upstream/v2fly/google
+DOMAIN-SUFFIX	youtube.co.nl	upstream/v2fly/google
 DOMAIN-SUFFIX	youtube.co.nz	upstream/v2fly/google
+DOMAIN-SUFFIX	youtube.co.rs	upstream/v2fly/google
 DOMAIN-SUFFIX	youtube.co.th	upstream/v2fly/google
 DOMAIN-SUFFIX	youtube.co.tz	upstream/v2fly/google
 DOMAIN-SUFFIX	youtube.co.ug	upstream/v2fly/google
@@ -1012,6 +1023,7 @@ DOMAIN-SUFFIX	youtube.com.bo	upstream/v2fly/google
 DOMAIN-SUFFIX	youtube.com.br	upstream/v2fly/google
 DOMAIN-SUFFIX	youtube.com.by	upstream/v2fly/google
 DOMAIN-SUFFIX	youtube.com.co	upstream/v2fly/google
+DOMAIN-SUFFIX	youtube.com.cy	upstream/v2fly/google
 DOMAIN-SUFFIX	youtube.com.do	upstream/v2fly/google
 DOMAIN-SUFFIX	youtube.com.ec	upstream/v2fly/google
 DOMAIN-SUFFIX	youtube.com.ee	upstream/v2fly/google
@@ -1025,6 +1037,7 @@ DOMAIN-SUFFIX	youtube.com.hn	upstream/v2fly/google
 DOMAIN-SUFFIX	youtube.com.hr	upstream/v2fly/google
 DOMAIN-SUFFIX	youtube.com.jm	upstream/v2fly/google
 DOMAIN-SUFFIX	youtube.com.jo	upstream/v2fly/google
+DOMAIN-SUFFIX	youtube.com.kh	upstream/v2fly/google
 DOMAIN-SUFFIX	youtube.com.kw	upstream/v2fly/google
 DOMAIN-SUFFIX	youtube.com.lb	upstream/v2fly/google
 DOMAIN-SUFFIX	youtube.com.lv	upstream/v2fly/google
@@ -1057,17 +1070,19 @@ DOMAIN-SUFFIX	youtube.cr	upstream/v2fly/google
 DOMAIN-SUFFIX	youtube.cz	upstream/v2fly/google
 DOMAIN-SUFFIX	youtube.de	upstream/v2fly/google
 DOMAIN-SUFFIX	youtube.dk	upstream/v2fly/google
+DOMAIN-SUFFIX	youtube.ec	upstream/v2fly/google
 DOMAIN-SUFFIX	youtube.ee	upstream/v2fly/google
 DOMAIN-SUFFIX	youtube.es	upstream/v2fly/google
 DOMAIN-SUFFIX	youtube.fi	upstream/v2fly/google
 DOMAIN-SUFFIX	youtube.fr	upstream/v2fly/google
 DOMAIN-SUFFIX	youtube.ge	upstream/v2fly/google
-DOMAIN-SUFFIX	youtube.googleapis.com	upstream/v2fly/google
 DOMAIN-SUFFIX	youtube.gr	upstream/v2fly/google
 DOMAIN-SUFFIX	youtube.gt	upstream/v2fly/google
 DOMAIN-SUFFIX	youtube.hk	upstream/v2fly/google
+DOMAIN-SUFFIX	youtube.hn	upstream/v2fly/google
 DOMAIN-SUFFIX	youtube.hr	upstream/v2fly/google
 DOMAIN-SUFFIX	youtube.hu	upstream/v2fly/google
+DOMAIN-SUFFIX	youtube.id	upstream/v2fly/google
 DOMAIN-SUFFIX	youtube.ie	upstream/v2fly/google
 DOMAIN-SUFFIX	youtube.in	upstream/v2fly/google
 DOMAIN-SUFFIX	youtube.iq	upstream/v2fly/google
@@ -1078,6 +1093,7 @@ DOMAIN-SUFFIX	youtube.jp	upstream/v2fly/google
 DOMAIN-SUFFIX	youtube.kr	upstream/v2fly/google
 DOMAIN-SUFFIX	youtube.kz	upstream/v2fly/google
 DOMAIN-SUFFIX	youtube.la	upstream/v2fly/google
+DOMAIN-SUFFIX	youtube.li	upstream/v2fly/google
 DOMAIN-SUFFIX	youtube.lk	upstream/v2fly/google
 DOMAIN-SUFFIX	youtube.lt	upstream/v2fly/google
 DOMAIN-SUFFIX	youtube.lu	upstream/v2fly/google
@@ -1119,8 +1135,8 @@ DOMAIN-SUFFIX	youtube.ua	upstream/v2fly/google
 DOMAIN-SUFFIX	youtube.ug	upstream/v2fly/google
 DOMAIN-SUFFIX	youtube.uy	upstream/v2fly/google
 DOMAIN-SUFFIX	youtube.vn	upstream/v2fly/google
+DOMAIN-SUFFIX	youtubebrandcast.com	upstream/v2fly/google
 DOMAIN-SUFFIX	youtubeeducation.com	upstream/v2fly/google
-DOMAIN-SUFFIX	youtubeembeddedplayer.googleapis.com	upstream/v2fly/google
 DOMAIN-SUFFIX	youtubefanfest.com	upstream/v2fly/google
 DOMAIN-SUFFIX	youtubegaming.com	upstream/v2fly/google
 DOMAIN-SUFFIX	youtubego.co.id	upstream/v2fly/google
@@ -1129,9 +1145,10 @@ DOMAIN-SUFFIX	youtubego.com	upstream/v2fly/google
 DOMAIN-SUFFIX	youtubego.com.br	upstream/v2fly/google
 DOMAIN-SUFFIX	youtubego.id	upstream/v2fly/google
 DOMAIN-SUFFIX	youtubego.in	upstream/v2fly/google
-DOMAIN-SUFFIX	youtubei.googleapis.com	upstream/v2fly/google
 DOMAIN-SUFFIX	youtubekids.com	upstream/v2fly/google
 DOMAIN-SUFFIX	youtubemobilesupport.com	upstream/v2fly/google
+DOMAIN-SUFFIX	youtubemusic.com	upstream/v2fly/google
+DOMAIN-SUFFIX	youtubetv.com	upstream/v2fly/google
 DOMAIN-SUFFIX	yt.be	upstream/v2fly/google
 DOMAIN-SUFFIX	ytimg.com	upstream/v2fly/google
 DOMAIN-SUFFIX	zukunftswerkstatt.de	upstream/v2fly/google

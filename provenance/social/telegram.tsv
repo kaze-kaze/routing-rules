@@ -7,7 +7,7 @@ DOMAIN-SUFFIX	graph.org	upstream/dler/telegram,upstream/sukka/non_ip/telegram,up
 DOMAIN-SUFFIX	legra.ph	upstream/dler/telegram,upstream/sukka/non_ip/telegram
 DOMAIN-SUFFIX	magic.org	upstream/dler/telegram
 DOMAIN-SUFFIX	quiz.directory	upstream/dler/telegram,upstream/v2fly/telegram
-DOMAIN-SUFFIX	stel.com	upstream/dler/telegram
+DOMAIN-SUFFIX	stel.com	upstream/dler/telegram,upstream/v2fly/telegram
 DOMAIN-SUFFIX	t.me	upstream/dler/telegram,upstream/sukka/non_ip/telegram,upstream/v2fly/telegram
 DOMAIN-SUFFIX	tdesktop.com	upstream/dler/telegram,upstream/sukka/non_ip/telegram,upstream/v2fly/telegram
 DOMAIN-SUFFIX	telega.one	upstream/dler/telegram,upstream/sukka/non_ip/telegram,upstream/v2fly/telegram

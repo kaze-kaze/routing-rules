@@ -1,6 +1,6 @@
 # name: social/social
 # sources: dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
-# rules: 979
+# rules: 981
 adblogger.vk.com
 adblogger.vk.ru
 ads.vk.com
@@ -15,6 +15,7 @@ fbcdn-a.akamaihd.net
 hammerandchisel.ssl.zendesk.com
 licdn.cn.cdn20.com
 linkedin.sc.omtrdc.net
+o30969.ingest.us.sentry.io
 st-ok-pts.cdn-vk.ru
 st-ok.cdn-vk.ru
 stats.vk-portal.net
@@ -905,6 +906,7 @@ www.quora.com.cdn.cloudflare.net
 +.usercontent.dev
 +.v2ex.co
 +.v2ex.com
++.v2ex.pro
 +.vbcdn.com
 +.vbcdn.net
 +.vector.im

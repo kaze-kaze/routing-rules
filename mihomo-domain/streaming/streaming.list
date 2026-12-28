@@ -1,6 +1,6 @@
 # name: streaming/streaming
 # sources: custom (AGPL-3.0), dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
-# rules: 1857
+# rules: 1874
 44wilhpljf.execute-api.ap-southeast-1.amazonaws.com
 4gtvfreepcvod-cds.cdn.hinet.net
 abematv.akamaized.net
@@ -202,6 +202,7 @@ itunesconnect.apple.com
 itvpnpmobile-a.akamaihd.net
 jellyfin.xeton.dev
 jmsooo.com
+jnn-pa.googleapis.com
 js-cdn.music.apple.com
 kktv-theater.kk.stream
 kp-config-smart-tv.akamaized.net
@@ -328,10 +329,13 @@ weblive-hamivideo.cdn.hinet.net
 weblivea-hamivideo.cdn.hinet.net
 webvodad-hamivideo.cdn.hinet.net
 wetv.qq.com
+wide-youtube.l.google.com
 ws.audioscrobbler.com
 www.tubi.tv
 www.tubitv.com
+youtube-ui.l.google.com
 youtube.googleapis.com
+youtubeembeddedplayer.googleapis.com
 youtubei.googleapis.com
 yt3.googleusercontent.com
 +.112263.com
@@ -1649,7 +1653,6 @@ yt3.googleusercontent.com
 +.wheelpop.com
 +.whosthehost.com
 +.whvn.cc
-+.wide-youtube.l.google.com
 +.wimpmusic.com
 +.wink.am
 +.wink.ru
@@ -1702,11 +1705,16 @@ yt3.googleusercontent.com
 +.youtube.co.id
 +.youtube.co.il
 +.youtube.co.in
++.youtube.co.it
 +.youtube.co.jp
 +.youtube.co.ke
 +.youtube.co.kr
 +.youtube.co.ma
++.youtube.co.me
++.youtube.co.ni
++.youtube.co.nl
 +.youtube.co.nz
++.youtube.co.rs
 +.youtube.co.th
 +.youtube.co.tz
 +.youtube.co.ug
@@ -1724,6 +1732,7 @@ yt3.googleusercontent.com
 +.youtube.com.br
 +.youtube.com.by
 +.youtube.com.co
++.youtube.com.cy
 +.youtube.com.do
 +.youtube.com.ec
 +.youtube.com.ee
@@ -1737,6 +1746,7 @@ yt3.googleusercontent.com
 +.youtube.com.hr
 +.youtube.com.jm
 +.youtube.com.jo
++.youtube.com.kh
 +.youtube.com.kw
 +.youtube.com.lb
 +.youtube.com.lv
@@ -1769,6 +1779,7 @@ yt3.googleusercontent.com
 +.youtube.cz
 +.youtube.de
 +.youtube.dk
++.youtube.ec
 +.youtube.ee
 +.youtube.es
 +.youtube.fi
@@ -1778,8 +1789,10 @@ yt3.googleusercontent.com
 +.youtube.gr
 +.youtube.gt
 +.youtube.hk
++.youtube.hn
 +.youtube.hr
 +.youtube.hu
++.youtube.id
 +.youtube.ie
 +.youtube.in
 +.youtube.iq
@@ -1790,6 +1803,7 @@ yt3.googleusercontent.com
 +.youtube.kr
 +.youtube.kz
 +.youtube.la
++.youtube.li
 +.youtube.lk
 +.youtube.lt
 +.youtube.lu
@@ -1831,6 +1845,7 @@ yt3.googleusercontent.com
 +.youtube.ug
 +.youtube.uy
 +.youtube.vn
++.youtubebrandcast.com
 +.youtubeeducation.com
 +.youtubeembeddedplayer.googleapis.com
 +.youtubefanfest.com
@@ -1844,6 +1859,8 @@ yt3.googleusercontent.com
 +.youtubei.googleapis.com
 +.youtubekids.com
 +.youtubemobilesupport.com
++.youtubemusic.com
++.youtubetv.com
 +.yt.be
 +.yt3.ggpht.com
 +.ytimg.com

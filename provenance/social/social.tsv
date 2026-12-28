@@ -12,6 +12,7 @@ DOMAIN	fbcdn-a.akamaihd.net	upstream/v2fly/category-social-media-!cn,upstream/v2
 DOMAIN	hammerandchisel.ssl.zendesk.com	upstream/v2fly/category-communication,upstream/v2fly/discord
 DOMAIN	licdn.cn.cdn20.com	upstream/v2fly/category-social-media-!cn,upstream/v2fly/linkedin
 DOMAIN	linkedin.sc.omtrdc.net	upstream/v2fly/category-social-media-!cn,upstream/v2fly/linkedin
+DOMAIN	o30969.ingest.us.sentry.io	upstream/v2fly/category-social-media-!cn,upstream/v2fly/twitter
 DOMAIN	st-ok-pts.cdn-vk.ru	upstream/v2fly/category-social-media-!cn,upstream/v2fly/ok
 DOMAIN	st-ok.cdn-vk.ru	upstream/v2fly/category-social-media-!cn,upstream/v2fly/ok
 DOMAIN	stats.vk-portal.net	upstream/v2fly/category-social-media-!cn,upstream/v2fly/vk
@@ -834,7 +835,7 @@ DOMAIN-SUFFIX	soyjak.st	upstream/v2fly/category-forums,upstream/v2fly/soyjakpart
 DOMAIN-SUFFIX	spacebattles.com	upstream/v2fly/category-forums
 DOMAIN-SUFFIX	sportsfacebook.com	upstream/v2fly/category-social-media-!cn,upstream/v2fly/facebook
 DOMAIN-SUFFIX	sportstream.com	upstream/v2fly/category-social-media-!cn,upstream/v2fly/facebook
-DOMAIN-SUFFIX	stel.com	upstream/dler/telegram
+DOMAIN-SUFFIX	stel.com	upstream/dler/telegram,upstream/v2fly/category-communication,upstream/v2fly/telegram
 DOMAIN-SUFFIX	submarin.online	upstream/v2fly/category-social-media-!cn,upstream/v2fly/misskey,upstream/v2fly/misskey-universe
 DOMAIN-SUFFIX	supportfacebook.com	upstream/v2fly/category-social-media-!cn,upstream/v2fly/facebook
 DOMAIN-SUFFIX	sushi.ski	upstream/v2fly/category-social-media-!cn,upstream/v2fly/misskey,upstream/v2fly/misskey-universe
@@ -900,8 +901,9 @@ DOMAIN-SUFFIX	uimserv.net	upstream/v2fly/category-communication,upstream/v2fly/m
 DOMAIN-SUFFIX	userapi.com	upstream/v2fly/category-social-media-!cn,upstream/v2fly/vk
 DOMAIN-SUFFIX	userapi.ru	upstream/v2fly/category-social-media-!cn,upstream/v2fly/vk
 DOMAIN-SUFFIX	usercontent.dev	upstream/dler/telegram,upstream/v2fly/category-communication,upstream/v2fly/telegram
-DOMAIN-SUFFIX	v2ex.co	upstream/v2fly/category-forums
-DOMAIN-SUFFIX	v2ex.com	upstream/v2fly/category-forums
+DOMAIN-SUFFIX	v2ex.co	upstream/v2fly/category-forums,upstream/v2fly/v2ex
+DOMAIN-SUFFIX	v2ex.com	upstream/v2fly/category-forums,upstream/v2fly/v2ex
+DOMAIN-SUFFIX	v2ex.pro	upstream/v2fly/category-forums,upstream/v2fly/v2ex
 DOMAIN-SUFFIX	vbcdn.com	upstream/v2fly/category-communication,upstream/v2fly/viber
 DOMAIN-SUFFIX	vbcdn.net	upstream/v2fly/category-communication,upstream/v2fly/viber
 DOMAIN-SUFFIX	vector.im	upstream/v2fly/category-communication,upstream/v2fly/matrix

@@ -6,6 +6,7 @@
 
 | 规则集 | 规则数 | Surge | Clash | sing-box |
 |---|--:|:-:|:-:|:-:|
+| `upstream/v2fly/v2ex` | 3 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/upstream/v2fly/v2ex.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/upstream/v2fly/v2ex.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/upstream/v2fly/v2ex.srs) |
 | `upstream/v2fly/v2ray` | 3 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/upstream/v2fly/v2ray.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/upstream/v2fly/v2ray.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/upstream/v2fly/v2ray.srs) |
 | `upstream/v2fly/v8` | 2 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/upstream/v2fly/v8.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/upstream/v2fly/v8.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/upstream/v2fly/v8.srs) |
 | `upstream/v2fly/vancl` | 3 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/upstream/v2fly/vancl.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/upstream/v2fly/vancl.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/upstream/v2fly/vancl.srs) |

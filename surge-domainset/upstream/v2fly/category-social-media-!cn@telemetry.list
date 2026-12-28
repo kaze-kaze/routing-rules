@@ -1,5 +1,6 @@
 # name: upstream/v2fly/category-social-media-!cn@telemetry
 # origin: v2fly:data/category-social-media-!cn@telemetry
 # license: MIT
-# rules: 1
+# rules: 2
+o30969.ingest.us.sentry.io
 stats.vk-portal.net

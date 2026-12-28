@@ -1,6 +1,6 @@
 # name: social/social
 # sources: dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
-# rules: 1002
+# rules: 1004
 DOMAIN,adblogger.vk.com
 DOMAIN,adblogger.vk.ru
 DOMAIN,ads.vk.com
@@ -15,6 +15,7 @@ DOMAIN,fbcdn-a.akamaihd.net
 DOMAIN,hammerandchisel.ssl.zendesk.com
 DOMAIN,licdn.cn.cdn20.com
 DOMAIN,linkedin.sc.omtrdc.net
+DOMAIN,o30969.ingest.us.sentry.io
 DOMAIN,st-ok-pts.cdn-vk.ru
 DOMAIN,st-ok.cdn-vk.ru
 DOMAIN,stats.vk-portal.net
@@ -905,6 +906,7 @@ DOMAIN-SUFFIX,userapi.ru
 DOMAIN-SUFFIX,usercontent.dev
 DOMAIN-SUFFIX,v2ex.co
 DOMAIN-SUFFIX,v2ex.com
+DOMAIN-SUFFIX,v2ex.pro
 DOMAIN-SUFFIX,vbcdn.com
 DOMAIN-SUFFIX,vbcdn.net
 DOMAIN-SUFFIX,vector.im
