@@ -405,3 +405,7 @@ region = "global"
 sources = ["upstream/v2fly/wikidot"]
 formerly = ["misc/wikidot"]
 auto_bundle = false
+
+[service.v2ex]
+region = "global"
+sources = ["upstream/v2fly/v2ex"]
