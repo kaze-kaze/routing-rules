@@ -153,3 +153,7 @@ sources = ["upstream/v2fly/youmind"]
 [service.meta-ai]
 region = "global"
 sources = ["upstream/v2fly/meta-ai"]
+
+[service.suno]
+region = "global"
+sources = ["upstream/v2fly/suno"]

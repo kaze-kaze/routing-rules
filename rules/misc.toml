@@ -6,3 +6,18 @@ title = "还没归类"
 
 # Below this line: appended by `python3 -m rr draft`. Edit or move it freely;
 # the tool only ever appends and never rewrites what is here.
+
+[service.mediascope-ru]
+region = "none"
+sources = ["upstream/v2fly/mediascope-ru"]
+since = 2026-12-29
+
+[service.roborock]
+region = "cn"
+sources = ["upstream/v2fly/roborock"]
+since = 2026-12-29
+
+[service.yadro]
+region = "none"
+sources = ["upstream/v2fly/yadro"]
+since = 2026-12-29
