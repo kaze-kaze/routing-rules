@@ -1,7 +1,7 @@
 # name: upstream/v2fly/category-ads-all@ads
 # origin: v2fly:data/category-ads-all@ads
 # license: MIT
-# rules: 790
+# rules: 789
 1l-hit.mail.ru
 1l-hit.vkplay.ru
 ad-channel.diwodiwo.xyz
@@ -12,6 +12,7 @@ adblogger.vk.com
 adblogger.vk.ru
 adeventtracker.spotify.com
 adfstat.yandex.ru
+ads-api.twitter.com
 ads-gate.wildberries.ru
 ads-img.mozilla.org
 ads-integration.rustore.ru
@@ -242,8 +243,10 @@ xray.mail.ru
 +.ads-api-o.api.leiniao.com
 +.ads-api-t.my7v.com
 +.ads-api.duolingo.com
++.ads-api.tiktok.com
 +.ads-o.res.leiniao.com
 +.ads-pixiv.net
++.ads-sg.tiktok.com
 +.ads-twitter.com
 +.ads-union.jd.com
 +.ads-uo.api.leiniao.com
@@ -254,6 +257,7 @@ xray.mail.ru
 +.ads.service.kugou.com
 +.ads.sina.com
 +.ads.sohu.com
++.ads.tiktok.com
 +.ads.uc.cn
 +.ads.union.jd.com
 +.ads.unitychina.cn
@@ -325,7 +329,6 @@ xray.mail.ru
 +.analytics.163.com
 +.analytics.cloud.unity3d.com
 +.analytics.facebook.com
-+.analytics.tiktok.com
 +.analytics.vk.com
 +.analytics.vpc.duolingo.com
 +.api-adservices.apple.com
@@ -688,10 +691,6 @@ xray.mail.ru
 +.sbermarketing.ru
 +.sclick.baidu.com
 +.sdkclick.mobile.sina.cn
-+.segment.com
-+.segment.io
-+.segmenthub.com
-+.segmentify.com
 +.sentry.d.mi.com
 +.sentry.d.xiaomi.net
 +.sentry.music.163.com

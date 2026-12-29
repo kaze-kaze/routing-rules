@@ -1,7 +1,7 @@
 # name: upstream/gaoyifan/china-rir6
 # origin: gaoyifan:china-rir6.txt
 # license: MIT
-# rules: 3430
+# rules: 3431
 2001:250::/30
 2001:254::/33
 2001:255::/32
@@ -3310,7 +3310,8 @@
 2a0a:d685:400::/40
 2a0a:d685:500::/48
 2a0a:d685:502::/47
-2a0a:d685:504::/46
+2a0a:d685:504::/48
+2a0a:d685:506::/47
 2a0a:d685:508::/48
 2a0a:d685:50a::/47
 2a0a:d685:50c::/46

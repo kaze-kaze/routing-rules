@@ -1,6 +1,6 @@
 # name: companies/qcloud
 # sources: v2fly (MIT)
-# rules: 357
+# rules: 359
 +.acctdns.com
 +.acctdns.net
 +.aegis.qq.com
@@ -296,6 +296,7 @@
 +.tencentcloudapi.com
 +.tencentcloudclub.com
 +.tencentcloudcr.com
++.tencentcloudmaas.com
 +.tencentcloudmarket.com
 +.tencentcloudns.com
 +.tencentcloudsec.com
@@ -314,6 +315,7 @@
 +.tencentelasticsearch.com
 +.tencentid.com
 +.tencentidentity.com
++.tencentmaas.com
 +.tencentproxy.com
 +.tencentrio.com
 +.tencenttid.com

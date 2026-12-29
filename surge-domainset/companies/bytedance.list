@@ -1,6 +1,6 @@
 # name: companies/bytedance
 # sources: v2fly (MIT)
-# rules: 963
+# rules: 970
 ads3-normal-hl.zijieapi.com
 ads3-normal.zijieapi.com
 ads5-normal-hl.zijieapi.com
@@ -47,6 +47,9 @@ rtlog5-applog.fqnovel.com
 .activity05.com
 .activitybyte.com
 .ad.toutiao.com
+.ads-api.tiktok.com
+.ads-sg.tiktok.com
+.ads.tiktok.com
 .ai-guardrail.com
 .ai-guardrail.com.cn
 .ai-kaleidoscope.com
@@ -60,6 +63,7 @@ rtlog5-applog.fqnovel.com
 .amemv.cn
 .amemv.com
 .amemv.net
+.analytics-sg.tiktok.com
 .analytics.tiktok.com
 .anycross.com
 .api-building.fun
@@ -257,7 +261,9 @@ rtlog5-applog.fqnovel.com
 .cache666.com
 .capcut.cn
 .capcut.com
+.capcutapi.com
 .capcutcdn-us.com
+.capcutstatic.com
 .cdnbuild.com
 .cdnbuild.net
 .cdndns1.com
@@ -307,6 +313,7 @@ rtlog5-applog.fqnovel.com
 .dongchediapp.com
 .doubao-dev.com
 .doubao.com
+.doubao.link
 .doubaoapps.com
 .doubaocdn.com
 .doubo03.com

@@ -1,7 +1,7 @@
 # name: upstream/v2fly/apple
 # origin: v2fly:data/apple
 # license: MIT
-# rules: 1708
+# rules: 1709
 a1.mzstatic.com
 a2.mzstatic.com
 a3.mzstatic.com
@@ -80,6 +80,7 @@ cstat.apple.com
 cstat.cdn-apple.com
 dd-cdn.origin-apple.com.akadns.net
 dejavu.apple.com
+device-config.pcms.apple.com
 devimages-cdn.apple.com
 devstreaming-cdn.apple.com
 discussionschinese.apple.com

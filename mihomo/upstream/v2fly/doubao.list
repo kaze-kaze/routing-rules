@@ -1,7 +1,7 @@
 # name: upstream/v2fly/doubao
 # origin: v2fly:data/doubao
 # license: MIT
-# rules: 33
+# rules: 34
 DOMAIN-SUFFIX,api-building.fun
 DOMAIN-SUFFIX,building.fun
 DOMAIN-SUFFIX,butterfly-static.cn
@@ -24,6 +24,7 @@ DOMAIN-SUFFIX,cozetest3.cn
 DOMAIN-SUFFIX,dbbuilding.fun
 DOMAIN-SUFFIX,doubao-dev.com
 DOMAIN-SUFFIX,doubao.com
+DOMAIN-SUFFIX,doubao.link
 DOMAIN-SUFFIX,doubaoapps.com
 DOMAIN-SUFFIX,doubaocdn.com
 DOMAIN-SUFFIX,hi-butterfly.cn

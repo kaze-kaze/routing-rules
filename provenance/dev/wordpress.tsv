@@ -1,3 +1,5 @@
+DOMAIN	stats.wordpress.com	upstream/v2fly/wordpress
+DOMAIN	stats.wp.com	upstream/v2fly/wordpress
 DOMAIN-SUFFIX	videopress.com	upstream/v2fly/wordpress
 DOMAIN-SUFFIX	w.org	upstream/v2fly/wordpress
 DOMAIN-SUFFIX	wordcamp.org	upstream/v2fly/wordpress

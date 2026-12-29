@@ -1,7 +1,9 @@
 # name: dev/wordpress
 # layer: merged
 # sources: v2fly (MIT)
-# rules: 10
+# rules: 12
+DOMAIN,stats.wordpress.com
+DOMAIN,stats.wp.com
 DOMAIN-SUFFIX,videopress.com
 DOMAIN-SUFFIX,w.org
 DOMAIN-SUFFIX,wordcamp.org

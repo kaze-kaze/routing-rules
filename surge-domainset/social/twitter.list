@@ -1,6 +1,7 @@
 # name: social/twitter
 # sources: v2fly (MIT)
-# rules: 25
+# rules: 26
+ads-api.twitter.com
 o30969.ingest.us.sentry.io
 .ads-twitter.com
 .cms-twdigitalassets.com

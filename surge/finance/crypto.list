@@ -1,6 +1,6 @@
 # name: finance/crypto
 # sources: dler (NONE), v2fly (MIT)
-# rules: 418
+# rules: 419
 DOMAIN,bybit-exchange.github.io
 DOMAIN,bybit.ada.support
 DOMAIN,d3r7nsslvs6aaf.cloudfront.net
@@ -303,6 +303,7 @@ DOMAIN-SUFFIX,mexcsensors.com
 DOMAIN-SUFFIX,moonpay.com
 DOMAIN-SUFFIX,myetherwallet.com
 DOMAIN-SUFFIX,mytokenapi.com
+DOMAIN-SUFFIX,nano.org
 DOMAIN-SUFFIX,nansen.ai
 DOMAIN-SUFFIX,nexo.com
 DOMAIN-SUFFIX,nexo.io

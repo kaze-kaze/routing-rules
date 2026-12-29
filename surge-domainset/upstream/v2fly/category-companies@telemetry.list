@@ -1,19 +1,17 @@
 # name: upstream/v2fly/category-companies@telemetry
 # origin: v2fly:data/category-companies@telemetry
 # license: MIT
-# rules: 63
+# rules: 61
 analytics.mobile.yandex.net
 copilot-telemetry-service.githubusercontent.com
 copilot-telemetry.githubusercontent.com
 crashlyticsreports-pa.googleapis.com
-dc.applicationinsights.azure.com
 dc.services.visualstudio.com
 firebase-settings.crashlytics.com
 firebaselogging-pa.googleapis.com
 firebaselogging.googleapis.com
 incoming-telemetry.thunderbird.net
 incoming.telemetry.mozilla.org
-live.applicationinsights.azure.com
 log.strm.yandex.ru
 mc.yandex.com
 mc.yandex.net
@@ -37,6 +35,7 @@ stats.vk-portal.net
 update.crashlytics.com
 .adobestats.io
 .analytics.vpc.duolingo.com
+.applicationinsights.azure.com
 .applicationinsights.io
 .applicationinsights.net
 .appmetrica.yandex.com
@@ -51,7 +50,6 @@ update.crashlytics.com
 .collector.github.com
 .counter.yandex.ru
 .data.microsoft.com
-.in.applicationinsights.azure.com
 .log.dzen.ru
 .mc.yandex.ru
 .metrics.duolingo.com

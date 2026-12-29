@@ -1,6 +1,6 @@
 # name: proxy/proxy
 # sources: dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
-# rules: 26947
+# rules: 26941
 1l-hit.mail.ru
 1l-hit.vkplay.ru
 1password.drift.click
@@ -49,6 +49,7 @@ adobe-dns-3.adobe.com
 adobe-dns-4.adobe.com
 adobe-dns.adobe.com
 adobeereg.com
+ads-api.twitter.com
 ads-gate.wildberries.ru
 ads-img.mozilla.org
 ads-integration.rustore.ru
@@ -375,7 +376,6 @@ dartsearch-cn.net
 databank.worldbank.org
 database.asahi.com
 datarouter.apps.netherrealm.com
-dc.applicationinsights.azure.com
 dc.services.visualstudio.com
 dc1-cert.ksn.kaspersky-labs.com
 dc1-file.ksn.kaspersky-labs.com
@@ -394,6 +394,7 @@ deutschewelle.h-cdn.com
 developer.microsoft.com
 developers.facebook.com
 devforum-uploads.s3.dualstack.us-east-2.amazonaws.com
+device-config.pcms.apple.com
 devimages-cdn.apple.com
 devstreaming-cdn.apple.com
 dfp6rglgjqszk.cloudfront.net
@@ -693,7 +694,6 @@ linear-abematv.akamaized.net
 link.theplatform.com
 linkedin.sc.omtrdc.net
 live-patreon-marketing.pantheonsite.io
-live.applicationinsights.azure.com
 lm.licenses.adobe.com
 lmlicenses.wip4.adobe.com
 location.microsoft.com
@@ -893,26 +893,6 @@ prod.databe.floonet.goog
 prodforza.blob.core.windows.net
 production-copilot-host-westus.webpubsub.azure.com
 production-openaicom-storage.azureedge.net
-productionresultssa0.blob.core.windows.net
-productionresultssa1.blob.core.windows.net
-productionresultssa10.blob.core.windows.net
-productionresultssa11.blob.core.windows.net
-productionresultssa12.blob.core.windows.net
-productionresultssa13.blob.core.windows.net
-productionresultssa14.blob.core.windows.net
-productionresultssa15.blob.core.windows.net
-productionresultssa16.blob.core.windows.net
-productionresultssa17.blob.core.windows.net
-productionresultssa18.blob.core.windows.net
-productionresultssa19.blob.core.windows.net
-productionresultssa2.blob.core.windows.net
-productionresultssa3.blob.core.windows.net
-productionresultssa4.blob.core.windows.net
-productionresultssa5.blob.core.windows.net
-productionresultssa6.blob.core.windows.net
-productionresultssa7.blob.core.windows.net
-productionresultssa8.blob.core.windows.net
-productionresultssa9.blob.core.windows.net
 prodvizhenie-adv.ozon.ru
 psg-int-centralus.cloudapp.net
 psg-int-eastus.cloudapp.net
@@ -1146,6 +1126,8 @@ stats.dev.telega.info
 stats.rustore.ru
 stats.telega.info
 stats.vk-portal.net
+stats.wordpress.com
+stats.wp.com
 status.alibabacloud.com
 stdtime.gov.hk
 steambroadcast.akamaized.net
@@ -2357,9 +2339,12 @@ zftksc.launches.appsflyersdk.com
 +.adporn.cc
 +.adpornu.xyz
 +.ads-api.duolingo.com
++.ads-api.tiktok.com
 +.ads-pixiv.net
++.ads-sg.tiktok.com
 +.ads-twitter.com
 +.ads.sber.ru
++.ads.tiktok.com
 +.ads.viqeo.tv
 +.ads.yahoo.com
 +.ads.yandex
@@ -2846,6 +2831,7 @@ zftksc.launches.appsflyersdk.com
 +.alienware.se
 +.alienware.us
 +.alive-project.com
++.alive.bar
 +.aliveipc.com
 +.aliveitsm.com
 +.aliveprofiler.com
@@ -3179,6 +3165,7 @@ zftksc.launches.appsflyersdk.com
 +.analtime.org
 +.analvids.com
 +.analytics-alv.google.com
++.analytics-sg.tiktok.com
 +.analytics.cloud.unity3d.com
 +.analytics.facebook.com
 +.analytics.tiktok.com
@@ -3705,6 +3692,7 @@ zftksc.launches.appsflyersdk.com
 +.applezh.com
 +.applf.com
 +.applfe.com
++.applicationinsights.azure.com
 +.applicationinsights.io
 +.applicationinsights.net
 +.applle.com
@@ -11431,6 +11419,7 @@ zftksc.launches.appsflyersdk.com
 +.google-syndication.com
 +.google.ad
 +.google.ae
++.google.ai
 +.google.al
 +.google.am
 +.google.as
@@ -13372,7 +13361,6 @@ zftksc.launches.appsflyersdk.com
 +.imzog.com
 +.in
 +.in-bank.ru
-+.in.applicationinsights.azure.com
 +.inaporn.com
 +.inasian.club
 +.inbox.ru
@@ -13530,6 +13518,7 @@ zftksc.launches.appsflyersdk.com
 +.instituteofwar.org
 +.instructables.com
 +.insuyo.xyz
++.int-azure-api.net
 +.intagram.com
 +.intagrm.com
 +.intc.com
@@ -17235,6 +17224,7 @@ zftksc.launches.appsflyersdk.com
 +.namethatporn.com
 +.namethatpornad.com
 +.nan-net.com
++.nano.org
 +.nantobank.co.jp
 +.naoconto.com
 +.napiszex.com
@@ -20435,6 +20425,7 @@ zftksc.launches.appsflyersdk.com
 +.registry.gitlab.com
 +.registry.google
 +.registry.k8s.io
++.regprivate.ru
 +.reimu.net
 +.reiporno.com
 +.relap.mail.ru
@@ -22245,6 +22236,7 @@ zftksc.launches.appsflyersdk.com
 +.starott.com
 +.starp2p.com
 +.starplus.com
++.starrails.com
 +.starship-ent.com
 +.starsze.icu
 +.start.com
@@ -23939,6 +23931,7 @@ zftksc.launches.appsflyersdk.com
 +.usvimosquito.com
 +.usvimosquitoproject.com
 +.utdstc.com
++.utopia.cool
 +.uug22.com
 +.uug23.com
 +.uug25.com
@@ -25334,6 +25327,7 @@ zftksc.launches.appsflyersdk.com
 +.wimpmusic.com
 +.windows
 +.windows-int.net
++.windows-ppe.net
 +.windows.com
 +.windows.net
 +.windows.nl

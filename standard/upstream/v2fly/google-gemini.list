@@ -2,7 +2,7 @@
 # layer: upstream
 # origin: v2fly:data/google-gemini
 # license: MIT
-# rules: 63
+# rules: 64
 DOMAIN,aicode.clients.google.com
 DOMAIN,aicode.clients6.google.com
 DOMAIN,aicode.googleapis.com
@@ -53,6 +53,7 @@ DOMAIN-SUFFIX,gemini.google.com
 DOMAIN-SUFFIX,gemini.gstatic.com
 DOMAIN-SUFFIX,gemma.ai
 DOMAIN-SUFFIX,generativeai.google
+DOMAIN-SUFFIX,google.ai
 DOMAIN-SUFFIX,jules.google
 DOMAIN-SUFFIX,jules.google.com
 DOMAIN-SUFFIX,labs.google

@@ -1,5 +1,6 @@
 DOMAIN	adblogger.vk.com	upstream/v2fly/category-social-media-!cn,upstream/v2fly/vk
 DOMAIN	adblogger.vk.ru	upstream/v2fly/category-social-media-!cn,upstream/v2fly/vk
+DOMAIN	ads-api.twitter.com	upstream/v2fly/category-social-media-!cn,upstream/v2fly/twitter
 DOMAIN	ads.vk.com	upstream/v2fly/category-social-media-!cn,upstream/v2fly/vk
 DOMAIN	ads.vk.ru	upstream/v2fly/category-social-media-!cn,upstream/v2fly/vk
 DOMAIN	adv.vk.ru	upstream/v2fly/category-social-media-!cn,upstream/v2fly/vk
@@ -51,6 +52,7 @@ DOMAIN-SUFFIX	advancediddetection.com	upstream/v2fly/category-social-media-!cn,u
 DOMAIN-SUFFIX	agkn.com	upstream/v2fly/category-voip,upstream/v2fly/talkatone
 DOMAIN-SUFFIX	airhorn.solutions	upstream/v2fly/category-communication,upstream/v2fly/discord
 DOMAIN-SUFFIX	airhornbot.com	upstream/v2fly/category-communication,upstream/v2fly/discord
+DOMAIN-SUFFIX	alive.bar	upstream/v2fly/category-social-media-!cn
 DOMAIN-SUFFIX	analytics.facebook.com	upstream/v2fly/category-social-media-!cn,upstream/v2fly/facebook
 DOMAIN-SUFFIX	analytics.vk.com	upstream/v2fly/category-social-media-!cn,upstream/v2fly/vk
 DOMAIN-SUFFIX	apiok.ru	upstream/v2fly/category-social-media-!cn,upstream/v2fly/ok
@@ -901,6 +903,7 @@ DOMAIN-SUFFIX	uimserv.net	upstream/v2fly/category-communication,upstream/v2fly/m
 DOMAIN-SUFFIX	userapi.com	upstream/v2fly/category-social-media-!cn,upstream/v2fly/vk
 DOMAIN-SUFFIX	userapi.ru	upstream/v2fly/category-social-media-!cn,upstream/v2fly/vk
 DOMAIN-SUFFIX	usercontent.dev	upstream/dler/telegram,upstream/v2fly/category-communication,upstream/v2fly/telegram
+DOMAIN-SUFFIX	utopia.cool	upstream/v2fly/category-social-media-!cn
 DOMAIN-SUFFIX	v2ex.co	upstream/v2fly/category-forums,upstream/v2fly/v2ex
 DOMAIN-SUFFIX	v2ex.com	upstream/v2fly/category-forums,upstream/v2fly/v2ex
 DOMAIN-SUFFIX	v2ex.pro	upstream/v2fly/category-forums,upstream/v2fly/v2ex

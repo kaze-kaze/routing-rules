@@ -566,6 +566,7 @@ DOMAIN-SUFFIX	tencentcloud.com	upstream/v2fly/tencent
 DOMAIN-SUFFIX	tencentcloudapi.com	upstream/v2fly/tencent
 DOMAIN-SUFFIX	tencentcloudclub.com	upstream/v2fly/tencent
 DOMAIN-SUFFIX	tencentcloudcr.com	upstream/v2fly/tencent
+DOMAIN-SUFFIX	tencentcloudmaas.com	upstream/v2fly/tencent
 DOMAIN-SUFFIX	tencentcloudmarket.com	upstream/v2fly/tencent
 DOMAIN-SUFFIX	tencentcloudns.com	upstream/v2fly/tencent
 DOMAIN-SUFFIX	tencentcloudsec.com	upstream/v2fly/tencent
@@ -585,6 +586,7 @@ DOMAIN-SUFFIX	tencentelasticsearch.com	upstream/v2fly/tencent
 DOMAIN-SUFFIX	tencentgames.com	upstream/v2fly/tencent
 DOMAIN-SUFFIX	tencentid.com	upstream/v2fly/tencent
 DOMAIN-SUFFIX	tencentidentity.com	upstream/v2fly/tencent
+DOMAIN-SUFFIX	tencentmaas.com	upstream/v2fly/tencent
 DOMAIN-SUFFIX	tencentmiying.com	upstream/v2fly/tencent
 DOMAIN-SUFFIX	tencentmusic.com	upstream/v2fly/tencent
 DOMAIN-SUFFIX	tencentproxy.com	upstream/v2fly/tencent

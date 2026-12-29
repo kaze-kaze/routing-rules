@@ -2,7 +2,7 @@
 # layer: upstream
 # origin: sukka:List/domainset/speedtest.conf
 # license: AGPL-3.0
-# rules: 3621
+# rules: 3622
 DOMAIN,1010.hkspeedtest.com
 DOMAIN,172673828273027382738738.de
 DOMAIN,2bnetwork.brsserver.com.br
@@ -783,6 +783,7 @@ DOMAIN,sp1.vaskywire.net
 DOMAIN,sp1.vilanetce.com.br
 DOMAIN,sp1.virtualnet.log.br
 DOMAIN,sp1.vlink.net.br
+DOMAIN,sp1.vmofiber.com
 DOMAIN,sp1.voyageurinternet.ca
 DOMAIN,sp1.wiprabroadband.in
 DOMAIN,sp1.worldfibernet.com

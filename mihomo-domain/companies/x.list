@@ -1,6 +1,7 @@
 # name: companies/x
 # sources: v2fly (MIT)
-# rules: 30
+# rules: 31
+ads-api.twitter.com
 o30969.ingest.us.sentry.io
 +.ads-twitter.com
 +.cms-twdigitalassets.com

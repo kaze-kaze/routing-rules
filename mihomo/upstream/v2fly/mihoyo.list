@@ -1,7 +1,7 @@
 # name: upstream/v2fly/mihoyo
 # origin: v2fly:data/mihoyo
 # license: MIT
-# rules: 26
+# rules: 27
 DOMAIN-SUFFIX,benghuai.com
 DOMAIN-SUFFIX,bh3.com
 DOMAIN-SUFFIX,bhsr.com
@@ -24,6 +24,7 @@ DOMAIN-SUFFIX,mihoyogift.com
 DOMAIN-SUFFIX,mihoyomall.com
 DOMAIN-SUFFIX,miyoushe.com
 DOMAIN-SUFFIX,n0vadesktop.com
+DOMAIN-SUFFIX,starrails.com
 DOMAIN-SUFFIX,themisweeps.com
 DOMAIN-SUFFIX,yuanshen.com
 DOMAIN-SUFFIX,zenlesszonezero.com

@@ -1,5 +1,7 @@
 # name: upstream/v2fly/category-telemetry@!cn
 # origin: v2fly:data/category-telemetry@!cn
 # license: MIT
-# rules: 1
+# rules: 3
++.analytics-sg.tiktok.com
++.analytics.tiktok.com
 +.htrace.wetvinfo.com

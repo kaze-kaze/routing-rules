@@ -788,6 +788,7 @@ DOMAIN-SUFFIX	starcraft.com	upstream/v2fly/activision-blizzard,upstream/v2fly/bl
 DOMAIN-SUFFIX	starcraft2.com	upstream/v2fly/activision-blizzard,upstream/v2fly/blizzard,upstream/v2fly/category-games-!cn
 DOMAIN-SUFFIX	starfox.com	upstream/v2fly/category-games-!cn,upstream/v2fly/nintendo
 DOMAIN-SUFFIX	stargazer-games.com	upstream/v2fly/category-games-!cn,upstream/v2fly/yostar
+DOMAIN-SUFFIX	starrails.com	upstream/v2fly/category-games-!cn,upstream/v2fly/hoyoverse
 DOMAIN-SUFFIX	starwarsbattlefront.com	upstream/v2fly/category-games-!cn,upstream/v2fly/ea
 DOMAIN-SUFFIX	starwarsbattlefront2.com	upstream/v2fly/category-games-!cn,upstream/v2fly/ea
 DOMAIN-SUFFIX	starwarsfallenorder.com	upstream/v2fly/category-games-!cn,upstream/v2fly/ea

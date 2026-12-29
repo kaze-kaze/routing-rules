@@ -2,7 +2,7 @@
 # layer: upstream
 # origin: v2fly:data/category-cryptocurrency
 # license: MIT
-# rules: 248
+# rules: 249
 DOMAIN,bybit-exchange.github.io
 DOMAIN,bybit.ada.support
 DOMAIN,d3r7nsslvs6aaf.cloudfront.net
@@ -181,6 +181,7 @@ DOMAIN-SUFFIX,mexc.co
 DOMAIN-SUFFIX,mexc.com
 DOMAIN-SUFFIX,mexcsensors.com
 DOMAIN-SUFFIX,mytokenapi.com
+DOMAIN-SUFFIX,nano.org
 DOMAIN-SUFFIX,nexo.com
 DOMAIN-SUFFIX,nexo.io
 DOMAIN-SUFFIX,nftstatic.com

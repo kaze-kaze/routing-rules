@@ -1,0 +1,5 @@
+# name: misc/mediascope-ru
+# sources: v2fly (MIT)
+# rules: 2
++.mediascope.net
++.tns-counter.ru

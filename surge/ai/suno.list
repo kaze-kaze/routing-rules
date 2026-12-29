@@ -1,0 +1,5 @@
+# name: ai/suno
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,suno.ai
+DOMAIN-SUFFIX,suno.com

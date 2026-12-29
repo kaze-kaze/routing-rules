@@ -1,7 +1,8 @@
 # name: companies/x
 # layer: merged
 # sources: v2fly (MIT)
-# rules: 30
+# rules: 31
+DOMAIN,ads-api.twitter.com
 DOMAIN,o30969.ingest.us.sentry.io
 DOMAIN-SUFFIX,ads-twitter.com
 DOMAIN-SUFFIX,cms-twdigitalassets.com

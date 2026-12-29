@@ -1,7 +1,8 @@
 # name: companies/regru
 # layer: merged
 # sources: v2fly (MIT)
-# rules: 3
+# rules: 4
 DOMAIN-SUFFIX,reg.cloud
 DOMAIN-SUFFIX,reg.com
 DOMAIN-SUFFIX,reg.ru
+DOMAIN-SUFFIX,regprivate.ru

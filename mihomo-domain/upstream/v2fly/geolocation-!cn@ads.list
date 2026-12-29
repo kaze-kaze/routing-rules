@@ -1,7 +1,7 @@
 # name: upstream/v2fly/geolocation-!cn@ads
 # origin: v2fly:data/geolocation-!cn@ads
 # license: MIT
-# rules: 301
+# rules: 304
 1l-hit.mail.ru
 1l-hit.vkplay.ru
 ad-channel.diwodiwo.xyz
@@ -12,6 +12,7 @@ adblogger.vk.com
 adblogger.vk.ru
 adeventtracker.spotify.com
 adfstat.yandex.ru
+ads-api.twitter.com
 ads-gate.wildberries.ru
 ads-img.mozilla.org
 ads-integration.rustore.ru
@@ -147,9 +148,12 @@ xray.mail.ru
 +.admob-cn.com
 +.admob.com
 +.ads-api.duolingo.com
++.ads-api.tiktok.com
 +.ads-pixiv.net
++.ads-sg.tiktok.com
 +.ads-twitter.com
 +.ads.sber.ru
++.ads.tiktok.com
 +.ads.viqeo.tv
 +.ads.yahoo.com
 +.ads.yandex
@@ -178,7 +182,6 @@ xray.mail.ru
 +.analytics-alv.google.com
 +.analytics.cloud.unity3d.com
 +.analytics.facebook.com
-+.analytics.tiktok.com
 +.analytics.vk.com
 +.analytics.vpc.duolingo.com
 +.api-adservices.apple.com

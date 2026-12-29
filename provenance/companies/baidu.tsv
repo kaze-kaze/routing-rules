@@ -3,6 +3,7 @@ DOMAIN-SUFFIX	adscdn.baidu.com	upstream/v2fly/baidu
 DOMAIN-SUFFIX	adx.xiaodutv.com	upstream/v2fly/baidu
 DOMAIN-SUFFIX	afd.baidu.com	upstream/v2fly/baidu
 DOMAIN-SUFFIX	afdconf.baidu.com	upstream/v2fly/baidu
+DOMAIN-SUFFIX	aipage.cn	upstream/v2fly/baidu
 DOMAIN-SUFFIX	aipage.com	upstream/v2fly/baidu
 DOMAIN-SUFFIX	antpcdn.com	upstream/v2fly/baidu
 DOMAIN-SUFFIX	apollo.auto	upstream/v2fly/baidu
@@ -19,6 +20,7 @@ DOMAIN-SUFFIX	baidubcr.com	upstream/v2fly/baidu
 DOMAIN-SUFFIX	baiducontent.com	upstream/v2fly/baidu
 DOMAIN-SUFFIX	baidupcs.com	upstream/v2fly/baidu
 DOMAIN-SUFFIX	baidustatic.com	upstream/v2fly/baidu
+DOMAIN-SUFFIX	baiduyijian.com	upstream/v2fly/baidu
 DOMAIN-SUFFIX	baiduyuncdn.cn	upstream/v2fly/baidu
 DOMAIN-SUFFIX	baiduyuncdn.com	upstream/v2fly/baidu
 DOMAIN-SUFFIX	baiduyuncdn.net	upstream/v2fly/baidu
@@ -29,6 +31,7 @@ DOMAIN-SUFFIX	bce-cdn.cn	upstream/v2fly/baidu
 DOMAIN-SUFFIX	bce-cdn.com	upstream/v2fly/baidu
 DOMAIN-SUFFIX	bce-cdn.net	upstream/v2fly/baidu
 DOMAIN-SUFFIX	bcebos.com	upstream/v2fly/baidu
+DOMAIN-SUFFIX	bcehost.com	upstream/v2fly/baidu
 DOMAIN-SUFFIX	bcelive.com	upstream/v2fly/baidu
 DOMAIN-SUFFIX	bdcloudapi.com	upstream/v2fly/baidu
 DOMAIN-SUFFIX	bdimg.com	upstream/v2fly/baidu
@@ -50,6 +53,7 @@ DOMAIN-SUFFIX	cpro.baidu.com	upstream/v2fly/baidu
 DOMAIN-SUFFIX	cpro.baidustatic.com	upstream/v2fly/baidu
 DOMAIN-SUFFIX	cpu.baidu.com	upstream/v2fly/baidu
 DOMAIN-SUFFIX	cstm.baidu.com	upstream/v2fly/baidu
+DOMAIN-SUFFIX	cysuo.com	upstream/v2fly/baidu
 DOMAIN-SUFFIX	dlnel.com	upstream/v2fly/baidu
 DOMAIN-SUFFIX	dlnel.org	upstream/v2fly/baidu
 DOMAIN-SUFFIX	drmcmm.baidu.com	upstream/v2fly/baidu

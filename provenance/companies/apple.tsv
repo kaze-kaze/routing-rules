@@ -76,6 +76,7 @@ DOMAIN	cstat.apple.com	upstream/v2fly/apple
 DOMAIN	cstat.cdn-apple.com	upstream/v2fly/apple
 DOMAIN	dd-cdn.origin-apple.com.akadns.net	upstream/v2fly/apple
 DOMAIN	dejavu.apple.com	upstream/v2fly/apple
+DOMAIN	device-config.pcms.apple.com	upstream/v2fly/apple
 DOMAIN	devimages-cdn.apple.com	upstream/v2fly/apple
 DOMAIN	devstreaming-cdn.apple.com	upstream/v2fly/apple
 DOMAIN	discussionschinese.apple.com	upstream/v2fly/apple

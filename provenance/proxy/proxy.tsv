@@ -46,6 +46,7 @@ DOMAIN	adobe-dns-3.adobe.com	upstream/v2fly/geolocation-!cn
 DOMAIN	adobe-dns-4.adobe.com	upstream/v2fly/geolocation-!cn
 DOMAIN	adobe-dns.adobe.com	upstream/v2fly/geolocation-!cn
 DOMAIN	adobeereg.com	upstream/v2fly/geolocation-!cn
+DOMAIN	ads-api.twitter.com	upstream/v2fly/geolocation-!cn
 DOMAIN	ads-gate.wildberries.ru	upstream/v2fly/geolocation-!cn
 DOMAIN	ads-img.mozilla.org	upstream/v2fly/geolocation-!cn
 DOMAIN	ads-integration.rustore.ru	upstream/v2fly/geolocation-!cn
@@ -372,7 +373,6 @@ DOMAIN	dartsearch-cn.net	upstream/v2fly/geolocation-!cn
 DOMAIN	databank.worldbank.org	upstream/v2fly/geolocation-!cn
 DOMAIN	database.asahi.com	upstream/v2fly/geolocation-!cn
 DOMAIN	datarouter.apps.netherrealm.com	upstream/v2fly/geolocation-!cn
-DOMAIN	dc.applicationinsights.azure.com	upstream/v2fly/geolocation-!cn
 DOMAIN	dc.services.visualstudio.com	upstream/v2fly/geolocation-!cn
 DOMAIN	dc1-cert.ksn.kaspersky-labs.com	upstream/v2fly/geolocation-!cn
 DOMAIN	dc1-file.ksn.kaspersky-labs.com	upstream/v2fly/geolocation-!cn
@@ -391,6 +391,7 @@ DOMAIN	deutschewelle.h-cdn.com	upstream/v2fly/geolocation-!cn
 DOMAIN	developer.microsoft.com	upstream/v2fly/geolocation-!cn
 DOMAIN	developers.facebook.com	upstream/v2fly/geolocation-!cn
 DOMAIN	devforum-uploads.s3.dualstack.us-east-2.amazonaws.com	upstream/v2fly/geolocation-!cn
+DOMAIN	device-config.pcms.apple.com	upstream/v2fly/geolocation-!cn
 DOMAIN	devimages-cdn.apple.com	upstream/v2fly/geolocation-!cn
 DOMAIN	devstreaming-cdn.apple.com	upstream/v2fly/geolocation-!cn
 DOMAIN	dfp6rglgjqszk.cloudfront.net	upstream/v2fly/geolocation-!cn
@@ -690,7 +691,6 @@ DOMAIN	linear-abematv.akamaized.net	upstream/v2fly/geolocation-!cn
 DOMAIN	link.theplatform.com	upstream/v2fly/geolocation-!cn
 DOMAIN	linkedin.sc.omtrdc.net	upstream/v2fly/geolocation-!cn
 DOMAIN	live-patreon-marketing.pantheonsite.io	upstream/v2fly/geolocation-!cn
-DOMAIN	live.applicationinsights.azure.com	upstream/v2fly/geolocation-!cn
 DOMAIN	lm.licenses.adobe.com	upstream/v2fly/geolocation-!cn
 DOMAIN	lmlicenses.wip4.adobe.com	upstream/v2fly/geolocation-!cn
 DOMAIN	location.microsoft.com	upstream/v2fly/geolocation-!cn
@@ -890,26 +890,6 @@ DOMAIN	prod.databe.floonet.goog	upstream/v2fly/geolocation-!cn
 DOMAIN	prodforza.blob.core.windows.net	upstream/v2fly/geolocation-!cn
 DOMAIN	production-copilot-host-westus.webpubsub.azure.com	upstream/v2fly/geolocation-!cn
 DOMAIN	production-openaicom-storage.azureedge.net	upstream/v2fly/geolocation-!cn
-DOMAIN	productionresultssa0.blob.core.windows.net	upstream/v2fly/geolocation-!cn
-DOMAIN	productionresultssa1.blob.core.windows.net	upstream/v2fly/geolocation-!cn
-DOMAIN	productionresultssa10.blob.core.windows.net	upstream/v2fly/geolocation-!cn
-DOMAIN	productionresultssa11.blob.core.windows.net	upstream/v2fly/geolocation-!cn
-DOMAIN	productionresultssa12.blob.core.windows.net	upstream/v2fly/geolocation-!cn
-DOMAIN	productionresultssa13.blob.core.windows.net	upstream/v2fly/geolocation-!cn
-DOMAIN	productionresultssa14.blob.core.windows.net	upstream/v2fly/geolocation-!cn
-DOMAIN	productionresultssa15.blob.core.windows.net	upstream/v2fly/geolocation-!cn
-DOMAIN	productionresultssa16.blob.core.windows.net	upstream/v2fly/geolocation-!cn
-DOMAIN	productionresultssa17.blob.core.windows.net	upstream/v2fly/geolocation-!cn
-DOMAIN	productionresultssa18.blob.core.windows.net	upstream/v2fly/geolocation-!cn
-DOMAIN	productionresultssa19.blob.core.windows.net	upstream/v2fly/geolocation-!cn
-DOMAIN	productionresultssa2.blob.core.windows.net	upstream/v2fly/geolocation-!cn
-DOMAIN	productionresultssa3.blob.core.windows.net	upstream/v2fly/geolocation-!cn
-DOMAIN	productionresultssa4.blob.core.windows.net	upstream/v2fly/geolocation-!cn
-DOMAIN	productionresultssa5.blob.core.windows.net	upstream/v2fly/geolocation-!cn
-DOMAIN	productionresultssa6.blob.core.windows.net	upstream/v2fly/geolocation-!cn
-DOMAIN	productionresultssa7.blob.core.windows.net	upstream/v2fly/geolocation-!cn
-DOMAIN	productionresultssa8.blob.core.windows.net	upstream/v2fly/geolocation-!cn
-DOMAIN	productionresultssa9.blob.core.windows.net	upstream/v2fly/geolocation-!cn
 DOMAIN	prodvizhenie-adv.ozon.ru	upstream/v2fly/geolocation-!cn
 DOMAIN	psg-int-centralus.cloudapp.net	upstream/v2fly/geolocation-!cn
 DOMAIN	psg-int-eastus.cloudapp.net	upstream/v2fly/geolocation-!cn
@@ -1143,6 +1123,8 @@ DOMAIN	stats.dev.telega.info	upstream/v2fly/geolocation-!cn
 DOMAIN	stats.rustore.ru	upstream/v2fly/geolocation-!cn
 DOMAIN	stats.telega.info	upstream/v2fly/geolocation-!cn
 DOMAIN	stats.vk-portal.net	upstream/v2fly/geolocation-!cn
+DOMAIN	stats.wordpress.com	upstream/v2fly/geolocation-!cn
+DOMAIN	stats.wp.com	upstream/v2fly/geolocation-!cn
 DOMAIN	status.alibabacloud.com	upstream/v2fly/geolocation-!cn
 DOMAIN	stdtime.gov.hk	upstream/v2fly/geolocation-!cn
 DOMAIN	steambroadcast.akamaized.net	upstream/v2fly/geolocation-!cn
@@ -2354,9 +2336,12 @@ DOMAIN-SUFFIX	adorevids.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	adporn.cc	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	adpornu.xyz	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	ads-api.duolingo.com	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	ads-api.tiktok.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	ads-pixiv.net	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	ads-sg.tiktok.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	ads-twitter.com	upstream/dler/proxy,upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	ads.sber.ru	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	ads.tiktok.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	ads.viqeo.tv	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	ads.yahoo.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	ads.yandex	upstream/v2fly/geolocation-!cn
@@ -2843,6 +2828,7 @@ DOMAIN-SUFFIX	alienware.ro	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	alienware.se	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	alienware.us	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	alive-project.com	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	alive.bar	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	aliveipc.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	aliveitsm.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	aliveprofiler.com	upstream/v2fly/geolocation-!cn
@@ -3176,6 +3162,7 @@ DOMAIN-SUFFIX	analscreen.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	analtime.org	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	analvids.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	analytics-alv.google.com	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	analytics-sg.tiktok.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	analytics.cloud.unity3d.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	analytics.facebook.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	analytics.tiktok.com	upstream/v2fly/geolocation-!cn
@@ -3702,6 +3689,7 @@ DOMAIN-SUFFIX	applexpo.net	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	applezh.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	applf.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	applfe.com	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	applicationinsights.azure.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	applicationinsights.io	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	applicationinsights.net	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	applle.com	upstream/v2fly/geolocation-!cn
@@ -11428,6 +11416,7 @@ DOMAIN-SUFFIX	google-analytics.com	upstream/dler/proxy,upstream/v2fly/geolocatio
 DOMAIN-SUFFIX	google-syndication.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	google.ad	upstream/dler/proxy,upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	google.ae	upstream/dler/proxy,upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	google.ai	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	google.al	upstream/dler/proxy,upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	google.am	upstream/dler/proxy,upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	google.as	upstream/dler/proxy,upstream/v2fly/geolocation-!cn
@@ -13369,7 +13358,6 @@ DOMAIN-SUFFIX	imtoken.fans	upstream/dler/proxy
 DOMAIN-SUFFIX	imzog.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	in	upstream/sukka/non_ip/global
 DOMAIN-SUFFIX	in-bank.ru	upstream/v2fly/geolocation-!cn
-DOMAIN-SUFFIX	in.applicationinsights.azure.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	inaporn.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	inasian.club	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	inbox.ru	upstream/v2fly/geolocation-!cn
@@ -13527,6 +13515,7 @@ DOMAIN-SUFFIX	instgram.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	instituteofwar.org	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	instructables.com	upstream/dler/proxy
 DOMAIN-SUFFIX	insuyo.xyz	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	int-azure-api.net	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	intagram.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	intagrm.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	intc.com	upstream/v2fly/geolocation-!cn
@@ -17232,6 +17221,7 @@ DOMAIN-SUFFIX	namemybeats.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	namethatporn.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	namethatpornad.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	nan-net.com	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	nano.org	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	nantobank.co.jp	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	naoconto.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	napiszex.com	upstream/v2fly/geolocation-!cn
@@ -20432,6 +20422,7 @@ DOMAIN-SUFFIX	registeridm.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	registry.gitlab.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	registry.google	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	registry.k8s.io	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	regprivate.ru	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	reimu.net	upstream/sukka/non_ip/global
 DOMAIN-SUFFIX	reiporno.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	relap.mail.ru	upstream/v2fly/geolocation-!cn
@@ -22242,6 +22233,7 @@ DOMAIN-SUFFIX	starlink.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	starott.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	starp2p.com	upstream/dler/proxy,upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	starplus.com	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	starrails.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	starship-ent.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	starsze.icu	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	start.com	upstream/v2fly/geolocation-!cn
@@ -23936,6 +23928,7 @@ DOMAIN-SUFFIX	ustream.tv	upstream/dler/proxy
 DOMAIN-SUFFIX	usvimosquito.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	usvimosquitoproject.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	utdstc.com	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	utopia.cool	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	uug22.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	uug23.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	uug25.com	upstream/v2fly/geolocation-!cn
@@ -25331,6 +25324,7 @@ DOMAIN-SUFFIX	willyporn.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	wimpmusic.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	windows	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	windows-int.net	upstream/v2fly/geolocation-!cn
+DOMAIN-SUFFIX	windows-ppe.net	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	windows.com	upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	windows.net	upstream/sukka/non_ip/global,upstream/v2fly/geolocation-!cn
 DOMAIN-SUFFIX	windows.nl	upstream/v2fly/geolocation-!cn
@@ -27109,6 +27103,7 @@ DOMAIN-REGEX	^epicgames-download\d-\d+\.file\.myqcloud\.com$	upstream/v2fly/geol
 DOMAIN-REGEX	^epicgames-download\d\.akamaized\.net$	upstream/v2fly/geolocation-!cn
 DOMAIN-REGEX	^ewcdn[0-9]+\.nowe\.com$	upstream/v2fly/geolocation-!cn
 DOMAIN-REGEX	^hses[1-7]?\.akamaized\.net$	upstream/v2fly/geolocation-!cn
+DOMAIN-REGEX	^productionresultssa\d+\.blob\.core\.windows\.net$	upstream/v2fly/geolocation-!cn
 DOMAIN-REGEX	^r+[0-9]+(---|\.)sn-(2x3|ni5|j5o)\w{5}\.googlevideo\.com$	upstream/v2fly/geolocation-!cn
 DOMAIN-REGEX	^r+[0-9]+(---|\.)sn-(2x3|ni5|j5o)\w{5}\.xn--ngstr-lra8j\.com$	upstream/v2fly/geolocation-!cn
 IP-CIDR	1.201.0.0/24,no-resolve	upstream/dler/proxy

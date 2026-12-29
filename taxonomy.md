@@ -9,7 +9,7 @@
 | proxy | 国外常用 | 0 | 0 | 0 | 0 | proxy/proxy、proxy/tld-!cn |
 | direct | 直连与局域网 | 0 | 0 | 0 | 0 | direct/direct、direct/lan |
 | geoip | IP 网段 | 7 | 7 | 0 | 0 | geoip/cn |
-| ai | AI 服务 | 30 | 5 | 25 | 0 | ai/ai、ai/ai-cn |
+| ai | AI 服务 | 31 | 5 | 26 | 0 | ai/ai、ai/ai-cn |
 | streaming | 流媒体与影音 | 159 | 44 | 109 | 6 | streaming/streaming、streaming/streaming-cn、streaming/streaming-eu、streaming/streaming-hk、streaming/streaming-jp、streaming/streaming-kr、streaming/streaming-tw、streaming/streaming-us |
 | social | 社交与通讯 | 85 | 18 | 67 | 0 | social/social、social/social-cn |
 | games | 游戏 | 89 | 20 | 64 | 5 | games/game-download、games/games、games/games-cn |
@@ -22,7 +22,7 @@
 | scholar | 学术与教育 | 68 | 18 | 48 | 2 | scholar/scholar、scholar/scholar-cn |
 | network | 网络基础设施 | 193 | 33 | 153 | 7 | network/captcha、network/cdn、network/cdn-cn、network/doh、network/download、network/netdisk、network/netdisk-cn、network/ntp、network/pt、network/speedtest、network/vpn |
 | adult | 成人内容 | 82 | 0 | 82 | 0 | adult/adult |
-| misc | 还没归类 | 0 | 0 | 0 | 0 | — |
+| misc | 还没归类 | 3 | 1 | 0 | 2 | — |
 
 ## 每个全集由什么组成
 
@@ -38,7 +38,7 @@
 
 ### ai/ai
 
-规则 1495 条；来源：custom（AGPL-3.0）、dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）、viewer12（GPL-2.0）
+规则 1496 条；来源：custom（AGPL-3.0）、dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）、viewer12（GPL-2.0）
 
 - upstream/dler/ai-suite
 - upstream/sukka/ip/ai
@@ -48,18 +48,18 @@
 - upstream/viewer12/overseasai
 - upstream/viewer12/overseasai_custom
 - upstream/viewer12/overseasai_resolve
-- 本大类全部国外服务，共 25 个
+- 本大类全部国外服务，共 26 个
 
 ### ai/ai-cn
 
-规则 140 条；来源：v2fly（MIT）
+规则 147 条；来源：v2fly（MIT）
 
 - upstream/v2fly/category-ai-cn
 - 本大类全部国内服务，共 5 个
 
 ### cn/apple-cn
 
-规则 474 条；来源：chinalist（WTFPL）、sukka（AGPL-3.0）、v2fly（MIT）
+规则 475 条；来源：chinalist（WTFPL）、sukka（AGPL-3.0）、v2fly（MIT）
 
 - upstream/chinalist/apple.china
 - upstream/sukka/domainset/apple_cdn
@@ -69,7 +69,7 @@
 
 ### cn/cn
 
-规则 111053 条；来源：chinalist（WTFPL）、dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
+规则 111079 条；来源：chinalist（WTFPL）、dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
 
 - upstream/chinalist/accelerated-domains.china
 - upstream/dler/domestic
@@ -79,7 +79,7 @@
 
 ### cn/domestic
 
-规则 8975 条；来源：custom（AGPL-3.0）、dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
+规则 9006 条；来源：custom（AGPL-3.0）、dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
 
 - upstream/dler/domestic
 - upstream/sukka/ip/domestic
@@ -101,13 +101,13 @@
 
 ### companies/cn-expat
 
-规则 387 条；来源：v2fly（MIT）
+规则 393 条；来源：v2fly（MIT）
 
 - upstream/v2fly/category-cn-expat
 
 ### dev/dev
 
-规则 772 条；来源：sukka（AGPL-3.0）、v2fly（MIT）
+规则 756 条；来源：sukka（AGPL-3.0）、v2fly（MIT）
 
 - upstream/v2fly/category-container
 - upstream/v2fly/category-dev
@@ -146,14 +146,14 @@
 
 ### finance/crypto
 
-规则 418 条；来源：dler（NONE）、v2fly（MIT）
+规则 419 条；来源：dler（NONE）、v2fly（MIT）
 
 - upstream/dler/crypto
 - upstream/v2fly/category-cryptocurrency
 
 ### finance/finance
 
-规则 1564 条；来源：dler（NONE）、v2fly（MIT）
+规则 1565 条；来源：dler（NONE）、v2fly（MIT）
 
 - upstream/v2fly/category-bank-jp
 - upstream/v2fly/category-bank-mm
@@ -171,7 +171,7 @@
 
 ### games/games
 
-规则 1023 条；来源：dler（NONE）、v2fly（MIT）
+规则 1024 条；来源：dler（NONE）、v2fly（MIT）
 
 - upstream/v2fly/category-enhance-gaming
 - upstream/v2fly/category-flight-simulator
@@ -189,7 +189,7 @@
 
 ### geoip/cn
 
-规则 10141 条；来源：chnroutes2（CC-BY-SA-4.0）、dler（NONE）、gaoyifan（MIT）、sukka（CC-BY-SA-2.0）
+规则 10150 条；来源：chnroutes2（CC-BY-SA-4.0）、dler（NONE）、gaoyifan（MIT）、sukka（CC-BY-SA-2.0）
 
 - upstream/chnroutes2/chnroutes
 - upstream/dler/domestic-ips
@@ -273,7 +273,7 @@
 
 ### network/speedtest
 
-规则 3924 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
+规则 3925 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
 
 - upstream/dler/speedtest
 - upstream/sukka/domainset/speedtest
@@ -308,7 +308,7 @@
 
 ### proxy/proxy
 
-规则 27174 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
+规则 27169 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
 
 - upstream/dler/proxy
 - upstream/sukka/non_ip/global
@@ -345,7 +345,7 @@
 
 ### social/social
 
-规则 1005 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
+规则 1008 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
 
 - upstream/v2fly/category-communication
 - upstream/v2fly/category-forums
@@ -364,7 +364,7 @@
 
 ### streaming/streaming
 
-规则 2005 条；来源：custom（AGPL-3.0）、dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
+规则 2011 条；来源：custom（AGPL-3.0）、dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
 
 - news/bbc
 - news/fox
@@ -382,7 +382,7 @@
 
 ### streaming/streaming-cn
 
-规则 727 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
+规则 738 条；来源：dler（NONE）、sukka（AGPL-3.0）、v2fly（MIT）
 
 - upstream/v2fly/category-entertainment-cn
 - 本大类全部国内服务，共 44 个
@@ -607,7 +607,7 @@
 
 | 原因 | 原料份数 |
 |---|---|
-| attribute variants of v2fly lists | 479 |
+| attribute variants of v2fly lists | 485 |
 | the author's personal lists | 6 |
 | ads and telemetry: out of scope | 14 |
 | logical rules for one setup, not the list of a service | 2 |
@@ -621,9 +621,9 @@
 
 ## 还在 misc 里的
 
-共 0 个：国内 0、国外 0、未定 0
+共 3 个：国内 1、国外 0、未定 2
 
-（无）
+mediascope-ru roborock yadro
 
 ## 旧地址
 
@@ -910,6 +910,7 @@
 - news（5 个）：4pda comssone ixbt meduza overclockers-ru
 - scholar（2 个）：flibusta skyeng
 - network（7 个）：dsn-host httpdns netcraze polocloud positive-technologies servicepipe transtelecom
+- misc（2 个）：mediascope-ru yadro
 
 ## 没起作用的排除
 

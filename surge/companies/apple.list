@@ -1,6 +1,6 @@
 # name: companies/apple
 # sources: dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
-# rules: 1737
+# rules: 1738
 DOMAIN,a1.mzstatic.com
 DOMAIN,a2.mzstatic.com
 DOMAIN,a3.mzstatic.com
@@ -79,6 +79,7 @@ DOMAIN,cstat.apple.com
 DOMAIN,cstat.cdn-apple.com
 DOMAIN,dd-cdn.origin-apple.com.akadns.net
 DOMAIN,dejavu.apple.com
+DOMAIN,device-config.pcms.apple.com
 DOMAIN,devimages-cdn.apple.com
 DOMAIN,devstreaming-cdn.apple.com
 DOMAIN,discussionschinese.apple.com

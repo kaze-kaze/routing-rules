@@ -1,5 +1,7 @@
 # name: upstream/v2fly/tiktok@ads
 # origin: v2fly:data/tiktok@ads
 # license: MIT
-# rules: 1
-.analytics.tiktok.com
+# rules: 3
+.ads-api.tiktok.com
+.ads-sg.tiktok.com
+.ads.tiktok.com

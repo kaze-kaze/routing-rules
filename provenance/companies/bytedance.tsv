@@ -44,6 +44,9 @@ DOMAIN-SUFFIX	activity04.com	upstream/v2fly/bytedance
 DOMAIN-SUFFIX	activity05.com	upstream/v2fly/bytedance
 DOMAIN-SUFFIX	activitybyte.com	upstream/v2fly/bytedance
 DOMAIN-SUFFIX	ad.toutiao.com	upstream/v2fly/bytedance
+DOMAIN-SUFFIX	ads-api.tiktok.com	upstream/v2fly/bytedance
+DOMAIN-SUFFIX	ads-sg.tiktok.com	upstream/v2fly/bytedance
+DOMAIN-SUFFIX	ads.tiktok.com	upstream/v2fly/bytedance
 DOMAIN-SUFFIX	ai-guardrail.com	upstream/v2fly/bytedance
 DOMAIN-SUFFIX	ai-guardrail.com.cn	upstream/v2fly/bytedance
 DOMAIN-SUFFIX	ai-kaleidoscope.com	upstream/v2fly/bytedance
@@ -57,6 +60,7 @@ DOMAIN-SUFFIX	ali-restore.net	upstream/v2fly/bytedance
 DOMAIN-SUFFIX	amemv.cn	upstream/v2fly/bytedance
 DOMAIN-SUFFIX	amemv.com	upstream/v2fly/bytedance
 DOMAIN-SUFFIX	amemv.net	upstream/v2fly/bytedance
+DOMAIN-SUFFIX	analytics-sg.tiktok.com	upstream/v2fly/bytedance
 DOMAIN-SUFFIX	analytics.tiktok.com	upstream/v2fly/bytedance
 DOMAIN-SUFFIX	anycross.com	upstream/v2fly/bytedance
 DOMAIN-SUFFIX	api-building.fun	upstream/v2fly/bytedance
@@ -254,7 +258,9 @@ DOMAIN-SUFFIX	cache4ever.com	upstream/v2fly/bytedance
 DOMAIN-SUFFIX	cache666.com	upstream/v2fly/bytedance
 DOMAIN-SUFFIX	capcut.cn	upstream/v2fly/bytedance
 DOMAIN-SUFFIX	capcut.com	upstream/v2fly/bytedance
+DOMAIN-SUFFIX	capcutapi.com	upstream/v2fly/bytedance
 DOMAIN-SUFFIX	capcutcdn-us.com	upstream/v2fly/bytedance
+DOMAIN-SUFFIX	capcutstatic.com	upstream/v2fly/bytedance
 DOMAIN-SUFFIX	cdnbuild.com	upstream/v2fly/bytedance
 DOMAIN-SUFFIX	cdnbuild.net	upstream/v2fly/bytedance
 DOMAIN-SUFFIX	cdndns1.com	upstream/v2fly/bytedance
@@ -304,6 +310,7 @@ DOMAIN-SUFFIX	dongchedi.com	upstream/v2fly/bytedance
 DOMAIN-SUFFIX	dongchediapp.com	upstream/v2fly/bytedance
 DOMAIN-SUFFIX	doubao-dev.com	upstream/v2fly/bytedance
 DOMAIN-SUFFIX	doubao.com	upstream/v2fly/bytedance
+DOMAIN-SUFFIX	doubao.link	upstream/v2fly/bytedance
 DOMAIN-SUFFIX	doubaoapps.com	upstream/v2fly/bytedance
 DOMAIN-SUFFIX	doubaocdn.com	upstream/v2fly/bytedance
 DOMAIN-SUFFIX	doubo03.com	upstream/v2fly/bytedance

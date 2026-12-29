@@ -1,7 +1,7 @@
 # 规则库概览
 
-- 规则集：3687 份（原料 2196、合成 1442、全集 49）
-- 规则：563987 条
+- 规则集：3701 份（原料 2206、合成 1446、全集 49）
+- 规则：564297 条
 - 另有 265 个旧地址跟随新地址更新，不重复计数。对应关系见 [分类总表](taxonomy.md#旧地址)。
 - 空清单：9 份
 - 去掉了标记规则的合成版和全集：5 份（上游作者写在每个文件里的记号，只留在原料层；清单见 `rules/upstream.toml` 的 `[markers]`）
@@ -13,12 +13,12 @@
 | 来源 | 规则集 | 规则 |
 |---|---|---|
 | dler | 66 | 8989 |
-| sukka | 52 | 20227 |
-| v2fly | 2044 | 134375 |
+| sukka | 52 | 20226 |
+| v2fly | 2054 | 134594 |
 | gfwlist | 1 | 4474 |
 | chinalist | 3 | 107888 |
 | gaoyifan | 26 | 44246 |
-| chnroutes2 | 1 | 3857 |
+| chnroutes2 | 1 | 3856 |
 | viewer12 | 3 | 1397 |
 
 ## 各软件少了的规则
@@ -29,9 +29,9 @@
 
 | 软件 | 类型 | 条数 |
 |---|---|---|
-| surge | DOMAIN-REGEX | 774 |
+| surge | DOMAIN-REGEX | 783 |
 | surge-domainset | — | 0 |
-| surge-ruleset | DOMAIN-REGEX | 774 |
+| surge-ruleset | DOMAIN-REGEX | 783 |
 | mihomo | USER-AGENT | 277 |
 | mihomo | URL-REGEX | 8 |
 | mihomo | AND | 53 |
@@ -78,16 +78,16 @@
 
 | 规则集 | 规则 |
 |---|---|
-| cn/cn | 111053 |
+| cn/cn | 111079 |
 | upstream/chinalist/accelerated-domains.china | 107611 |
-| proxy/proxy | 27174 |
-| upstream/v2fly/geolocation-!cn | 26179 |
-| geoip/cn | 10141 |
-| upstream/gaoyifan/china-rir46 | 9670 |
-| cn/domestic | 8975 |
-| upstream/v2fly/category-companies | 8731 |
-| upstream/v2fly/cn | 8704 |
-| upstream/v2fly/geolocation-cn | 8673 |
+| proxy/proxy | 27169 |
+| upstream/v2fly/geolocation-!cn | 26174 |
+| geoip/cn | 10150 |
+| upstream/gaoyifan/china-rir46 | 9679 |
+| cn/domestic | 9006 |
+| upstream/v2fly/cn | 8735 |
+| upstream/v2fly/category-companies | 8718 |
+| upstream/v2fly/geolocation-cn | 8704 |
 
 ## 空清单
 

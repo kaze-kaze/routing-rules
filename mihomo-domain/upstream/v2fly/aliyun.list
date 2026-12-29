@@ -1,7 +1,7 @@
 # name: upstream/v2fly/aliyun
 # origin: v2fly:data/aliyun
 # license: MIT
-# rules: 90
+# rules: 92
 +.acjs.aliyun.com
 +.adash-emas.cn-hangzhou.aliyuncs.com
 +.adash.man.aliyuncs.com
@@ -29,11 +29,13 @@
 +.baichuan-sdk.alicdn.com
 +.cdngslb.com
 +.cn-beijing.aliyuncs.com
++.cn-beijing.maas.aliyuncs.com
 +.cn-chengdu.aliyuncs.com
 +.cn-guangzhou.aliyuncs.com
 +.cn-hangzhou.aliyuncs.com
 +.cn-hongkong.aliyuncs.com
 +.cn-shanghai.aliyuncs.com
++.dashscope.aliyuncs.com
 +.fcapp.run
 +.hichina.com
 +.hotfix-api.aliyuncs.com

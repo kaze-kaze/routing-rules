@@ -1,7 +1,7 @@
 # name: upstream/v2fly/category-ai-!cn
 # origin: v2fly:data/category-ai-!cn
 # license: MIT
-# rules: 255
+# rules: 256
 aicode.clients.google.com
 aicode.clients6.google.com
 aicode.googleapis.com
@@ -152,6 +152,7 @@ webchannel-alkalimakersuite-pa.clients6.google.com
 .gemma.ai
 .generativeai.google
 .githubcopilot.com
+.google.ai
 .grazie.ai
 .grazie.aws.intellij.net
 .grok.com

@@ -1,7 +1,11 @@
 # name: upstream/v2fly/category-ads-and-telemetry@!cn
 # origin: v2fly:data/category-ads-and-telemetry@!cn
 # license: MIT
-# rules: 3
+# rules: 7
++.ads-api.tiktok.com
++.ads-sg.tiktok.com
++.ads.tiktok.com
++.analytics-sg.tiktok.com
 +.analytics.tiktok.com
 +.dt.dbankcloud.ru
 +.htrace.wetvinfo.com

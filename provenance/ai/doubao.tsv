@@ -20,6 +20,7 @@ DOMAIN-SUFFIX	cozetest3.cn	upstream/v2fly/doubao
 DOMAIN-SUFFIX	dbbuilding.fun	upstream/v2fly/doubao
 DOMAIN-SUFFIX	doubao-dev.com	upstream/v2fly/doubao
 DOMAIN-SUFFIX	doubao.com	upstream/v2fly/doubao
+DOMAIN-SUFFIX	doubao.link	upstream/v2fly/doubao
 DOMAIN-SUFFIX	doubaoapps.com	upstream/v2fly/doubao
 DOMAIN-SUFFIX	doubaocdn.com	upstream/v2fly/doubao
 DOMAIN-SUFFIX	hi-butterfly.cn	upstream/v2fly/doubao

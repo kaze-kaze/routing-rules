@@ -8,6 +8,9 @@ DOMAIN	roovza.launches.appsflyersdk.com	upstream/v2fly/category-cn-expat
 DOMAIN	roovza.skadsdk.appsflyersdk.com	upstream/v2fly/category-cn-expat
 DOMAIN	upos-hz-mirrorakam.akamaized.net	upstream/v2fly/category-cn-expat
 DOMAIN	wetv.qq.com	upstream/v2fly/category-cn-expat
+DOMAIN-SUFFIX	ads-api.tiktok.com	upstream/v2fly/category-cn-expat
+DOMAIN-SUFFIX	ads-sg.tiktok.com	upstream/v2fly/category-cn-expat
+DOMAIN-SUFFIX	ads.tiktok.com	upstream/v2fly/category-cn-expat
 DOMAIN-SUFFIX	ae-ad-1.myhuaweicloud.com	upstream/v2fly/category-cn-expat
 DOMAIN-SUFFIX	ae-rus.net	upstream/v2fly/category-cn-expat
 DOMAIN-SUFFIX	aedns.ru	upstream/v2fly/category-cn-expat
@@ -64,6 +67,7 @@ DOMAIN-SUFFIX	aliexpress.ru	upstream/v2fly/category-cn-expat
 DOMAIN-SUFFIX	alihealth.hk	upstream/v2fly/category-cn-expat
 DOMAIN-SUFFIX	alipay.hk	upstream/v2fly/category-cn-expat
 DOMAIN-SUFFIX	alipaymo.com	upstream/v2fly/category-cn-expat
+DOMAIN-SUFFIX	analytics-sg.tiktok.com	upstream/v2fly/category-cn-expat
 DOMAIN-SUFFIX	analytics.tiktok.com	upstream/v2fly/category-cn-expat
 DOMAIN-SUFFIX	anker-in.com	upstream/v2fly/category-cn-expat
 DOMAIN-SUFFIX	anker.com	upstream/v2fly/category-cn-expat
@@ -129,7 +133,9 @@ DOMAIN-SUFFIX	c.mi.com	upstream/v2fly/category-cn-expat
 DOMAIN-SUFFIX	ca-east-201.myhuaweicloud.com	upstream/v2fly/category-cn-expat
 DOMAIN-SUFFIX	ca.file.myqcloud.com	upstream/v2fly/category-cn-expat
 DOMAIN-SUFFIX	capcut.com	upstream/v2fly/category-cn-expat
+DOMAIN-SUFFIX	capcutapi.com	upstream/v2fly/category-cn-expat
 DOMAIN-SUFFIX	capcutcdn-us.com	upstream/v2fly/category-cn-expat
+DOMAIN-SUFFIX	capcutstatic.com	upstream/v2fly/category-cn-expat
 DOMAIN-SUFFIX	ccbintl.com.hk	upstream/v2fly/category-cn-expat
 DOMAIN-SUFFIX	ccbseoul.com	upstream/v2fly/category-cn-expat
 DOMAIN-SUFFIX	chinatelecomglobal.com	upstream/v2fly/category-cn-expat

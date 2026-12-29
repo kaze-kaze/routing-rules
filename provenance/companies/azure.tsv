@@ -1,7 +1,5 @@
 DOMAIN	azure.microsoft.com	upstream/v2fly/azure
 DOMAIN	azuremarketplace.microsoft.com	upstream/v2fly/azure
-DOMAIN	dc.applicationinsights.azure.com	upstream/v2fly/azure
-DOMAIN	live.applicationinsights.azure.com	upstream/v2fly/azure
 DOMAIN-SUFFIX	21vbc.com	upstream/v2fly/azure
 DOMAIN-SUFFIX	21vbluecloud.com	upstream/v2fly/azure
 DOMAIN-SUFFIX	21vbluecloud.net	upstream/v2fly/azure
@@ -9,6 +7,7 @@ DOMAIN-SUFFIX	aadrm.cn	upstream/v2fly/azure
 DOMAIN-SUFFIX	aadrm.com	upstream/v2fly/azure
 DOMAIN-SUFFIX	aggresmart.com	upstream/v2fly/azure
 DOMAIN-SUFFIX	apihub-internal.cn	upstream/v2fly/azure
+DOMAIN-SUFFIX	applicationinsights.azure.com	upstream/v2fly/azure
 DOMAIN-SUFFIX	appserviceenvironment.cn	upstream/v2fly/azure
 DOMAIN-SUFFIX	azchcdna.com	upstream/v2fly/azure
 DOMAIN-SUFFIX	azchcdnb.com	upstream/v2fly/azure
@@ -76,6 +75,7 @@ DOMAIN-SUFFIX	azurecosmosdb.info	upstream/v2fly/azure
 DOMAIN-SUFFIX	azurecosmosdb.net	upstream/v2fly/azure
 DOMAIN-SUFFIX	azurecr-test.cn	upstream/v2fly/azure
 DOMAIN-SUFFIX	azurecr.cn	upstream/v2fly/azure
+DOMAIN-SUFFIX	azurecr.io	upstream/v2fly/azure
 DOMAIN-SUFFIX	azuredatabricks.net	upstream/v2fly/azure
 DOMAIN-SUFFIX	azuredevopslaunch.com	upstream/v2fly/azure
 DOMAIN-SUFFIX	azuredigitaltwin.com	upstream/v2fly/azure
@@ -118,7 +118,7 @@ DOMAIN-SUFFIX	cosmosdb.net	upstream/v2fly/azure
 DOMAIN-SUFFIX	devopsms.com	upstream/v2fly/azure
 DOMAIN-SUFFIX	gotcosmos.com	upstream/v2fly/azure
 DOMAIN-SUFFIX	hdinsightservices.cn	upstream/v2fly/azure
-DOMAIN-SUFFIX	in.applicationinsights.azure.com	upstream/v2fly/azure
+DOMAIN-SUFFIX	int-azure-api.net	upstream/v2fly/azure
 DOMAIN-SUFFIX	management-azure-devices-int.net	upstream/v2fly/azure
 DOMAIN-SUFFIX	management-azure-devices-provisioning.cn	upstream/v2fly/azure
 DOMAIN-SUFFIX	management-azure-devices.cn	upstream/v2fly/azure

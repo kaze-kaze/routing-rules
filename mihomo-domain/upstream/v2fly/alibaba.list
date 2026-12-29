@@ -1,7 +1,7 @@
 # name: upstream/v2fly/alibaba
 # origin: v2fly:data/alibaba
 # license: MIT
-# rules: 469
+# rules: 471
 account-cn.alibabacloud.com
 api.alibabacloud.com
 cn.alibabacloud.com
@@ -182,6 +182,7 @@ ykimg.alicdn.com
 +.cheng.xin
 +.cloudeagle.cn
 +.cn-beijing.aliyuncs.com
++.cn-beijing.maas.aliyuncs.com
 +.cn-chengdu.aliyuncs.com
 +.cn-guangzhou.aliyuncs.com
 +.cn-hangzhou.aliyuncs.com
@@ -193,6 +194,7 @@ ykimg.alicdn.com
 +.cueme.cn
 +.damai.cn
 +.danniao.com
++.dashscope.aliyuncs.com
 +.dayu.com
 +.ddurl.to
 +.dfkhgj.com

@@ -178,6 +178,7 @@ DOMAIN-SUFFIX	cdngslb.com	upstream/v2fly/alibaba
 DOMAIN-SUFFIX	cheng.xin	upstream/v2fly/alibaba
 DOMAIN-SUFFIX	cloudeagle.cn	upstream/v2fly/alibaba
 DOMAIN-SUFFIX	cn-beijing.aliyuncs.com	upstream/v2fly/alibaba
+DOMAIN-SUFFIX	cn-beijing.maas.aliyuncs.com	upstream/v2fly/alibaba
 DOMAIN-SUFFIX	cn-chengdu.aliyuncs.com	upstream/v2fly/alibaba
 DOMAIN-SUFFIX	cn-guangzhou.aliyuncs.com	upstream/v2fly/alibaba
 DOMAIN-SUFFIX	cn-hangzhou.aliyuncs.com	upstream/v2fly/alibaba
@@ -189,6 +190,7 @@ DOMAIN-SUFFIX	cnzz.com	upstream/v2fly/alibaba
 DOMAIN-SUFFIX	cueme.cn	upstream/v2fly/alibaba
 DOMAIN-SUFFIX	damai.cn	upstream/v2fly/alibaba
 DOMAIN-SUFFIX	danniao.com	upstream/v2fly/alibaba
+DOMAIN-SUFFIX	dashscope.aliyuncs.com	upstream/v2fly/alibaba
 DOMAIN-SUFFIX	dayu.com	upstream/v2fly/alibaba
 DOMAIN-SUFFIX	ddurl.to	upstream/v2fly/alibaba
 DOMAIN-SUFFIX	dfkhgj.com	upstream/v2fly/alibaba

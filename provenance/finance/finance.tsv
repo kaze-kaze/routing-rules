@@ -761,6 +761,7 @@ DOMAIN-SUFFIX	mywaytopay.net	upstream/v2fly/category-finance,upstream/v2fly/payp
 DOMAIN-SUFFIX	n26.com	upstream/v2fly/category-finance,upstream/v2fly/n26
 DOMAIN-SUFFIX	nab.com.au	upstream/v2fly/category-finance,upstream/v2fly/mastercard
 DOMAIN-SUFFIX	nabtravellercard.com.au	upstream/v2fly/category-finance,upstream/v2fly/mastercard
+DOMAIN-SUFFIX	nano.org	upstream/v2fly/category-cryptocurrency
 DOMAIN-SUFFIX	nantobank.co.jp	upstream/v2fly/category-bank-jp,upstream/v2fly/category-finance
 DOMAIN-SUFFIX	nationalclearingcentre.ru	upstream/v2fly/category-finance
 DOMAIN-SUFFIX	nexo.com	upstream/v2fly/category-cryptocurrency,upstream/v2fly/nexo

@@ -1,7 +1,7 @@
 # name: upstream/v2fly/geolocation-cn
 # origin: v2fly:data/geolocation-cn
 # license: MIT
-# rules: 8670
+# rules: 8701
 account-cn.alibabacloud.com
 ads3-normal-hl.zijieapi.com
 ads3-normal.zijieapi.com
@@ -741,6 +741,7 @@ ykimg.alicdn.com
 .aihuishou.com
 .aiketour.com
 .aiops.com
+.aipage.cn
 .aipage.com
 .aipai.com
 .aiqicha.baidu.com
@@ -874,6 +875,12 @@ ykimg.alicdn.com
 .allflow.cn
 .allhistory.com
 .alloyteam.com
+.allsaints.group
+.allsaints.site
+.allsaints.tv
+.allsaintsapp.cn
+.allsaintsm.com
+.allsaintsmusic.com
 .allwinnertech.com
 .allyes.com
 .alog.umeng.com
@@ -997,6 +1004,11 @@ ykimg.alicdn.com
 .asklink.com
 .asktug.com
 .asmlink.cn
+.asofme.cn
+.asofme.com
+.asofone.cn
+.asofone.com
+.asofone.xyz
 .aspect-upush.umeng.com
 .assp.sohu.com
 .astral-vector.com
@@ -1076,6 +1088,7 @@ ykimg.alicdn.com
 .baidupan.com
 .baidupcs.com
 .baidustatic.com
+.baiduyijian.com
 .baiduyuncdn.cn
 .baiduyuncdn.com
 .baiduyuncdn.net
@@ -1143,6 +1156,7 @@ ykimg.alicdn.com
 .bce-cdn.com
 .bce-cdn.net
 .bcebos.com
+.bcehost.com
 .bcelive.com
 .bcfmglobal.com
 .bcvbw.com
@@ -1625,6 +1639,7 @@ ykimg.alicdn.com
 .cd.file.myqcloud.com
 .cd120.com
 .cd120.info
+.cddyjy.com
 .cdkeynogap.com
 .cdn-go.cn
 .cdn20.com
@@ -1803,6 +1818,7 @@ ykimg.alicdn.com
 .cgames.com
 .cgbchina.com.cn
 .cgigc.com.cn
+.cgsan.com
 .cgws.com
 .cgyouxi.com
 .ch.com
@@ -1824,6 +1840,7 @@ ykimg.alicdn.com
 .chaoxingv.com
 .chashebao.com
 .chaspark.com
+.chat.baidu.com
 .chat.top
 .chatdrama.cn
 .chatdrama.net
@@ -2150,6 +2167,7 @@ ykimg.alicdn.com
 .cmread.com
 .cmvideo.cn
 .cn-beijing.aliyuncs.com
+.cn-beijing.maas.aliyuncs.com
 .cn-chengdu.aliyuncs.com
 .cn-guangzhou.aliyuncs.com
 .cn-ha.mqtt.io.mi.com
@@ -2420,6 +2438,7 @@ ykimg.alicdn.com
 .cydiabc.top
 .cyol.com
 .cyol.net
+.cysuo.com
 .cyts.com
 .cytxl.com.cn
 .cyzone.cn
@@ -2460,6 +2479,7 @@ ykimg.alicdn.com
 .daojia.com
 .daotudashi.com
 .daovoice.io
+.dashscope.aliyuncs.com
 .data.mistat.india.xiaomi.com
 .data.mistat.intl.xiaomi.com
 .data.mistat.rus.xiaomi.com
@@ -2712,6 +2732,7 @@ ykimg.alicdn.com
 .doubanio.com
 .doubao-dev.com
 .doubao.com
+.doubao.link
 .doubaoapps.com
 .doubaocdn.com
 .doubo03.com
@@ -4606,6 +4627,7 @@ ykimg.alicdn.com
 .kcdnvip.com
 .kcttpa.com
 .kd100.com
+.kdgalaxy.com
 .kdocs.cn
 .kdslife.com
 .ke.com
@@ -5314,6 +5336,7 @@ ykimg.alicdn.com
 .mingyuanfund.com
 .mingyuanyun.com
 .minhangshi.com
+.minimax.cn
 .minimaxi.com
 .minitiao.com
 .mioffice.cn
@@ -5366,6 +5389,7 @@ ykimg.alicdn.com
 .modelarts-maas.cn
 .modelarts-maas.com
 .modelers.cn
+.modelscope.cn
 .modernjs.cn
 .modex.com.cn
 .moedu.com
@@ -6029,6 +6053,7 @@ ykimg.alicdn.com
 .qianwen.aliyun.com
 .qianwen.com
 .qianwenai.com
+.qianwenaiapi.com
 .qianxin.com
 .qianxincdn.com
 .qianxuecloud.com
@@ -6488,6 +6513,7 @@ ykimg.alicdn.com
 .si12333.cn
 .sichuanair.com
 .sifou.com
+.siliconflow.cn
 .simei8.com
 .simuwang.com
 .sina
@@ -6921,6 +6947,7 @@ ykimg.alicdn.com
 .tencentcloudapi.com
 .tencentcloudclub.com
 .tencentcloudcr.com
+.tencentcloudmaas.com
 .tencentcloudmarket.com
 .tencentcloudns.com
 .tencentcloudsec.com
@@ -6939,6 +6966,7 @@ ykimg.alicdn.com
 .tencentelasticsearch.com
 .tencentid.com
 .tencentidentity.com
+.tencentmaas.com
 .tencentmiying.com
 .tencentmusic.com
 .tencentproxy.com
@@ -8208,6 +8236,7 @@ ykimg.alicdn.com
 .yinxiang.com
 .yinyuetai.com
 .yinzhaowang.com
+.yiqiaigc.com
 .yiqianbao.com
 .yiqifa.com
 .yiqifa.org
@@ -8218,6 +8247,7 @@ ykimg.alicdn.com
 .yiwanzhushou.com
 .yixc.com
 .yixi.tv
+.yiyan.baidu.com
 .yiyaojd.com
 .yiyouliao.com
 .yizhibo.com
@@ -8587,6 +8617,7 @@ ykimg.alicdn.com
 .zjshulong.com
 .zjstv.com
 .zjxhedu.com
+.zjxingyun.xin
 .zjytxd.cn
 .zjytxp.cn
 .zjzs.net

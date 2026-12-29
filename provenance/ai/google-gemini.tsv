@@ -48,6 +48,7 @@ DOMAIN-SUFFIX	gemini.google.com	upstream/v2fly/google-gemini
 DOMAIN-SUFFIX	gemini.gstatic.com	upstream/v2fly/google-gemini
 DOMAIN-SUFFIX	gemma.ai	upstream/v2fly/google-gemini
 DOMAIN-SUFFIX	generativeai.google	upstream/v2fly/google-gemini
+DOMAIN-SUFFIX	google.ai	upstream/v2fly/google-gemini
 DOMAIN-SUFFIX	jules.google	upstream/v2fly/google-gemini
 DOMAIN-SUFFIX	jules.google.com	upstream/v2fly/google-gemini
 DOMAIN-SUFFIX	labs.google	upstream/v2fly/google-gemini

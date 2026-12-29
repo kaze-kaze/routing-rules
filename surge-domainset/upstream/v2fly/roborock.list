@@ -1,0 +1,15 @@
+# name: upstream/v2fly/roborock
+# origin: v2fly:data/roborock
+# license: MIT
+# rules: 11
+.roborock.cn
+.roborock.com
+.roborock.com.ru
+.roborock.com.tw
+.roborock.com.ua
+.roborock.jp
+.roborock.sg
+.roborock.tw
+.rockrobo.cn
+.rockrobo.com
+.rockrobo.net

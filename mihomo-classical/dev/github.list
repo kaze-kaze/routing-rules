@@ -1,3 +1,4 @@
 # name: dev/github
 # sources: v2fly (MIT)
-# rules: 0
+# rules: 1
+DOMAIN-REGEX,^productionresultssa\d+\.blob\.core\.windows\.net$

@@ -1,0 +1,5 @@
+# name: upstream/v2fly/mediascope-ru@telemetry
+# origin: v2fly:data/mediascope-ru@telemetry
+# license: MIT
+# rules: 1
+.tns-counter.ru

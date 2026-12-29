@@ -1,7 +1,7 @@
 # name: upstream/v2fly/category-ru@telemetry
 # origin: v2fly:data/category-ru@telemetry
 # license: MIT
-# rules: 50
+# rules: 52
 analytics-stage.wildberries.ru
 analytics.mobile.yandex.net
 analytics.wildberries.ru
@@ -48,7 +48,9 @@ web-analytics.wildberries.ru
 +.metrika.yandex.com
 +.metrika.yandex.net
 +.metrika.yandex.ru
++.tns-counter.ru
 +.webvisor.com
 +.webvisor.org
++.yadro.ru
 +.yandex-metrica.ru
 +.yandexmetrica.com

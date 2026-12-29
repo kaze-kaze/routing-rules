@@ -1,7 +1,7 @@
 # name: upstream/gaoyifan/china-rir6
 # origin: gaoyifan:china-rir6.txt
 # license: MIT
-# rules: 3430
+# rules: 3431
 IP-CIDR6,2001:250::/30
 IP-CIDR6,2001:254::/33
 IP-CIDR6,2001:255::/32
@@ -3310,7 +3310,8 @@ IP-CIDR6,2a0a:d685:4000::/34
 IP-CIDR6,2a0a:d685:400::/40
 IP-CIDR6,2a0a:d685:500::/48
 IP-CIDR6,2a0a:d685:502::/47
-IP-CIDR6,2a0a:d685:504::/46
+IP-CIDR6,2a0a:d685:504::/48
+IP-CIDR6,2a0a:d685:506::/47
 IP-CIDR6,2a0a:d685:508::/48
 IP-CIDR6,2a0a:d685:50a::/47
 IP-CIDR6,2a0a:d685:50c::/46

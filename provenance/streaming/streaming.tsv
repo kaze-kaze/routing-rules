@@ -381,7 +381,10 @@ DOMAIN-SUFFIX	abema.io	upstream/dler/media/abema-tv,upstream/sukka/non_ip/stream
 DOMAIN-SUFFIX	abema.tv	upstream/dler/media/abema-tv,upstream/sukka/non_ip/stream,upstream/v2fly/abema,upstream/v2fly/category-entertainment
 DOMAIN-SUFFIX	abematv.co.jp	upstream/v2fly/abema,upstream/v2fly/category-entertainment
 DOMAIN-SUFFIX	abow.jp	upstream/v2fly/category-entertainment,upstream/v2fly/visualarts
+DOMAIN-SUFFIX	ads-api.tiktok.com	upstream/v2fly/category-entertainment,upstream/v2fly/tiktok
 DOMAIN-SUFFIX	ads-pixiv.net	upstream/v2fly/category-entertainment,upstream/v2fly/pixiv
+DOMAIN-SUFFIX	ads-sg.tiktok.com	upstream/v2fly/category-entertainment,upstream/v2fly/tiktok
+DOMAIN-SUFFIX	ads.tiktok.com	upstream/v2fly/category-entertainment,upstream/v2fly/tiktok
 DOMAIN-SUFFIX	ads.youtube.com	upstream/v2fly/category-entertainment,upstream/v2fly/youtube
 DOMAIN-SUFFIX	adventuresbydisney.com	upstream/v2fly/category-entertainment,upstream/v2fly/disney
 DOMAIN-SUFFIX	adx.promo	upstream/v2fly/abema,upstream/v2fly/category-entertainment
@@ -411,6 +414,7 @@ DOMAIN-SUFFIX	amebaownd.com	upstream/sukka/non_ip/stream,upstream/v2fly/abema,up
 DOMAIN-SUFFIX	amebaowndme.com	upstream/sukka/non_ip/stream,upstream/v2fly/abema,upstream/v2fly/category-entertainment
 DOMAIN-SUFFIX	ameblo.jp	upstream/sukka/non_ip/stream,upstream/v2fly/abema,upstream/v2fly/category-entertainment
 DOMAIN-SUFFIX	amediateka.ru	upstream/v2fly/category-entertainment
+DOMAIN-SUFFIX	analytics-sg.tiktok.com	upstream/v2fly/category-entertainment,upstream/v2fly/tiktok
 DOMAIN-SUFFIX	analytics.tiktok.com	upstream/v2fly/category-entertainment,upstream/v2fly/tiktok
 DOMAIN-SUFFIX	angelbeats.jp	upstream/v2fly/category-entertainment,upstream/v2fly/visualarts
 DOMAIN-SUFFIX	ani.gamer.com.tw	upstream/sukka/non_ip/stream
@@ -1515,6 +1519,8 @@ DOMAIN-SUFFIX	stream.synn.cc	upstream/v2fly/category-emby
 DOMAIN-SUFFIX	streamable.com	upstream/v2fly/streamable
 DOMAIN-SUFFIX	streamingdisney.net	upstream/v2fly/category-entertainment,upstream/v2fly/disney
 DOMAIN-SUFFIX	subscene.com	upstream/v2fly/category-entertainment,upstream/v2fly/subscene
+DOMAIN-SUFFIX	suno.ai	upstream/v2fly/category-entertainment
+DOMAIN-SUFFIX	suno.com	upstream/v2fly/category-entertainment
 DOMAIN-SUFFIX	syosetu.com	upstream/v2fly/category-entertainment
 DOMAIN-SUFFIX	teenchoice.com	upstream/v2fly/fox
 DOMAIN-SUFFIX	teinon.net	upstream/v2fly/category-entertainment,upstream/v2fly/ficbook

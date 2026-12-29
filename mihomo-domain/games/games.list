@@ -1,6 +1,6 @@
 # name: games/games
 # sources: dler (NONE), v2fly (MIT)
-# rules: 1008
+# rules: 1009
 a.ppy.sh
 a4e8s8k3.map2.ssl.hwcdn.net
 alibaba.cdn.steampipe.steamcontent.com
@@ -791,6 +791,7 @@ xz.pphimalayanrt.com
 +.starcraft2.com
 +.starfox.com
 +.stargazer-games.com
++.starrails.com
 +.starwarsbattlefront.com
 +.starwarsbattlefront2.com
 +.starwarsfallenorder.com

@@ -1,9 +1,10 @@
 # name: upstream/v2fly/category-social-media-!cn
 # origin: v2fly:data/category-social-media-!cn
 # license: MIT
-# rules: 628
+# rules: 631
 adblogger.vk.com
 adblogger.vk.ru
+ads-api.twitter.com
 ads.vk.com
 ads.vk.ru
 adv.vk.ru
@@ -30,6 +31,7 @@ target.vk.com
 +.ads-twitter.com
 +.adv.vk.com
 +.advancediddetection.com
++.alive.bar
 +.analytics.facebook.com
 +.analytics.vk.com
 +.apiok.ru
@@ -582,6 +584,7 @@ target.vk.com
 +.twvid.com
 +.userapi.com
 +.userapi.ru
++.utopia.cool
 +.viewpointsfromfacebook.com
 +.vine.co
 +.vk-analytics.ru

@@ -1,7 +1,7 @@
 # name: upstream/v2fly/category-entertainment-cn
 # origin: v2fly:data/category-entertainment-cn
 # license: MIT
-# rules: 968
+# rules: 979
 ads3-normal-hl.zijieapi.com
 ads3-normal.zijieapi.com
 ads5-normal-hl.zijieapi.com
@@ -145,6 +145,12 @@ ykimg.alicdn.com
 +.aligames.com
 +.aliwx.com.cn
 +.aliwx.net
++.allsaints.group
++.allsaints.site
++.allsaints.tv
++.allsaintsapp.cn
++.allsaintsm.com
++.allsaintsmusic.com
 +.amemv.cn
 +.amemv.com
 +.amemv.net
@@ -160,6 +166,11 @@ ykimg.alicdn.com
 +.ark.letv.com
 +.arknights.com
 +.arknights.com.cn
++.asofme.cn
++.asofme.com
++.asofone.cn
++.asofone.com
++.asofone.xyz
 +.astral-vector.com
 +.atianqi.com
 +.atm.youku.com

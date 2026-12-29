@@ -2,7 +2,7 @@
 # layer: upstream
 # origin: v2fly:data/hoyoverse
 # license: MIT
-# rules: 9
+# rules: 10
 DOMAIN-SUFFIX,genshinimpact.com
 DOMAIN-SUFFIX,honkaiimpact3.com
 DOMAIN-SUFFIX,honkaistarrail.com
@@ -11,4 +11,5 @@ DOMAIN-SUFFIX,hoyolab.com
 DOMAIN-SUFFIX,hoyoverse.com
 DOMAIN-SUFFIX,log-upload-os.hoyoverse.com
 DOMAIN-SUFFIX,n0vadesktop.com
+DOMAIN-SUFFIX,starrails.com
 DOMAIN-SUFFIX,zenlesszonezero.com

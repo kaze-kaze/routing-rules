@@ -1,0 +1,6 @@
+# name: upstream/v2fly/mediascope-ru
+# origin: v2fly:data/mediascope-ru
+# license: MIT
+# rules: 2
++.mediascope.net
++.tns-counter.ru

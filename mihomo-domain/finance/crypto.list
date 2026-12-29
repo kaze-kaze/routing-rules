@@ -1,6 +1,6 @@
 # name: finance/crypto
 # sources: dler (NONE), v2fly (MIT)
-# rules: 415
+# rules: 416
 bybit-exchange.github.io
 bybit.ada.support
 d3r7nsslvs6aaf.cloudfront.net
@@ -303,6 +303,7 @@ zftksc.launches.appsflyersdk.com
 +.moonpay.com
 +.myetherwallet.com
 +.mytokenapi.com
++.nano.org
 +.nansen.ai
 +.nexo.com
 +.nexo.io

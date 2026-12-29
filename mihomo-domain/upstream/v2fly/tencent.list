@@ -1,7 +1,7 @@
 # name: upstream/v2fly/tencent
 # origin: v2fly:data/tencent
 # license: MIT
-# rules: 706
+# rules: 708
 wetv.qq.com
 +.17roco.com
 +.97ting.com
@@ -570,6 +570,7 @@ wetv.qq.com
 +.tencentcloudapi.com
 +.tencentcloudclub.com
 +.tencentcloudcr.com
++.tencentcloudmaas.com
 +.tencentcloudmarket.com
 +.tencentcloudns.com
 +.tencentcloudsec.com
@@ -589,6 +590,7 @@ wetv.qq.com
 +.tencentgames.com
 +.tencentid.com
 +.tencentidentity.com
++.tencentmaas.com
 +.tencentmiying.com
 +.tencentmusic.com
 +.tencentproxy.com

@@ -1,6 +1,6 @@
 # name: dev/dev
 # sources: sukka (AGPL-3.0), v2fly (MIT)
-# rules: 771
+# rules: 754
 acd89244c803f7181.awsglobalaccelerator.com
 afa7f374f51cc8991.awsglobalaccelerator.com
 amp.akamaized.net
@@ -68,30 +68,12 @@ p-events-delivery.akamaized.net
 packages.microsoft.com
 poshtestgallery.cloudapp.net
 production-copilot-host-westus.webpubsub.azure.com
-productionresultssa0.blob.core.windows.net
-productionresultssa1.blob.core.windows.net
-productionresultssa10.blob.core.windows.net
-productionresultssa11.blob.core.windows.net
-productionresultssa12.blob.core.windows.net
-productionresultssa13.blob.core.windows.net
-productionresultssa14.blob.core.windows.net
-productionresultssa15.blob.core.windows.net
-productionresultssa16.blob.core.windows.net
-productionresultssa17.blob.core.windows.net
-productionresultssa18.blob.core.windows.net
-productionresultssa19.blob.core.windows.net
-productionresultssa2.blob.core.windows.net
-productionresultssa3.blob.core.windows.net
-productionresultssa4.blob.core.windows.net
-productionresultssa5.blob.core.windows.net
-productionresultssa6.blob.core.windows.net
-productionresultssa7.blob.core.windows.net
-productionresultssa8.blob.core.windows.net
-productionresultssa9.blob.core.windows.net
 psg-int-centralus.cloudapp.net
 psg-int-eastus.cloudapp.net
 rink.hockeyapp.net
 rt.services.visualstudio.com
+stats.wordpress.com
+stats.wp.com
 sundry-star-net-geo.trafficmanager.net
 update.crashlytics.com
 vscode-sync-insiders.trafficmanager.net
@@ -135,6 +117,7 @@ vsmarketplacebadge.apphb.com
 .askubuntu.com
 .atom.io
 .atscaleconference.com
+.azurecr.cn
 .azurecr.io
 .badgen.net
 .bintray.com

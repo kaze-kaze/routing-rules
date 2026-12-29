@@ -1,7 +1,7 @@
 # name: upstream/v2fly/category-games
 # origin: v2fly:data/category-games
 # license: MIT
-# rules: 1221
+# rules: 1222
 a.ppy.sh
 a4e8s8k3.map2.ssl.hwcdn.net
 alibaba.cdn.steampipe.steamcontent.com
@@ -961,6 +961,7 @@ xz.pphimalayanrt.com
 +.starcraft2.com
 +.starfox.com
 +.stargazer-games.com
++.starrails.com
 +.starwarsbattlefront.com
 +.starwarsbattlefront2.com
 +.starwarsfallenorder.com

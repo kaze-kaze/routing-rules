@@ -1,6 +1,8 @@
 # name: dev/wordpress
 # sources: v2fly (MIT)
-# rules: 10
+# rules: 12
+stats.wordpress.com
+stats.wp.com
 +.videopress.com
 +.w.org
 +.wordcamp.org

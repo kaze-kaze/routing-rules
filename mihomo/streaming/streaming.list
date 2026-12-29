@@ -1,6 +1,6 @@
 # name: streaming/streaming
 # sources: custom (AGPL-3.0), dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
-# rules: 1945
+# rules: 1951
 DOMAIN,44wilhpljf.execute-api.ap-southeast-1.amazonaws.com
 DOMAIN,4gtvfreepcvod-cds.cdn.hinet.net
 DOMAIN,abematv.akamaized.net
@@ -384,7 +384,10 @@ DOMAIN-SUFFIX,abema.io
 DOMAIN-SUFFIX,abema.tv
 DOMAIN-SUFFIX,abematv.co.jp
 DOMAIN-SUFFIX,abow.jp
+DOMAIN-SUFFIX,ads-api.tiktok.com
 DOMAIN-SUFFIX,ads-pixiv.net
+DOMAIN-SUFFIX,ads-sg.tiktok.com
+DOMAIN-SUFFIX,ads.tiktok.com
 DOMAIN-SUFFIX,ads.youtube.com
 DOMAIN-SUFFIX,adventuresbydisney.com
 DOMAIN-SUFFIX,adx.promo
@@ -414,6 +417,7 @@ DOMAIN-SUFFIX,amebaownd.com
 DOMAIN-SUFFIX,amebaowndme.com
 DOMAIN-SUFFIX,ameblo.jp
 DOMAIN-SUFFIX,amediateka.ru
+DOMAIN-SUFFIX,analytics-sg.tiktok.com
 DOMAIN-SUFFIX,analytics.tiktok.com
 DOMAIN-SUFFIX,angelbeats.jp
 DOMAIN-SUFFIX,ani.gamer.com.tw
@@ -1518,6 +1522,8 @@ DOMAIN-SUFFIX,stream.synn.cc
 DOMAIN-SUFFIX,streamable.com
 DOMAIN-SUFFIX,streamingdisney.net
 DOMAIN-SUFFIX,subscene.com
+DOMAIN-SUFFIX,suno.ai
+DOMAIN-SUFFIX,suno.com
 DOMAIN-SUFFIX,syosetu.com
 DOMAIN-SUFFIX,teenchoice.com
 DOMAIN-SUFFIX,teinon.net

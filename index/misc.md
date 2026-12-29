@@ -2,7 +2,22 @@
 
 # <a name="top"></a>🧩 还没归类
 
-文件夹 `misc/`，共 0 份规则集，保留 265 个旧地址：[旧地址 265](#aliases)。
+文件夹 `misc/`，共 3 份规则集，保留 265 个旧地址：[国内 1](#cn) · [还没定 2](#undecided) · [旧地址 265](#aliases)。
+
+## <a name="cn"></a>🐼 国内（1）
+
+| 规则集 | 规则数 | Surge | Clash | sing-box | 来源 |
+|---|--:|:-:|:-:|:-:|---|
+| `misc/roborock` | 11 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/misc/roborock.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/misc/roborock.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/misc/roborock.srs) | v2fly |
+
+## <a name="undecided"></a>❔ 还没定国内国外（2）
+
+还没有标成国内或国外，所以不在本大类的国内、国外两个全集里。
+
+| 规则集 | 规则数 | Surge | Clash | sing-box | 来源 |
+|---|--:|:-:|:-:|:-:|---|
+| `misc/mediascope-ru` | 2 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/misc/mediascope-ru.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/misc/mediascope-ru.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/misc/mediascope-ru.srs) | v2fly |
+| `misc/yadro` | 3 | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/surge/misc/yadro.list) | [.list](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release/mihomo/misc/yadro.list) | [.srs](https://raw.githubusercontent.com/kaze-kaze/routing-rules/release-bin/sing-box/misc/yadro.srs) | v2fly |
 
 ## <a name="aliases"></a>🔗 兼容地址（265）
 

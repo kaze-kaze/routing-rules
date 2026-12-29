@@ -1,7 +1,7 @@
 # name: upstream/v2fly/category-entertainment
 # origin: v2fly:data/category-entertainment
 # license: MIT
-# rules: 2215
+# rules: 2222
 a.ppy.sh
 a4e8s8k3.map2.ssl.hwcdn.net
 abematv.akamaized.net
@@ -355,7 +355,10 @@ yt3.googleusercontent.com
 +.activision.com
 +.activisionblizzard.com
 +.activisionblizzardmedia.com
++.ads-api.tiktok.com
 +.ads-pixiv.net
++.ads-sg.tiktok.com
++.ads.tiktok.com
 +.ads.youtube.com
 +.adventuresbydisney.com
 +.adx.promo
@@ -384,6 +387,7 @@ yt3.googleusercontent.com
 +.ameblo.jp
 +.amediateka.ru
 +.amiibo.com
++.analytics-sg.tiktok.com
 +.analytics.tiktok.com
 +.angelbeats.jp
 +.anigema.jp
@@ -1724,6 +1728,7 @@ yt3.googleusercontent.com
 +.stargazer-games.com
 +.starott.com
 +.starplus.com
++.starrails.com
 +.start.ru
 +.starwars.com
 +.starwarsbattlefront.com
@@ -1765,6 +1770,8 @@ yt3.googleusercontent.com
 +.stellasora.jp
 +.streamingdisney.net
 +.subscene.com
++.suno.ai
++.suno.com
 +.supercell.com
 +.supercell.net
 +.supercellcreators.com

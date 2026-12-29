@@ -1,5 +1,6 @@
 # name: upstream/v2fly/category-dev
 # origin: v2fly:data/category-dev
 # license: MIT
-# rules: 1
+# rules: 2
 DOMAIN-REGEX,.+\.dkr\.ecr\.[^\.]+\.amazonaws\.com$
+DOMAIN-REGEX,^productionresultssa\d+\.blob\.core\.windows\.net$

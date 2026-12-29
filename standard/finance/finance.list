@@ -1,7 +1,7 @@
 # name: finance/finance
 # layer: bundle
 # sources: dler (NONE), v2fly (MIT)
-# rules: 1564
+# rules: 1565
 DOMAIN,bybit-exchange.github.io
 DOMAIN,bybit.ada.support
 DOMAIN,d3r7nsslvs6aaf.cloudfront.net
@@ -765,6 +765,7 @@ DOMAIN-SUFFIX,mywaytopay.net
 DOMAIN-SUFFIX,n26.com
 DOMAIN-SUFFIX,nab.com.au
 DOMAIN-SUFFIX,nabtravellercard.com.au
+DOMAIN-SUFFIX,nano.org
 DOMAIN-SUFFIX,nantobank.co.jp
 DOMAIN-SUFFIX,nationalclearingcentre.ru
 DOMAIN-SUFFIX,nexo.com

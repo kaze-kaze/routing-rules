@@ -1,6 +1,6 @@
 # name: games/hoyoverse
 # sources: v2fly (MIT)
-# rules: 9
+# rules: 10
 +.genshinimpact.com
 +.honkaiimpact3.com
 +.honkaistarrail.com
@@ -9,4 +9,5 @@
 +.hoyoverse.com
 +.log-upload-os.hoyoverse.com
 +.n0vadesktop.com
++.starrails.com
 +.zenlesszonezero.com

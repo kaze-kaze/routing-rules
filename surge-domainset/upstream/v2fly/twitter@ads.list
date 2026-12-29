@@ -1,6 +1,7 @@
 # name: upstream/v2fly/twitter@ads
 # origin: v2fly:data/twitter@ads
 # license: MIT
-# rules: 2
+# rules: 3
+ads-api.twitter.com
 o30969.ingest.us.sentry.io
 .ads-twitter.com

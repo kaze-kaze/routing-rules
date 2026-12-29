@@ -1,0 +1,7 @@
+# name: upstream/v2fly/yadro
+# origin: v2fly:data/yadro
+# license: MIT
+# rules: 3
+DOMAIN-SUFFIX,yadro.com
+DOMAIN-SUFFIX,yadro.ru
+DOMAIN-SUFFIX,yadrocom.ru

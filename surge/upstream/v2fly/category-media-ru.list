@@ -1,7 +1,7 @@
 # name: upstream/v2fly/category-media-ru
 # origin: v2fly:data/category-media-ru
 # license: MIT
-# rules: 149
+# rules: 150
 DOMAIN-SUFFIX,1917live.red
 DOMAIN-SUFFIX,1prime.ru
 DOMAIN-SUFFIX,72.ru
@@ -57,6 +57,7 @@ DOMAIN-SUFFIX,jinrieluosi.cn
 DOMAIN-SUFFIX,kanzlerdaddy.ru
 DOMAIN-SUFFIX,khangar.net
 DOMAIN-SUFFIX,ktech.team
+DOMAIN-SUFFIX,mediametrics.ru
 DOMAIN-SUFFIX,noticias-rt.com
 DOMAIN-SUFFIX,notimundo.press
 DOMAIN-SUFFIX,oknovrossiu.ru

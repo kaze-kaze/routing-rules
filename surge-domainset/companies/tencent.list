@@ -1,6 +1,6 @@
 # name: companies/tencent
 # sources: dler (NONE), v2fly (MIT)
-# rules: 708
+# rules: 710
 wetv.qq.com
 .17roco.com
 .97ting.com
@@ -569,6 +569,7 @@ wetv.qq.com
 .tencentcloudapi.com
 .tencentcloudclub.com
 .tencentcloudcr.com
+.tencentcloudmaas.com
 .tencentcloudmarket.com
 .tencentcloudns.com
 .tencentcloudsec.com
@@ -588,6 +589,7 @@ wetv.qq.com
 .tencentgames.com
 .tencentid.com
 .tencentidentity.com
+.tencentmaas.com
 .tencentmiying.com
 .tencentmusic.com
 .tencentproxy.com

@@ -1,6 +1,6 @@
 # name: ai/google-deepmind
 # sources: v2fly (MIT)
-# rules: 63
+# rules: 64
 aicode.clients.google.com
 aicode.clients6.google.com
 aicode.googleapis.com
@@ -51,6 +51,7 @@ webchannel-alkalimakersuite-pa.clients6.google.com
 .gemini.gstatic.com
 .gemma.ai
 .generativeai.google
+.google.ai
 .jules.google
 .jules.google.com
 .labs.google

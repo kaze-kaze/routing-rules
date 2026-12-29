@@ -1,6 +1,6 @@
 # name: streaming/streaming
 # sources: custom (AGPL-3.0), dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
-# rules: 1874
+# rules: 1880
 44wilhpljf.execute-api.ap-southeast-1.amazonaws.com
 4gtvfreepcvod-cds.cdn.hinet.net
 abematv.akamaized.net
@@ -384,7 +384,10 @@ yt3.googleusercontent.com
 .abema.tv
 .abematv.co.jp
 .abow.jp
+.ads-api.tiktok.com
 .ads-pixiv.net
+.ads-sg.tiktok.com
+.ads.tiktok.com
 .ads.youtube.com
 .adventuresbydisney.com
 .adx.promo
@@ -414,6 +417,7 @@ yt3.googleusercontent.com
 .amebaowndme.com
 .ameblo.jp
 .amediateka.ru
+.analytics-sg.tiktok.com
 .analytics.tiktok.com
 .angelbeats.jp
 .ani.gamer.com.tw
@@ -1518,6 +1522,8 @@ yt3.googleusercontent.com
 .streamable.com
 .streamingdisney.net
 .subscene.com
+.suno.ai
+.suno.com
 .syosetu.com
 .teenchoice.com
 .teinon.net

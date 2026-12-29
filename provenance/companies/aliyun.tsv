@@ -25,11 +25,13 @@ DOMAIN-SUFFIX	atanx2.alicdn.com	upstream/v2fly/aliyun
 DOMAIN-SUFFIX	baichuan-sdk.alicdn.com	upstream/v2fly/aliyun
 DOMAIN-SUFFIX	cdngslb.com	upstream/v2fly/aliyun
 DOMAIN-SUFFIX	cn-beijing.aliyuncs.com	upstream/v2fly/aliyun
+DOMAIN-SUFFIX	cn-beijing.maas.aliyuncs.com	upstream/v2fly/aliyun
 DOMAIN-SUFFIX	cn-chengdu.aliyuncs.com	upstream/v2fly/aliyun
 DOMAIN-SUFFIX	cn-guangzhou.aliyuncs.com	upstream/v2fly/aliyun
 DOMAIN-SUFFIX	cn-hangzhou.aliyuncs.com	upstream/v2fly/aliyun
 DOMAIN-SUFFIX	cn-hongkong.aliyuncs.com	upstream/v2fly/aliyun
 DOMAIN-SUFFIX	cn-shanghai.aliyuncs.com	upstream/v2fly/aliyun
+DOMAIN-SUFFIX	dashscope.aliyuncs.com	upstream/v2fly/aliyun
 DOMAIN-SUFFIX	fcapp.run	upstream/v2fly/aliyun
 DOMAIN-SUFFIX	hichina.com	upstream/v2fly/aliyun
 DOMAIN-SUFFIX	hotfix-api.aliyuncs.com	upstream/v2fly/aliyun

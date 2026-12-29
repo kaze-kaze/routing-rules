@@ -1,0 +1,5 @@
+# name: ai/suno
+# sources: v2fly (MIT)
+# rules: 2
++.suno.ai
++.suno.com

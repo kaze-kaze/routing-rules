@@ -1,6 +1,7 @@
 # name: companies/regru
 # sources: v2fly (MIT)
-# rules: 3
+# rules: 4
 .reg.cloud
 .reg.com
 .reg.ru
+.regprivate.ru

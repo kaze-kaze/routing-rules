@@ -1,0 +1,7 @@
+# name: upstream/v2fly/mediascope-ru
+# layer: upstream
+# origin: v2fly:data/mediascope-ru
+# license: MIT
+# rules: 2
+DOMAIN-SUFFIX,mediascope.net
+DOMAIN-SUFFIX,tns-counter.ru

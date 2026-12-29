@@ -2,6 +2,7 @@
 # layer: upstream
 # origin: v2fly:data/twitter@ads
 # license: MIT
-# rules: 2
+# rules: 3
+DOMAIN,ads-api.twitter.com
 DOMAIN,o30969.ingest.us.sentry.io
 DOMAIN-SUFFIX,ads-twitter.com

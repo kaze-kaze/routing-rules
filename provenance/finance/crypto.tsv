@@ -300,6 +300,7 @@ DOMAIN-SUFFIX	mexcsensors.com	upstream/v2fly/category-cryptocurrency
 DOMAIN-SUFFIX	moonpay.com	upstream/dler/crypto
 DOMAIN-SUFFIX	myetherwallet.com	upstream/dler/crypto
 DOMAIN-SUFFIX	mytokenapi.com	upstream/v2fly/category-cryptocurrency
+DOMAIN-SUFFIX	nano.org	upstream/v2fly/category-cryptocurrency
 DOMAIN-SUFFIX	nansen.ai	upstream/dler/crypto
 DOMAIN-SUFFIX	nexo.com	upstream/v2fly/category-cryptocurrency
 DOMAIN-SUFFIX	nexo.io	upstream/v2fly/category-cryptocurrency

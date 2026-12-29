@@ -94,6 +94,12 @@ DOMAIN-SUFFIX	aixifan.com	upstream/v2fly/acfun,upstream/v2fly/category-entertain
 DOMAIN-SUFFIX	ali213.net	upstream/v2fly/category-entertainment-cn
 DOMAIN-SUFFIX	aliwx.com.cn	upstream/v2fly/category-entertainment-cn,upstream/v2fly/shuqi
 DOMAIN-SUFFIX	aliwx.net	upstream/v2fly/category-entertainment-cn,upstream/v2fly/shuqi
+DOMAIN-SUFFIX	allsaints.group	upstream/v2fly/category-entertainment-cn
+DOMAIN-SUFFIX	allsaints.site	upstream/v2fly/category-entertainment-cn
+DOMAIN-SUFFIX	allsaints.tv	upstream/v2fly/category-entertainment-cn
+DOMAIN-SUFFIX	allsaintsapp.cn	upstream/v2fly/category-entertainment-cn
+DOMAIN-SUFFIX	allsaintsm.com	upstream/v2fly/category-entertainment-cn
+DOMAIN-SUFFIX	allsaintsmusic.com	upstream/v2fly/category-entertainment-cn
 DOMAIN-SUFFIX	amemv.cn	upstream/v2fly/category-entertainment-cn,upstream/v2fly/douyin
 DOMAIN-SUFFIX	amemv.com	upstream/dler/douyin,upstream/v2fly/category-entertainment-cn,upstream/v2fly/douyin
 DOMAIN-SUFFIX	amemv.net	upstream/v2fly/category-entertainment-cn,upstream/v2fly/douyin
@@ -105,6 +111,11 @@ DOMAIN-SUFFIX	anitama.net	upstream/v2fly/bilibili,upstream/v2fly/category-entert
 DOMAIN-SUFFIX	api.mob.app.letv.com	upstream/dler/media/letv
 DOMAIN-SUFFIX	apple.www.letv.com	upstream/v2fly/category-entertainment-cn,upstream/v2fly/le
 DOMAIN-SUFFIX	ark.letv.com	upstream/v2fly/category-entertainment-cn,upstream/v2fly/le
+DOMAIN-SUFFIX	asofme.cn	upstream/v2fly/category-entertainment-cn
+DOMAIN-SUFFIX	asofme.com	upstream/v2fly/category-entertainment-cn
+DOMAIN-SUFFIX	asofone.cn	upstream/v2fly/category-entertainment-cn
+DOMAIN-SUFFIX	asofone.com	upstream/v2fly/category-entertainment-cn
+DOMAIN-SUFFIX	asofone.xyz	upstream/v2fly/category-entertainment-cn
 DOMAIN-SUFFIX	atianqi.com	upstream/v2fly/category-entertainment-cn
 DOMAIN-SUFFIX	atm.youku.com	upstream/v2fly/category-entertainment-cn,upstream/v2fly/youku
 DOMAIN-SUFFIX	awemeughun.com	upstream/v2fly/category-entertainment-cn,upstream/v2fly/douyin

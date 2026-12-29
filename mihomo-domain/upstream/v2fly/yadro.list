@@ -1,0 +1,7 @@
+# name: upstream/v2fly/yadro
+# origin: v2fly:data/yadro
+# license: MIT
+# rules: 3
++.yadro.com
++.yadro.ru
++.yadrocom.ru

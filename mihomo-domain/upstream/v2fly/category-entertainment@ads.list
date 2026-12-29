@@ -1,13 +1,15 @@
 # name: upstream/v2fly/category-entertainment@ads
 # origin: v2fly:data/category-entertainment@ads
 # license: MIT
-# rules: 9
+# rules: 11
 adeventtracker.spotify.com
 adstudio-assets.scdn.co
 bloodhound.spotify.com
 disney.my.sentry.io
++.ads-api.tiktok.com
 +.ads-pixiv.net
++.ads-sg.tiktok.com
++.ads.tiktok.com
 +.ads.youtube.com
-+.analytics.tiktok.com
 +.insights-collector.gog.com
 +.log-upload-os.hoyoverse.com

@@ -1,0 +1,6 @@
+# name: upstream/v2fly/suno
+# origin: v2fly:data/suno
+# license: MIT
+# rules: 2
+.suno.ai
+.suno.com

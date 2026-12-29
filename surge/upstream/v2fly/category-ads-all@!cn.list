@@ -1,7 +1,9 @@
 # name: upstream/v2fly/category-ads-all@!cn
 # origin: v2fly:data/category-ads-all@!cn
 # license: MIT
-# rules: 3
-DOMAIN-SUFFIX,analytics.tiktok.com
+# rules: 5
+DOMAIN-SUFFIX,ads-api.tiktok.com
+DOMAIN-SUFFIX,ads-sg.tiktok.com
+DOMAIN-SUFFIX,ads.tiktok.com
 DOMAIN-SUFFIX,dt.dbankcloud.ru
 DOMAIN-SUFFIX,htrace.wetvinfo.com

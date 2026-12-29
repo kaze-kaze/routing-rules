@@ -1,6 +1,6 @@
 # name: companies/alphabet
 # sources: v2fly (MIT)
-# rules: 1164
+# rules: 1165
 2mdn-cn.net
 2mdn.net
 admob-cn.com
@@ -533,6 +533,7 @@ yt3.googleusercontent.com
 .google-syndication.com
 .google.ad
 .google.ae
+.google.ai
 .google.al
 .google.am
 .google.as

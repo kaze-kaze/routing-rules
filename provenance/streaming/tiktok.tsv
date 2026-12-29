@@ -4,6 +4,10 @@ DOMAIN	roovza-launches.appsflyersdk.com	upstream/v2fly/tiktok
 DOMAIN	roovza.inapps.appsflyersdk.com	upstream/v2fly/tiktok
 DOMAIN	roovza.launches.appsflyersdk.com	upstream/v2fly/tiktok
 DOMAIN	roovza.skadsdk.appsflyersdk.com	upstream/v2fly/tiktok
+DOMAIN-SUFFIX	ads-api.tiktok.com	upstream/v2fly/tiktok
+DOMAIN-SUFFIX	ads-sg.tiktok.com	upstream/v2fly/tiktok
+DOMAIN-SUFFIX	ads.tiktok.com	upstream/v2fly/tiktok
+DOMAIN-SUFFIX	analytics-sg.tiktok.com	upstream/v2fly/tiktok
 DOMAIN-SUFFIX	analytics.tiktok.com	upstream/v2fly/tiktok
 DOMAIN-SUFFIX	bytedapm.com	upstream/v2fly/tiktok
 DOMAIN-SUFFIX	byteoversea.com	upstream/dler/tiktok

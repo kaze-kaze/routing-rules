@@ -293,6 +293,7 @@ DOMAIN-SUFFIX	tencentcloud-aiot.com	upstream/v2fly/qcloud
 DOMAIN-SUFFIX	tencentcloudapi.com	upstream/v2fly/qcloud
 DOMAIN-SUFFIX	tencentcloudclub.com	upstream/v2fly/qcloud
 DOMAIN-SUFFIX	tencentcloudcr.com	upstream/v2fly/qcloud
+DOMAIN-SUFFIX	tencentcloudmaas.com	upstream/v2fly/qcloud
 DOMAIN-SUFFIX	tencentcloudmarket.com	upstream/v2fly/qcloud
 DOMAIN-SUFFIX	tencentcloudns.com	upstream/v2fly/qcloud
 DOMAIN-SUFFIX	tencentcloudsec.com	upstream/v2fly/qcloud
@@ -311,6 +312,7 @@ DOMAIN-SUFFIX	tencenteiam.com	upstream/v2fly/qcloud
 DOMAIN-SUFFIX	tencentelasticsearch.com	upstream/v2fly/qcloud
 DOMAIN-SUFFIX	tencentid.com	upstream/v2fly/qcloud
 DOMAIN-SUFFIX	tencentidentity.com	upstream/v2fly/qcloud
+DOMAIN-SUFFIX	tencentmaas.com	upstream/v2fly/qcloud
 DOMAIN-SUFFIX	tencentproxy.com	upstream/v2fly/qcloud
 DOMAIN-SUFFIX	tencentrio.com	upstream/v2fly/qcloud
 DOMAIN-SUFFIX	tencenttid.com	upstream/v2fly/qcloud

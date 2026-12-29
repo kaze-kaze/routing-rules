@@ -1,7 +1,7 @@
 # name: upstream/v2fly/category-dev@telemetry
 # origin: v2fly:data/category-dev@telemetry
 # license: MIT
-# rules: 14
+# rules: 16
 copilot-telemetry-service.githubusercontent.com
 copilot-telemetry.githubusercontent.com
 crashlyticsreports-pa.googleapis.com
@@ -10,6 +10,8 @@ firebase-settings.crashlytics.com
 firebaselogging-pa.googleapis.com
 firebaselogging.googleapis.com
 rt.services.visualstudio.com
+stats.wordpress.com
+stats.wp.com
 update.crashlytics.com
 +.analytics.cloud.unity3d.com
 +.cafe.github.com

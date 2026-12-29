@@ -1,3 +1,4 @@
 DOMAIN-SUFFIX	reg.cloud	upstream/v2fly/regru
 DOMAIN-SUFFIX	reg.com	upstream/v2fly/regru
 DOMAIN-SUFFIX	reg.ru	upstream/v2fly/regru
+DOMAIN-SUFFIX	regprivate.ru	upstream/v2fly/regru

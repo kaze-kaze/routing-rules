@@ -1,8 +1,9 @@
 # name: social/social
 # sources: dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
-# rules: 981
+# rules: 984
 adblogger.vk.com
 adblogger.vk.ru
+ads-api.twitter.com
 ads.vk.com
 ads.vk.ru
 adv.vk.ru
@@ -54,6 +55,7 @@ www.quora.com.cdn.cloudflare.net
 +.agkn.com
 +.airhorn.solutions
 +.airhornbot.com
++.alive.bar
 +.analytics.facebook.com
 +.analytics.vk.com
 +.apiok.ru
@@ -904,6 +906,7 @@ www.quora.com.cdn.cloudflare.net
 +.userapi.com
 +.userapi.ru
 +.usercontent.dev
++.utopia.cool
 +.v2ex.co
 +.v2ex.com
 +.v2ex.pro

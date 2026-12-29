@@ -801,6 +801,7 @@ DOMAIN-SUFFIX	aihst8.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	aihuishou.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	aiketour.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	aiops.com	upstream/v2fly/geolocation-cn
+DOMAIN-SUFFIX	aipage.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	aipage.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	aipai.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	aiqicha.baidu.com	upstream/v2fly/geolocation-cn
@@ -937,6 +938,12 @@ DOMAIN-SUFFIX	allday.work	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	allflow.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	allhistory.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	alloyteam.com	upstream/v2fly/geolocation-cn
+DOMAIN-SUFFIX	allsaints.group	upstream/v2fly/geolocation-cn
+DOMAIN-SUFFIX	allsaints.site	upstream/v2fly/geolocation-cn
+DOMAIN-SUFFIX	allsaints.tv	upstream/v2fly/geolocation-cn
+DOMAIN-SUFFIX	allsaintsapp.cn	upstream/v2fly/geolocation-cn
+DOMAIN-SUFFIX	allsaintsm.com	upstream/v2fly/geolocation-cn
+DOMAIN-SUFFIX	allsaintsmusic.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	allwinnertech.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	allyes.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	alog.umeng.com	upstream/v2fly/geolocation-cn
@@ -1066,6 +1073,11 @@ DOMAIN-SUFFIX	asklib.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	asklink.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	asktug.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	asmlink.cn	upstream/v2fly/geolocation-cn
+DOMAIN-SUFFIX	asofme.cn	upstream/v2fly/geolocation-cn
+DOMAIN-SUFFIX	asofme.com	upstream/v2fly/geolocation-cn
+DOMAIN-SUFFIX	asofone.cn	upstream/v2fly/geolocation-cn
+DOMAIN-SUFFIX	asofone.com	upstream/v2fly/geolocation-cn
+DOMAIN-SUFFIX	asofone.xyz	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	aspect-upush.umeng.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	assets.msn.cn	upstream/sukka/non_ip/domestic
 DOMAIN-SUFFIX	assp.sohu.com	upstream/v2fly/geolocation-cn
@@ -1151,6 +1163,7 @@ DOMAIN-SUFFIX	baidufree.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	baidupan.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	baidupcs.com	upstream/dler/domestic,upstream/sukka/non_ip/domestic,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	baidustatic.com	upstream/sukka/non_ip/domestic,upstream/v2fly/geolocation-cn
+DOMAIN-SUFFIX	baiduyijian.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	baiduyuncdn.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	baiduyuncdn.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	baiduyuncdn.net	upstream/v2fly/geolocation-cn
@@ -1219,6 +1232,7 @@ DOMAIN-SUFFIX	bce-cdn.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	bce-cdn.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	bce-cdn.net	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	bcebos.com	upstream/sukka/non_ip/domestic,upstream/v2fly/geolocation-cn
+DOMAIN-SUFFIX	bcehost.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	bcelive.com	upstream/sukka/non_ip/domestic,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	bcfmglobal.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	bcvbw.com	upstream/v2fly/geolocation-cn
@@ -1712,6 +1726,7 @@ DOMAIN-SUFFIX	cczq.net	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	cd.file.myqcloud.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	cd120.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	cd120.info	upstream/v2fly/geolocation-cn
+DOMAIN-SUFFIX	cddyjy.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	cdkeynogap.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	cdn-go.cn	upstream/sukka/non_ip/domestic,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	cdn20.com	upstream/v2fly/geolocation-cn
@@ -1894,6 +1909,7 @@ DOMAIN-SUFFIX	cg3da.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	cgames.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	cgbchina.com.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	cgigc.com.cn	upstream/v2fly/geolocation-cn
+DOMAIN-SUFFIX	cgsan.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	cgws.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	cgyouxi.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	ch.com	upstream/v2fly/geolocation-cn
@@ -1915,6 +1931,7 @@ DOMAIN-SUFFIX	chaoxing.com	upstream/sukka/non_ip/domestic,upstream/v2fly/geoloca
 DOMAIN-SUFFIX	chaoxingv.com	upstream/sukka/non_ip/domestic,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	chashebao.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	chaspark.com	upstream/v2fly/geolocation-cn
+DOMAIN-SUFFIX	chat.baidu.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	chat.top	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	chatdrama.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	chatdrama.net	upstream/v2fly/geolocation-cn
@@ -2248,6 +2265,7 @@ DOMAIN-SUFFIX	cmpay.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	cmread.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	cmvideo.cn	upstream/sukka/non_ip/domestic,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	cn-beijing.aliyuncs.com	upstream/v2fly/geolocation-cn
+DOMAIN-SUFFIX	cn-beijing.maas.aliyuncs.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	cn-chengdu.aliyuncs.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	cn-guangzhou.aliyuncs.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	cn-ha.mqtt.io.mi.com	upstream/v2fly/geolocation-cn
@@ -2525,6 +2543,7 @@ DOMAIN-SUFFIX	cyctapp.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	cydiabc.top	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	cyol.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	cyol.net	upstream/v2fly/geolocation-cn
+DOMAIN-SUFFIX	cysuo.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	cyts.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	cytxl.com.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	cyzone.cn	upstream/v2fly/geolocation-cn
@@ -2567,6 +2586,7 @@ DOMAIN-SUFFIX	daogou.ai	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	daojia.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	daotudashi.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	daovoice.io	upstream/v2fly/geolocation-cn
+DOMAIN-SUFFIX	dashscope.aliyuncs.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	data.mistat.india.xiaomi.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	data.mistat.intl.xiaomi.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	data.mistat.rus.xiaomi.com	upstream/v2fly/geolocation-cn
@@ -2832,6 +2852,7 @@ DOMAIN-SUFFIX	douban.fm	upstream/sukka/non_ip/domestic,upstream/v2fly/geolocatio
 DOMAIN-SUFFIX	doubanio.com	upstream/dler/domestic,upstream/sukka/non_ip/domestic,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	doubao-dev.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	doubao.com	upstream/dler/domestic,upstream/sukka/non_ip/domestic,upstream/v2fly/geolocation-cn
+DOMAIN-SUFFIX	doubao.link	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	doubaoapps.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	doubaocdn.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	doubo03.com	upstream/v2fly/geolocation-cn
@@ -4772,6 +4793,7 @@ DOMAIN-SUFFIX	kcbebank.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	kcdnvip.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	kcttpa.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	kd100.com	upstream/v2fly/geolocation-cn
+DOMAIN-SUFFIX	kdgalaxy.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	kdocs.cn	upstream/sukka/non_ip/domestic,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	kdslife.com	upstream/sukka/non_ip/domestic,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	ke.com	upstream/v2fly/geolocation-cn
@@ -5501,6 +5523,7 @@ DOMAIN-SUFFIX	mingxuan.store	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	mingyuanfund.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	mingyuanyun.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	minhangshi.com	upstream/v2fly/geolocation-cn
+DOMAIN-SUFFIX	minimax.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	minimaxi.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	minitiao.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	mioffice.cn	upstream/v2fly/geolocation-cn
@@ -5556,6 +5579,7 @@ DOMAIN-SUFFIX	modelarts-maas.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	modelarts-maas.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	modelers.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	modelscope.ai	custom/add/cn/domestic
+DOMAIN-SUFFIX	modelscope.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	modernjs.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	modex.com.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	moedu.com	upstream/v2fly/geolocation-cn
@@ -6247,6 +6271,7 @@ DOMAIN-SUFFIX	qianuni.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	qianwen.aliyun.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	qianwen.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	qianwenai.com	upstream/v2fly/geolocation-cn
+DOMAIN-SUFFIX	qianwenaiapi.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	qianxin.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	qianxincdn.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	qianxuecloud.com	upstream/v2fly/geolocation-cn
@@ -6721,6 +6746,7 @@ DOMAIN-SUFFIX	shzq.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	si12333.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	sichuanair.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	sifou.com	upstream/sukka/non_ip/domestic,upstream/v2fly/geolocation-cn
+DOMAIN-SUFFIX	siliconflow.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	simei8.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	simuwang.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	sina.cn	upstream/sukka/non_ip/domestic,upstream/v2fly/geolocation-cn
@@ -7169,6 +7195,7 @@ DOMAIN-SUFFIX	tencentcloud.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	tencentcloudapi.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	tencentcloudclub.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	tencentcloudcr.com	upstream/v2fly/geolocation-cn
+DOMAIN-SUFFIX	tencentcloudmaas.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	tencentcloudmarket.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	tencentcloudns.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	tencentcloudsec.com	upstream/v2fly/geolocation-cn
@@ -7187,6 +7214,7 @@ DOMAIN-SUFFIX	tencenteiam.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	tencentelasticsearch.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	tencentid.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	tencentidentity.com	upstream/v2fly/geolocation-cn
+DOMAIN-SUFFIX	tencentmaas.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	tencentmiying.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	tencentmusic.com	upstream/sukka/non_ip/domestic,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	tencentproxy.com	upstream/v2fly/geolocation-cn
@@ -8480,6 +8508,7 @@ DOMAIN-SUFFIX	yinhang123.net	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	yinxiang.com	upstream/dler/domestic,upstream/sukka/non_ip/domestic,upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	yinyuetai.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	yinzhaowang.com	upstream/v2fly/geolocation-cn
+DOMAIN-SUFFIX	yiqiaigc.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	yiqianbao.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	yiqifa.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	yiqifa.org	upstream/v2fly/geolocation-cn
@@ -8492,6 +8521,7 @@ DOMAIN-SUFFIX	yiwanzhushou.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	yixc.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	yixi.tv	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	yixia.com	upstream/dler/domestic
+DOMAIN-SUFFIX	yiyan.baidu.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	yiyaojd.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	yiyouliao.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	yizhibo.com	upstream/v2fly/geolocation-cn
@@ -8866,6 +8896,7 @@ DOMAIN-SUFFIX	zjshulong.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	zjstv.com	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	zjurl.cn	upstream/sukka/non_ip/domestic
 DOMAIN-SUFFIX	zjxhedu.com	upstream/v2fly/geolocation-cn
+DOMAIN-SUFFIX	zjxingyun.xin	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	zjytxd.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	zjytxp.cn	upstream/v2fly/geolocation-cn
 DOMAIN-SUFFIX	zjzs.net	upstream/v2fly/geolocation-cn

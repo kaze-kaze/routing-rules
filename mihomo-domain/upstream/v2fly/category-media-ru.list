@@ -1,7 +1,7 @@
 # name: upstream/v2fly/category-media-ru
 # origin: v2fly:data/category-media-ru
 # license: MIT
-# rules: 149
+# rules: 150
 +.1917live.red
 +.1prime.ru
 +.72.ru
@@ -57,6 +57,7 @@
 +.kanzlerdaddy.ru
 +.khangar.net
 +.ktech.team
++.mediametrics.ru
 +.noticias-rt.com
 +.notimundo.press
 +.oknovrossiu.ru

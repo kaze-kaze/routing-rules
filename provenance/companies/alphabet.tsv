@@ -530,6 +530,7 @@ DOMAIN-SUFFIX	google-analytics.com	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	google-syndication.com	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	google.ad	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	google.ae	upstream/v2fly/alphabet
+DOMAIN-SUFFIX	google.ai	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	google.al	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	google.am	upstream/v2fly/alphabet
 DOMAIN-SUFFIX	google.as	upstream/v2fly/alphabet

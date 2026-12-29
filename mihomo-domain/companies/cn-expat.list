@@ -1,6 +1,6 @@
 # name: companies/cn-expat
 # sources: v2fly (MIT)
-# rules: 387
+# rules: 393
 bytedance.map.fastly.net
 community.oneplus.com
 p16-tiktok-dm-sticker-sign-sg.ibyteimg.com
@@ -11,6 +11,9 @@ roovza.launches.appsflyersdk.com
 roovza.skadsdk.appsflyersdk.com
 upos-hz-mirrorakam.akamaized.net
 wetv.qq.com
++.ads-api.tiktok.com
++.ads-sg.tiktok.com
++.ads.tiktok.com
 +.ae-ad-1.myhuaweicloud.com
 +.ae-rus.net
 +.aedns.ru
@@ -67,6 +70,7 @@ wetv.qq.com
 +.alihealth.hk
 +.alipay.hk
 +.alipaymo.com
++.analytics-sg.tiktok.com
 +.analytics.tiktok.com
 +.anker-in.com
 +.anker.com
@@ -132,7 +136,9 @@ wetv.qq.com
 +.ca-east-201.myhuaweicloud.com
 +.ca.file.myqcloud.com
 +.capcut.com
++.capcutapi.com
 +.capcutcdn-us.com
++.capcutstatic.com
 +.ccbintl.com.hk
 +.ccbseoul.com
 +.chinatelecomglobal.com

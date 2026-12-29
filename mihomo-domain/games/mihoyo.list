@@ -1,6 +1,6 @@
 # name: games/mihoyo
 # sources: dler (NONE), v2fly (MIT)
-# rules: 25
+# rules: 26
 +.benghuai.com
 +.bh3.com
 +.bhsr.com
@@ -23,6 +23,7 @@
 +.mihoyomall.com
 +.miyoushe.com
 +.n0vadesktop.com
++.starrails.com
 +.themisweeps.com
 +.yuanshen.com
 +.zenlesszonezero.com

@@ -1,0 +1,5 @@
+# name: misc/mediascope-ru
+# sources: v2fly (MIT)
+# rules: 2
+DOMAIN-SUFFIX,mediascope.net
+DOMAIN-SUFFIX,tns-counter.ru

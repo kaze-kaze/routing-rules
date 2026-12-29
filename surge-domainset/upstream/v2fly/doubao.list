@@ -1,7 +1,7 @@
 # name: upstream/v2fly/doubao
 # origin: v2fly:data/doubao
 # license: MIT
-# rules: 33
+# rules: 34
 .api-building.fun
 .building.fun
 .butterfly-static.cn
@@ -24,6 +24,7 @@
 .dbbuilding.fun
 .doubao-dev.com
 .doubao.com
+.doubao.link
 .doubaoapps.com
 .doubaocdn.com
 .hi-butterfly.cn

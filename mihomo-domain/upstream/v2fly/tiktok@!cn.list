@@ -1,13 +1,17 @@
 # name: upstream/v2fly/tiktok@!cn
 # origin: v2fly:data/tiktok@!cn
 # license: MIT
-# rules: 40
+# rules: 44
 p16-tiktok-dm-sticker-sign-sg.ibyteimg.com
 p16-tiktokcdn-com.akamaized.net
 roovza-launches.appsflyersdk.com
 roovza.inapps.appsflyersdk.com
 roovza.launches.appsflyersdk.com
 roovza.skadsdk.appsflyersdk.com
++.ads-api.tiktok.com
++.ads-sg.tiktok.com
++.ads.tiktok.com
++.analytics-sg.tiktok.com
 +.analytics.tiktok.com
 +.bytedapm.com
 +.muscdn.com

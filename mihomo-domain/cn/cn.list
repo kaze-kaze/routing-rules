@@ -1,6 +1,6 @@
 # name: cn/cn
 # sources: chinalist (WTFPL), dler (NONE), sukka (AGPL-3.0), v2fly (MIT)
-# rules: 111034
+# rules: 111060
 account-cn.alibabacloud.com
 acg.tv
 ads3-normal-hl.zijieapi.com
@@ -10153,6 +10153,7 @@ ykimg.alicdn.com
 +.aiotoolbox.com
 +.aip-gz.com
 +.aip.net
++.aipage.cn
 +.aipage.com
 +.aipai.com
 +.aipaike.com
@@ -10927,6 +10928,11 @@ ykimg.alicdn.com
 +.allrace.com
 +.allred.vip
 +.allsafeip.com
++.allsaints.group
++.allsaints.site
++.allsaints.tv
++.allsaintsapp.cn
++.allsaintsm.com
 +.allsaintsmusic.com
 +.allschool.com
 +.allschoolcdn.com
@@ -12221,6 +12227,11 @@ ykimg.alicdn.com
 +.aso114.com
 +.aso120.com
 +.asoasm.com
++.asofme.cn
++.asofme.com
++.asofone.cn
++.asofone.com
++.asofone.xyz
 +.asosde.com
 +.asosoaiid.com
 +.asp168.com
@@ -13128,6 +13139,7 @@ ykimg.alicdn.com
 +.baiduxiaodai.com
 +.baiduxiaoshuo.com
 +.baiduyangguang.org
++.baiduyijian.com
 +.baiduyun.com
 +.baiduyun.wiki
 +.baiduyuncdn.cn
@@ -18650,6 +18662,7 @@ ykimg.alicdn.com
 +.cddscj.com
 +.cddsgk.com
 +.cddwlkj.com
++.cddyjy.com
 +.cdeaa.com
 +.cdedu.com
 +.cdeledu.com
@@ -19472,6 +19485,7 @@ ykimg.alicdn.com
 +.cgris.net
 +.cgrpark.com
 +.cgrzzl.com
++.cgsan.com
 +.cgsec.com
 +.cgsfusion.com
 +.cgsoft.net
@@ -19794,6 +19808,7 @@ ykimg.alicdn.com
 +.chashebao.com
 +.chashudi.com
 +.chaspark.com
++.chat.baidu.com
 +.chat.top
 +.chat2db-ai.com
 +.chat778.com
@@ -22792,6 +22807,7 @@ ykimg.alicdn.com
 +.cn-aci.com
 +.cn-argo-sdc200.blurdev.com
 +.cn-beijing.aliyuncs.com
++.cn-beijing.maas.aliyuncs.com
 +.cn-bldc.com
 +.cn-bowei.com
 +.cn-boxing.com
@@ -26114,6 +26130,7 @@ ykimg.alicdn.com
 +.cys.world
 +.cysq.com
 +.cystool.com
++.cysuo.com
 +.cyswkj.com
 +.cyswxa.com
 +.cysy-cn.com
@@ -26911,6 +26928,7 @@ ykimg.alicdn.com
 +.dashisx.com
 +.dashitech.com
 +.dashiyou.com
++.dashscope.aliyuncs.com
 +.dashu.com
 +.dashubaba.com
 +.dashuju123.com
@@ -29375,6 +29393,7 @@ ykimg.alicdn.com
 +.doubanio.com
 +.doubao-dev.com
 +.doubao.com
++.doubao.link
 +.doubaoapps.com
 +.doubaocdn.com
 +.doubaozhidao.com
@@ -56618,6 +56637,7 @@ ykimg.alicdn.com
 +.kdclub.net
 +.kdcnu.com
 +.kdf.ink
++.kdgalaxy.com
 +.kdgcsoft.com
 +.kdhaf.com
 +.kdhj-edu.net
@@ -64903,6 +64923,7 @@ ykimg.alicdn.com
 +.minihaowan.com
 +.minimaituan.com
 +.minimax.chat
++.minimax.cn
 +.minimax.io
 +.minimaxi.com
 +.mining120.com
@@ -65410,6 +65431,7 @@ ykimg.alicdn.com
 +.modelltd.com
 +.modelones.com
 +.modelscope.ai
++.modelscope.cn
 +.modelscope.net
 +.modelwhale.com
 +.modeng178.com
@@ -73604,6 +73626,7 @@ ykimg.alicdn.com
 +.qianwen.aliyun.com
 +.qianwen.com
 +.qianwenai.com
++.qianwenaiapi.com
 +.qianxiangbank.com
 +.qianxibj.net
 +.qianximiye.com
@@ -81696,6 +81719,7 @@ ykimg.alicdn.com
 +.siliaobaba.com
 +.siliaokelijixie.com
 +.silicon-magic.com
++.siliconflow.cn
 +.silicongo.com
 +.siliconvisionlabs.com
 +.silikron.com
@@ -87295,6 +87319,7 @@ ykimg.alicdn.com
 +.tencentcloudipv6.com
 +.tencentcloudlab.com
 +.tencentcloudlive.com
++.tencentcloudmaas.com
 +.tencentcloudmarket.com
 +.tencentcloudmq.com
 +.tencentcloudns.com
@@ -103351,6 +103376,7 @@ ykimg.alicdn.com
 +.yiya520.com
 +.yiyacht.com
 +.yiyaha.com
++.yiyan.baidu.com
 +.yiyanche.com
 +.yiyang168.com
 +.yiyangadx.com
