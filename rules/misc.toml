@@ -21,3 +21,8 @@ since = 2026-12-29
 region = "none"
 sources = ["upstream/v2fly/yadro"]
 since = 2026-12-29
+
+[service.kingdee]
+region = "cn"
+sources = ["upstream/v2fly/kingdee"]
+since = 2027-01-01
